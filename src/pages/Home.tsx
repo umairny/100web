@@ -1002,9 +1002,9 @@ export function Home() {
                       {/* Color palette */}
                       <div className="absolute bottom-2.5 right-2.5 flex gap-1">
                         {[website.colors.primary, website.colors.secondary, website.colors.accent].map(
-                          (color) => (
+                          (color, idx) => (
                             <span
-                              key={color}
+                              key={`${color}-${idx}`}
                               className="h-3.5 w-3.5 rounded-full border border-white/60 shadow-sm"
                               style={{ backgroundColor: color }}
                             />

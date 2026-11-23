@@ -76,9 +76,9 @@ export function WebsiteCard({ website }: WebsiteCardProps) {
         )}
         <div className={`absolute inset-0 ${website.image ? 'bg-gradient-to-t from-black/45 via-black/5 to-transparent' : 'bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.35),transparent_24%),radial-gradient(circle_at_80%_70%,rgba(255,255,255,0.22),transparent_28%)]'}`} />
         <div className="absolute bottom-4 left-4 flex gap-2">
-          {[website.colors.primary, website.colors.secondary, website.colors.accent, website.colors.dark].map((color) => (
+          {[website.colors.primary, website.colors.secondary, website.colors.accent, website.colors.dark].map((color, idx) => (
             <span
-              key={color}
+              key={`${color}-${idx}`}
               className="h-6 w-6 rounded-full border border-white/70 shadow-sm"
               style={{ backgroundColor: color }}
             />

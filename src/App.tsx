@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, useLocation, useSearchParams } from "react-router-dom";
 import { Navbar, Footer, CommandPalette, ShowcaseToolbar, ShortlistDrawer } from "./components";
 import type { DeviceMode } from "./components/ShowcaseToolbar";
-import { allWebsites } from "./data/websites";
 import { importFavoriteIds } from "./utils/favorites";
 import { RotateCcw } from "lucide-react";
 import { useThemeAccent, applyThemeVariables } from "./utils/themeAccent";
+import { useSiteFonts, applySiteFonts } from "./utils/siteFonts";
+import { isDemoPathname, resolveSiteByPathname, getSiteMoodAdapter } from "./utils/siteResolver";
 import { AppRoutes } from "./AppRoutes";
 
 function AppShell() {
@@ -14,30 +15,12 @@ function AppShell() {
   const isEmbed = searchParams.get('embed') === 'true';
   const isHomePage = pathname === '/';
 
-  const isDemoPage =
-    (pathname.startsWith("/restaurant/") && pathname !== "/restaurant") ||
-    (pathname.startsWith("/beauty/") && pathname !== "/beauty") ||
-    (pathname.startsWith("/real-estate/") && pathname !== "/real-estate") ||
-    (pathname.startsWith("/fitness/") && pathname !== "/fitness") ||
-    (pathname.startsWith("/medical/") && pathname !== "/medical") ||
-    (pathname.startsWith("/construction/") && pathname !== "/construction") ||
-    (pathname.startsWith("/education/") && pathname !== "/education") ||
-    (pathname.startsWith("/e-commerce/") && pathname !== "/e-commerce") ||
-    (pathname.startsWith("/portfolio/") && pathname !== "/portfolio") ||
-    (pathname.startsWith("/saas/") && pathname !== "/saas") ||
-    pathname.startsWith("/flowpilot") ||
-    pathname.startsWith("/metricnest") ||
-    pathname.startsWith("/supportdock") ||
-    pathname.startsWith("/launchgrid") ||
-    pathname.startsWith("/invoicepilot") ||
-    pathname.startsWith("/recruitflow") ||
-    pathname.startsWith("/securelayer") ||
-    pathname.startsWith("/peoplepulse") ||
-    pathname.startsWith("/consentlayer") ||
-    pathname.startsWith("/routestack");
+  const isDemoPage = isDemoPathname(pathname);
+  const moodAdapter = getSiteMoodAdapter(pathname);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isShortlistOpen, setIsShortlistOpen] = useState(false);
+  useSiteFonts(pathname);
   const {
     currentPreset,
     isOriginal,
@@ -96,16 +79,7 @@ function AppShell() {
   // Dynamic document title based on active template or category
   useEffect(() => {
     if (isEmbed) return;
-    const cleanPath = pathname.toLowerCase();
-    const matched = allWebsites.find((site) => {
-      const catPath = site.category.toLowerCase().replace(/\s+/g, '-');
-      return (
-        cleanPath === `/${catPath}/${site.slug}` ||
-        cleanPath.startsWith(`/${catPath}/${site.slug}/`) ||
-        cleanPath === `/${site.slug}` ||
-        cleanPath.startsWith(`/${site.slug}/`)
-      );
-    }) || allWebsites.find((site) => cleanPath.includes(site.slug));
+    const matched = resolveSiteByPathname(pathname);
 
     if (matched) {
       document.title = `${matched.title} — ${matched.category} | 100Web`;
@@ -120,6 +94,7 @@ function AppShell() {
       construction: "Construction & Trades",
       education: "Education & Learning",
       "e-commerce": "E-Commerce & Retail",
+      ecommerce: "E-Commerce & Retail",
       portfolio: "Creative & Portfolios",
       saas: "SaaS & Software",
     };
@@ -179,7 +154,11 @@ function AppShell() {
   // If in embedded mode (inside phone/tablet preview iframe), render template directly without outer chrome
   if (isEmbed) {
     return (
-      <div id="device-frame-embed" className="demo-canvas demo-mode min-h-screen w-full bg-white transition-[filter] duration-300 overflow-x-hidden">
+      <div
+        id="device-frame-embed"
+        data-mood-adapt={moodAdapter}
+        className="demo-canvas demo-mode min-h-screen w-full bg-[var(--theme-bg-base,#ffffff)] transition-[filter] duration-300 overflow-x-hidden"
+      >
         <AppRoutes />
       </div>
     );
@@ -287,6 +266,7 @@ function AppShell() {
                   themeMood,
                   customBg
                 );
+                applySiteFonts(pathname);
               }}
               className="w-full flex-grow border-none bg-white select-auto"
             />
@@ -297,7 +277,10 @@ function AppShell() {
             </div>
           </div>
         ) : (
-          <div className={isDemoPage ? "demo-canvas transition-[filter] duration-300" : ""}>
+          <div
+            data-mood-adapt={isDemoPage ? moodAdapter : undefined}
+            className={isDemoPage ? "demo-canvas transition-[filter] duration-300" : ""}
+          >
             <AppRoutes />
           </div>
         )}

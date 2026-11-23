@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 
-const img = "/src/assets/optimized/Construction/clearline";
+const img = "/images/Construction/clearline";
 const links = [
   ["Services", "cl-services"],
   ["About Us", "cl-about"],
@@ -1714,7 +1714,7 @@ const css = `
   .cl-cta {
     background:
       linear-gradient(90deg, rgba(37, 41, 35, 0.85), rgba(37, 41, 35, 0.65)),
-      url("/src/assets/optimized/Construction/clearline/bathroom.webp")
+      url("/images/Construction/clearline/bathroom.webp")
         center/cover;
     color: #fff;
     text-align: center;

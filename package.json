@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "lint": "eslint",
     "type-check": "tsc --noEmit",
-    "optimize": "node scripts/optimize-images.cjs"
+    "optimize": "node scripts/optimize-images.cjs",
+    "generate-cards": "node scripts/generate-cards.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.27.0",

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { X, ExternalLink, Monitor, Tablet, Smartphone, Sparkles, ArrowLeftRight } from 'lucide-react'
 import { WebsiteDesign } from '../data/websites'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
@@ -33,6 +33,13 @@ export function LiveSplitCompareModal({
   )
   const [viewMode, setViewMode] = useState<SplitViewMode>('desktop')
 
+  // Sync selected sites when the modal opens or initial comparison selections change
+  useEffect(() => {
+    if (!isOpen) return
+    setSiteAId(initialSiteA?.id || availableSites[0]?.id || '')
+    setSiteBId(initialSiteB?.id || availableSites[1]?.id || availableSites[0]?.id || '')
+  }, [isOpen, initialSiteA?.id, initialSiteB?.id, availableSites])
+
   // Safely lock background scroll
   useLockBodyScroll(isOpen)
 
@@ -44,10 +51,11 @@ export function LiveSplitCompareModal({
     }
   })
 
-  if (!isOpen) return null
+  if (!isOpen || availableSites.length === 0) return null
 
   const siteA = availableSites.find((s) => s.id === siteAId) || availableSites[0]
   const siteB = availableSites.find((s) => s.id === siteBId) || availableSites[1] || availableSites[0]
+  if (!siteA || !siteB) return null
 
   const handleSwap = () => {
     setSiteAId(siteB.id)
@@ -220,7 +228,7 @@ export function LiveSplitCompareModal({
               }`}
             >
               <iframe
-                src={getSiteRoute(siteA)}
+                src={`${getSiteRoute(siteA)}?embed=true`}
                 title={`Live comparison: ${siteA.title}`}
                 className="w-full h-full bg-white border-0"
                 loading="lazy"
@@ -278,7 +286,7 @@ export function LiveSplitCompareModal({
               }`}
             >
               <iframe
-                src={getSiteRoute(siteB)}
+                src={`${getSiteRoute(siteB)}?embed=true`}
                 title={`Live comparison: ${siteB.title}`}
                 className="w-full h-full bg-white border-0"
                 loading="lazy"

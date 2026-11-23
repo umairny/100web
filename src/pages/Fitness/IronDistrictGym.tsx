@@ -156,7 +156,7 @@ function IronHeading({
         {label}
       </p>
       <h2
-        className={`irondistrict-heading-title mt-5 text-[clamp(2.15rem,5.5vw,6.5rem)] font-black uppercase leading-[0.86] tracking-[-0.075em] ${
+        className={`irondistrict-heading-title mt-5 text-[clamp(2.15rem,4.8vw,5.2rem)] font-black uppercase leading-[0.94] tracking-[-0.025em] ${
           light ? "irondistrict-title-light text-white" : "irondistrict-title-dark text-[#111318]"
         }`}
       >
@@ -909,7 +909,7 @@ export function IronDistrictGym() {
                 <p className="irondistrict-accent-text mb-7 flex items-center gap-3 text-[0.62rem] font-black uppercase tracking-[0.24em] text-[#F6C945]">
                   <span className="irondistrict-accent-bg h-px w-12 bg-[#F6C945]" /> IronDistrict Gym
                 </p>
-                <h1 className="irondistrict-hero-title max-w-6xl text-[clamp(2.4rem,10.5vw,12.5rem)] font-black uppercase leading-[0.8] tracking-[-0.09em]">
+                <h1 className="irondistrict-hero-title max-w-6xl text-[clamp(2.6rem,7.2vw,7.8rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
                   Train where the bar sets the tone.
                 </h1>
                 <div className="irondistrict-accent-border mt-9 grid max-w-4xl gap-6 border-l-4 border-[#F6C945] pl-6 md:grid-cols-[1fr_auto] md:items-end">
@@ -958,7 +958,7 @@ export function IronDistrictGym() {
                   </p>
                   <span className="irondistrict-accent-bg h-3 w-3 bg-[#F6C945]" />
                 </div>
-                <p className="irondistrict-hero-card-title mt-10 text-5xl font-black uppercase leading-[0.82] tracking-[-0.08em]">
+                <p className="irondistrict-hero-card-title mt-10 text-4xl font-black uppercase leading-[0.98] tracking-[-0.025em]">
                   No mirrors. No posing. Just work.
                 </p>
                 <div className="mt-10 grid gap-3">
@@ -985,7 +985,7 @@ export function IronDistrictGym() {
                   <p className="text-[0.58rem] font-black uppercase tracking-[0.18em] text-black/50">
                     Today's rule
                   </p>
-                  <p className="mt-3 text-2xl font-black uppercase leading-none tracking-[-0.04em]">
+                  <p className="mt-3 text-2xl font-black uppercase leading-tight tracking-[-0.02em]">
                     Earn every plate.
                   </p>
                 </div>
@@ -1019,7 +1019,7 @@ export function IronDistrictGym() {
                 <span className="irondistrict-accent-sec-text text-3xl font-black text-[#8C7200]">
                   {program.number}
                 </span>
-                <h3 className="irondistrict-training-title text-3xl font-black uppercase leading-none tracking-[-0.055em]">
+                <h3 className="irondistrict-training-title text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                   {program.title}
                 </h3>
                 <p className="irondistrict-training-text text-sm leading-7 text-[#555B62]">
@@ -1131,7 +1131,7 @@ export function IronDistrictGym() {
                   </span>
                 </div>
                 <div className="p-7">
-                  <h3 className="irondistrict-coaching-title text-3xl font-black uppercase leading-none tracking-[-0.05em]">
+                  <h3 className="irondistrict-coaching-title text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                     {item.title}
                   </h3>
                   <p className="irondistrict-coaching-desc mt-4 text-sm leading-7 text-[#555B62]">
@@ -1182,11 +1182,11 @@ export function IronDistrictGym() {
                 >
                   District membership
                 </p>
-                <h3 className="irondistrict-plan-name mt-6 text-4xl font-black uppercase leading-none tracking-[-0.06em]">
+                <h3 className="irondistrict-plan-name mt-6 text-3xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-4xl">
                   {plan.name}
                 </h3>
                 <div className="mt-8 flex items-end gap-2">
-                  <span className="irondistrict-plan-price text-6xl font-black tracking-[-0.08em]">
+                  <span className="irondistrict-plan-price text-5xl font-black tracking-[-0.03em] sm:text-6xl">
                     {plan.price}
                   </span>
                   <span
@@ -1331,7 +1331,7 @@ export function IronDistrictGym() {
             <p className="irondistrict-accent-text text-[0.62rem] font-black uppercase tracking-[0.24em] text-[#F6C945]">
               The bar is loaded
             </p>
-            <h2 className="mt-6 text-[clamp(2.4rem,7.5vw,8.8rem)] font-black uppercase leading-[0.82] tracking-[-0.08em] text-white">
+            <h2 className="mt-6 text-[clamp(2.6rem,6.5vw,6.8rem)] font-black uppercase leading-[0.92] tracking-[-0.03em] text-white">
               Step into the district.
             </h2>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-white/58">

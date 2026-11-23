@@ -37,6 +37,7 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   '/construction/terraform-concrete': () => import('../pages/Construction/TerraFormConcrete'),
   '/construction/bluepeak-plumbing': () => import('../pages/Construction/BluePeakPlumbing'),
   '/construction/irongate-commercial': () => import('../pages/Construction/IronGateCommercial'),
+  '/construction/primedeck-builders': () => import('../pages/Construction/PrimeDeckBuilders'),
   '/construction/prime-deck-builders': () => import('../pages/Construction/PrimeDeckBuilders'),
   '/construction/stonefield-landscapes': () => import('../pages/Construction/StonefieldLandscapes'),
   '/construction/civicworks-contractors': () => import('../pages/Construction/CivicWorksContractors'),

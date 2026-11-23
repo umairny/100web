@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { allWebsites, WebsiteDesign } from '../data/websites'
+import { findWebsiteIndexByPathname } from '../utils/siteResolver'
+import { resolveFontPairing } from '../utils/siteFonts'
 import { prefetchRoute } from '../utils/routePrefetch'
 import { useFavorites } from '../utils/favorites'
 import { useEventListener } from '../hooks/useEventListener'
@@ -70,24 +72,7 @@ export function ShowcaseToolbar({
 
   // Find the current website
   const { currentSite, prevSite, nextSite } = useMemo(() => {
-    // Match by slug in pathname
-    const cleanPath = pathname.toLowerCase()
-    
-    // Check direct matching or slug extraction
-    let foundIndex = allWebsites.findIndex((site) => {
-      const catPath = site.category.toLowerCase().replace(/\s+/g, '-')
-      return (
-        cleanPath === `/${catPath}/${site.slug}` ||
-        cleanPath.startsWith(`/${catPath}/${site.slug}/`) ||
-        cleanPath === `/${site.slug}` ||
-        cleanPath.startsWith(`/${site.slug}/`)
-      )
-    })
-
-    // Fallback search by slug substring
-    if (foundIndex === -1) {
-      foundIndex = allWebsites.findIndex((site) => cleanPath.includes(site.slug))
-    }
+    const foundIndex = findWebsiteIndexByPathname(pathname)
 
     if (foundIndex === -1) {
       return { currentSite: null, prevSite: null, nextSite: null }
@@ -102,8 +87,6 @@ export function ShowcaseToolbar({
 
   const { isFavorited, toggle, count: shortlistCount } = useFavorites(currentSite?.id)
 
-  if (!currentSite) return null
-
   const getSiteRoute = (site: WebsiteDesign) => {
     const categoryPath = site.category.toLowerCase().replace(/\s+/g, '-')
     return `/${categoryPath}/${site.slug}`
@@ -111,6 +94,8 @@ export function ShowcaseToolbar({
 
   // Keyboard navigation shortcuts: [ prev, ] next, F favorite, D device mode, S shortlist
   useEventListener('keydown', (e: KeyboardEvent) => {
+    if (!currentSite) return
+
     const tag = (e.target as HTMLElement)?.tagName?.toLowerCase()
     if (tag === 'input' || tag === 'textarea' || (e.target as HTMLElement)?.isContentEditable) {
       return
@@ -406,6 +391,8 @@ export function ShowcaseToolbar({
     setCopiedCss(true)
     setTimeout(() => setCopiedCss(false), 2000)
   }
+
+  if (!currentSite) return null
 
   if (isCollapsed) {
     return (
@@ -820,6 +807,26 @@ export function ShowcaseToolbar({
                   ))}
                 </div>
               </div>
+
+              {/* Active Typography Pairing */}
+              {(() => {
+                const fonts = resolveFontPairing(pathname)
+                return (
+                  <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500">
+                    <span>
+                      Display: <strong className="text-gray-800">{fonts.display}</strong>
+                    </span>
+                    <span>
+                      Body: <strong className="text-gray-800">{fonts.body}</strong>
+                    </span>
+                    {fonts.mono && (
+                      <span>
+                        Mono: <strong className="text-gray-800 font-mono text-[10px]">{fonts.mono}</strong>
+                      </span>
+                    )}
+                  </div>
+                )
+              })()}
 
               {/* Template Specs */}
               <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">

@@ -1,14 +1,14 @@
-import { imageUrl } from "../assets/optimized";
-import { restaurantWebsites } from "./websites/restaurant";
-import { beautyWebsites } from "./websites/beauty";
-import { realEstateWebsites } from "./websites/real-estate";
-import { fitnessWebsites } from "./websites/fitness";
-import { medicalWebsites } from "./websites/medical";
-import { constructionWebsites } from "./websites/construction";
-import { educationWebsites } from "./websites/education";
-import { ecommerceWebsites } from "./websites/ecommerce";
-import { portfolioWebsites } from "./websites/portfolio";
-import { saasWebsites } from "./websites/saas";
+import { cardPreviewUrl, imageUrl } from "../assets/optimized";
+import { restaurantWebsites as rawRestaurantWebsites } from "./websites/restaurant";
+import { beautyWebsites as rawBeautyWebsites } from "./websites/beauty";
+import { realEstateWebsites as rawRealEstateWebsites } from "./websites/real-estate";
+import { fitnessWebsites as rawFitnessWebsites } from "./websites/fitness";
+import { medicalWebsites as rawMedicalWebsites } from "./websites/medical";
+import { constructionWebsites as rawConstructionWebsites } from "./websites/construction";
+import { educationWebsites as rawEducationWebsites } from "./websites/education";
+import { ecommerceWebsites as rawEcommerceWebsites } from "./websites/ecommerce";
+import { portfolioWebsites as rawPortfolioWebsites } from "./websites/portfolio";
+import { saasWebsites as rawSaasWebsites } from "./websites/saas";
 
 export type WebsiteCategory =
   | "Restaurant"
@@ -139,16 +139,24 @@ export const categories: CategoryInfo[] = [
   },
 ];
 
-export { restaurantWebsites } from "./websites/restaurant";
-export { beautyWebsites } from "./websites/beauty";
-export { realEstateWebsites } from "./websites/real-estate";
-export { fitnessWebsites } from "./websites/fitness";
-export { medicalWebsites } from "./websites/medical";
-export { constructionWebsites } from "./websites/construction";
-export { educationWebsites } from "./websites/education";
-export { ecommerceWebsites } from "./websites/ecommerce";
-export { portfolioWebsites } from "./websites/portfolio";
-export { saasWebsites } from "./websites/saas";
+function withAutoCardImages(sites: WebsiteDesign[]): WebsiteDesign[] {
+  return sites.map((site) => ({
+    ...site,
+    image: cardPreviewUrl(site.slug),
+  }));
+}
+
+export const restaurantWebsites = withAutoCardImages(rawRestaurantWebsites);
+export const beautyWebsites = withAutoCardImages(rawBeautyWebsites);
+export const realEstateWebsites = withAutoCardImages(rawRealEstateWebsites);
+export const fitnessWebsites = withAutoCardImages(rawFitnessWebsites);
+export const medicalWebsites = withAutoCardImages(rawMedicalWebsites);
+export const constructionWebsites = withAutoCardImages(rawConstructionWebsites);
+export const educationWebsites = withAutoCardImages(rawEducationWebsites);
+export const ecommerceWebsites = withAutoCardImages(rawEcommerceWebsites);
+export const portfolioWebsites = withAutoCardImages(rawPortfolioWebsites);
+export const saasWebsites = withAutoCardImages(rawSaasWebsites);
+
 export const allWebsites: WebsiteDesign[] = [
   ...restaurantWebsites,
   ...beautyWebsites,

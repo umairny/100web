@@ -183,7 +183,7 @@ function FlowHeading({
         {label}
       </p>
       <h2
-        className={`flowstate-serif flowstate-heading-title mt-5 text-[clamp(2.15rem,5.5vw,6.5rem)] font-normal leading-[0.96] tracking-[-0.055em] ${light ? "text-white" : "text-[#332F2A]"}`}
+        className={`flowstate-serif flowstate-heading-title mt-5 text-[clamp(2.2rem,4.8vw,4.8rem)] font-medium leading-[1.08] tracking-[-0.02em] ${light ? "text-white" : "text-[#332F2A]"}`}
       >
         {title}
       </h2>
@@ -699,7 +699,7 @@ export function FlowStateYoga() {
                 </span>
               </div>
               <div className="py-12 lg:py-16">
-                <h1 className="flowstate-serif max-w-5xl text-[clamp(2.35rem,8vw,9.5rem)] font-normal uppercase leading-[0.88] tracking-[-0.075em]">
+                <h1 className="flowstate-serif max-w-5xl text-[clamp(2.6rem,6.4vw,6.6rem)] font-medium leading-[1.02] tracking-[-0.025em]">
                   Move With Breath. Find Your Flow.
                 </h1>
                 <p className="mt-8 max-w-2xl text-lg leading-8 text-white/68 md:text-xl">
@@ -753,7 +753,7 @@ export function FlowStateYoga() {
                         key={time}
                         className="border-l border-[#D7B5A4] pl-3"
                       >
-                        <p className="flowstate-text-primary text-xl font-semibold tracking-[-0.04em]">
+                        <p className="flowstate-text-primary text-xl font-semibold tracking-[-0.015em]">
                           {time}
                         </p>
                         <p className="flowstate-text-muted text-xs font-bold text-[#746D64]">
@@ -809,7 +809,7 @@ export function FlowStateYoga() {
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="flowstate-serif flowstate-text-primary text-3xl font-normal tracking-[-0.04em]">
+                  <h3 className="flowstate-serif flowstate-text-primary text-3xl font-medium leading-snug tracking-[-0.015em]">
                     {item.title}
                   </h3>
                   <p className="flowstate-text-body mt-3 text-sm leading-7 text-[#746D64]">
@@ -876,7 +876,7 @@ export function FlowStateYoga() {
               <p className="flowstate-accent-sec-text text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#D7B5A4]">
                 Studio atmosphere
               </p>
-              <p className="flowstate-serif mt-3 max-w-2xl text-5xl leading-[0.95] tracking-[-0.055em]">
+              <p className="flowstate-serif mt-3 max-w-2xl text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
                 Soft light. Natural textures. Room to breathe.
               </p>
             </div>
@@ -906,7 +906,7 @@ export function FlowStateYoga() {
                   <span className="flowstate-badge-dark flowstate-accent-sec-text rounded-full bg-[#EFE7DA] px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-[#8F624F]">
                     {teacher.tag}
                   </span>
-                  <h3 className="flowstate-serif flowstate-text-primary mt-5 text-4xl font-normal tracking-[-0.05em]">
+                  <h3 className="flowstate-serif flowstate-text-primary mt-5 text-3xl font-medium leading-snug tracking-[-0.015em] sm:text-4xl">
                     {teacher.name}
                   </h3>
                   <p className="flowstate-accent-text mt-1 text-sm font-bold text-[#5F6F58]">
@@ -960,14 +960,14 @@ export function FlowStateYoga() {
                   Studio membership
                 </p>
                 <h3
-                  className={`flowstate-serif mt-6 text-5xl font-normal tracking-[-0.06em] ${
+                  className={`flowstate-serif mt-6 text-4xl font-medium leading-tight tracking-[-0.02em] ${
                     plan.popular ? "text-white" : "flowstate-text-primary"
                   }`}
                 >
                   {plan.name}
                 </h3>
                 <div className="mt-7 flex items-end gap-2">
-                  <span className="text-6xl font-normal tracking-[-0.08em]">
+                  <span className="text-5xl font-semibold tracking-[-0.025em] sm:text-6xl">
                     {plan.price}
                   </span>
                   <span
@@ -1060,7 +1060,7 @@ export function FlowStateYoga() {
                 className="flowstate-card rounded-[2.5rem] border border-[#E1D6CA] bg-white/65 p-7"
               >
                 <Sparkles className="flowstate-accent-sec-text h-5 w-5 text-[#B97358]" />
-                <h3 className="flowstate-serif flowstate-text-primary mt-6 text-3xl font-normal tracking-[-0.04em]">
+                <h3 className="flowstate-serif flowstate-text-primary mt-6 text-3xl font-medium leading-snug tracking-[-0.015em]">
                   {title}
                 </h3>
                 <p className="flowstate-text-body mt-4 text-sm leading-7 text-[#746D64]">{quote}</p>
@@ -1088,7 +1088,7 @@ export function FlowStateYoga() {
             <p className="flowstate-accent-sec-text text-[0.62rem] font-bold uppercase tracking-[0.24em] text-[#D7B5A4]">
               Begin gently
             </p>
-            <h2 className="flowstate-serif mt-6 text-[clamp(2.35rem,7.2vw,8.5rem)] font-normal leading-[0.92] tracking-[-0.065em]">
+            <h2 className="flowstate-serif mt-6 text-[clamp(2.5rem,5.8vw,5.8rem)] font-medium leading-[1.04] tracking-[-0.02em]">
               Begin Your Flow Today
             </h2>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/70">

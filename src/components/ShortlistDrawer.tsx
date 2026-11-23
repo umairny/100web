@@ -44,9 +44,9 @@ export function ShortlistDrawer({ isOpen, onClose }: ShortlistDrawerProps) {
   // Lock scroll safely
   useLockBodyScroll(isOpen)
 
-  // Close on Escape key
+  // Close on Escape key (unless child modal or inline note editor is active)
   useEventListener('keydown', (e: KeyboardEvent) => {
-    if (!isOpen) return
+    if (!isOpen || isLiveSplitOpen || activeEditingNoteId) return
     if (e.key === 'Escape') {
       onClose()
     }

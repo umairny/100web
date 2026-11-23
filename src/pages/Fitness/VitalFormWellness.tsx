@@ -243,7 +243,7 @@ function WellnessHeading({
   return (
     <div className="max-w-3xl">
       <SectionLabel>{label}</SectionLabel>
-      <h2 className="vitalform-title mt-5 text-[clamp(2.15rem,5.5vw,5.9rem)] font-semibold leading-[0.98] tracking-[-0.065em] text-[#174136]">
+      <h2 className="vitalform-title mt-5 text-[clamp(2.2rem,4.6vw,4.6rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#174136]">
         {title}
       </h2>
       {text && (
@@ -347,6 +347,8 @@ export function VitalFormWellness() {
         /* ------------------------------------------------------------ */
         :root,
         .vitalform-site {
+          font-family: var(--site-font-body, "Plus Jakarta Sans", system-ui, sans-serif);
+          text-rendering: optimizeLegibility;
           --vital-primary: #174136;
           --vital-primary-hover: #245B4B;
           --vital-accent: #5ECFB6;
@@ -771,7 +773,7 @@ export function VitalFormWellness() {
         <div className="mx-auto grid max-w-[92rem] gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
           <div>
             <SectionLabel>Integrated Wellness Coaching</SectionLabel>
-            <h1 className="vitalform-title mt-7 max-w-4xl text-[clamp(2.4rem,8.2vw,8.4rem)] font-semibold leading-[0.95] tracking-[-0.065em] text-[#174136]">
+            <h1 className="vitalform-title mt-7 max-w-4xl text-[clamp(2.6rem,6vw,6.2rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[#174136]">
               Build A Body That Feels Strong, Fueled, And Restored.
             </h1>
             <p className="vitalform-text mt-7 max-w-2xl text-lg leading-8 text-[#53635F]">
@@ -878,7 +880,7 @@ export function VitalFormWellness() {
             </div>
             <div className="vitalform-badge-accent absolute -bottom-5 right-6 rounded-[1.6rem] bg-[#F47F72] px-5 py-4 text-white shadow-xl">
               <p className="text-xs font-semibold">Recovery streak</p>
-              <p className="mt-1 text-3xl font-semibold tracking-[-0.05em]">
+              <p className="mt-1 text-3xl font-semibold tracking-[-0.02em]">
                 12 days
               </p>
             </div>
@@ -911,7 +913,7 @@ export function VitalFormWellness() {
                   <p className="vitalform-text mt-14 text-sm font-bold text-[#7A8A86]">
                     0{index + 1}
                   </p>
-                  <h3 className="vitalform-title mt-3 text-4xl font-semibold tracking-[-0.06em] text-[#174136]">
+                  <h3 className="vitalform-title mt-3 text-3xl font-semibold leading-snug tracking-[-0.02em] text-[#174136] sm:text-4xl">
                     {pillar.title}
                   </h3>
                   <p className="vitalform-text mt-4 text-sm leading-7 text-[#53635F]">
@@ -1007,7 +1009,7 @@ export function VitalFormWellness() {
               <p className="vitalform-text text-xs font-bold uppercase tracking-[0.16em] text-[#327C6C]">
                 Training mix
               </p>
-              <p className="vitalform-title mt-2 text-3xl font-semibold tracking-[-0.05em]">
+              <p className="vitalform-title mt-2 text-3xl font-semibold tracking-[-0.02em]">
                 Strength + mobility
               </p>
             </div>
@@ -1028,7 +1030,7 @@ export function VitalFormWellness() {
                     0{index + 1}
                   </span>
                   <div>
-                    <h3 className="vitalform-title text-2xl font-semibold tracking-[-0.04em] text-[#174136]">
+                    <h3 className="vitalform-title text-2xl font-semibold leading-snug tracking-[-0.015em] text-[#174136]">
                       {title}
                     </h3>
                     <p className="vitalform-text mt-2 text-sm leading-7 text-[#53635F]">
@@ -1131,7 +1133,7 @@ export function VitalFormWellness() {
                 className="vitalform-card rounded-[2rem] bg-[#EEF7F4] p-6 transition hover:-translate-y-1 hover:bg-[#DDF4FF]"
               >
                 <SunMedium className="h-6 w-6 text-[#327C6C]" />
-                <h3 className="vitalform-title mt-10 text-2xl font-semibold tracking-[-0.04em]">
+                <h3 className="vitalform-title mt-10 text-2xl font-semibold leading-snug tracking-[-0.015em]">
                   {card}
                 </h3>
                 <p className="vitalform-text mt-3 text-sm leading-7 text-[#53635F]">
@@ -1188,7 +1190,7 @@ export function VitalFormWellness() {
                     Most popular
                   </span>
                 )}
-                <h3 className="vitalform-title mt-7 text-3xl font-semibold tracking-[-0.055em]">
+                <h3 className="vitalform-title mt-7 text-3xl font-semibold leading-snug tracking-[-0.02em]">
                   {plan.name}
                 </h3>
                 <p
@@ -1236,7 +1238,7 @@ export function VitalFormWellness() {
                 key={title}
                 className="vitalform-card rounded-[2rem] bg-white p-7 shadow-sm"
               >
-                <h3 className="vitalform-title text-2xl font-semibold tracking-[-0.04em]">
+                <h3 className="vitalform-title text-2xl font-semibold leading-snug tracking-[-0.015em]">
                   {title}
                 </h3>
                 <p className="vitalform-text mt-5 text-sm leading-7 text-[#53635F]">
@@ -1255,7 +1257,7 @@ export function VitalFormWellness() {
         <div className="vitalform-contact-box mx-auto grid max-w-[92rem] overflow-hidden rounded-[3rem] bg-[#D8F6E7] lg:grid-cols-[1fr_.85fr]">
           <div className="p-8 sm:p-12 lg:p-16">
             <SectionLabel>Start here</SectionLabel>
-            <h2 className="vitalform-title mt-6 max-w-3xl text-[clamp(2.35rem,6vw,6.5rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-[#174136]">
+            <h2 className="vitalform-title mt-6 max-w-3xl text-[clamp(2.4rem,5.2vw,5.4rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-[#174136]">
               Create A Wellness Rhythm That Lasts.
             </h2>
             <p className="vitalform-text mt-7 max-w-xl text-lg leading-8 text-[#53635F]">

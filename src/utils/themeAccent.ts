@@ -1,5 +1,14 @@
 import { useState, useEffect, useCallback } from 'react'
-import { allWebsites, WebsiteDesign } from '../data/websites'
+import { WebsiteDesign } from '../data/websites'
+import { resolveSiteByPathname } from './siteResolver'
+
+const THEME_ACCENT_EVENT = 'theme-accent-updated'
+
+function notifyThemeAccentUpdated() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(THEME_ACCENT_EVENT))
+  }
+}
 
 export type ThemeScope = 'page' | 'global'
 export type ThemeBgMode = 'immersive' | 'neutral' | 'custom'
@@ -51,7 +60,7 @@ export function hexToRgb(hex: string): { r: number; g: number; b: number } {
   if (c.length === 3) {
     c = c.split('').map((x) => x + x).join('')
   }
-  if (c.length !== 6) return { r: 6, g: 182, b: 212 }
+  if (!/^[0-9a-fA-F]{6}$/.test(c)) return { r: 6, g: 182, b: 212 }
   return {
     r: parseInt(c.substring(0, 2), 16),
     g: parseInt(c.substring(2, 4), 16),
@@ -558,26 +567,7 @@ export function getStoredCustomColor(pathname?: string, scope?: ThemeScope): str
 
 function findSiteByPathname(pathname?: string): WebsiteDesign | null {
   if (!pathname) return null
-  const cleanPath = pathname.toLowerCase()
-  const normalize = (s: string) => s.toLowerCase().replace(/[-_\s/]/g, '')
-  const cleanNorm = normalize(cleanPath)
-
-  const found = allWebsites.find((site) => {
-    const catPath = site.category.toLowerCase().replace(/\s+/g, '-')
-    const slugNorm = normalize(site.slug)
-    return (
-      cleanPath === `/${catPath}/${site.slug}` ||
-      cleanPath.startsWith(`/${catPath}/${site.slug}/`) ||
-      cleanPath === `/${site.slug}` ||
-      cleanPath.startsWith(`/${site.slug}/`) ||
-      cleanPath.includes(site.slug) ||
-      cleanNorm === slugNorm ||
-      cleanNorm.endsWith(slugNorm) ||
-      slugNorm.endsWith(cleanNorm) ||
-      cleanNorm.includes(slugNorm)
-    )
-  })
-  return found || null
+  return resolveSiteByPathname(pathname)
 }
 
 const DYNAMIC_STYLE_ID = 'theme-accent-dynamic-engine'
@@ -674,13 +664,13 @@ export function applyThemeVariables(
     let siteSecondary = site?.colors?.accent || site?.colors?.secondary || '#0ea5e9'
     let siteDark = site?.colors?.dark || '#030712'
 
-    // If site primary is near black/dark bg (<0.20 lightness) and accent is vivid, swap them so accent is primary
+    // If site primary is near black/dark bg (<20% lightness) and accent is vivid, swap them so accent is primary
     if (site?.colors?.primary && site?.colors?.accent) {
       const { l: primL } = hexToHsl(site.colors.primary)
       const { l: accL } = hexToHsl(site.colors.accent)
-      if (primL < 0.20 && accL > 0.30) {
+      if (primL < 20 && accL > 30) {
         sitePrimary = site.colors.accent
-        siteSecondary = site.colors.secondary && hexToHsl(site.colors.secondary).l > 0.25 ? site.colors.secondary : adjustBrightness(sitePrimary, -14)
+        siteSecondary = site.colors.secondary && hexToHsl(site.colors.secondary).l > 25 ? site.colors.secondary : adjustBrightness(sitePrimary, -14)
         siteDark = site.colors.primary
       }
     }
@@ -969,8 +959,8 @@ export function applyThemeVariables(
         ? `
       /* Adaptive canvas backgrounds */
       .demo-canvas .pt-site,
-      .demo-canvas .sf-site,
-      .demo-canvas .tl-site,
+      .demo-canvas .sf-app,
+      .demo-canvas .tl-app,
       .demo-canvas .ph-site {
         background-color: ${finalBgBase} !important;
       }
@@ -1055,8 +1045,47 @@ export function useThemeAccent(pathname?: string) {
     getStoredCustomColor(pathname, getStoredThemeScope())
   )
   const [customThemes, setCustomThemes] = useState<CustomTheme[]>(() => getStoredCustomThemes())
+  const [, setSystemSchemeTick] = useState(0)
 
   const effectiveMood = resolveEffectiveMood(themeMood)
+
+  // Keep multiple useThemeAccent instances (e.g. App + ShowcaseToolbar) and OS scheme changes in sync
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const handleSync = () => {
+      const nextScope = getStoredThemeScope()
+      const nextMood = getStoredThemeMood()
+      const nextBgMode = getStoredThemeBgMode()
+      const nextCustomBg = getStoredCustomBg()
+      const nextPreset = getStoredThemePreset(pathname, nextScope)
+      const nextCustom = getStoredCustomColor(pathname, nextScope)
+      const nextCustomThemes = getStoredCustomThemes()
+
+      setThemeScopeState(nextScope)
+      setThemeMoodState(nextMood)
+      setThemeBgModeState(nextBgMode)
+      setCustomBgState(nextCustomBg)
+      setActivePresetId(nextPreset)
+      setCustomPrimary(nextCustom)
+      setCustomThemes(nextCustomThemes)
+    }
+
+    const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)')
+    const handleMediaChange = () => {
+      setSystemSchemeTick((t) => t + 1)
+    }
+
+    window.addEventListener(THEME_ACCENT_EVENT, handleSync)
+    window.addEventListener('storage', handleSync)
+    mediaQuery?.addEventListener?.('change', handleMediaChange)
+
+    return () => {
+      window.removeEventListener(THEME_ACCENT_EVENT, handleSync)
+      window.removeEventListener('storage', handleSync)
+      mediaQuery?.removeEventListener?.('change', handleMediaChange)
+    }
+  }, [pathname])
 
   // Sync state when pathname, scope, bgMode, mood, or customBg changes
   useEffect(() => {
@@ -1101,6 +1130,7 @@ export function useThemeAccent(pathname?: string) {
         newMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [activePresetId, customPrimary, customThemes, pathname, themeBgMode, customBg]
   )
@@ -1123,6 +1153,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [activePresetId, customPrimary, customThemes, pathname, themeMood, customBg]
   )
@@ -1143,6 +1174,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         hex
       )
+      notifyThemeAccentUpdated()
     },
     [activePresetId, customPrimary, customThemes, pathname, themeMood]
   )
@@ -1164,6 +1196,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [customThemes, pathname, themeBgMode, themeMood, customBg]
   )
@@ -1185,6 +1218,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [customThemes, pathname, themeBgMode, themeMood, customBg, themeScope]
   )
@@ -1206,6 +1240,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [customThemes, pathname, themeBgMode, themeMood, customBg, themeScope]
   )
@@ -1227,6 +1262,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [customThemes, pathname, themeBgMode, themeMood, customBg, themeScope]
   )
@@ -1281,6 +1317,7 @@ export function useThemeAccent(pathname?: string) {
         themeMood,
         customBg
       )
+      notifyThemeAccentUpdated()
     },
     [customThemes, pathname, themeBgMode, themeMood, customBg, themeScope]
   )
@@ -1302,6 +1339,7 @@ export function useThemeAccent(pathname?: string) {
         } catch {}
         applyThemeVariables('original', null, undefined, pathname, themeBgMode, themeMood, customBg)
       }
+      notifyThemeAccentUpdated()
     },
     [activePresetId, pathname, themeBgMode, themeMood, customBg, themeScope]
   )
@@ -1318,6 +1356,7 @@ export function useThemeAccent(pathname?: string) {
       localStorage.removeItem(getCustomColorStorageKey(themeScope, pathname))
     } catch {}
     applyThemeVariables('original', null, customThemes, pathname, 'immersive', themeMood, null)
+    notifyThemeAccentUpdated()
   }, [customThemes, pathname, themeMood, themeScope])
 
   // Current active preset resolution

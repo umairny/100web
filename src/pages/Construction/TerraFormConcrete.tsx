@@ -3171,5 +3171,5 @@ html.dark .tf-drawer-footer,
 :root[data-theme-active="true"][data-theme-mood="dark"] .tf-drawer-footer {
   background: #080a0e;
   border-color: rgba(255, 255, 255, 0.08);
-};
+}
 `;

@@ -1,9 +1,8 @@
-const CACHE_NAME = '100web-cache-v1';
+const CACHE_NAME = '100web-cache-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/vite.svg',
   '/globe.svg'
 ];
 
@@ -69,7 +68,7 @@ self.addEventListener('fetch', (event) => {
             });
           }
           return networkResponse;
-        }).catch(() => cachedResponse);
+        }).catch(() => cachedResponse || new Response('', { status: 504, statusText: 'Offline' }));
       })
     );
     return;
@@ -86,7 +85,7 @@ self.addEventListener('fetch', (event) => {
           });
         }
         return networkResponse;
-      }).catch(() => cachedResponse);
+      }).catch(() => cachedResponse || new Response('', { status: 504, statusText: 'Offline' }));
 
       return cachedResponse || fetchPromise;
     })

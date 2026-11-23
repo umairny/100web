@@ -146,7 +146,7 @@ function ForgeHeading({
         {eyebrow}
       </p>
       <h2
-        className={`pulseforge-heading-title mt-5 text-[clamp(2.1rem,5vw,5.8rem)] font-black uppercase leading-[0.88] tracking-[-0.065em] ${
+        className={`pulseforge-heading-title mt-5 text-[clamp(2.1rem,4.6vw,4.8rem)] font-black uppercase leading-[0.96] tracking-[-0.025em] ${
           light ? "pulseforge-title-light text-white" : "pulseforge-title-dark text-[#111318]"
         }`}
       >
@@ -692,7 +692,7 @@ export function PulseForgeFitness() {
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#F05A28]" />{" "}
               Coaching that keeps you moving
             </div>
-            <h1 className="mt-8 max-w-6xl text-[clamp(2.35rem,8.2vw,9rem)] font-black uppercase leading-[0.82] tracking-[-0.075em]">
+            <h1 className="mt-8 max-w-5xl text-[clamp(2.6rem,6.5vw,6.8rem)] font-black uppercase leading-[0.92] tracking-[-0.03em]">
               Build Power. <span className="text-[#F05A28]">Move Better.</span>{" "}
               Stay Accountable.
             </h1>
@@ -768,12 +768,12 @@ export function PulseForgeFitness() {
                     <span className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-lg bg-[#F05A28] text-white">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="absolute bottom-4 right-5 text-6xl font-black tracking-[-0.08em] text-white/35">
+                    <span className="absolute bottom-4 right-5 text-6xl font-black tracking-[-0.03em] text-white/35">
                       {number}
                     </span>
                   </div>
                   <div className="p-7">
-                    <h3 className="pulseforge-program-title text-3xl font-black uppercase leading-none tracking-[-0.05em]">
+                    <h3 className="pulseforge-program-title text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                       {title}
                     </h3>
                     <p className="pulseforge-program-desc mt-4 text-sm leading-7 text-[#656B74]">
@@ -964,11 +964,11 @@ export function PulseForgeFitness() {
                 >
                   Coached membership
                 </p>
-                <h3 className="mt-5 text-3xl font-black uppercase tracking-[-0.05em]">
+                <h3 className="mt-5 text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                   {plan.name}
                 </h3>
                 <div className="mt-7 flex items-end gap-2">
-                  <span className="text-5xl font-black tracking-[-0.07em]">
+                  <span className="text-5xl font-black tracking-[-0.03em]">
                     {plan.price}
                   </span>
                   <span
@@ -1075,7 +1075,7 @@ export function PulseForgeFitness() {
             <p className="text-[0.65rem] font-black uppercase tracking-[0.24em] text-[#FF7444]">
               Your next session starts here
             </p>
-            <h2 className="mt-6 text-[clamp(2.35rem,7.2vw,8rem)] font-black uppercase leading-[0.85] tracking-[-0.075em]">
+            <h2 className="mt-6 text-[clamp(2.5rem,6vw,6.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em]">
               Ready to forge your next level?
             </h2>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/65">

@@ -178,11 +178,12 @@ export function UrbanBiteKitchen() {
 
   return (
     <main className="urbanbite-site min-h-screen overflow-x-clip bg-[var(--theme-bg-base,#0b0b0c)] text-[var(--theme-text-primary,#ffffff)] transition-colors duration-300">
+      <style>{urbanBiteLightStyles}</style>
       <nav
         aria-label="UrbanBite navigation"
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
+        className={`urbanbite-nav fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${
           scrolled
-            ? "border-white/10 bg-[var(--theme-bg-base,#0b0b0c)]/95 shadow-2xl shadow-black/30 backdrop-blur-xl"
+            ? "urbanbite-nav-scrolled border-white/10 bg-[var(--theme-bg-base,#0b0b0c)]/95 shadow-2xl shadow-black/30 backdrop-blur-xl"
             : "border-transparent bg-black/30 backdrop-blur-sm"
         }`}
       >
@@ -249,7 +250,7 @@ export function UrbanBiteKitchen() {
         </div>
 
         <div
-          className={`overflow-hidden border-t border-white/10 bg-[var(--theme-bg-dark,#111112)] transition-all duration-500 md:hidden ${menuOpen ? "max-h-[30rem] opacity-100" : "max-h-0 border-transparent opacity-0"}`}
+          className={`urbanbite-mobile-drawer overflow-hidden border-t border-white/10 bg-[var(--theme-bg-dark,#111112)] transition-all duration-500 md:hidden ${menuOpen ? "max-h-[30rem] opacity-100" : "max-h-0 border-transparent opacity-0"}`}
         >
           <div className="grid gap-1 px-5 py-5">
             {navLinks.map(([label, href]) => (
@@ -730,3 +731,160 @@ export function UrbanBiteKitchen() {
     </main>
   );
 }
+
+const urbanBiteLightStyles = `
+/* UrbanBite Kitchen — Bespoke Light Mood Adaptation (Dark & Original untouched) */
+:root[data-theme-mood="light"] .urbanbite-site,
+html.light .urbanbite-site {
+  background-color: var(--theme-bg-base, #f8f6f2);
+  color: var(--theme-text-primary, #141414);
+  color-scheme: light;
+}
+
+/* Navbar over dark hero photo (unscrolled): keep crisp white text */
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav:not(.urbanbite-nav-scrolled),
+html.light .urbanbite-site .urbanbite-nav:not(.urbanbite-nav-scrolled) {
+  background-color: rgba(11, 11, 12, 0.45);
+}
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav:not(.urbanbite-nav-scrolled) a,
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav:not(.urbanbite-nav-scrolled) span,
+html.light .urbanbite-site .urbanbite-nav:not(.urbanbite-nav-scrolled) a,
+html.light .urbanbite-site .urbanbite-nav:not(.urbanbite-nav-scrolled) span {
+  color: #ffffff;
+}
+
+/* Navbar when scrolled over light content: crisp light frosted bar */
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav-scrolled,
+html.light .urbanbite-site .urbanbite-nav-scrolled {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav-scrolled [class*="text-white/"],
+html.light .urbanbite-site .urbanbite-nav-scrolled [class*="text-white/"] {
+  color: #334155 !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav-scrolled a:hover,
+html.light .urbanbite-site .urbanbite-nav-scrolled a:hover {
+  color: #0f172a !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav-scrolled button[aria-label="Toggle restaurant navigation"],
+html.light .urbanbite-site .urbanbite-nav-scrolled button[aria-label="Toggle restaurant navigation"] {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-nav-scrolled button[aria-label="Toggle restaurant navigation"] span span,
+html.light .urbanbite-site .urbanbite-nav-scrolled button[aria-label="Toggle restaurant navigation"] span span {
+  background-color: #0f172a !important;
+}
+
+/* Mobile drawer in light mood */
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-mobile-drawer,
+html.light .urbanbite-site .urbanbite-mobile-drawer {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site .urbanbite-mobile-drawer a:not([class*="bg-"]),
+html.light .urbanbite-site .urbanbite-mobile-drawer a:not([class*="bg-"]) {
+  color: #1e293b !important;
+}
+
+/* Hero (#home): stays dark-photo editorial with crisp white typography */
+:root[data-theme-mood="light"] .urbanbite-site #home,
+html.light .urbanbite-site #home {
+  color: #ffffff;
+}
+:root[data-theme-mood="light"] .urbanbite-site #home h1,
+:root[data-theme-mood="light"] .urbanbite-site #home p,
+:root[data-theme-mood="light"] .urbanbite-site #home a[href="#reservations"],
+html.light .urbanbite-site #home h1,
+html.light .urbanbite-site #home p,
+html.light .urbanbite-site #home a[href="#reservations"] {
+  color: #ffffff;
+}
+
+/* Reservations (#reservations): clean warm light section */
+:root[data-theme-mood="light"] .urbanbite-site #reservations,
+html.light .urbanbite-site #reservations {
+  background-color: var(--theme-bg-base, #f8f6f2) !important;
+  color: var(--theme-text-primary, #141414) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #reservations h2,
+html.light .urbanbite-site #reservations h2 {
+  color: var(--theme-text-primary, #141414) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #reservations [class*="text-white/"],
+html.light .urbanbite-site #reservations [class*="text-white/"] {
+  color: var(--theme-text-secondary, #475569) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #reservations .rounded-2xl,
+html.light .urbanbite-site #reservations .rounded-2xl {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #141414 !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #reservations input,
+:root[data-theme-mood="light"] .urbanbite-site #reservations select,
+html.light .urbanbite-site #reservations input,
+html.light .urbanbite-site #reservations select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color-scheme: light;
+}
+:root[data-theme-mood="light"] .urbanbite-site #reservations input::placeholder,
+html.light .urbanbite-site #reservations input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* About / Our Story (#about): clean white surface with crisp dark ink */
+:root[data-theme-mood="light"] .urbanbite-site #about,
+html.light .urbanbite-site #about {
+  background-color: var(--theme-bg-surface, #ffffff) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: var(--theme-text-primary, #141414) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #about h2,
+html.light .urbanbite-site #about h2 {
+  color: var(--theme-text-primary, #141414) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #about [class*="text-white/"],
+html.light .urbanbite-site #about [class*="text-white/"] {
+  color: var(--theme-text-secondary, #334155) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #about [class*="border-white/"],
+html.light .urbanbite-site #about [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #about .group:hover span:nth-child(2),
+html.light .urbanbite-site #about .group:hover span:nth-child(2) {
+  color: #0f172a !important;
+}
+
+/* Gallery captions over photos: keep white */
+:root[data-theme-mood="light"] .urbanbite-site #gallery figcaption,
+:root[data-theme-mood="light"] .urbanbite-site #gallery figcaption p,
+html.light .urbanbite-site #gallery figcaption,
+html.light .urbanbite-site #gallery figcaption p {
+  color: #ffffff;
+}
+
+/* Footer (#contact): clean light architectural footer */
+:root[data-theme-mood="light"] .urbanbite-site #contact,
+html.light .urbanbite-site #contact {
+  background-color: var(--theme-bg-card, #f1efe9) !important;
+  color: var(--theme-text-primary, #141414) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #contact [class*="border-white/"],
+html.light .urbanbite-site #contact [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #contact [class*="text-white/"],
+html.light .urbanbite-site #contact [class*="text-white/"] {
+  color: var(--theme-text-secondary, #475569) !important;
+}
+:root[data-theme-mood="light"] .urbanbite-site #contact a:hover,
+html.light .urbanbite-site #contact a:hover {
+  color: #0f172a !important;
+}
+`;

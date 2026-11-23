@@ -305,6 +305,362 @@ const faqs = [
   },
 ];
 
+const brightPathThemeStyles = `
+/* ===================================================================== */
+/* BRIGHTPATH PEDIATRICS - BESPOKE LIGHT & DARK MOOD ARCHITECTURE        */
+/* ===================================================================== */
+.brightpath-site {
+  font-family: var(--site-font-body, "Nunito", system-ui, sans-serif);
+  text-rendering: optimizeLegibility;
+}
+
+.brightpath-site h1,
+.brightpath-site h2,
+.brightpath-site h3,
+.brightpath-site h4 {
+  font-family: var(--site-font-display, "Fredoka", system-ui, sans-serif);
+}
+
+/* ── LIGHT MOOD (Storybook Daylight Ivory & Royal Blue) ─────────────── */
+html.light .brightpath-site,
+:root[data-theme-mood="light"] .brightpath-site {
+  --theme-bg-base: #faf7f2;
+  --theme-bg-surface: #fffefc;
+  --theme-bg-card: #ffffff;
+  --theme-text-primary: #18253e;
+  --theme-text-secondary: #475569;
+  --theme-text-muted: #64748b;
+  --theme-bg-dark: #18253e;
+  background-color: #faf7f2 !important;
+  color: #1e293b !important;
+}
+
+html.light[data-theme-preset="original"] .brightpath-site,
+:root[data-theme-mood="light"][data-theme-preset="original"] .brightpath-site {
+  --theme-accent-primary: #2f65b8;
+  --theme-accent-secondary: #1e40af;
+  --theme-accent-contrast: #ffffff;
+}
+
+/* ── DARK MOOD (Cozy Starlight Nursery Navy) ────────────────────────── */
+html.dark .brightpath-site,
+body.dark .brightpath-site,
+:root[data-theme-mood="dark"] .brightpath-site,
+:root.dark .brightpath-site {
+  --theme-bg-base: #0b1120;
+  --theme-bg-surface: #10192d;
+  --theme-bg-card: #16223a;
+  --theme-bg-dark: #070c17;
+  --theme-text-primary: #f1f5f9;
+  --theme-text-secondary: #cbd5e1;
+  --theme-text-muted: #94a3b8;
+  --theme-border: rgba(148, 163, 184, 0.18);
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark[data-theme-preset="original"] .brightpath-site,
+:root[data-theme-mood="dark"][data-theme-preset="original"] .brightpath-site {
+  --theme-accent-primary: #60a5fa;
+  --theme-accent-secondary: #3b82f6;
+  --theme-accent-contrast: #ffffff;
+}
+
+/* Primary CTA gradients in dark mode remain rich high-contrast sapphire */
+html.dark[data-theme-preset="original"] .brightpath-site .bp-primary-btn,
+:root[data-theme-mood="dark"][data-theme-preset="original"] .brightpath-site .bp-primary-btn {
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+}
+
+html.dark[data-theme-preset="original"] .brightpath-site .bp-primary-solid,
+:root[data-theme-mood="dark"][data-theme-preset="original"] .brightpath-site .bp-primary-solid {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Navbar, Mobile Drawer & Floating Bottom Bar */
+html.dark .brightpath-site header,
+:root[data-theme-mood="dark"] .brightpath-site header {
+  background-color: rgba(15, 23, 42, 0.90) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .brightpath-site header nav,
+:root[data-theme-mood="dark"] .brightpath-site header nav {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html.dark .brightpath-site .bp-mobile-drawer,
+:root[data-theme-mood="dark"] .brightpath-site .bp-mobile-drawer,
+html.dark .brightpath-site .bp-modal-card,
+:root[data-theme-mood="dark"] .brightpath-site .bp-modal-card,
+html.dark .brightpath-site .bp-mobile-bar,
+:root[data-theme-mood="dark"] .brightpath-site .bp-mobile-bar {
+  background-color: #111b30 !important;
+  border-color: rgba(148, 163, 184, 0.20) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Hero Gradient & Soft Glow Orbs */
+html.dark .brightpath-site #hero,
+:root[data-theme-mood="dark"] .brightpath-site #hero {
+  background: linear-gradient(180deg, #0e172a 0%, #0b1120 65%, #0b1120 100%) !important;
+}
+
+html.dark .brightpath-site #hero .bg-blue-200\\/35,
+:root[data-theme-mood="dark"] .brightpath-site #hero .bg-blue-200\\/35 {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+html.dark .brightpath-site #hero .bg-amber-200\\/45,
+:root[data-theme-mood="dark"] .brightpath-site #hero .bg-amber-200\\/45 {
+  background-color: rgba(245, 158, 11, 0.10) !important;
+}
+
+/* Alternating Sections */
+html.dark .brightpath-site section.bg-white,
+:root[data-theme-mood="dark"] .brightpath-site section.bg-white {
+  background-color: #10192d !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+/* Generic White & Slate Cards/Surfaces */
+html.dark .brightpath-site .bg-white,
+html.dark .brightpath-site .bg-white\\/90,
+html.dark .brightpath-site .bg-white\\/92,
+html.dark .brightpath-site .bg-white\\/95,
+html.dark .brightpath-site .bg-white\\/98,
+:root[data-theme-mood="dark"] .brightpath-site .bg-white,
+:root[data-theme-mood="dark"] .brightpath-site .bg-white\\/90,
+:root[data-theme-mood="dark"] .brightpath-site .bg-white\\/92,
+:root[data-theme-mood="dark"] .brightpath-site .bg-white\\/95,
+:root[data-theme-mood="dark"] .brightpath-site .bg-white\\/98 {
+  background-color: #16223a !important;
+}
+
+html.dark .brightpath-site .bg-slate-50,
+html.dark .brightpath-site .bg-slate-50\\/60,
+html.dark .brightpath-site .bg-slate-100,
+html.dark .brightpath-site .bg-slate-100\\/80,
+:root[data-theme-mood="dark"] .brightpath-site .bg-slate-50,
+:root[data-theme-mood="dark"] .brightpath-site .bg-slate-50\\/60,
+:root[data-theme-mood="dark"] .brightpath-site .bg-slate-100,
+:root[data-theme-mood="dark"] .brightpath-site .bg-slate-100\\/80 {
+  background-color: #1d2b45 !important;
+}
+
+html.dark .brightpath-site .hover\\:bg-white:hover,
+html.dark .brightpath-site .hover\\:bg-slate-50:hover,
+html.dark .brightpath-site .hover\\:bg-slate-100:hover,
+html.dark .brightpath-site .hover\\:bg-blue-50:hover,
+html.dark .brightpath-site .hover\\:bg-blue-100:hover,
+html.dark .brightpath-site .hover\\:bg-emerald-50:hover,
+html.dark .brightpath-site .hover\\:bg-indigo-50:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-white:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-slate-50:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-slate-100:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-blue-50:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-blue-100:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-emerald-50:hover,
+:root[data-theme-mood="dark"] .brightpath-site .hover\\:bg-indigo-50:hover {
+  background-color: #243554 !important;
+}
+
+/* Playful Color-Coded Dark Bento Cards */
+html.dark .brightpath-site .bp-bento-amber,
+:root[data-theme-mood="dark"] .brightpath-site .bp-bento-amber {
+  background: linear-gradient(135deg, #211c14 0%, #162036 100%) !important;
+  border-color: rgba(245, 158, 11, 0.30) !important;
+}
+
+html.dark .brightpath-site .bp-bento-rose,
+:root[data-theme-mood="dark"] .brightpath-site .bp-bento-rose {
+  background: linear-gradient(135deg, #241620 0%, #161f35 100%) !important;
+  border-color: rgba(244, 63, 94, 0.30) !important;
+}
+
+html.dark .brightpath-site .bp-bento-blue,
+:root[data-theme-mood="dark"] .brightpath-site .bp-bento-blue {
+  background: linear-gradient(135deg, #132038 0%, #16233c 100%) !important;
+  border-color: rgba(96, 165, 250, 0.30) !important;
+}
+
+html.dark .brightpath-site .bp-bento-emerald,
+:root[data-theme-mood="dark"] .brightpath-site .bp-bento-emerald {
+  background: linear-gradient(135deg, #112422 0%, #152136 100%) !important;
+  border-color: rgba(52, 211, 153, 0.30) !important;
+}
+
+html.dark .brightpath-site .bp-bento-indigo,
+:root[data-theme-mood="dark"] .brightpath-site .bp-bento-indigo {
+  background: linear-gradient(135deg, #1b1936 0%, #162138 100%) !important;
+  border-color: rgba(129, 140, 248, 0.30) !important;
+}
+
+/* Tear-Free Step Cards, Provider Cards, Triage Summary & FAQ Accordions */
+html.dark .brightpath-site .bp-gradient-card,
+:root[data-theme-mood="dark"] .brightpath-site .bp-gradient-card {
+  background: linear-gradient(180deg, #18253e 0%, #131e33 100%) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Soft Tinted Pills & Boxes in Dark Mode */
+html.dark .brightpath-site .bg-amber-50,
+html.dark .brightpath-site .bg-amber-50\\/70,
+html.dark .brightpath-site .bg-amber-50\\/80,
+html.dark .brightpath-site .bg-amber-100,
+:root[data-theme-mood="dark"] .brightpath-site .bg-amber-50,
+:root[data-theme-mood="dark"] .brightpath-site .bg-amber-50\\/70,
+:root[data-theme-mood="dark"] .brightpath-site .bg-amber-50\\/80,
+:root[data-theme-mood="dark"] .brightpath-site .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+html.dark .brightpath-site .bg-blue-50,
+html.dark .brightpath-site .bg-blue-50\\/70,
+html.dark .brightpath-site .bg-blue-50\\/80,
+html.dark .brightpath-site .bg-blue-100,
+:root[data-theme-mood="dark"] .brightpath-site .bg-blue-50,
+:root[data-theme-mood="dark"] .brightpath-site .bg-blue-50\\/70,
+:root[data-theme-mood="dark"] .brightpath-site .bg-blue-50\\/80,
+:root[data-theme-mood="dark"] .brightpath-site .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+html.dark .brightpath-site .bg-emerald-50,
+html.dark .brightpath-site .bg-emerald-50\\/80,
+html.dark .brightpath-site .bg-emerald-100,
+:root[data-theme-mood="dark"] .brightpath-site .bg-emerald-50,
+:root[data-theme-mood="dark"] .brightpath-site .bg-emerald-50\\/80,
+:root[data-theme-mood="dark"] .brightpath-site .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+html.dark .brightpath-site .bg-rose-100,
+:root[data-theme-mood="dark"] .brightpath-site .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+}
+
+html.dark .brightpath-site .bg-indigo-100,
+:root[data-theme-mood="dark"] .brightpath-site .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+}
+
+/* Text Contrast in Dark Mode */
+html.dark .brightpath-site .text-slate-800,
+html.dark .brightpath-site .text-slate-700,
+:root[data-theme-mood="dark"] .brightpath-site .text-slate-800,
+:root[data-theme-mood="dark"] .brightpath-site .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .brightpath-site .text-slate-600,
+:root[data-theme-mood="dark"] .brightpath-site .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .brightpath-site .text-slate-500,
+html.dark .brightpath-site .text-slate-400,
+:root[data-theme-mood="dark"] .brightpath-site .text-slate-500,
+:root[data-theme-mood="dark"] .brightpath-site .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark .brightpath-site .text-amber-900,
+html.dark .brightpath-site .text-amber-600,
+:root[data-theme-mood="dark"] .brightpath-site .text-amber-900,
+:root[data-theme-mood="dark"] .brightpath-site .text-amber-600 {
+  color: #fcd34d !important;
+}
+
+html.dark .brightpath-site .text-emerald-900,
+html.dark .brightpath-site .text-emerald-800,
+html.dark .brightpath-site .text-emerald-700,
+html.dark .brightpath-site .text-emerald-600,
+:root[data-theme-mood="dark"] .brightpath-site .text-emerald-900,
+:root[data-theme-mood="dark"] .brightpath-site .text-emerald-800,
+:root[data-theme-mood="dark"] .brightpath-site .text-emerald-700,
+:root[data-theme-mood="dark"] .brightpath-site .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .brightpath-site .text-rose-800,
+html.dark .brightpath-site .text-rose-600,
+:root[data-theme-mood="dark"] .brightpath-site .text-rose-800,
+:root[data-theme-mood="dark"] .brightpath-site .text-rose-600 {
+  color: #fda4af !important;
+}
+
+html.dark .brightpath-site .text-indigo-800,
+:root[data-theme-mood="dark"] .brightpath-site .text-indigo-800 {
+  color: #a5b4fc !important;
+}
+
+/* Borders & Rings in Dark Mode */
+html.dark .brightpath-site [class*="border-slate-"],
+html.dark .brightpath-site [class*="border-white"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-slate-"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-white"] {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html.dark .brightpath-site [class*="border-amber-"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-amber-"] {
+  border-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+html.dark .brightpath-site [class*="border-blue-"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-blue-"] {
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
+html.dark .brightpath-site [class*="border-emerald-"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-emerald-"] {
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+html.dark .brightpath-site [class*="border-rose-"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-rose-"] {
+  border-color: rgba(244, 63, 94, 0.28) !important;
+}
+
+html.dark .brightpath-site [class*="border-indigo-"],
+:root[data-theme-mood="dark"] .brightpath-site [class*="border-indigo-"] {
+  border-color: rgba(129, 140, 248, 0.28) !important;
+}
+
+html.dark .brightpath-site .ring-blue-100,
+:root[data-theme-mood="dark"] .brightpath-site .ring-blue-100 {
+  --tw-ring-color: rgba(96, 165, 250, 0.22) !important;
+}
+
+/* Inputs, Selects & Options in Dark Mode */
+html.dark .brightpath-site input,
+html.dark .brightpath-site select,
+:root[data-theme-mood="dark"] .brightpath-site input,
+:root[data-theme-mood="dark"] .brightpath-site select {
+  background-color: #1c2a44 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .brightpath-site option,
+:root[data-theme-mood="dark"] .brightpath-site option {
+  background-color: #16223a !important;
+  color: #f1f5f9 !important;
+}
+
+/* Footer in Dark Mode */
+html.dark .brightpath-site footer,
+:root[data-theme-mood="dark"] .brightpath-site footer {
+  background-color: #070c17 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+`;
+
 export function BrightPathPediatrics() {
   // State management
   const [activeSection, setActiveSection] = useState<string>("services");
@@ -406,7 +762,8 @@ export function BrightPathPediatrics() {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--theme-bg-base,#faf8f5)] font-sans text-slate-800 antialiased selection:bg-amber-300 selection:text-blue-900 transition-colors duration-300">
+    <main className="brightpath-site min-h-screen bg-[var(--theme-bg-base,#faf8f5)] font-sans text-slate-800 antialiased selection:bg-amber-300 selection:text-blue-900 transition-colors duration-300">
+      <style>{brightPathThemeStyles}</style>
       {/* ========================================================================= */}
       {/* 1. ARCHITECTURAL FROSTED IVORY CAPSULE NAVBAR                             */}
       {/* ========================================================================= */}
@@ -442,7 +799,7 @@ export function BrightPathPediatrics() {
                     href={link.href}
                     className={`relative rounded-full px-2.5 py-1 text-[11px] xl:px-3.5 xl:py-1.5 xl:text-xs font-bold tracking-wide whitespace-nowrap transition-all duration-200 ${
                       isActive
-                        ? "bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] text-white shadow-sm"
+                        ? "bp-primary-btn bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] text-white shadow-sm"
                         : "text-slate-600 hover:text-[var(--theme-accent-primary,#2f65b8)] hover:bg-white"
                     }`}
                   >
@@ -477,7 +834,7 @@ export function BrightPathPediatrics() {
               <button
                 type="button"
                 onClick={() => handleStartBooking()}
-                className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] via-[var(--theme-accent-secondary,#2555a3)] to-[var(--theme-accent-secondary,#1e40af)] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black text-white shadow-lg shadow-blue-900/20 transition-all duration-200 hover:scale-105 active:scale-95"
+                className="bp-primary-btn flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] via-[var(--theme-accent-secondary,#2555a3)] to-[var(--theme-accent-secondary,#1e40af)] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-black text-white shadow-lg shadow-blue-900/20 transition-all duration-200 hover:scale-105 active:scale-95"
               >
                 <Calendar size={13} strokeWidth={2.5} className="sm:w-[14px] sm:h-[14px]" />
                 <span className="hidden min-[400px]:inline">Book Child Visit</span>
@@ -507,7 +864,7 @@ export function BrightPathPediatrics() {
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <div
-            className="w-full max-w-xs sm:max-w-sm h-full bg-white border-l border-amber-200 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl"
+            className="bp-mobile-drawer w-full max-w-xs sm:max-w-sm h-full bg-white border-l border-amber-200 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="space-y-6">
@@ -564,7 +921,7 @@ export function BrightPathPediatrics() {
                   setIsMobileMenuOpen(false);
                   handleStartBooking();
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] py-3 text-xs font-black text-white shadow-lg shadow-blue-900/20"
+                className="bp-primary-btn w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] py-3 text-xs font-black text-white shadow-lg shadow-blue-900/20"
               >
                 <Calendar size={14} strokeWidth={2.5} />
                 <span>Schedule a Child Visit</span>
@@ -581,7 +938,7 @@ export function BrightPathPediatrics() {
                 </p>
                 <a
                   href="tel:5550193267"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] py-2.5 text-xs font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] transition-colors"
+                  className="bp-primary-solid inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] py-2.5 text-xs font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] transition-colors"
                 >
                   <Phone size={14} /> Call Desk: (555) 019-3267
                 </a>
@@ -646,7 +1003,7 @@ export function BrightPathPediatrics() {
                       onClick={() => setHeroStageId(stage.id)}
                       className={`flex items-center gap-2 rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-extrabold transition-all duration-300 active:scale-95 ${
                         isActive
-                          ? "bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] text-white shadow-md shadow-blue-900/25 ring-2 ring-amber-300 scale-105"
+                          ? "bp-primary-btn bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] text-white shadow-md shadow-blue-900/25 ring-2 ring-amber-300 scale-105"
                           : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-[var(--theme-accent-primary,#2f65b8)]"
                       }`}
                     >
@@ -723,7 +1080,7 @@ export function BrightPathPediatrics() {
                     onClick={() =>
                       handleStartBooking(currentHeroStage.visitType, currentHeroStage.provider)
                     }
-                    className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] py-3.5 text-sm font-black text-white shadow-lg shadow-blue-900/20 hover:from-[#2555a3] hover:to-[#17338a] transition-all hover:-translate-y-0.5 active:translate-y-0"
+                    className="bp-primary-btn w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] py-3.5 text-sm font-black text-white shadow-lg shadow-blue-900/20 hover:from-[#2555a3] hover:to-[#17338a] transition-all hover:-translate-y-0.5 active:translate-y-0"
                   >
                     <Calendar size={16} />
                     <span>Schedule {currentHeroStage.label} Visit</span>
@@ -793,7 +1150,7 @@ export function BrightPathPediatrics() {
                         onClick={() =>
                           handleStartBooking(currentHeroStage.visitType, currentHeroStage.provider)
                         }
-                        className="shrink-0 rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] px-3.5 py-2 text-xs font-bold text-white shadow-md hover:from-[#2555a3] hover:to-[#17338a] transition active:scale-95"
+                        className="bp-primary-btn shrink-0 rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] px-3.5 py-2 text-xs font-bold text-white shadow-md hover:from-[#2555a3] hover:to-[#17338a] transition active:scale-95"
                       >
                         Claim Slot
                       </button>
@@ -890,7 +1247,7 @@ export function BrightPathPediatrics() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Bento 1 (Large - 7 cols): Newborn & Infant Care Suite */}
-            <div className="md:col-span-7 rounded-3xl border border-amber-200 bg-gradient-to-br from-[#fffdfa] to-[#fef8ed] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300">
+            <div className="bp-bento-amber md:col-span-7 rounded-3xl border border-amber-200 bg-gradient-to-br from-[#fffdfa] to-[#fef8ed] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300">
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-900 border border-amber-300">
@@ -928,7 +1285,7 @@ export function BrightPathPediatrics() {
                 <button
                   type="button"
                   onClick={() => handleStartBooking("Newborn First Checkup (2–5 Days)", "Dr. Emily Carter, MD, FAAP")}
-                  className="rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] transition-colors shadow-md"
+                  className="bp-primary-solid rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] transition-colors shadow-md"
                 >
                   Schedule Newborn Exam
                 </button>
@@ -936,7 +1293,7 @@ export function BrightPathPediatrics() {
             </div>
 
             {/* Bento 2 (5 cols): Same-Day Sick Care */}
-            <div className="md:col-span-5 rounded-3xl border border-rose-200 bg-gradient-to-br from-[#fffafb] to-[#fff0f3] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300">
+            <div className="bp-bento-rose md:col-span-5 rounded-3xl border border-rose-200 bg-gradient-to-br from-[#fffafb] to-[#fff0f3] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group shadow-md hover:shadow-xl transition-all duration-300">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-black text-rose-800 border border-rose-300 flex items-center gap-1.5">
@@ -977,7 +1334,7 @@ export function BrightPathPediatrics() {
             </div>
 
             {/* Bento 3 (4 cols): Routine Well-Child Checkups */}
-            <div className="md:col-span-4 rounded-3xl border border-blue-200 bg-gradient-to-br from-[#f8fbff] to-[#eff6ff] p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300">
+            <div className="bp-bento-blue md:col-span-4 rounded-3xl border border-blue-200 bg-gradient-to-br from-[#f8fbff] to-[#eff6ff] p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-black text-[var(--theme-accent-primary,#2f65b8)]">
@@ -1007,7 +1364,7 @@ export function BrightPathPediatrics() {
             </div>
 
             {/* Bento 4 (4 cols): School & Sports Physicals */}
-            <div className="md:col-span-4 rounded-3xl border border-emerald-200 bg-gradient-to-br from-[#f6fdf9] to-[#edfcf2] p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300">
+            <div className="bp-bento-emerald md:col-span-4 rounded-3xl border border-emerald-200 bg-gradient-to-br from-[#f6fdf9] to-[#edfcf2] p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-emerald-800">
@@ -1037,7 +1394,7 @@ export function BrightPathPediatrics() {
             </div>
 
             {/* Bento 5 (4 cols): Adolescent Confidential Care */}
-            <div className="md:col-span-4 rounded-3xl border border-indigo-200 bg-gradient-to-br from-[#faf8ff] to-[#f2efff] p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300">
+            <div className="bp-bento-indigo md:col-span-4 rounded-3xl border border-indigo-200 bg-gradient-to-br from-[#faf8ff] to-[#f2efff] p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-black text-indigo-800">
@@ -1097,7 +1454,7 @@ export function BrightPathPediatrics() {
                   onClick={() => setActiveMilestoneAge(m.id)}
                   className={`rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${
                     isSelected
-                      ? "bg-[var(--theme-accent-primary,#2f65b8)] text-white shadow-md shadow-blue-900/20 ring-2 ring-amber-300 scale-105"
+                      ? "bp-primary-solid bg-[var(--theme-accent-primary,#2f65b8)] text-white shadow-md shadow-blue-900/20 ring-2 ring-amber-300 scale-105"
                       : "bg-white text-slate-700 hover:bg-blue-50 border border-slate-200"
                   }`}
                 >
@@ -1121,7 +1478,7 @@ export function BrightPathPediatrics() {
               <button
                 type="button"
                 onClick={() => handleStartBooking(`${currentMilestone.label} Well-Child Visit`)}
-                className="rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-5 py-2.5 text-xs font-black text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] shadow-md shrink-0"
+                className="bp-primary-solid rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-5 py-2.5 text-xs font-black text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] shadow-md shrink-0"
               >
                 Schedule {currentMilestone.label} Exam
               </button>
@@ -1207,7 +1564,7 @@ export function BrightPathPediatrics() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
+            <div className="bp-gradient-card rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 text-xl font-black">
                 01
               </div>
@@ -1217,7 +1574,7 @@ export function BrightPathPediatrics() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
+            <div className="bp-gradient-card rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-[var(--theme-accent-primary,#2f65b8)] text-xl font-black">
                 02
               </div>
@@ -1227,7 +1584,7 @@ export function BrightPathPediatrics() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
+            <div className="bp-gradient-card rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 text-xl font-black">
                 03
               </div>
@@ -1237,7 +1594,7 @@ export function BrightPathPediatrics() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
+            <div className="bp-gradient-card rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffefc] to-[#fbf8f2] p-6 space-y-4 shadow-sm hover:shadow-md transition-all">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 text-xl font-black">
                 04
               </div>
@@ -1294,9 +1651,9 @@ export function BrightPathPediatrics() {
             </div>
 
             {/* Right: Recommended Care Card */}
-            <div className="lg:col-span-5 rounded-3xl border border-blue-200 bg-gradient-to-b from-blue-50/90 to-white p-6 flex flex-col justify-between shadow-sm">
+            <div className="bp-bento-blue lg:col-span-5 rounded-3xl border border-blue-200 bg-gradient-to-b from-blue-50/90 to-white p-6 flex flex-col justify-between shadow-sm">
               <div className="space-y-4">
-                <span className="rounded-full bg-[var(--theme-accent-primary,#2f65b8)] px-3 py-1 text-[10px] font-black text-white uppercase tracking-wider">
+                <span className="bp-primary-solid rounded-full bg-[var(--theme-accent-primary,#2f65b8)] px-3 py-1 text-[10px] font-black text-white uppercase tracking-wider">
                   Recommended Visit Format
                 </span>
                 <h4 className="text-xl font-black text-[var(--theme-text-primary,#18253e)] leading-snug">
@@ -1328,7 +1685,7 @@ export function BrightPathPediatrics() {
                 <button
                   type="button"
                   onClick={() => handleStartBooking(currentTriage.visitType, currentTriage.recommendedDoc)}
-                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] py-3.5 text-xs font-black text-white shadow-lg shadow-blue-900/20 hover:scale-105 transition-all"
+                  className="bp-primary-btn w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] py-3.5 text-xs font-black text-white shadow-lg shadow-blue-900/20 hover:scale-105 transition-all"
                 >
                   <Calendar size={14} />
                   <span>Book This Visit</span>
@@ -1360,7 +1717,7 @@ export function BrightPathPediatrics() {
             {doctors.map((doc) => (
               <div
                 key={doc.name}
-                className="rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffdfa] to-white overflow-hidden shadow-md flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
+                className="bp-gradient-card rounded-3xl border border-slate-200 bg-gradient-to-b from-[#fffdfa] to-white overflow-hidden shadow-md flex flex-col justify-between hover:shadow-xl transition-all duration-300 group"
               >
                 <div>
                   <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100">
@@ -1397,7 +1754,7 @@ export function BrightPathPediatrics() {
                   <button
                     type="button"
                     onClick={() => handleStartBooking("Well-Child Preventive Exam", doc.name)}
-                    className="rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] transition-colors shadow-sm"
+                    className="bp-primary-solid rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)] transition-colors shadow-sm"
                   >
                     Book with {doc.name.split(" ")[1]}
                   </button>
@@ -1478,7 +1835,7 @@ export function BrightPathPediatrics() {
               return (
                 <div
                   key={faq.q}
-                  className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white overflow-hidden transition-colors"
+                  className="bp-gradient-card rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
@@ -1580,7 +1937,7 @@ export function BrightPathPediatrics() {
       {/* ========================================================================= */}
       {/* 11. FLOATING MOBILE CONCIERGE ACTION BAR                                  */}
       {/* ========================================================================= */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-amber-200 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:hidden shadow-2xl">
+      <div className="bp-mobile-bar fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-amber-200 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:hidden shadow-2xl">
         <div className="flex items-center gap-2">
           <a
             href="tel:5550193267"
@@ -1593,7 +1950,7 @@ export function BrightPathPediatrics() {
           <button
             type="button"
             onClick={() => handleStartBooking()}
-            className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] via-[var(--theme-accent-secondary,#2555a3)] to-[var(--theme-accent-secondary,#1e40af)] py-2.5 text-xs font-black text-white shadow-md active:scale-95"
+            className="bp-primary-btn flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] via-[var(--theme-accent-secondary,#2555a3)] to-[var(--theme-accent-secondary,#1e40af)] py-2.5 text-xs font-black text-white shadow-md active:scale-95"
           >
             <Calendar size={14} strokeWidth={2.5} />
             <span>Book Visit</span>
@@ -1606,7 +1963,7 @@ export function BrightPathPediatrics() {
       {/* ========================================================================= */}
       {isBookingOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
-          <div className="relative w-full max-w-lg rounded-3xl border border-amber-200 bg-white p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
+          <div className="bp-modal-card relative w-full max-w-lg rounded-3xl border border-amber-200 bg-white p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
             <button
               type="button"
               onClick={() => setIsBookingOpen(false)}
@@ -1677,7 +2034,7 @@ export function BrightPathPediatrics() {
                       <button
                         type="button"
                         onClick={() => setBookingStep(2)}
-                        className="rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-6 py-2.5 font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)]"
+                        className="bp-primary-solid rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-6 py-2.5 font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)]"
                       >
                         Select Date & Time →
                       </button>
@@ -1738,7 +2095,7 @@ export function BrightPathPediatrics() {
                       <button
                         type="button"
                         onClick={() => setBookingStep(3)}
-                        className="rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-6 py-2.5 font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)]"
+                        className="bp-primary-solid rounded-xl bg-[var(--theme-accent-primary,#2f65b8)] px-6 py-2.5 font-bold text-white hover:bg-[var(--theme-accent-secondary,#2555a3)]"
                       >
                         Enter Child's Details →
                       </button>
@@ -1816,7 +2173,7 @@ export function BrightPathPediatrics() {
                       </button>
                       <button
                         type="submit"
-                        className="rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] px-6 py-2.5 font-bold text-white shadow-md hover:scale-105 transition-all"
+                        className="bp-primary-btn rounded-xl bg-gradient-to-r from-[var(--theme-accent-primary,#2f65b8)] to-[var(--theme-accent-secondary,#1e40af)] px-6 py-2.5 font-bold text-white shadow-md hover:scale-105 transition-all"
                       >
                         Confirm Appointment
                       </button>

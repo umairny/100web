@@ -22,11 +22,11 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   // Focus input when opened
   useEffect(() => {
-    if (isOpen) {
-      setQuery('')
-      setSelectedIndex(0)
-      window.setTimeout(() => inputRef.current?.focus(), 50)
-    }
+    if (!isOpen) return
+    setQuery('')
+    setSelectedIndex(0)
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 50)
+    return () => window.clearTimeout(timer)
   }, [isOpen])
 
   // Filter websites

@@ -217,7 +217,7 @@ function SectionHeading({
         <Sparkles className="h-3.5 w-3.5 text-[#FF2FCB]" />
         {label}
       </p>
-      <h2 className="ridehaus-heading-title mt-5 text-[clamp(2.15rem,5.8vw,7.6rem)] font-black uppercase leading-[0.88] tracking-[-0.075em] text-white">
+      <h2 className="ridehaus-heading-title mt-5 text-[clamp(2.15rem,4.6vw,4.6rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.025em] text-white">
         {title}
       </h2>
       {text && (
@@ -544,9 +544,16 @@ export function RideHausCycling() {
         /* COMPONENT & UTILITY OVERRIDES                                */
         /* ------------------------------------------------------------ */
         .ridehaus-site {
+          font-family: var(--site-font-body, "Inter", system-ui, sans-serif);
+          text-rendering: optimizeLegibility;
           background-color: var(--ride-bg-base) !important;
           color: var(--ride-text-primary) !important;
           transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .ridehaus-site h1,
+        .ridehaus-site h2,
+        .ridehaus-site h3 {
+          font-family: var(--site-font-display, "Sora", system-ui, sans-serif);
         }
         .ridehaus-ambient-backdrop {
           background-image: var(--ride-ambient-gradient) !important;
@@ -771,7 +778,7 @@ export function RideHausCycling() {
               <Radio className="h-4 w-4 text-[#FF2FCB]" />
               Rhythm-Based Indoor Cycling
             </p>
-            <h1 className="ridehaus-heading-title mt-7 max-w-5xl text-[clamp(2.4rem,9vw,10.8rem)] font-black uppercase leading-[0.8] tracking-[-0.08em]">
+            <h1 className="ridehaus-heading-title mt-7 max-w-4xl text-[clamp(2.5rem,5.6vw,5.6rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em]">
               Ride The Beat. Push The Room. Own The Energy.
             </h1>
             <p className="ridehaus-heading-text mt-8 max-w-2xl text-lg leading-8 text-white/62">
@@ -830,7 +837,7 @@ export function RideHausCycling() {
                       <p className="ridehaus-heading-text text-[0.55rem] font-black uppercase tracking-[0.18em] text-white/38">
                         {label}
                       </p>
-                      <p className="ridehaus-heading-title mt-1 text-2xl font-black tracking-[-0.05em] text-white">
+                      <p className="ridehaus-heading-title mt-1 text-2xl font-extrabold tracking-[-0.02em] text-white">
                         {value}
                       </p>
                     </div>
@@ -861,7 +868,7 @@ export function RideHausCycling() {
               <p className="text-[0.62rem] font-black uppercase tracking-[0.22em] text-[#20E7FF]">
                 Ride experience
               </p>
-              <p className="ridehaus-heading-title mt-3 text-4xl font-black uppercase leading-[0.86] tracking-[-0.06em]">
+              <p className="ridehaus-heading-title mt-3 text-3xl font-extrabold uppercase leading-[1.02] tracking-[-0.025em] sm:text-4xl">
                 A room that moves as one.
               </p>
             </div>
@@ -887,7 +894,7 @@ export function RideHausCycling() {
                         <p className="text-[0.58rem] font-black uppercase tracking-[0.2em] text-[#FF2FCB]">
                           Track 0{index + 1}
                         </p>
-                        <h3 className="ridehaus-heading-title mt-3 text-3xl font-black uppercase leading-none tracking-[-0.055em]">
+                        <h3 className="ridehaus-heading-title mt-3 text-2xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                           {feature.title}
                         </h3>
                         <p className="ridehaus-heading-text mt-4 text-sm leading-7 text-white/54">
@@ -927,7 +934,7 @@ export function RideHausCycling() {
                   </div>
                 </div>
                 <div className="p-6">
-                  <h3 className="ridehaus-heading-title text-3xl font-black uppercase leading-none tracking-[-0.06em]">
+                  <h3 className="ridehaus-heading-title text-2xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                     {ride.title}
                   </h3>
                   <p className="ridehaus-heading-text mt-4 text-sm leading-7 text-white/54">
@@ -972,7 +979,7 @@ export function RideHausCycling() {
                   <p className="text-[0.56rem] font-black uppercase tracking-[0.18em] text-[#FF2FCB]">
                     0{index + 1}
                   </p>
-                  <p className="ridehaus-heading-title mt-8 text-xl font-black uppercase leading-none tracking-[-0.04em]">
+                  <p className="ridehaus-heading-title mt-8 text-xl font-extrabold uppercase leading-snug tracking-[-0.015em]">
                     {stat}
                   </p>
                 </div>
@@ -1010,7 +1017,7 @@ export function RideHausCycling() {
                   <p className="text-[0.6rem] font-black uppercase tracking-[0.2em] text-[#20E7FF]">
                     {coach.role}
                   </p>
-                  <h3 className="ridehaus-heading-title mt-3 text-4xl font-black uppercase leading-none tracking-[-0.065em]">
+                  <h3 className="ridehaus-heading-title mt-3 text-3xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-4xl">
                     {coach.name}
                   </h3>
                   <p className="ridehaus-heading-text mt-4 text-sm leading-7 text-white/54">
@@ -1094,7 +1101,7 @@ export function RideHausCycling() {
                       <p className="ridehaus-heading-text text-[0.58rem] font-black uppercase tracking-[0.18em] text-white/38">
                         {label}
                       </p>
-                      <p className="ridehaus-heading-title mt-2 text-2xl font-black tracking-[-0.05em]">
+                      <p className="ridehaus-heading-title mt-2 text-2xl font-extrabold tracking-[-0.02em]">
                         {value}
                       </p>
                     </div>
@@ -1150,7 +1157,7 @@ export function RideHausCycling() {
                     Most Popular
                   </span>
                 )}
-                <h3 className="ridehaus-heading-title mt-8 text-4xl font-black uppercase leading-none tracking-[-0.065em]">
+                <h3 className="ridehaus-heading-title mt-8 text-3xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-4xl">
                   {plan.name}
                 </h3>
                 <p className="ridehaus-heading-text mt-4 text-sm leading-7 text-white/54">
@@ -1210,7 +1217,7 @@ export function RideHausCycling() {
                   <p className="text-[0.58rem] font-black uppercase tracking-[0.18em] text-[#FF2FCB]">
                     Community 0{index + 1}
                   </p>
-                  <h3 className="ridehaus-heading-title mt-4 text-2xl font-black uppercase tracking-[-0.04em]">
+                  <h3 className="ridehaus-heading-title mt-4 text-2xl font-extrabold uppercase leading-tight tracking-[-0.015em]">
                     {title}
                   </h3>
                   <p className="ridehaus-heading-text mt-3 text-sm leading-7 text-white/54">{text}</p>
@@ -1231,7 +1238,7 @@ export function RideHausCycling() {
               <CalendarDays className="h-4 w-4" />
               Final call
             </p>
-            <h2 className="ridehaus-heading-title mt-7 text-[clamp(2.35rem,7.5vw,9rem)] font-black uppercase leading-[0.84] tracking-[-0.08em]">
+            <h2 className="ridehaus-heading-title mt-7 text-[clamp(2.5rem,5.8vw,5.8rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em]">
               Your Bike Is Waiting.
             </h2>
             <p className="ridehaus-heading-text mt-7 max-w-xl text-lg leading-8 text-white/62">
@@ -1260,7 +1267,7 @@ export function RideHausCycling() {
           <div>
             <a
               href="#home"
-              className="ridehaus-heading-title text-xl font-black uppercase tracking-[-0.04em]"
+              className="ridehaus-heading-title text-xl font-extrabold uppercase tracking-[-0.015em]"
             >
               RideHaus Cycling
             </a>

@@ -16,20 +16,7 @@ import {
 import { fitnessWebsites, WebsiteDesign } from '../../data/websites'
 import { useFavorites } from '../../utils/favorites'
 import { prefetchRoute } from '../../utils/routePrefetch'
-import { imageUrl } from '../../assets/optimized'
-
-const fitnessCardMockups: Record<string, string> = {
-  'pulseforge-fitness': imageUrl('fitness/pulseforge-fitness.webp'),
-  'corelab-pilates': imageUrl('fitness/corelab-pilates.webp'),
-  'irondistrict-gym': imageUrl('fitness/irondistrict-gym.webp'),
-  'peakrun-coaching': imageUrl('fitness/peakrun-coaching.webp'),
-  'flowstate-yoga': imageUrl('fitness/flowstate-yoga.webp'),
-  'boxhouse-training': imageUrl('fitness/boxhouse-training.webp'),
-  'vitalform-wellness': imageUrl('fitness/vitaform-wellness.webp'),
-  'ridehaus-cycling': imageUrl('fitness/redehaus-cycling.webp'),
-  'elevate-climbing': imageUrl('fitness/elevate-climbing.webp'),
-  'reset-recovery-club': imageUrl('fitness/resetrecovery-club.webp'),
-}
+import { cardPreviewUrl, imageUrl } from '../../assets/optimized'
 
 const heroShowcaseItems = [
   {
@@ -115,7 +102,7 @@ function FitnessCard({
 }) {
   const { isFavorited, toggle } = useFavorites(website.id)
   const routePath = `/fitness/${website.slug}`
-  const displayImage = fitnessCardMockups[website.id] || website.image
+  const displayImage = website.image || cardPreviewUrl(website.slug)
 
   return (
     <Link
@@ -160,8 +147,8 @@ function FitnessCard({
 
           <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex gap-1 sm:gap-1.5">
             {[website.colors.primary, website.colors.secondary, website.colors.accent, website.colors.dark].map(
-              (color) => (
-                <span key={color} className="h-4 w-4 sm:h-5 sm:w-5 border border-white/60 shadow-sm" style={{ backgroundColor: color }} />
+              (color, idx) => (
+                <span key={`${color}-${idx}`} className="h-4 w-4 sm:h-5 sm:w-5 border border-white/60 shadow-sm" style={{ backgroundColor: color }} />
               )
             )}
           </div>
@@ -190,7 +177,7 @@ function FitnessCard({
               : 'Boxing studio'}
           </p>
           <div className="mt-2.5 flex items-start justify-between gap-3">
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-black uppercase leading-tight tracking-[-0.04em] text-white">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-black uppercase leading-tight tracking-[-0.02em] text-white">
               {website.title}
             </h3>
             <ArrowUpRight className="h-5 w-5 shrink-0 text-[#dfff3f] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -245,7 +232,7 @@ export function FitnessIndex() {
   const currentHero = heroShowcaseItems[activeHeroIndex] || heroShowcaseItems[0]
 
   return (
-    <main className="fitness-index-kinetic w-full max-w-full overflow-x-hidden min-h-screen bg-[#f4f1e8] text-[#07130c] font-sans selection:bg-[#FF3B30] selection:text-white">
+    <main className="fitness-index-kinetic w-full max-w-full overflow-x-hidden min-h-screen bg-[#f4f1e8] text-[#07130c] selection:bg-[#FF3B30] selection:text-white">
       {/* Hero Section */}
       <section className="relative min-h-screen border-b border-[#07130c] pt-12 sm:pt-16">
         <div className="absolute inset-0 opacity-[0.055] [background-image:linear-gradient(90deg,#07130c_1px,transparent_1px),linear-gradient(#07130c_1px,transparent_1px)] [background-size:5vw_5vw] pointer-events-none" />
@@ -266,7 +253,7 @@ export function FitnessIndex() {
               <p className="flex items-center gap-2.5 text-[0.68rem] font-black uppercase tracking-[0.25em] text-[#14532d]">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#f97316]" /> Fitness website collection
               </p>
-              <h1 className="mt-5 text-[clamp(2.75rem,9.5vw,11.5rem)] font-black uppercase leading-[0.76] tracking-[-0.08em] sm:leading-[0.72] lg:leading-[0.68]">
+              <h1 className="mt-5 text-[clamp(3.2rem,8.5vw,9.2rem)] font-black uppercase leading-[0.88] tracking-[-0.03em] sm:leading-[0.86]">
                 Fit<span className="text-[#14532d]">/</span><br />ness
               </h1>
               <p className="mt-7 max-w-xl text-lg sm:text-xl md:text-2xl font-semibold leading-snug tracking-[-0.02em]">
@@ -358,7 +345,7 @@ export function FitnessIndex() {
                   <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#dfff3f]">
                     {currentHero.tagline}
                   </p>
-                  <h2 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-black uppercase leading-tight tracking-[-0.05em] text-white">
+                  <h2 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-black uppercase leading-tight tracking-[-0.02em] text-white">
                     {currentHero.title}
                   </h2>
                   <p className="mt-1 max-w-sm text-xs text-white/70 sm:text-sm line-clamp-1">
@@ -440,7 +427,7 @@ export function FitnessIndex() {
               <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-[#dfff3f]">
                 Live concepts / 01–{String(liveWebsites.length).padStart(2, '0')}
               </p>
-              <h2 className="mt-4 text-[clamp(2.2rem,6.5vw,7.5rem)] font-black uppercase leading-[0.85] tracking-[-0.06em]">
+              <h2 className="mt-4 text-[clamp(2.2rem,5.2vw,5.6rem)] font-black uppercase leading-[0.94] tracking-[-0.025em]">
                 Ten training worlds are live.
               </h2>
             </div>
@@ -509,7 +496,7 @@ export function FitnessIndex() {
           <div className="mt-14 sm:mt-16 grid border-y border-white/15 lg:grid-cols-[.55fr_1.45fr]">
             <div className="border-b border-white/15 py-6 sm:py-8 lg:border-b-0 lg:border-r lg:pr-8">
               <p className="text-[0.62rem] font-black uppercase tracking-[0.22em] text-[#f97316]">Design conditioning</p>
-              <h3 className="mt-3 text-2xl sm:text-3xl font-black uppercase tracking-[-0.05em]">Three rules.<br />No wasted motion.</h3>
+              <h3 className="mt-3 text-2xl sm:text-3xl font-black uppercase leading-tight tracking-[-0.02em]">Three rules.<br />No wasted motion.</h3>
             </div>
             <div>
               {uxNotes.map(([number, title, text]) => (
@@ -533,7 +520,7 @@ export function FitnessIndex() {
           <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
             <div>
               <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-[#14532d]">Training board / Complete</p>
-              <h2 className="mt-4 text-[clamp(2.2rem,6.5vw,7.5rem)] font-black uppercase leading-[0.85] tracking-[-0.07em]">
+              <h2 className="mt-4 text-[clamp(2.2rem,5.2vw,5.6rem)] font-black uppercase leading-[0.94] tracking-[-0.025em]">
                 All ten ways to move are live.
               </h2>
             </div>
@@ -545,7 +532,7 @@ export function FitnessIndex() {
           <div className="mt-10 sm:mt-14 grid gap-5 border border-[#07130c] bg-[#dfff3f] p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#14532d]">Roadmap finished</p>
-              <h3 className="mt-3 max-w-3xl text-2xl sm:text-3xl md:text-4xl font-black uppercase leading-[0.95] tracking-[-0.05em]">
+              <h3 className="mt-3 max-w-3xl text-2xl sm:text-3xl md:text-4xl font-black uppercase leading-[1.02] tracking-[-0.02em]">
                 No coming soon cards remain in fitness.
               </h3>
               <p className="mt-3 max-w-2xl text-xs sm:text-sm font-bold leading-6 sm:leading-7 text-[#405044]">
@@ -561,7 +548,7 @@ export function FitnessIndex() {
           </div>
 
           <div className="mt-14 sm:mt-20 flex flex-col items-start justify-between gap-4 border-t border-[#07130c] pt-6 sm:pt-8 md:flex-row md:items-center">
-            <p className="max-w-xl text-lg sm:text-2xl font-black uppercase leading-tight tracking-[-0.04em]">
+            <p className="max-w-xl text-lg sm:text-2xl font-black uppercase leading-snug tracking-[-0.02em]">
               Ten live. Zero in the rack. A complete fitness category in motion.
             </p>
             <a 

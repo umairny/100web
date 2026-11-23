@@ -234,7 +234,7 @@ function SectionHeading({
         {label}
       </p>
       <h2
-        className={`ec-heading-title mt-5 text-[clamp(2.15rem,5.5vw,7rem)] font-black uppercase leading-[0.88] tracking-[-0.07em] ${light ? "text-white" : "text-[#25303A]"}`}
+        className={`ec-heading-title mt-5 text-[clamp(2.2rem,4.6vw,4.8rem)] font-black uppercase leading-[0.96] tracking-[-0.025em] ${light ? "text-white" : "text-[#25303A]"}`}
       >
         {title}
       </h2>
@@ -378,6 +378,8 @@ export function ElevateClimbing() {
         /* ELEVATE CLIMBING - DYNAMIC THEME SYSTEM                       */
         /* ============================================================ */
         .elevate-climbing-site {
+          font-family: var(--site-font-body, "Nunito Sans", system-ui, sans-serif);
+          text-rendering: optimizeLegibility;
           --ec-accent: #21A6A1;
           --ec-accent-hover: #198783;
           --ec-accent-sec: #F36F5D;
@@ -911,7 +913,7 @@ export function ElevateClimbing() {
               <Route className="h-4 w-4 text-[#21A6A1] ec-accent-text" />
               Bouldering • Training • Community
             </p>
-            <h1 className="ec-heading-title mt-7 max-w-5xl text-[clamp(2.4rem,8.8vw,10rem)] font-black uppercase leading-[0.82] tracking-[-0.08em]">
+            <h1 className="ec-heading-title mt-7 max-w-5xl text-[clamp(2.6rem,6.2vw,6.4rem)] font-black uppercase leading-[0.92] tracking-[-0.03em]">
               Find Your Route. Build Your Grip. Climb Together.
             </h1>
             <p className="ec-hero-text mt-8 max-w-2xl text-lg leading-8 text-[#606A70]">
@@ -961,7 +963,7 @@ export function ElevateClimbing() {
                     key={label}
                     className="rounded-[1.4rem] border border-white/18 bg-[#25303A]/78 p-5 text-white backdrop-blur"
                   >
-                    <p className="text-3xl font-black tracking-[-0.06em]">
+                    <p className="text-3xl font-black tracking-[-0.02em]">
                       {value}
                     </p>
                     <p className="mt-2 text-[0.55rem] font-black uppercase tracking-[0.16em] text-white/55">
@@ -999,7 +1001,7 @@ export function ElevateClimbing() {
               <p className="ec-accent-text text-[0.6rem] font-black uppercase tracking-[0.18em] text-[#21A6A1]">
                 Climbing experience
               </p>
-              <p className="ec-heading-title mt-2 text-3xl font-black uppercase leading-none tracking-[-0.055em]">
+              <p className="ec-heading-title mt-2 text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                 Movement, puzzles, people.
               </p>
             </div>
@@ -1026,7 +1028,7 @@ export function ElevateClimbing() {
                     {grade}
                   </span>
                   <div>
-                    <h3 className="ec-heading-title text-3xl font-black uppercase leading-none tracking-[-0.055em]">
+                    <h3 className="ec-heading-title text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                       {title}
                     </h3>
                     <p className="ec-heading-text mt-3 text-sm leading-7 text-[#606A70]">
@@ -1063,7 +1065,7 @@ export function ElevateClimbing() {
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="ec-heading-title text-3xl font-black uppercase leading-none tracking-[-0.06em]">
+                  <h3 className="ec-heading-title text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                     {zone.title}
                   </h3>
                   <p className="ec-heading-text mt-4 text-sm leading-7 text-[#606A70]">
@@ -1101,7 +1103,7 @@ export function ElevateClimbing() {
                   <span className="ec-class-grade inline-flex rounded-full bg-[#25303A] px-3 py-1.5 text-xs font-black text-white">
                     {grade}
                   </span>
-                  <h3 className="ec-class-title mt-8 text-2xl font-black uppercase leading-none tracking-[-0.05em]">
+                  <h3 className="ec-class-title mt-8 text-2xl font-black uppercase leading-tight tracking-[-0.02em]">
                     {title}
                   </h3>
                   <p className="ec-heading-text mt-4 text-sm leading-7 text-[#606A70]">
@@ -1141,7 +1143,7 @@ export function ElevateClimbing() {
               <p className="ec-accent-sec-text text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#F36F5D]">
                 Route setting
               </p>
-              <p className="ec-heading-title mt-2 text-3xl font-black uppercase leading-none tracking-[-0.055em]">
+              <p className="ec-heading-title mt-2 text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                 Fresh movement every week.
               </p>
             </div>
@@ -1214,7 +1216,7 @@ export function ElevateClimbing() {
                 >
                   {time}
                 </p>
-                <h3 className="ec-heading-title mt-12 text-3xl font-black uppercase leading-none tracking-[-0.06em]">
+                <h3 className="ec-heading-title mt-12 text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                   {title}
                 </h3>
                 <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between border-t border-[#25303A]/12 pt-4">
@@ -1256,7 +1258,7 @@ export function ElevateClimbing() {
                   <p className="ec-coach-role text-[0.6rem] font-black uppercase tracking-[0.2em] text-[#21A6A1]">
                     {coach.role}
                   </p>
-                  <h3 className="ec-heading-title mt-3 text-4xl font-black uppercase leading-none tracking-[-0.065em]">
+                  <h3 className="ec-heading-title mt-3 text-3xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-4xl">
                     {coach.name}
                   </h3>
                   <p className="ec-heading-text mt-4 text-sm leading-7 text-[#606A70]">
@@ -1297,7 +1299,7 @@ export function ElevateClimbing() {
                   </span>
                 )}
                 <h3
-                  className={`mt-8 text-4xl font-black uppercase leading-none tracking-[-0.065em] ${
+                  className={`mt-8 text-3xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-4xl ${
                     plan.popular ? "text-white" : "ec-heading-title"
                   }`}
                 >
@@ -1407,7 +1409,7 @@ export function ElevateClimbing() {
               <Compass className="h-4 w-4" />
               Start your route
             </p>
-            <h2 className="mt-7 text-[clamp(2.35rem,7.5vw,8.8rem)] font-black uppercase leading-[0.84] tracking-[-0.08em]">
+            <h2 className="mt-7 text-[clamp(2.5rem,5.8vw,6rem)] font-black uppercase leading-[0.94] tracking-[-0.03em]">
               Your Next Route Starts Here.
             </h2>
             <p className="mt-7 max-w-xl text-lg leading-8 text-white/68">
@@ -1438,7 +1440,7 @@ export function ElevateClimbing() {
           <div>
             <a
               href="#home"
-              className="ec-heading-title text-xl font-black uppercase tracking-[-0.04em]"
+              className="ec-heading-title text-xl font-black uppercase tracking-[-0.015em]"
             >
               Elevate Climbing
             </a>

@@ -138,7 +138,7 @@ function SuncrestHeading({
         {label}
       </p>
       <h2
-        className={`mt-4 text-[clamp(2.5rem,5.3vw,5.3rem)] font-semibold leading-[0.95] tracking-[-0.055em] transition-colors duration-300 ${light ? "text-[#F7F1E3]" : "text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]"}`}
+        className={`mt-4 text-[clamp(2.3rem,4.8vw,4.6rem)] font-semibold leading-[1.06] tracking-[-0.02em] transition-colors duration-300 ${light ? "text-[#F7F1E3]" : "text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]"}`}
       >
         {title}
       </h2>
@@ -349,7 +349,7 @@ export function SuncrestVacationVillas() {
             <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.65rem] font-black uppercase tracking-[0.22em] backdrop-blur">
               <Sun className="h-4 w-4 text-[var(--theme-accent-secondary,#E8B94A)]" /> Vacation property
             </p>
-            <h1 className="mt-7 text-[clamp(2.4rem,7.8vw,8.5rem)] font-semibold leading-[0.84] tracking-[-0.075em]">
+            <h1 className="mt-7 text-[clamp(2.8rem,6.5vw,6.8rem)] font-semibold leading-[0.98] tracking-[-0.025em]">
               Own the Stay.{" "}
               <span className="text-[var(--theme-accent-secondary,#F4C65B)]">Enjoy the Destination.</span>
             </h1>
@@ -454,7 +454,7 @@ export function SuncrestVacationVillas() {
                   <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[var(--theme-accent-secondary,#E2A924)]">
                     {card.tag}
                   </p>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
+                  <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.015em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
                     {card.title}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-[#688084] [html.dark_&]:text-[var(--theme-text-secondary,#94a3b8)]">
@@ -510,7 +510,7 @@ export function SuncrestVacationVillas() {
                       <p className="text-[0.6rem] font-black uppercase tracking-[0.17em] text-[var(--theme-accent-primary,#1595A3)]">
                         {villa.type}
                       </p>
-                      <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
+                      <h3 className="mt-2 text-2xl font-semibold leading-snug tracking-[-0.015em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
                         {villa.title}
                       </h3>
                     </div>
@@ -592,7 +592,7 @@ export function SuncrestVacationVillas() {
                     className="rounded-2xl border border-[#EADFCB] [html.dark_&]:border-white/10 bg-white [html.dark_&]:bg-[var(--theme-bg-card,#102830)] p-5"
                   >
                     <LifestyleIcon className="h-5 w-5 text-[var(--theme-accent-primary,#1595A3)]" />
-                    <h3 className="mt-4 font-black text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
+                    <h3 className="mt-4 text-lg font-bold tracking-[-0.01em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
                       {title as string}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-[#688084] [html.dark_&]:text-[var(--theme-text-secondary,#94a3b8)]">
@@ -731,7 +731,7 @@ export function SuncrestVacationVillas() {
               <p className="text-[0.67rem] font-black uppercase tracking-[0.25em] text-[var(--theme-accent-secondary,#F4C65B)]">
                 Villa experience
               </p>
-              <h2 className="mt-4 text-[clamp(2.7rem,5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+              <h2 className="mt-4 text-[clamp(2.3rem,4.5vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.02em]">
                 Designed for Guests, Built for Owners
               </h2>
               <p className="mt-6 leading-8 text-white/72">
@@ -798,7 +798,7 @@ export function SuncrestVacationVillas() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#103F4A]/90 via-[#103F4A]/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-                  <h3 className="text-3xl font-semibold tracking-[-0.04em]">
+                  <h3 className="text-3xl font-semibold leading-tight tracking-[-0.015em]">
                     {title}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-white/70">{text}</p>
@@ -846,7 +846,7 @@ export function SuncrestVacationVillas() {
                 <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[var(--theme-accent-secondary,#E2A924)]">
                   {tag}
                 </p>
-                <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.04em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
+                <h3 className="mt-4 text-2xl font-semibold leading-snug tracking-[-0.015em] text-[#103F4A] [html.dark_&]:text-[var(--theme-text-primary,#F7F1E3)]">
                   {title}
                 </h3>
                 <p className="mt-4 text-sm leading-7 text-[#688084] [html.dark_&]:text-[var(--theme-text-secondary,#94a3b8)]">{text}</p>
@@ -877,7 +877,7 @@ export function SuncrestVacationVillas() {
             <p className="text-[0.67rem] font-black uppercase tracking-[0.25em] text-[var(--theme-accent-secondary,#F4C65B)]">
               Your next escape
             </p>
-            <h2 className="mt-5 text-[clamp(3.3rem,7vw,7rem)] font-semibold leading-[0.88] tracking-[-0.065em]">
+            <h2 className="mt-5 text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[1.0] tracking-[-0.025em]">
               Ready to Find Your Suncrest Villa?
             </h2>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/70">

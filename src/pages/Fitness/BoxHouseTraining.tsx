@@ -216,7 +216,7 @@ function BoxHeading({
         {label}
       </p>
       <h2
-        className={`boxhouse-heading-title mt-5 text-[clamp(2.15rem,5.5vw,6.8rem)] font-semibold uppercase leading-[0.88] tracking-[-0.075em] ${
+        className={`boxhouse-heading-title mt-5 text-[clamp(2.15rem,4.6vw,4.8rem)] font-black uppercase leading-[0.98] tracking-[-0.025em] ${
           light ? "boxhouse-title-light text-[#F8EFE2]" : "boxhouse-title-dark text-[#171717]"
         }`}
       >
@@ -997,7 +997,7 @@ export function BoxHouseTraining() {
                 Boxing and conditioning
               </span>
             </div>
-            <h1 className="boxhouse-hero-title mt-8 max-w-6xl text-[clamp(2.4rem,10.5vw,12.5rem)] font-semibold uppercase leading-[0.78] tracking-[-0.09em]">
+            <h1 className="boxhouse-hero-title mt-8 max-w-5xl text-[clamp(2.5rem,6vw,6.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em]">
               Hit Hard. Move Fast. Train With Purpose.
             </h1>
             <p className="boxhouse-hero-desc mt-8 max-w-2xl text-lg leading-8 text-white/66 md:text-xl">
@@ -1025,7 +1025,7 @@ export function BoxHouseTraining() {
               </div>
               <div className="absolute bottom-5 left-5 right-5 grid gap-3 bg-[#0A0B0C]/88 p-5 backdrop-blur sm:grid-cols-3">
                 <div>
-                  <p className="boxhouse-accent-sec-text text-5xl font-black tracking-[-0.08em] text-[#F7B04A]">
+                  <p className="boxhouse-accent-sec-text text-4xl font-black tracking-[-0.02em] text-[#F7B04A] sm:text-5xl">
                     03:00
                   </p>
                   <p className="text-[0.55rem] font-black uppercase tracking-[0.16em] text-white/42">
@@ -1037,7 +1037,7 @@ export function BoxHouseTraining() {
                   ["04", "Skill blocks"],
                 ].map(([value, label]) => (
                   <div key={label} className="border-l border-white/12 pl-4">
-                    <p className="text-4xl font-black tracking-[-0.08em] text-white">
+                    <p className="text-4xl font-black tracking-[-0.02em] text-white">
                       {value}
                     </p>
                     <p className="text-[0.55rem] font-black uppercase tracking-[0.16em] text-white/42">
@@ -1103,7 +1103,7 @@ export function BoxHouseTraining() {
                     <p className="boxhouse-class-rounds text-[0.58rem] font-black uppercase tracking-[0.18em] text-[#B13228]">
                       {item.rounds}
                     </p>
-                    <h3 className="boxhouse-class-title mt-2 text-3xl font-black uppercase leading-none tracking-[-0.06em]">
+                    <h3 className="boxhouse-class-title mt-2 text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                       {item.title}
                     </h3>
                     <p className="boxhouse-class-desc mt-3 text-sm leading-7 text-[#5E5A55]">
@@ -1147,7 +1147,7 @@ export function BoxHouseTraining() {
                 <span className="boxhouse-accent-text text-3xl font-black text-[#E24835]">
                   {number}
                 </span>
-                <h3 className="boxhouse-dark-card-title mt-8 text-2xl font-black uppercase tracking-[-0.055em] text-white">
+                <h3 className="boxhouse-dark-card-title mt-8 text-2xl font-black uppercase leading-tight tracking-[-0.02em] text-white">
                   {title}
                 </h3>
                 <p className="boxhouse-dark-card-desc mt-3 text-sm leading-7 text-white/50">{text}</p>
@@ -1174,7 +1174,7 @@ export function BoxHouseTraining() {
               <p className="boxhouse-accent-sec-text text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#F7B04A]">
                 Facility floor
               </p>
-              <p className="mt-2 text-3xl font-black uppercase leading-[0.88] tracking-[-0.075em] text-white sm:text-4xl lg:text-5xl">
+              <p className="mt-2 text-2xl font-black uppercase leading-[1.04] tracking-[-0.025em] text-white sm:text-3xl lg:text-4xl">
                 Heavy bags. Strength tools. No wasted space.
               </p>
             </div>
@@ -1231,7 +1231,7 @@ export function BoxHouseTraining() {
                   <MoveUpRight className="boxhouse-arrow-accent absolute right-4 top-4 h-8 w-8 bg-[#E24835] p-2 text-white" />
                 </div>
                 <div className="p-4">
-                  <h3 className="boxhouse-canvas-title text-3xl font-black uppercase leading-none tracking-[-0.06em]">
+                  <h3 className="boxhouse-canvas-title text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                     {item.title}
                   </h3>
                   <p className="boxhouse-canvas-text mt-4 text-sm leading-7 text-[#5E5A55]">
@@ -1283,11 +1283,11 @@ export function BoxHouseTraining() {
                 >
                   BoxHouse membership
                 </p>
-                <h3 className="boxhouse-plan-title mt-6 text-4xl font-black uppercase leading-none tracking-[-0.065em]">
+                <h3 className="boxhouse-plan-title mt-6 text-3xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-4xl">
                   {plan.name}
                 </h3>
                 <div className="mt-8 flex items-end gap-2">
-                  <span className="boxhouse-plan-price text-6xl font-black tracking-[-0.08em]">
+                  <span className="boxhouse-plan-price text-5xl font-black tracking-[-0.03em] sm:text-6xl">
                     {plan.price}
                   </span>
                   <span
@@ -1387,7 +1387,7 @@ export function BoxHouseTraining() {
                 <span className="boxhouse-testimonial-num text-xs font-black text-[#B13228]">
                   0{index + 1}
                 </span>
-                <h3 className="boxhouse-canvas-title mt-8 text-3xl font-black uppercase leading-none tracking-[-0.06em]">
+                <h3 className="boxhouse-canvas-title mt-8 text-2xl font-black uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                   {title}
                 </h3>
                 <p className="boxhouse-canvas-text mt-5 text-sm leading-7 text-[#5E5A55]">{quote}</p>
@@ -1416,7 +1416,7 @@ export function BoxHouseTraining() {
             <p className="boxhouse-accent-sec-text text-[0.62rem] font-black uppercase tracking-[0.24em] text-[#F7B04A]">
               The bell is live
             </p>
-            <h2 className="mt-6 text-[clamp(2.4rem,7.5vw,9.6rem)] font-black uppercase leading-[0.82] tracking-[-0.08em] text-white">
+            <h2 className="mt-6 text-[clamp(2.5rem,6vw,6.2rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white">
               Step Into The House.
             </h2>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-white/62">

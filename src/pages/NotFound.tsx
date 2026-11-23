@@ -1,7 +1,9 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { AnimatedSection, Container, CTAButton } from '../components'
 
 export function NotFound() {
+  const navigate = useNavigate()
+
   return (
     <main className="min-h-[calc(100vh-64px)] flex items-center">
       <Container className="w-full text-center py-20">
@@ -11,11 +13,9 @@ export function NotFound() {
         <p className="text-lg text-gray-600 mb-8 max-w-md mx-auto">
           Sorry, the page you're looking for doesn't exist yet. But check back soon for more designs!
         </p>
-        <Link to="/">
-          <CTAButton size="lg">
-            ← Back to Home
-          </CTAButton>
-        </Link>
+        <CTAButton size="lg" onClick={() => navigate('/')}>
+          ← Back to Home
+        </CTAButton>
         </AnimatedSection>
       </Container>
     </main>

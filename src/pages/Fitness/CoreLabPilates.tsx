@@ -166,7 +166,7 @@ function CoreHeading({
         {label}
       </p>
       <h2
-        className={`corelab-heading-title mt-4 text-[clamp(2.15rem,5.2vw,5.7rem)] leading-[0.96] tracking-[-0.045em] ${
+        className={`corelab-heading-title mt-4 text-[clamp(2.2rem,4.8vw,4.8rem)] leading-[1.06] tracking-[-0.02em] ${
           light ? "corelab-title-light text-[#F7F0E7]" : "corelab-title-dark text-[#373330]"
         }`}
       >
@@ -824,7 +824,7 @@ export function CoreLabPilates() {
             <p className="corelab-hero-badge inline-flex items-center gap-2 rounded-full border border-[#D9CCC0] bg-white/70 px-4 py-2 text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#9A5D4A]">
               <Leaf className="h-4 w-4" /> Calm studio classes
             </p>
-            <h1 className="corelab-hero-title mt-7 max-w-3xl text-[clamp(2.35rem,6.8vw,7.4rem)] leading-[0.92] tracking-[-0.055em] text-[#373330]">
+            <h1 className="corelab-hero-title mt-7 max-w-3xl text-[clamp(2.6rem,6vw,6.2rem)] leading-[1.02] tracking-[-0.025em] text-[#373330]">
               Move With Control.{" "}
               <span className="corelab-hero-accent text-[#B56F59]">Breathe With Intention.</span>
             </h1>
@@ -904,7 +904,7 @@ export function CoreLabPilates() {
                 </div>
                 <div className="flex items-center p-7">
                   <div>
-                    <h3 className="corelab-card-title text-3xl leading-none tracking-[-0.04em] text-[#373330]">
+                    <h3 className="corelab-card-title text-3xl leading-snug tracking-[-0.015em] text-[#373330]">
                       {item.title}
                     </h3>
                     <p className="corelab-card-desc mt-4 text-sm leading-7 text-[#716A65]">
@@ -1068,7 +1068,7 @@ export function CoreLabPilates() {
                 </p>
                 <h3 className="corelab-plan-title mt-5 text-4xl">{plan.name}</h3>
                 <div className="mt-6 flex items-end gap-2">
-                  <span className="corelab-plan-price text-5xl font-semibold tracking-[-0.05em]">
+                  <span className="corelab-plan-price text-5xl font-semibold tracking-[-0.02em]">
                     {plan.price}
                   </span>
                   <span
@@ -1177,7 +1177,7 @@ export function CoreLabPilates() {
             <p className="corelab-cta-tag text-[0.64rem] font-black uppercase tracking-[0.24em] text-[#E7B9A8]">
               Your practice can begin gently
             </p>
-            <h2 className="corelab-cta-title mt-6 text-[clamp(2.35rem,6.8vw,7rem)] leading-[0.9] tracking-[-0.055em] text-[#F7F0E7]">
+            <h2 className="corelab-cta-title mt-6 text-[clamp(2.5rem,5.8vw,5.8rem)] leading-[1.04] tracking-[-0.02em] text-[#F7F0E7]">
               Begin your calm strength practice
             </h2>
             <p className="corelab-cta-desc mt-7 max-w-xl text-lg leading-8 text-white/68">

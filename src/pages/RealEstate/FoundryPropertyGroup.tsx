@@ -157,7 +157,7 @@ function FoundryHeading({
         {eyebrow}
       </p>
       <h2
-        className={`mt-5 text-[clamp(2.6rem,5.8vw,5.8rem)] font-black uppercase leading-[0.88] tracking-[-0.065em] transition-colors duration-300 ${light ? "text-white" : "text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]"}`}
+        className={`mt-5 text-[clamp(2.4rem,5.2vw,5.2rem)] font-black uppercase leading-[0.94] tracking-[-0.025em] transition-colors duration-300 ${light ? "text-white" : "text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]"}`}
       >
         {title}
       </h2>
@@ -402,7 +402,7 @@ export function FoundryPropertyGroup() {
             <p className="flex items-center gap-4 text-[0.65rem] font-black uppercase tracking-[0.3em] text-[var(--theme-accent-primary,#E86F2A)] before:h-px before:w-12 before:bg-[var(--theme-accent-primary,#E86F2A)]">
               Property development / New York
             </p>
-            <h1 className="mt-7 max-w-5xl text-[clamp(3.4rem,7.7vw,8.5rem)] font-black uppercase leading-[0.82] tracking-[-0.075em]">
+            <h1 className="mt-7 max-w-5xl text-[clamp(3.1rem,6.8vw,7.4rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]">
               Building Landmark Places{" "}
               <span className="text-[var(--theme-accent-primary,#E86F2A)]">for the Next Generation</span> of
               City Living
@@ -434,7 +434,7 @@ export function FoundryPropertyGroup() {
                 key={label}
                 className="border-b border-r border-white/20 bg-[var(--theme-bg-dark,#10141A)]/75 p-6 backdrop-blur-md"
               >
-                <p className="text-4xl font-black tracking-[-0.06em] text-[var(--theme-accent-primary,#E86F2A)] md:text-5xl">
+                <p className="text-4xl font-black tracking-[-0.03em] text-[var(--theme-accent-primary,#E86F2A)] md:text-5xl">
                   {value}
                 </p>
                 <p className="mt-2 text-[0.62rem] font-black uppercase tracking-[0.18em] text-white/55">
@@ -470,7 +470,7 @@ export function FoundryPropertyGroup() {
                   <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[var(--theme-accent-primary,#E86F2A)]">
                     {area.label}
                   </p>
-                  <h3 className="mt-4 text-2xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)] md:text-3xl">
+                  <h3 className="mt-4 text-2xl font-black uppercase leading-[1.04] tracking-[-0.02em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)] md:text-3xl">
                     {area.title}
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-[var(--theme-text-secondary,#65707D)] [html.dark_&]:text-[var(--theme-text-secondary,#9CA3AF)]">
@@ -521,7 +521,7 @@ export function FoundryPropertyGroup() {
                   <span className="absolute left-4 top-4 bg-[var(--theme-accent-primary,#E86F2A)] px-3 py-2 text-[0.58rem] font-black uppercase tracking-[0.13em] text-[var(--theme-accent-contrast,#ffffff)]">
                     {project.status}
                   </span>
-                  <span className="absolute bottom-3 right-4 text-6xl font-black tracking-[-0.08em] text-white/35">
+                  <span className="absolute bottom-3 right-4 text-6xl font-black tracking-[-0.03em] text-white/35">
                     0{index + 1}
                   </span>
                 </div>
@@ -530,7 +530,7 @@ export function FoundryPropertyGroup() {
                     <MapPin className="h-3.5 w-3.5 text-[var(--theme-accent-primary,#E86F2A)]" />
                     {project.location}
                   </p>
-                  <h3 className="mt-4 text-3xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]">
+                  <h3 className="mt-4 text-2xl font-black uppercase leading-[1.02] tracking-[-0.02em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)] sm:text-3xl">
                     {project.title}
                   </h3>
                   <div className="mt-5 border-y border-[var(--theme-border,#D1D4D7)] [html.dark_&]:border-[var(--theme-border,rgba(255,255,255,0.1))] py-3 text-[0.62rem] font-black uppercase tracking-[0.16em] text-[var(--theme-accent-primary,#E86F2A)]">
@@ -593,7 +593,7 @@ export function FoundryPropertyGroup() {
                 className="border-b border-r border-white/15 bg-white/[0.035] p-7"
               >
                 <span className="block h-0.5 w-10 bg-[var(--theme-accent-primary,#E86F2A)]" />
-                <p className="mt-9 text-5xl font-black tracking-[-0.06em] text-[var(--theme-accent-primary,#E86F2A)] lg:text-6xl">
+                <p className="mt-9 text-5xl font-black tracking-[-0.03em] text-[var(--theme-accent-primary,#E86F2A)] lg:text-6xl">
                   {value}
                 </p>
                 <h3 className="mt-4 text-sm font-black uppercase tracking-[0.12em]">
@@ -677,7 +677,7 @@ export function FoundryPropertyGroup() {
                     {number}
                   </span>
                 </div>
-                <h3 className="mt-12 text-xl font-black uppercase leading-[1.05] tracking-[-0.035em]">
+                <h3 className="mt-12 text-xl font-black uppercase leading-[1.12] tracking-[-0.015em]">
                   {title}
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-white/48">{text}</p>
@@ -695,7 +695,7 @@ export function FoundryPropertyGroup() {
                 <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[var(--theme-accent-primary,#E86F2A)]">
                   Development discipline
                 </p>
-                <p className="mt-4 max-w-xl text-2xl font-black uppercase leading-tight tracking-[-0.04em]">
+                <p className="mt-4 max-w-xl text-2xl font-black uppercase leading-snug tracking-[-0.02em]">
                   Clear decisions at every stage—from acquisition thesis through
                   delivery and long-term positioning.
                 </p>
@@ -747,7 +747,7 @@ export function FoundryPropertyGroup() {
                   0{index + 1}
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-                  <h3 className="text-3xl font-black uppercase leading-[0.95] tracking-[-0.05em]">
+                  <h3 className="text-2xl font-black uppercase leading-[1.04] tracking-[-0.02em] sm:text-3xl">
                     {title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-white/58">{text}</p>
@@ -800,7 +800,7 @@ export function FoundryPropertyGroup() {
                 <span className="relative z-10 grid h-10 w-10 place-items-center bg-[var(--theme-accent-primary,#E86F2A)] text-xs font-black text-[var(--theme-accent-contrast,#ffffff)]">
                   {number}
                 </span>
-                <h3 className="mt-8 text-lg font-black uppercase leading-tight tracking-[-0.03em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]">
+                <h3 className="mt-8 text-lg font-black uppercase leading-snug tracking-[-0.015em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]">
                   {title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-[var(--theme-text-secondary,#65707D)] [html.dark_&]:text-[var(--theme-text-secondary,#9CA3AF)]">{text}</p>
@@ -840,7 +840,7 @@ export function FoundryPropertyGroup() {
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="mt-10 text-2xl font-black uppercase leading-[1.02] tracking-[-0.045em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]">
+                <h3 className="mt-10 text-2xl font-black uppercase leading-[1.1] tracking-[-0.02em] text-[var(--theme-text-primary,#242A32)] [html.dark_&]:text-[var(--theme-text-primary,#F0F3F6)]">
                   {title}
                 </h3>
                 <p className="mt-5 text-sm leading-7 text-[var(--theme-text-secondary,#65707D)] [html.dark_&]:text-[var(--theme-text-secondary,#9CA3AF)]">{text}</p>
@@ -873,7 +873,7 @@ export function FoundryPropertyGroup() {
             <p className="text-[0.65rem] font-black uppercase tracking-[0.26em] text-[var(--theme-accent-primary,#E86F2A)]">
               Build what comes next
             </p>
-            <h2 className="mt-6 text-[clamp(3.2rem,7vw,7rem)] font-black uppercase leading-[0.84] tracking-[-0.07em]">
+            <h2 className="mt-6 text-[clamp(2.8rem,6.2vw,6.2rem)] font-black uppercase leading-[0.92] tracking-[-0.03em]">
               Partner with a Developer Built for Ambitious Projects
             </h2>
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/60 md:text-lg">

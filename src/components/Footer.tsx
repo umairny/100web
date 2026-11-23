@@ -24,11 +24,11 @@ export function Footer() {
   
   // Pick high-converting highlight templates
   const featuredDesigns = [
-    allWebsites.find((w) => w.slug === 'ocean-plate' || w.slug === 'ember-steakhouse'),
-    allWebsites.find((w) => w.slug === 'skyline-realty' || w.slug === 'harbor-key'),
-    allWebsites.find((w) => w.slug === 'vitalform' || w.slug === 'reset-recovery'),
-    allWebsites.find((w) => w.slug === 'pulseheart' || w.slug === 'willow-health'),
-    allWebsites.find((w) => w.slug === 'flowpilot' || w.slug === 'metricnest'),
+    allWebsites.find((w) => w.slug === 'oceanplate-seafood' || w.slug === 'ember-steakhouse'),
+    allWebsites.find((w) => w.slug === 'skyline-realty-group' || w.slug === 'harborkey-homes'),
+    allWebsites.find((w) => w.slug === 'vitalform-wellness' || w.slug === 'reset-recovery-club'),
+    allWebsites.find((w) => w.slug === 'pulseheart-cardiology' || w.slug === 'willow-womens-health'),
+    allWebsites.find((w) => w.slug === 'flowpilot-crm' || w.slug === 'metricnest-analytics'),
   ].filter(Boolean) as typeof allWebsites
 
   const scrollToTop = () => {

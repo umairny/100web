@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./styles/themeMoodSupport.css";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme-mood="dark"], [data-theme-mood="dark"] *));
 
 html {
   scroll-behavior: smooth;
@@ -7,6 +9,7 @@ html {
 
 body {
   overscroll-behavior-y: none;
+  font-family: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* Home page marquee ticker */
@@ -27,27 +30,27 @@ body {
 }
 
 .glowhaus-serif {
-  font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: var(--site-font-display, "Cormorant Garamond", Georgia, serif);
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 
 .luxe-serif {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display, "Prata", Georgia, serif);
 }
 
 .serenity-serif {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display, "Marcellus", Georgia, serif);
 }
 
 .blush-serif {
-  font-family: "Bodoni 72", Didot, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: var(--site-font-display, "Bodoni Moda", Georgia, serif);
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
 .blush-script {
-  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-family: var(--site-font-script, "Great Vibes", cursive);
   font-weight: 400;
 }
 
@@ -57,7 +60,7 @@ body {
 }
 
 .glowhaus-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Jost", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
   text-rendering: optimizeLegibility;
 }
@@ -98,7 +101,7 @@ body {
 }
 
 .blush-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Plus Jakarta Sans", system-ui, sans-serif);
   color-scheme: dark;
   text-rendering: optimizeLegibility;
 }
@@ -179,13 +182,13 @@ body {
 }
 
 .pureglow-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+  font-family: var(--site-font-body, "Manrope", system-ui, sans-serif);
   scroll-behavior: smooth;
 }
 
 .pureglow-site .font-serif,
 .pureglow-site .section-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display, "Tenor Sans", Georgia, serif);
 }
 
 .pureglow-site .eyebrow {
@@ -252,7 +255,7 @@ body {
 }
 
 .ocean-display {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--site-font-display, "Newsreader", Georgia, serif);
 }
 
 .motion-oceanplate [data-ocean-reveal] {
@@ -988,13 +991,13 @@ blockquote {
 }
 
 .harborkey-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "DM Sans", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
 .harborkey-serif {
-  font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: var(--site-font-display, "Fraunces", Georgia, serif);
+  font-weight: 500;
 }
 
 .harborkey-site section[id] {
@@ -1017,12 +1020,12 @@ blockquote {
   transform: translate3d(0, 0, 0);
 }
 .apex-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "IBM Plex Sans", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
 }
 
 .apex-serif {
-  font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  font-family: var(--site-font-display, "Libre Baskerville", Georgia, serif);
   font-weight: 400;
 }
 
@@ -1056,7 +1059,7 @@ blockquote {
   }
 }
 .nestpath-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Nunito Sans", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
@@ -1088,13 +1091,13 @@ blockquote {
   }
 }
 .cedar-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Jost", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
 .cedar-serif {
-  font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: var(--site-font-display, "Cormorant Garamond", Georgia, serif);
+  font-weight: 500;
 }
 
 .cedar-site section[id] {
@@ -1130,7 +1133,7 @@ blockquote {
 }
 
 .metroloft-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Inter", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
@@ -1167,8 +1170,15 @@ html.dark .metroloft-site input[type="date"] {
 }
 
 .foundry-site {
-  font-family: "Arial Narrow", "Avenir Next Condensed", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Manrope", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.foundry-site h1,
+.foundry-site h2,
+.foundry-site h3 {
+  font-family: var(--site-font-display, "Archivo", system-ui, sans-serif);
 }
 
 .foundry-site section[id] {
@@ -1196,8 +1206,15 @@ html.dark .metroloft-site input[type="date"] {
 }
 
 .suncrest-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Mulish", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.suncrest-site h1,
+.suncrest-site h2,
+.suncrest-site h3 {
+  font-family: var(--site-font-display, "Newsreader", Georgia, serif);
 }
 
 .suncrest-site section[id] {
@@ -1234,7 +1251,7 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .oakline-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Public Sans", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
@@ -1267,7 +1284,7 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .keystart-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Figtree", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
@@ -1297,8 +1314,15 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .fitness-index-kinetic {
-  font-family: "Arial Narrow", "Avenir Next Condensed", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Inter", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.fitness-index-kinetic h1,
+.fitness-index-kinetic h2,
+.fitness-index-kinetic h3 {
+  font-family: var(--site-font-display, "Archivo", system-ui, sans-serif);
 }
 
 .fitness-index-kinetic section[id] {
@@ -1316,16 +1340,16 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .pulseforge-premium {
-  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Inter", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  text-rendering: optimizeLegibility;
 }
 
 .pulseforge-premium h1,
 .pulseforge-premium h2,
 .pulseforge-premium h3,
 .pulseforge-premium h4 {
-  font-family: "Arial Narrow", "Avenir Next Condensed", "Roboto Condensed", Impact, sans-serif;
-  font-stretch: condensed;
+  font-family: var(--site-font-display, "Barlow", system-ui, sans-serif);
 }
 
 .pulseforge-premium section[id] {
@@ -1348,16 +1372,17 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .corelab-site {
-  font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Jost", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
 }
 
 .corelab-site h1,
 .corelab-site h2,
 .corelab-site h3,
 .corelab-serif {
-  font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: var(--site-font-display, "Cormorant Garamond", Georgia, serif);
+  font-weight: 500;
 }
 
 .corelab-site section[id] {
@@ -1380,8 +1405,15 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .irondistrict-site {
-  font-family: "Arial Narrow", "Avenir Next Condensed", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "IBM Plex Sans", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.irondistrict-site h1,
+.irondistrict-site h2,
+.irondistrict-site h3 {
+  font-family: var(--site-font-display, "Archivo", system-ui, sans-serif);
 }
 
 .irondistrict-site section[id] { scroll-margin-top: 4.75rem; }
@@ -1400,16 +1432,16 @@ html.dark .suncrest-site .suncrest-card:hover {
 .irondistrict-site .irondistrict-nav-active { box-shadow: 4px 4px 0 rgba(246, 201, 69, 0.18); }
 
 .peakrun-site {
-  font-family: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Work Sans", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  text-rendering: optimizeLegibility;
 }
 
 .peakrun-site h1,
 .peakrun-site h2,
 .peakrun-site h3,
 .peakrun-display {
-  font-family: Bahnschrift, "Arial Narrow", "Avenir Next Condensed", "Segoe UI", Helvetica, Arial, sans-serif;
-  font-weight: 650;
+  font-family: var(--site-font-display, "Outfit", system-ui, sans-serif);
 }
 
 .peakrun-site section[id] {
@@ -1451,15 +1483,16 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .flowstate-site {
-  font-family: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Mulish", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
 }
 
 .flowstate-site h1,
 .flowstate-site h2,
 .flowstate-site h3,
 .flowstate-serif {
-  font-family: Optima, Candara, "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-display, "Spectral", Georgia, serif);
 }
 
 .flowstate-site section[id] {
@@ -1502,14 +1535,15 @@ html.dark .suncrest-site .suncrest-card:hover {
 }
 
 .boxhouse-site {
-  font-family: "Arial Narrow", "Avenir Next Condensed", Impact, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-body, "Barlow", system-ui, sans-serif);
   font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+  text-rendering: optimizeLegibility;
 }
 
 .boxhouse-site h1,
 .boxhouse-site h2,
 .boxhouse-site h3 {
-  font-family: "Arial Narrow", "Avenir Next Condensed", Impact, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--site-font-display, "Montserrat", system-ui, sans-serif);
 }
 
 .boxhouse-site section[id] {

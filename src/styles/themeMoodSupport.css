@@ -1,0 +1,974 @@
+/* ==========================================================================
+   UNIVERSAL LIGHT & DARK MOOD SUPPORT ACROSS ALL 100 SHOWCASE SITES
+   ==========================================================================
+   Activates ONLY when a Theme Mood override (dark or light) is active on
+   :root (html.dark / html.light / [data-theme-mood="dark"|"light"]).
+   Original author palettes remain 100% untouched when no mood override is set.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. E-COMMERCE (10 SITES) — DARK MOOD TOKEN & SURFACE ADAPTATION
+   -------------------------------------------------------------------------- */
+
+:root[data-theme-mood="dark"] .demo-canvas .cb-site,
+html.dark .demo-canvas .cb-site {
+  --cb-cream-bg: var(--theme-bg-base, #0b0e0a);
+  --cb-card-bg: var(--theme-bg-surface, #131812);
+  --cb-sand: var(--theme-bg-card, #181e16);
+  --cb-sand-light: var(--theme-bg-surface, #141a13);
+  --cb-olive-soft: rgba(138, 168, 102, 0.16);
+  --cb-text-main: var(--theme-text-primary, #f4f6f1);
+  --cb-text-muted: var(--theme-text-secondary, #b8c2ae);
+  --cb-text-light: var(--theme-text-muted, #8a9680);
+  --cb-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --cb-border-soft: rgba(255, 255, 255, 0.07);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site,
+html.dark .demo-canvas .cbx-site {
+  --cbx-cream-bg: var(--theme-bg-base, #090d16);
+  --cbx-card-bg: var(--theme-bg-surface, #111827);
+  --cbx-sand: var(--theme-bg-card, #161f31);
+  --cbx-sand-light: var(--theme-bg-surface, #131b2b);
+  --cbx-text-main: var(--theme-text-primary, #f8fafc);
+  --cbx-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --cbx-text-light: var(--theme-text-muted, #94a3b8);
+  --cbx-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --cbx-border-soft: rgba(255, 255, 255, 0.07);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .dn-site,
+html.dark .demo-canvas .dn-site {
+  --dn-cream-bg: var(--theme-bg-base, #0f0d0c);
+  --dn-card-bg: var(--theme-bg-surface, #181513);
+  --dn-sand-light: var(--theme-bg-card, #1e1a17);
+  --dn-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --dn-border-light: rgba(255, 255, 255, 0.07);
+  --dn-text-main: var(--theme-text-primary, #f7f4f0);
+  --dn-text-muted: var(--theme-text-secondary, #c7bfb6);
+  --dn-text-light: var(--theme-text-muted, #968c82);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .fn-site,
+html.dark .demo-canvas .fn-site {
+  --fn-cream-bg: var(--theme-bg-base, #0b110d);
+  --fn-card-bg: var(--theme-bg-surface, #121c16);
+  --fn-amber-light: rgba(201, 130, 59, 0.14);
+  --fn-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --fn-border-light: rgba(255, 255, 255, 0.07);
+  --fn-text-main: var(--theme-text-primary, #f2f5f2);
+  --fn-text-muted: var(--theme-text-secondary, #b9c7bd);
+  --fn-text-light: var(--theme-text-muted, #87988d);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .gc-site,
+html.dark .demo-canvas .gc-site {
+  --gc-nude-bg: var(--theme-bg-base, #110d0d);
+  --gc-nude-card: var(--theme-bg-card, #1b1515);
+  --gc-nude-dark: #261d1d;
+  --gc-card-bg: var(--theme-bg-surface, #171212);
+  --gc-gold-light: rgba(201, 146, 90, 0.16);
+  --gc-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --gc-border-light: rgba(255, 255, 255, 0.07);
+  --gc-text-main: var(--theme-text-primary, #faf5f2);
+  --gc-text-muted: var(--theme-text-secondary, #cbbdb5);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .hl-site,
+html.dark .demo-canvas .hl-site {
+  --hl-sand-light: var(--theme-bg-base, #100e0d);
+  --hl-sand-card: var(--theme-bg-card, #1b1715);
+  --hl-sand-footer: #0b0a09;
+  --hl-card-bg: var(--theme-bg-surface, #171412);
+  --hl-terracotta-light: rgba(181, 126, 86, 0.16);
+  --hl-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --hl-border-light: rgba(255, 255, 255, 0.07);
+  --hl-text-main: var(--theme-text-primary, #f6f2ed);
+  --hl-text-muted: var(--theme-text-secondary, #c2b8ae);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ls-site,
+html.dark .demo-canvas .ls-site {
+  --ls-cream-bg: var(--theme-bg-base, #0b1211);
+  --ls-sand-card: var(--theme-bg-card, #15201e);
+  --ls-sand-dark: #1d2b28;
+  --ls-card-bg: var(--theme-bg-surface, #121b19);
+  --ls-teal-light: rgba(36, 77, 70, 0.35);
+  --ls-yellow-light: rgba(246, 189, 56, 0.16);
+  --ls-coral-light: rgba(242, 116, 100, 0.16);
+  --ls-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --ls-border-light: rgba(255, 255, 255, 0.07);
+  --ls-text-main: var(--theme-text-primary, #f3f7f6);
+  --ls-text-muted: var(--theme-text-secondary, #b8c7c4);
+  --ls-text-light: var(--theme-text-muted, #879995);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .nk-site,
+html.dark .demo-canvas .nk-site {
+  --nk-slate-bg: var(--theme-bg-base, #0a0e16);
+  --nk-card-bg: var(--theme-bg-surface, #121824);
+  --nk-rust-light: rgba(200, 90, 50, 0.18);
+  --nk-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --nk-border-light: rgba(255, 255, 255, 0.07);
+  --nk-text-main: var(--theme-text-primary, #f8fafc);
+  --nk-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --nk-text-light: var(--theme-text-muted, #94a3b8);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .pp-site,
+html.dark .demo-canvas .pp-site {
+  --pp-cream-bg: var(--theme-bg-base, #0b1016);
+  --pp-sand-card: var(--theme-bg-card, #141c26);
+  --pp-sand-dark: #1c2633;
+  --pp-card-bg: var(--theme-bg-surface, #111822);
+  --pp-teal-light: rgba(15, 76, 92, 0.32);
+  --pp-navy-light: rgba(27, 59, 111, 0.32);
+  --pp-yellow-light: rgba(245, 183, 34, 0.16);
+  --pp-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --pp-border-light: rgba(255, 255, 255, 0.07);
+  --pp-text-main: var(--theme-text-primary, #f8fafc);
+  --pp-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --pp-text-light: var(--theme-text-muted, #94a3b8);
+  color-scheme: dark;
+}
+
+/* Dark mood surface harmonization for headers, drawers, modals & inputs across Ecommerce */
+:root[data-theme-mood="dark"] .demo-canvas :is(.cb-site, .cbx-site, .dn-site, .fn-site, .gc-site, .hl-site, .ls-site, .nk-site, .pp-site),
+html.dark .demo-canvas :is(.cb-site, .cbx-site, .dn-site, .fn-site, .gc-site, .hl-site, .ls-site, .nk-site, .pp-site) {
+  background-color: var(--theme-bg-base, #0b0f17);
+  color: var(--theme-text-primary, #f8fafc);
+}
+
+:root[data-theme-mood="dark"] .demo-canvas :is(.cb-site, .cbx-site, .dn-site, .fn-site, .gc-site, .hl-site, .ls-site, .nk-site, .pp-site) :is(header, [class*="-header"], [class*="-navbar"], [class*="-drawer"], [class*="-modal-card"], [class*="-modal-content"], [class*="-dropdown"]),
+html.dark .demo-canvas :is(.cb-site, .cbx-site, .dn-site, .fn-site, .gc-site, .hl-site, .ls-site, .nk-site, .pp-site) :is(header, [class*="-header"], [class*="-navbar"], [class*="-drawer"], [class*="-modal-card"], [class*="-modal-content"], [class*="-dropdown"]) {
+  background-color: var(--theme-bg-surface, #121722);
+  color: var(--theme-text-primary, #f8fafc);
+  border-color: var(--theme-border, rgba(255, 255, 255, 0.1));
+}
+
+:root[data-theme-mood="dark"] .demo-canvas :is(.cb-site, .cbx-site, .dn-site, .fn-site, .gc-site, .hl-site, .ls-site, .nk-site, .pp-site) :is(input, select, textarea),
+html.dark .demo-canvas :is(.cb-site, .cbx-site, .dn-site, .fn-site, .gc-site, .hl-site, .ls-site, .nk-site, .pp-site) :is(input, select, textarea) {
+  background-color: var(--theme-bg-card, #182030);
+  color: var(--theme-text-primary, #f8fafc);
+  border-color: var(--theme-border, rgba(255, 255, 255, 0.14));
+}
+
+/* --------------------------------------------------------------------------
+   2. EDUCATION (10 SITES) — DARK MOOD FOR LIGHT-NATIVE & LIGHT MOOD FOR DARK-NATIVE
+   -------------------------------------------------------------------------- */
+
+/* 2A. Light-native Education sites → Dark mood */
+:root[data-theme-mood="dark"] .demo-canvas .atlas-app,
+html.dark .demo-canvas .atlas-app {
+  --atlas-cream: var(--theme-bg-base, #080d16);
+  --atlas-card-bg: var(--theme-bg-surface, #111927);
+  --atlas-gold-light: rgba(197, 160, 89, 0.15);
+  --atlas-sage-light: rgba(58, 125, 68, 0.18);
+  --atlas-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --atlas-border-gold: rgba(197, 160, 89, 0.35);
+  --atlas-text-main: var(--theme-text-primary, #f8fafc);
+  --atlas-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --atlas-text-light: var(--theme-text-muted, #94a3b8);
+  background-color: var(--theme-bg-base, #080d16);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .brightbridge-site,
+html.dark .demo-canvas .brightbridge-site {
+  --bb-parchment: var(--theme-bg-base, #09110e);
+  --bb-white: var(--theme-bg-surface, #111c18);
+  --bb-border-subtle: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --bb-text-ink: var(--theme-text-primary, #f4f6f4);
+  --bb-text-muted: var(--theme-text-secondary, #b8c4bf);
+  background-color: var(--theme-bg-base, #09110e);
+  color: var(--theme-text-primary, #f4f6f4);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .cn-site,
+html.dark .demo-canvas .cn-site {
+  --cn-light-bg: var(--theme-bg-base, #070e22);
+  --cn-light-card: var(--theme-bg-surface, #0e1a3a);
+  --cn-light-border: var(--theme-border, rgba(255, 255, 255, 0.12));
+  --cn-text-dark: var(--theme-text-primary, #f8fafc);
+  --cn-text-muted: var(--theme-text-secondary, #cbd5e1);
+  background-color: var(--theme-bg-base, #070e22);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ee-site,
+html.dark .demo-canvas .ee-site {
+  --ee-card-bg: var(--theme-bg-surface, #101829);
+  --ee-bg-soft: var(--theme-bg-base, #080e1c);
+  --ee-blue-light: rgba(29, 88, 216, 0.18);
+  --ee-cyan-light: rgba(6, 182, 212, 0.16);
+  --ee-amber-light: rgba(245, 158, 11, 0.16);
+  --ee-green-light: rgba(16, 185, 129, 0.16);
+  --ee-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --ee-border-blue: rgba(59, 130, 246, 0.35);
+  --ee-text-main: var(--theme-text-primary, #f8fafc);
+  --ee-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --ee-text-light: var(--theme-text-muted, #94a3b8);
+  background-color: var(--theme-bg-base, #080e1c);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .fl-site,
+html.dark .demo-canvas .fl-site {
+  --fl-card-bg: var(--theme-bg-surface, #111822);
+  --fl-bg-soft: var(--theme-bg-base, #090e15);
+  --fl-terracotta-light: rgba(214, 104, 79, 0.18);
+  --fl-gold-light: rgba(212, 163, 89, 0.16);
+  --fl-sage-light: rgba(68, 126, 88, 0.18);
+  --fl-blue-light: rgba(37, 99, 235, 0.18);
+  --fl-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --fl-border-gold: rgba(212, 163, 89, 0.32);
+  --fl-border-terra: rgba(214, 104, 79, 0.35);
+  --fl-text-main: var(--theme-text-primary, #f8fafc);
+  --fl-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --fl-text-light: var(--theme-text-muted, #94a3b8);
+  background-color: var(--theme-bg-base, #090e15);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ls-page,
+html.dark .demo-canvas .ls-page {
+  --ls-white: var(--theme-bg-surface, #111827);
+  --ls-slate-50: var(--theme-bg-base, #090d16);
+  --ls-slate-100: var(--theme-bg-card, #161f30);
+  --ls-slate-200: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --ls-blue-50: rgba(37, 99, 235, 0.18);
+  --ls-blue-100: rgba(37, 99, 235, 0.25);
+  --ls-blue-200: rgba(59, 130, 246, 0.35);
+  --ls-green-100: rgba(22, 163, 74, 0.22);
+  --ls-green-800: #86efac;
+  --ls-dark-900: var(--theme-text-primary, #f8fafc);
+  --ls-dark-800: var(--theme-text-secondary, #e2e8f0);
+  --ls-slate-600: var(--theme-text-secondary, #cbd5e1);
+  --ls-slate-500: var(--theme-text-muted, #94a3b8);
+  background-color: var(--theme-bg-base, #090d16);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ss-site,
+html.dark .demo-canvas .ss-site {
+  --ss-card-bg: var(--theme-bg-surface, #131a29);
+  --ss-text-main: var(--theme-text-primary, #f8fafc);
+  --ss-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --ss-text-light: var(--theme-text-muted, #94a3b8);
+  --ss-border: var(--theme-border, rgba(255, 255, 255, 0.1));
+  --ss-border-dark: rgba(255, 255, 255, 0.15);
+  --ss-coral-light: rgba(251, 113, 133, 0.16);
+  --ss-mint-light: rgba(34, 197, 94, 0.16);
+  --ss-sky-light: rgba(2, 132, 199, 0.18);
+  --ss-amber-light: rgba(217, 119, 6, 0.18);
+  --ss-purple-light: rgba(147, 51, 234, 0.18);
+  --ss-teal-light: rgba(13, 148, 136, 0.18);
+  --ss-gold-light: rgba(202, 138, 4, 0.18);
+  background-color: var(--theme-bg-base, #0b101b);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ss-site :is(header, section, article, [class*="ss-card"], [class*="ss-box"], [class*="ss-panel"], [class*="ss-modal"], [class*="ss-faq"], [class*="ss-nav"]),
+html.dark .demo-canvas .ss-site :is(header, section, article, [class*="ss-card"], [class*="ss-box"], [class*="ss-panel"], [class*="ss-modal"], [class*="ss-faq"], [class*="ss-nav"]) {
+  background-color: var(--theme-bg-surface, #131a29);
+  border-color: var(--theme-border, rgba(255, 255, 255, 0.1));
+}
+
+:root[data-theme-mood="dark"] .demo-canvas :is(.atlas-app, .brightbridge-site, .cn-site, .ee-site, .fl-site, .ls-page, .ss-site) :is(input, select, textarea),
+html.dark .demo-canvas :is(.atlas-app, .brightbridge-site, .cn-site, .ee-site, .fl-site, .ls-page, .ss-site) :is(input, select, textarea) {
+  background-color: var(--theme-bg-card, #182032);
+  color: var(--theme-text-primary, #f8fafc);
+  border-color: var(--theme-border, rgba(255, 255, 255, 0.14));
+}
+
+/* 2B. Dark-native Education sites → Light mood */
+:root[data-theme-mood="light"] .demo-canvas .pt-site,
+html.light .demo-canvas .pt-site {
+  --pt-bg: var(--theme-bg-base, #f8fafc);
+  --pt-bg-surface: var(--theme-bg-surface, #ffffff);
+  --pt-bg-card: var(--theme-bg-card, #f1f5f9);
+  --pt-bg-card-hover: var(--theme-bg-card-hover, #e2e8f0);
+  --pt-text-main: var(--theme-text-primary, #0f172a);
+  --pt-text-muted: var(--theme-text-secondary, #334155);
+  --pt-text-light: var(--theme-text-muted, #64748b);
+  --pt-border: var(--theme-border, rgba(15, 23, 42, 0.12));
+  background-color: var(--theme-bg-base, #f8fafc);
+  color: var(--theme-text-primary, #0f172a);
+  color-scheme: light;
+}
+
+:root[data-theme-mood="light"] .demo-canvas .sf-app,
+html.light .demo-canvas .sf-app {
+  --sf-bg: var(--theme-bg-base, #f8fafc);
+  --sf-bg-surface: var(--theme-bg-surface, #ffffff);
+  --sf-bg-card: var(--theme-bg-card, #f1f5f9);
+  --sf-bg-card-hover: var(--theme-bg-card-hover, #e2e8f0);
+  --sf-bg-glass: rgba(255, 255, 255, 0.88);
+  --sf-text-main: var(--theme-text-primary, #0f172a);
+  --sf-text-muted: var(--theme-text-secondary, #475569);
+  --sf-text-light: var(--theme-text-muted, #64748b);
+  --sf-border: var(--theme-border, rgba(15, 23, 42, 0.12));
+  background-color: var(--theme-bg-base, #f8fafc);
+  color: var(--theme-text-primary, #0f172a);
+  color-scheme: light;
+}
+
+:root[data-theme-mood="light"] .demo-canvas .tl-app,
+html.light .demo-canvas .tl-app {
+  --tl-bg-dark: var(--theme-bg-base, #f8fafc);
+  --tl-bg-surface: var(--theme-bg-surface, #ffffff);
+  --tl-bg-card: var(--theme-bg-card, #f1f5f9);
+  --tl-bg-card-hover: var(--theme-bg-card-hover, #e2e8f0);
+  --tl-card-border: var(--theme-border, rgba(15, 23, 42, 0.12));
+  --tl-text-white: var(--theme-text-primary, #0f172a);
+  --tl-text-light: var(--theme-text-secondary, #334155);
+  --tl-text-muted: var(--theme-text-muted, #475569);
+  --tl-text-dim: #64748b;
+  --tl-shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+  background-color: var(--theme-bg-base, #f8fafc);
+  color: var(--theme-text-primary, #0f172a);
+  color-scheme: light;
+}
+
+:root[data-theme-mood="light"] .demo-canvas :is(.pt-site, .sf-app, .tl-app) :is(input, select, textarea),
+html.light .demo-canvas :is(.pt-site, .sf-app, .tl-app) :is(input, select, textarea) {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme-mood="light"] .demo-canvas .pt-site :is(.pt-header, .pt-header.scrolled, .pt-mobile-drawer, .pt-card, .pt-stats-bar, .pt-wage-section, .pt-wage-tier-buttons, .pt-wage-numbers-card, .pt-wage-details-block, .pt-labs-section, .pt-lab-tabs-nav, .pt-lab-meta-box, .pt-journey-section, .pt-sched-table th, .pt-advantage-card, .pt-payment-options-card, .pt-faq-card.open, .pt-footer, .pt-modal-card, .pt-mobile-bottom-bar, .pt-hero-live-badge),
+html.light .demo-canvas .pt-site :is(.pt-header, .pt-header.scrolled, .pt-mobile-drawer, .pt-card, .pt-stats-bar, .pt-wage-section, .pt-wage-tier-buttons, .pt-wage-numbers-card, .pt-wage-details-block, .pt-labs-section, .pt-lab-tabs-nav, .pt-lab-meta-box, .pt-journey-section, .pt-sched-table th, .pt-advantage-card, .pt-payment-options-card, .pt-faq-card.open, .pt-footer, .pt-modal-card, .pt-mobile-bottom-bar, .pt-hero-live-badge) {
+  background: var(--theme-bg-surface, #ffffff) !important;
+  color: var(--theme-text-primary, #0f172a);
+  border-color: var(--theme-border, rgba(15, 23, 42, 0.12)) !important;
+}
+
+:root[data-theme-mood="light"] .demo-canvas .sf-app :is(.sf-header, .sf-header.scrolled, .sf-slide-stats-row, .sf-canvas-float-bottom, .sf-section.darker-bg, .sf-roi-results-card, .sf-footer),
+html.light .demo-canvas .sf-app :is(.sf-header, .sf-header.scrolled, .sf-slide-stats-row, .sf-canvas-float-bottom, .sf-section.darker-bg, .sf-roi-results-card, .sf-footer) {
+  background: var(--theme-bg-surface, #ffffff) !important;
+  color: var(--theme-text-primary, #0f172a);
+  border-color: var(--theme-border, rgba(15, 23, 42, 0.12)) !important;
+}
+
+:root[data-theme-mood="light"] .demo-canvas .tl-app :is(.tl-island-inner, .tl-header-island.is-scrolled .tl-island-inner, .tl-mobile-panel, .tl-quick-matches, .tl-glass-art-card, .tl-card-float-top, .tl-card-float-bottom, .tl-stats-strip, .tl-toggle-available-pill, .tl-sim-right-board, .tl-matrix-col.old-way, .tl-matrix-col.tutorloop-way, .tl-footer-main, .tl-modal-window),
+html.light .demo-canvas .tl-app :is(.tl-island-inner, .tl-header-island.is-scrolled .tl-island-inner, .tl-mobile-panel, .tl-quick-matches, .tl-glass-art-card, .tl-card-float-top, .tl-card-float-bottom, .tl-stats-strip, .tl-toggle-available-pill, .tl-sim-right-board, .tl-matrix-col.old-way, .tl-matrix-col.tutorloop-way, .tl-footer-main, .tl-modal-window) {
+  background: var(--theme-bg-surface, #ffffff) !important;
+  color: var(--theme-text-primary, #0f172a);
+  border-color: var(--theme-border, rgba(15, 23, 42, 0.12)) !important;
+}
+
+:root[data-theme-mood="light"] .demo-canvas :is(.pt-site, .sf-app, .tl-app) :is(h1, h2, h3, h4, strong),
+html.light .demo-canvas :is(.pt-site, .sf-app, .tl-app) :is(h1, h2, h3, h4, strong) {
+  color: var(--theme-text-primary, #0f172a);
+}
+
+/* --------------------------------------------------------------------------
+   3. SMART TAILWIND AUTO-DARK ADAPTER
+      Scoped ONLY to light-native Tailwind demo sites (Medical, Restaurant, SaaS)
+      tagged with data-mood-adapt~="auto-dark"
+   -------------------------------------------------------------------------- */
+
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"],
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] {
+  background-color: var(--theme-bg-base, #090c14);
+  color: var(--theme-text-primary, #f8fafc);
+  color-scheme: dark;
+}
+
+/* Base page containers with light Tailwind or light hex backgrounds */
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  main,
+  [class*="bg-[#fff"],
+  [class*="bg-[#FFF"],
+  [class*="bg-[#faf"],
+  [class*="bg-[#FAF"],
+  [class*="bg-[#fbf"],
+  [class*="bg-[#FBF"],
+  [class*="bg-[#fcf"],
+  [class*="bg-[#FCF"],
+  [class*="bg-[#fdf"],
+  [class*="bg-[#FDF"],
+  [class*="bg-[#f8f"],
+  [class*="bg-[#F8F"],
+  [class*="bg-[#f9f"],
+  [class*="bg-[#F9F"],
+  [class*="bg-[#f4f"],
+  [class*="bg-[#F4F"],
+  [class*="bg-[#f5f"],
+  [class*="bg-[#F5F"],
+  [class*="bg-[#f6f"],
+  [class*="bg-[#F6F"],
+  [class*="bg-[#f7f"],
+  [class*="bg-[#F7F"],
+  [class*="bg-[#f0f"],
+  [class*="bg-[#F0F"],
+  [class*="bg-[#f1f"],
+  [class*="bg-[#F1F"],
+  [class*="bg-[#f2f"],
+  [class*="bg-[#F2F"],
+  [class*="bg-[#eff"],
+  [class*="bg-[#EFF"],
+  [class*="bg-[#edf"],
+  [class*="bg-[#EDF"],
+  [class*="bg-[#e8f"],
+  [class*="bg-[#E8F"],
+  [class*="bg-[#e0f"],
+  [class*="bg-[#E0F"],
+  [class*="bg-[#e4f"],
+  [class*="bg-[#E4F"],
+  [class*="bg-[#fef"],
+  [class*="bg-[#FEF"],
+  [class*="bg-[#ecf"],
+  [class*="bg-[#ECF"]
+),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  main,
+  [class*="bg-[#fff"],
+  [class*="bg-[#FFF"],
+  [class*="bg-[#faf"],
+  [class*="bg-[#FAF"],
+  [class*="bg-[#fbf"],
+  [class*="bg-[#FBF"],
+  [class*="bg-[#fcf"],
+  [class*="bg-[#FCF"],
+  [class*="bg-[#fdf"],
+  [class*="bg-[#FDF"],
+  [class*="bg-[#f8f"],
+  [class*="bg-[#F8F"],
+  [class*="bg-[#f9f"],
+  [class*="bg-[#F9F"],
+  [class*="bg-[#f4f"],
+  [class*="bg-[#F4F"],
+  [class*="bg-[#f5f"],
+  [class*="bg-[#F5F"],
+  [class*="bg-[#f6f"],
+  [class*="bg-[#F6F"],
+  [class*="bg-[#f7f"],
+  [class*="bg-[#F7F"],
+  [class*="bg-[#f0f"],
+  [class*="bg-[#F0F"],
+  [class*="bg-[#f1f"],
+  [class*="bg-[#F1F"],
+  [class*="bg-[#f2f"],
+  [class*="bg-[#F2F"],
+  [class*="bg-[#eff"],
+  [class*="bg-[#EFF"],
+  [class*="bg-[#edf"],
+  [class*="bg-[#EDF"],
+  [class*="bg-[#e8f"],
+  [class*="bg-[#E8F"],
+  [class*="bg-[#e0f"],
+  [class*="bg-[#E0F"],
+  [class*="bg-[#e4f"],
+  [class*="bg-[#E4F"],
+  [class*="bg-[#fef"],
+  [class*="bg-[#FEF"],
+  [class*="bg-[#ecf"],
+  [class*="bg-[#ECF"]
+) {
+  background-color: var(--theme-bg-base, #090c14) !important;
+}
+
+/* Elevated white & light-tint cards, navbars, headers, sections */
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .bg-white,
+  [class*="bg-white/"],
+  .bg-slate-50,
+  .bg-gray-50,
+  .bg-zinc-50,
+  .bg-neutral-50,
+  .bg-stone-50,
+  .bg-slate-100,
+  .bg-gray-100,
+  .bg-zinc-100,
+  .bg-neutral-100,
+  .bg-stone-100,
+  [class*="bg-slate-50/"],
+  [class*="bg-gray-50/"],
+  [class*="bg-stone-50/"]
+),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .bg-white,
+  [class*="bg-white/"],
+  .bg-slate-50,
+  .bg-gray-50,
+  .bg-zinc-50,
+  .bg-neutral-50,
+  .bg-stone-50,
+  .bg-slate-100,
+  .bg-gray-100,
+  .bg-zinc-100,
+  .bg-neutral-100,
+  .bg-stone-100,
+  [class*="bg-slate-50/"],
+  [class*="bg-gray-50/"],
+  [class*="bg-stone-50/"]
+) {
+  background-color: var(--theme-bg-surface, #121722) !important;
+}
+
+/* Subtle pastel badge/section surfaces in dark mood */
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .bg-amber-50,
+  .bg-orange-50,
+  .bg-emerald-50,
+  .bg-teal-50,
+  .bg-cyan-50,
+  .bg-sky-50,
+  .bg-blue-50,
+  .bg-indigo-50,
+  .bg-violet-50,
+  .bg-purple-50,
+  .bg-rose-50,
+  .bg-pink-50,
+  .bg-green-50,
+  .bg-lime-50,
+  .bg-yellow-50,
+  .bg-amber-100,
+  .bg-emerald-100,
+  .bg-teal-100,
+  .bg-sky-100,
+  .bg-blue-100,
+  .bg-indigo-100,
+  .bg-rose-100
+),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .bg-amber-50,
+  .bg-orange-50,
+  .bg-emerald-50,
+  .bg-teal-50,
+  .bg-cyan-50,
+  .bg-sky-50,
+  .bg-blue-50,
+  .bg-indigo-50,
+  .bg-violet-50,
+  .bg-purple-50,
+  .bg-rose-50,
+  .bg-pink-50,
+  .bg-green-50,
+  .bg-lime-50,
+  .bg-yellow-50,
+  .bg-amber-100,
+  .bg-emerald-100,
+  .bg-teal-100,
+  .bg-sky-100,
+  .bg-blue-100,
+  .bg-indigo-100,
+  .bg-rose-100
+) {
+  background-color: var(--theme-bg-card, #182032) !important;
+}
+
+/* Primary dark text → crisp light text (excluding text inside bright yellow/amber/lime buttons) */
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .text-black,
+  .text-slate-950,
+  .text-slate-900,
+  .text-slate-800,
+  .text-slate-700,
+  .text-gray-950,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-zinc-950,
+  .text-zinc-900,
+  .text-zinc-800,
+  .text-zinc-700,
+  .text-neutral-950,
+  .text-neutral-900,
+  .text-neutral-800,
+  .text-neutral-700,
+  .text-stone-950,
+  .text-stone-900,
+  .text-stone-800,
+  .text-stone-700,
+  [class*="text-[#0f1"],
+  [class*="text-[#0F1"],
+  [class*="text-[#0f2"],
+  [class*="text-[#0F2"],
+  [class*="text-[#0a2"],
+  [class*="text-[#0e2"],
+  [class*="text-[#111"],
+  [class*="text-[#162"],
+  [class*="text-[#171"],
+  [class*="text-[#172"],
+  [class*="text-[#181"],
+  [class*="text-[#1f2"],
+  [class*="text-[#211"],
+  [class*="text-[#251"],
+  [class*="text-[#2b2"],
+  [class*="text-[#2d1"],
+  [class*="text-[#332"]
+):not([class*="bg-amber-3"]):not([class*="bg-amber-4"]):not([class*="bg-yellow-"]):not([class*="bg-lime-"]),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .text-black,
+  .text-slate-950,
+  .text-slate-900,
+  .text-slate-800,
+  .text-slate-700,
+  .text-gray-950,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-zinc-950,
+  .text-zinc-900,
+  .text-zinc-800,
+  .text-zinc-700,
+  .text-neutral-950,
+  .text-neutral-900,
+  .text-neutral-800,
+  .text-neutral-700,
+  .text-stone-950,
+  .text-stone-900,
+  .text-stone-800,
+  .text-stone-700,
+  [class*="text-[#0f1"],
+  [class*="text-[#0F1"],
+  [class*="text-[#0f2"],
+  [class*="text-[#0F2"],
+  [class*="text-[#0a2"],
+  [class*="text-[#0e2"],
+  [class*="text-[#111"],
+  [class*="text-[#162"],
+  [class*="text-[#171"],
+  [class*="text-[#172"],
+  [class*="text-[#181"],
+  [class*="text-[#1f2"],
+  [class*="text-[#211"],
+  [class*="text-[#251"],
+  [class*="text-[#2b2"],
+  [class*="text-[#2d1"],
+  [class*="text-[#332"]
+):not([class*="bg-amber-3"]):not([class*="bg-amber-4"]):not([class*="bg-yellow-"]):not([class*="bg-lime-"]) {
+  color: var(--theme-text-primary, #f8fafc) !important;
+}
+
+/* Muted dark-gray text → readable cool muted text */
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .text-slate-600,
+  .text-slate-500,
+  .text-gray-600,
+  .text-gray-500,
+  .text-zinc-600,
+  .text-zinc-500,
+  .text-neutral-600,
+  .text-neutral-500,
+  .text-stone-600,
+  .text-stone-500
+),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .text-slate-600,
+  .text-slate-500,
+  .text-gray-600,
+  .text-gray-500,
+  .text-zinc-600,
+  .text-zinc-500,
+  .text-neutral-600,
+  .text-neutral-500,
+  .text-stone-600,
+  .text-stone-500
+) {
+  color: var(--theme-text-secondary, #cbd5e1) !important;
+}
+
+/* Light borders → clean luminous dark borders */
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-300,
+  .border-gray-100,
+  .border-gray-200,
+  .border-gray-300,
+  .border-zinc-100,
+  .border-zinc-200,
+  .border-stone-200,
+  .border-stone-300,
+  .border-neutral-200,
+  [class*="border-slate-200/"],
+  [class*="border-gray-200/"],
+  [class*="border-black/"]
+),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-300,
+  .border-gray-100,
+  .border-gray-200,
+  .border-gray-300,
+  .border-zinc-100,
+  .border-zinc-200,
+  .border-stone-200,
+  .border-stone-300,
+  .border-neutral-200,
+  [class*="border-slate-200/"],
+  [class*="border-gray-200/"],
+  [class*="border-black/"]
+) {
+  border-color: var(--theme-border, rgba(255, 255, 255, 0.11)) !important;
+}
+
+:root[data-theme-mood="dark"] .demo-canvas[data-mood-adapt~="auto-dark"] :is(input, select, textarea),
+html.dark .demo-canvas[data-mood-adapt~="auto-dark"] :is(input, select, textarea) {
+  background-color: var(--theme-bg-card, #182032) !important;
+  color: var(--theme-text-primary, #f8fafc) !important;
+  border-color: var(--theme-border, rgba(255, 255, 255, 0.14)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. SMART TAILWIND AUTO-LIGHT ADAPTER
+      Scoped ONLY to dark-native Tailwind demo sites (NorthStarDental,
+      PulseHeartCardiology, RenewPhysicalTherapy, EmberSteakhouse,
+      SpiceRouteGrill, MetricNestAnalytics, RouteStackLogistics)
+      tagged with data-mood-adapt~="auto-light"
+   -------------------------------------------------------------------------- */
+
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"],
+html.light .demo-canvas[data-mood-adapt~="auto-light"] {
+  background-color: var(--theme-bg-base, #f8fafc);
+  color: var(--theme-text-primary, #0f172a);
+  color-scheme: light;
+}
+
+/* Deep dark page & section backgrounds → clean light base */
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  main,
+  .bg-black,
+  .bg-slate-950,
+  .bg-gray-950,
+  .bg-zinc-950,
+  .bg-neutral-950,
+  .bg-stone-950,
+  [class*="bg-[#06"],
+  [class*="bg-[#07"],
+  [class*="bg-[#08"],
+  [class*="bg-[#09"],
+  [class*="bg-[#0a"],
+  [class*="bg-[#0A"],
+  [class*="bg-[#0b"],
+  [class*="bg-[#0B"],
+  [class*="bg-[#0d"],
+  [class*="bg-[#0D"]
+):not([class*="bg-black/"]):not([class*="bg-gradient-"]),
+html.light .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  main,
+  .bg-black,
+  .bg-slate-950,
+  .bg-gray-950,
+  .bg-zinc-950,
+  .bg-neutral-950,
+  .bg-stone-950,
+  [class*="bg-[#06"],
+  [class*="bg-[#07"],
+  [class*="bg-[#08"],
+  [class*="bg-[#09"],
+  [class*="bg-[#0a"],
+  [class*="bg-[#0A"],
+  [class*="bg-[#0b"],
+  [class*="bg-[#0B"],
+  [class*="bg-[#0d"],
+  [class*="bg-[#0D"]
+):not([class*="bg-black/"]):not([class*="bg-gradient-"]) {
+  background-color: var(--theme-bg-base, #f8fafc) !important;
+}
+
+/* Dark elevated cards, headers & panels → crisp white / light cards */
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .bg-slate-900,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-neutral-900,
+  .bg-stone-900,
+  .bg-slate-800,
+  .bg-gray-800,
+  .bg-zinc-800,
+  .bg-neutral-800,
+  .bg-stone-800,
+  [class*="bg-slate-900/"],
+  [class*="bg-slate-950/"],
+  [class*="bg-gray-900/"],
+  [class*="bg-zinc-900/"],
+  [class*="bg-stone-900/"],
+  [class*="bg-white/5"],
+  [class*="bg-white/[0.0"],
+  [class*="bg-[#0f1"],
+  [class*="bg-[#0F1"],
+  [class*="bg-[#101"],
+  [class*="bg-[#111"],
+  [class*="bg-[#121"],
+  [class*="bg-[#131"],
+  [class*="bg-[#141"],
+  [class*="bg-[#151"],
+  [class*="bg-[#161"],
+  [class*="bg-[#171"],
+  [class*="bg-[#181"],
+  [class*="bg-[#1a1"],
+  [class*="bg-[#1b1"],
+  [class*="bg-[#1c1"],
+  [class*="bg-[#1e2"],
+  [class*="bg-[#201"]
+):not([class*="bg-gradient-"]),
+html.light .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .bg-slate-900,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-neutral-900,
+  .bg-stone-900,
+  .bg-slate-800,
+  .bg-gray-800,
+  .bg-zinc-800,
+  .bg-neutral-800,
+  .bg-stone-800,
+  [class*="bg-slate-900/"],
+  [class*="bg-slate-950/"],
+  [class*="bg-gray-900/"],
+  [class*="bg-zinc-900/"],
+  [class*="bg-stone-900/"],
+  [class*="bg-white/5"],
+  [class*="bg-white/[0.0"],
+  [class*="bg-[#0f1"],
+  [class*="bg-[#0F1"],
+  [class*="bg-[#101"],
+  [class*="bg-[#111"],
+  [class*="bg-[#121"],
+  [class*="bg-[#131"],
+  [class*="bg-[#141"],
+  [class*="bg-[#151"],
+  [class*="bg-[#161"],
+  [class*="bg-[#171"],
+  [class*="bg-[#181"],
+  [class*="bg-[#1a1"],
+  [class*="bg-[#1b1"],
+  [class*="bg-[#1c1"],
+  [class*="bg-[#1e2"],
+  [class*="bg-[#201"]
+):not([class*="bg-gradient-"]) {
+  background-color: var(--theme-bg-surface, #ffffff) !important;
+}
+
+/* White & pale text → crisp dark ink (keeping white text on solid accent buttons!) */
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .text-white,
+  .text-slate-50,
+  .text-slate-100,
+  .text-slate-200,
+  .text-gray-50,
+  .text-gray-100,
+  .text-gray-200,
+  .text-zinc-100,
+  .text-zinc-200,
+  .text-stone-100,
+  .text-stone-200,
+  [class*="text-[#f8f"],
+  [class*="text-[#f1f"],
+  [class*="text-[#f4f"],
+  [class*="text-[#efe"],
+  [class*="text-[#e2e"]
+):not(button[class*="bg-emerald"]):not(button[class*="bg-teal"]):not(button[class*="bg-blue"]):not(button[class*="bg-sky"]):not(button[class*="bg-orange"]):not(button[class*="bg-rose"]):not(button[class*="bg-red"]):not(button[class*="bg-indigo"]):not(button[class*="bg-purple"]):not(button[class*="bg-cyan"]):not(button[class*="bg-[#"]):not(a[class*="bg-emerald"]):not(a[class*="bg-teal"]):not(a[class*="bg-blue"]):not(a[class*="bg-sky"]):not(a[class*="bg-orange"]):not(a[class*="bg-rose"]):not(a[class*="bg-red"]):not(a[class*="bg-[#"]),
+html.light .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .text-white,
+  .text-slate-50,
+  .text-slate-100,
+  .text-slate-200,
+  .text-gray-50,
+  .text-gray-100,
+  .text-gray-200,
+  .text-zinc-100,
+  .text-zinc-200,
+  .text-stone-100,
+  .text-stone-200,
+  [class*="text-[#f8f"],
+  [class*="text-[#f1f"],
+  [class*="text-[#f4f"],
+  [class*="text-[#efe"],
+  [class*="text-[#e2e"]
+):not(button[class*="bg-emerald"]):not(button[class*="bg-teal"]):not(button[class*="bg-blue"]):not(button[class*="bg-sky"]):not(button[class*="bg-orange"]):not(button[class*="bg-rose"]):not(button[class*="bg-red"]):not(button[class*="bg-indigo"]):not(button[class*="bg-purple"]):not(button[class*="bg-cyan"]):not(button[class*="bg-[#"]):not(a[class*="bg-emerald"]):not(a[class*="bg-teal"]):not(a[class*="bg-blue"]):not(a[class*="bg-sky"]):not(a[class*="bg-orange"]):not(a[class*="bg-rose"]):not(a[class*="bg-red"]):not(a[class*="bg-[#"]) {
+  color: var(--theme-text-primary, #0f172a) !important;
+}
+
+/* Preserve white text on solid accent CTA buttons in light mood */
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-emerald"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-teal"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-blue"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-sky"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-orange"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-rose"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-red"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-[#ea580c]"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-[#10b981]"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-[#059669]"],
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(button, a)[class*="bg-[#7e451f]"] {
+  color: #ffffff !important;
+}
+
+/* Secondary light grays → readable medium-dark slate */
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .text-slate-300,
+  .text-slate-400,
+  .text-gray-300,
+  .text-gray-400,
+  .text-zinc-300,
+  .text-zinc-400,
+  .text-stone-300,
+  .text-stone-400,
+  [class*="text-white/"]
+),
+html.light .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .text-slate-300,
+  .text-slate-400,
+  .text-gray-300,
+  .text-gray-400,
+  .text-zinc-300,
+  .text-zinc-400,
+  .text-stone-300,
+  .text-stone-400,
+  [class*="text-white/"]
+) {
+  color: var(--theme-text-secondary, #334155) !important;
+}
+
+/* Dark-mode faint white/slate borders → clean subtle dark borders */
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .border-slate-800,
+  .border-slate-700,
+  .border-gray-800,
+  .border-gray-700,
+  .border-zinc-800,
+  .border-zinc-700,
+  .border-stone-800,
+  [class*="border-white/"]
+),
+html.light .demo-canvas[data-mood-adapt~="auto-light"] :is(
+  .border-slate-800,
+  .border-slate-700,
+  .border-gray-800,
+  .border-gray-700,
+  .border-zinc-800,
+  .border-zinc-700,
+  .border-stone-800,
+  [class*="border-white/"]
+) {
+  border-color: var(--theme-border, rgba(15, 23, 42, 0.12)) !important;
+}
+
+:root[data-theme-mood="light"] .demo-canvas[data-mood-adapt~="auto-light"] :is(input, select, textarea),
+html.light .demo-canvas[data-mood-adapt~="auto-light"] :is(input, select, textarea) {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}

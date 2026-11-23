@@ -31,21 +31,8 @@ const pageNotes = [
   },
 ]
 
-const realEstateImages: Record<string, string> = {
-  'skyline-realty-group': '/images/realestate/skyline-realty.webp',
-  'harborkey-homes': '/images/realestate/harborkey-homes.webp',
-  'apex-commercial-realty': '/images/realestate/apex-commercial.webp',
-  'nestpath-mortgage': '/images/realestate/nestpath-mortgage.webp',
-  'cedar-stone-estates': '/images/realestate/cedar-stone.webp',
-  'metroloft-rentals': '/images/realestate/meto-loft.webp',
-  'foundry-property-group': '/images/realestate/foundry-property.webp',
-  'suncrest-vacation-villas': '/images/realestate/suncrest-villas.webp',
-  'oakline-property-management': '/images/realestate/oakline-property.webp',
-  'keystart-realty': '/images/realestate/keystar.webp',
-}
-
 function getRealEstateImage(website: WebsiteDesign): string {
-  return realEstateImages[website.slug] || realEstateImages[website.id] || website.image || ''
+  return website.image || ''
 }
 
 function RealEstateCard({
@@ -138,9 +125,9 @@ function RealEstateCard({
           aria-label={`${website.title} color palette`}
         >
           {[website.colors.primary, website.colors.secondary, website.colors.accent, website.colors.dark].map(
-            (color) => (
+            (color, idx) => (
               <span
-                key={color}
+                key={`${color}-${idx}`}
                 className="h-5 w-5 rounded-full border border-slate-200 shadow-sm"
                 style={{ backgroundColor: color }}
               />

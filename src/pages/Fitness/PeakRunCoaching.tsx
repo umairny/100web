@@ -189,7 +189,7 @@ function PeakHeading({
         {label}
       </p>
       <h2
-        className={`peakrun-heading-title mt-5 text-[clamp(2.15rem,5.5vw,6.5rem)] font-bold uppercase leading-[0.92] tracking-[-0.055em] ${
+        className={`peakrun-heading-title mt-5 text-[clamp(2.15rem,4.8vw,5.2rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.025em] ${
           light ? "peakrun-title-light text-white" : "peakrun-title-dark text-[#102033]"
         }`}
       >
@@ -756,7 +756,7 @@ export function PeakRunCoaching() {
                 <Zap className="h-4 w-4 text-[#FF7A3D]" /> Morning miles,
                 measured progress
               </p>
-              <h1 className="peakrun-hero-title mt-7 max-w-4xl text-[clamp(2.35rem,7.5vw,8.8rem)] font-bold uppercase leading-[0.88] tracking-[-0.07em]">
+              <h1 className="peakrun-hero-title mt-7 max-w-4xl text-[clamp(2.5rem,6vw,6.2rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.03em]">
                 Train Smarter. Run Stronger. Race Ready.
               </h1>
               <p className="peakrun-hero-desc mt-7 max-w-2xl text-lg leading-8 text-[#56677A] md:text-xl">
@@ -800,7 +800,7 @@ export function PeakRunCoaching() {
                 <p className="text-[0.56rem] font-black uppercase tracking-[0.18em] text-[#8EDBFF]">
                   Next session
                 </p>
-                <p className="mt-2 text-3xl font-semibold tracking-[-0.05em]">
+                <p className="mt-2 text-3xl font-bold tracking-[-0.02em]">
                   Tempo 6 mi
                 </p>
                 <p className="mt-1 text-xs font-bold text-white/58">
@@ -812,7 +812,7 @@ export function PeakRunCoaching() {
                   <p className="text-[0.62rem] font-black uppercase tracking-[0.22em] text-[#FFB06B]">
                     Route brief / Sunrise block
                   </p>
-                  <p className="mt-3 max-w-xl text-4xl font-semibold uppercase leading-[0.9] tracking-[-0.06em] md:text-6xl">
+                  <p className="mt-3 max-w-xl text-3xl font-bold uppercase leading-[1.02] tracking-[-0.025em] md:text-5xl">
                     A plan you can feel on every mile.
                   </p>
                 </div>
@@ -826,7 +826,7 @@ export function PeakRunCoaching() {
                       key={label}
                       className="peakrun-hero-stat-card rounded-[1.2rem] bg-white p-4 text-[#102033]"
                     >
-                      <p className="peakrun-hero-stat-val text-2xl font-semibold tracking-[-0.05em]">
+                      <p className="peakrun-hero-stat-val text-2xl font-bold tracking-[-0.02em]">
                         {value}
                       </p>
                       <p className="peakrun-hero-stat-label mt-1 text-[0.55rem] font-black uppercase tracking-[0.15em] text-[#6B7886]">
@@ -865,7 +865,7 @@ export function PeakRunCoaching() {
                   </span>
                 </div>
                 <div className="p-6">
-                  <h3 className="peakrun-plan-title text-2xl font-black uppercase tracking-[-0.04em]">
+                  <h3 className="peakrun-plan-title text-2xl font-extrabold uppercase leading-tight tracking-[-0.02em]">
                     {plan.title}
                   </h3>
                   <p className="peakrun-plan-desc mt-3 text-sm leading-7 text-[#627184]">
@@ -911,7 +911,7 @@ export function PeakRunCoaching() {
                   {number}
                 </span>
                 <div>
-                  <h3 className="peakrun-step-title text-3xl font-black uppercase tracking-[-0.055em]">
+                  <h3 className="peakrun-step-title text-2xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                     {title}
                   </h3>
                   <p className="peakrun-step-desc mt-2 text-sm leading-7 text-[#627184]">
@@ -940,7 +940,7 @@ export function PeakRunCoaching() {
               <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#8EDBFF]">
                 Race block active
               </p>
-              <p className="mt-2 text-3xl font-black uppercase tracking-[-0.05em]">
+              <p className="mt-2 text-2xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
                 Pace plan, taper, and race-day notes ready.
               </p>
             </div>
@@ -989,7 +989,7 @@ export function PeakRunCoaching() {
                   <p className="peakrun-stat-label mt-6 text-[0.6rem] font-black uppercase tracking-[0.18em] text-[#6B7886]">
                     {label}
                   </p>
-                  <p className="peakrun-stat-val mt-2 text-4xl font-black tracking-[-0.06em]">
+                  <p className="peakrun-stat-val mt-2 text-4xl font-extrabold tracking-[-0.025em]">
                     {value}
                   </p>
                   <p className="peakrun-stat-label mt-2 text-sm text-[#6B7886]">{note}</p>
@@ -1047,11 +1047,11 @@ export function PeakRunCoaching() {
                 >
                   Monthly coaching
                 </p>
-                <h3 className="mt-6 text-4xl font-black uppercase tracking-[-0.06em]">
+                <h3 className="mt-6 text-3xl font-extrabold uppercase leading-tight tracking-[-0.02em] sm:text-4xl">
                   {plan.name}
                 </h3>
                 <div className="mt-7 flex items-end gap-2">
-                  <span className="text-6xl font-black tracking-[-0.08em]">
+                  <span className="text-5xl font-black tracking-[-0.03em] sm:text-6xl">
                     {plan.price}
                   </span>
                   <span
@@ -1112,7 +1112,7 @@ export function PeakRunCoaching() {
                   className="peakrun-testi-card rounded-[2rem] border border-[#DDE7EF] bg-white p-6"
                 >
                   <Star className="h-5 w-5 fill-[#FFB06B] text-[#FFB06B]" />
-                  <h3 className="peakrun-testi-title mt-5 text-xl font-black uppercase tracking-[-0.04em]">
+                  <h3 className="peakrun-testi-title mt-5 text-xl font-extrabold uppercase leading-snug tracking-[-0.015em]">
                     {title}
                   </h3>
                   <p className="peakrun-testi-desc mt-4 text-sm leading-7 text-[#627184]">
@@ -1143,7 +1143,7 @@ export function PeakRunCoaching() {
             <p className="text-[0.62rem] font-black uppercase tracking-[0.24em] text-[#8EDBFF]">
               Next block starts here
             </p>
-            <h2 className="mt-6 text-[clamp(2.35rem,7.2vw,8.6rem)] font-black uppercase leading-[0.86] tracking-[-0.08em]">
+            <h2 className="mt-6 text-[clamp(2.5rem,6vw,6.2rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.025em]">
               Ready To Start Your Next Training Block?
             </h2>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/68">

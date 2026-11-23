@@ -143,6 +143,328 @@ function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
+const emberLightStyles = `
+html.light .motion-ember,
+:root[data-theme-mood="light"] .motion-ember {
+  --theme-bg-base: #faf6f0;
+  --theme-bg-surface: #f4ede3;
+  --theme-bg-card: #ffffff;
+  --theme-text-primary: #1c1510;
+  --theme-text-secondary: #584b41;
+  --theme-text-muted: #7a6c60;
+  --theme-border: var(--theme-accent-primary, #b87333);
+  background-color: var(--theme-bg-base) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+:root[data-theme-mood="light"][data-theme-preset="original"] .motion-ember,
+html.light[data-theme-preset="original"] .motion-ember {
+  --theme-accent-primary: #b86220;
+  --theme-accent-secondary: #8a4314;
+  --theme-accent-contrast: #ffffff;
+  --theme-border: #b87333;
+}
+
+/* Desktop vertical rail */
+html.light .motion-ember .ember-rail,
+:root[data-theme-mood="light"] .motion-ember .ember-rail {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-right-color: rgba(184, 115, 51, 0.22) !important;
+  box-shadow: 4px 0 24px rgba(28, 21, 16, 0.05);
+}
+
+html.light .motion-ember .ember-brand-tile,
+:root[data-theme-mood="light"] .motion-ember .ember-brand-tile {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent-primary) 16%, transparent), color-mix(in srgb, var(--theme-accent-primary) 5%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 35%, transparent) !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--theme-accent-primary) 16%, transparent) !important;
+}
+
+html.light .motion-ember .ember-rail-brand:hover,
+:root[data-theme-mood="light"] .motion-ember .ember-rail-brand:hover {
+  color: var(--theme-accent-secondary) !important;
+}
+
+html.light .motion-ember .ember-rail-link[data-active="true"],
+:root[data-theme-mood="light"] .motion-ember .ember-rail-link[data-active="true"] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--theme-accent-primary) 16%, transparent), color-mix(in srgb, var(--theme-accent-primary) 5%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 22%, transparent) !important;
+  color: var(--theme-accent-primary) !important;
+}
+
+html.light .motion-ember .ember-rail-link[data-active="false"]:hover,
+:root[data-theme-mood="light"] .motion-ember .ember-rail-link[data-active="false"]:hover {
+  background-color: color-mix(in srgb, var(--theme-accent-primary) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 16%, transparent) !important;
+  color: var(--theme-accent-primary) !important;
+}
+
+/* Top header bar */
+html.light .motion-ember .ember-header,
+:root[data-theme-mood="light"] .motion-ember .ember-header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-bottom-color: rgba(184, 115, 51, 0.22) !important;
+  box-shadow: 0 4px 24px rgba(28, 21, 16, 0.05);
+}
+
+html.light .motion-ember .ember-tablet-nav,
+:root[data-theme-mood="light"] .motion-ember .ember-tablet-nav {
+  background-color: rgba(244, 237, 227, 0.92) !important;
+  border-color: rgba(184, 115, 51, 0.25) !important;
+}
+
+html.light .motion-ember .ember-tablet-nav a[data-active="true"],
+:root[data-theme-mood="light"] .motion-ember .ember-tablet-nav a[data-active="true"] {
+  color: var(--theme-accent-contrast, #ffffff) !important;
+}
+
+html.light .motion-ember .ember-hours-pill,
+:root[data-theme-mood="light"] .motion-ember .ember-hours-pill {
+  background-color: #faf6f0 !important;
+  border-color: rgba(184, 115, 51, 0.28) !important;
+  color: #4a3e35 !important;
+}
+
+html.light .motion-ember .ember-mobile-toggle,
+:root[data-theme-mood="light"] .motion-ember .ember-mobile-toggle {
+  background-color: #ffffff !important;
+  border-color: rgba(184, 115, 51, 0.35) !important;
+  color: var(--theme-accent-primary) !important;
+}
+
+html.light .motion-ember .ember-mobile-toggle:hover,
+:root[data-theme-mood="light"] .motion-ember .ember-mobile-toggle:hover {
+  background-color: #f4ede3 !important;
+}
+
+/* Mobile drawer */
+html.light .motion-ember .ember-mobile-drawer,
+:root[data-theme-mood="light"] .motion-ember .ember-mobile-drawer {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-bottom-color: rgba(184, 115, 51, 0.25) !important;
+  box-shadow: 0 24px 48px rgba(28, 21, 16, 0.14);
+}
+
+html.light .motion-ember .ember-drawer-pill,
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-pill {
+  background-color: #faf6f0 !important;
+  border-color: rgba(184, 115, 51, 0.24) !important;
+}
+
+html.light .motion-ember .ember-drawer-link[data-active="true"],
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-link[data-active="true"] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--theme-accent-primary) 16%, transparent), color-mix(in srgb, var(--theme-accent-primary) 5%, transparent)) !important;
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 42%, transparent) !important;
+  box-shadow: 0 6px 16px rgba(28, 21, 16, 0.06) !important;
+}
+
+html.light .motion-ember .ember-drawer-link[data-active="false"],
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-link[data-active="false"] {
+  background-color: #faf6f0 !important;
+  color: #4a3e35 !important;
+}
+
+html.light .motion-ember .ember-drawer-link[data-active="false"]:hover,
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-link[data-active="false"]:hover {
+  background-color: #f1e7da !important;
+  border-color: rgba(184, 115, 51, 0.24) !important;
+}
+
+html.light .motion-ember .ember-drawer-icon[data-active="true"],
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-icon[data-active="true"] {
+  background-color: color-mix(in srgb, var(--theme-accent-primary) 14%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 42%, transparent) !important;
+  color: var(--theme-accent-primary) !important;
+}
+
+html.light .motion-ember .ember-drawer-icon[data-active="false"],
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-icon[data-active="false"] {
+  background-color: #ffffff !important;
+  border-color: rgba(184, 115, 51, 0.25) !important;
+  color: #7a6c60 !important;
+}
+
+html.light .motion-ember .ember-drawer-info,
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-info {
+  background-color: #faf6f0 !important;
+  border-color: rgba(184, 115, 51, 0.24) !important;
+}
+
+html.light .motion-ember .ember-drawer-call,
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-call {
+  background-color: #ffffff !important;
+  border-color: rgba(184, 115, 51, 0.3) !important;
+}
+
+html.light .motion-ember .ember-drawer-call:hover,
+:root[data-theme-mood="light"] .motion-ember .ember-drawer-call:hover {
+  background-color: #f4ede3 !important;
+}
+
+/* Hero editorial warm alabaster scrim */
+html.light .motion-ember .ember-hero-scrim-x,
+:root[data-theme-mood="light"] .motion-ember .ember-hero-scrim-x {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 246, 240, 0.98) 0%,
+    rgba(250, 246, 240, 0.93) 34%,
+    rgba(250, 246, 240, 0.66) 56%,
+    rgba(250, 246, 240, 0.16) 80%,
+    rgba(250, 246, 240, 0.24) 100%
+  ) !important;
+}
+
+html.light .motion-ember .ember-hero-scrim-y,
+:root[data-theme-mood="light"] .motion-ember .ember-hero-scrim-y {
+  background: linear-gradient(
+    0deg,
+    #faf6f0 0%,
+    rgba(250, 246, 240, 0.85) 22%,
+    rgba(250, 246, 240, 0.12) 60%,
+    rgba(250, 246, 240, 0.2) 100%
+  ) !important;
+}
+
+@media (max-width: 1023px) {
+  html.light .motion-ember .ember-hero-scrim-y,
+  :root[data-theme-mood="light"] .motion-ember .ember-hero-scrim-y {
+    background: linear-gradient(
+      0deg,
+      #faf6f0 0%,
+      rgba(250, 246, 240, 0.95) 44%,
+      rgba(250, 246, 240, 0.68) 72%,
+      rgba(250, 246, 240, 0.28) 100%
+    ) !important;
+  }
+}
+
+html.light .motion-ember .ember-hero-secondary-btn,
+:root[data-theme-mood="light"] .motion-ember .ember-hero-secondary-btn {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(184, 115, 51, 0.42) !important;
+  color: #1c1510 !important;
+  box-shadow: 0 8px 24px rgba(28, 21, 16, 0.08);
+}
+
+html.light .motion-ember .ember-hero-secondary-btn:hover,
+:root[data-theme-mood="light"] .motion-ember .ember-hero-secondary-btn:hover {
+  background-color: #ffffff !important;
+  border-color: var(--theme-accent-primary) !important;
+  color: var(--theme-accent-primary) !important;
+}
+
+html.light .motion-ember .ember-chefs-fire,
+:root[data-theme-mood="light"] .motion-ember .ember-chefs-fire {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(184, 115, 51, 0.34) !important;
+  box-shadow: 0 18px 40px rgba(28, 21, 16, 0.14);
+}
+
+/* Reservation bar */
+html.light .motion-ember .ember-reserve-form,
+:root[data-theme-mood="light"] .motion-ember .ember-reserve-form {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(184, 115, 51, 0.3) !important;
+  box-shadow: 0 24px 60px rgba(28, 21, 16, 0.12) !important;
+}
+
+html.light .motion-ember .ember-reserve-form label,
+:root[data-theme-mood="light"] .motion-ember .ember-reserve-form label {
+  background-color: #faf6f0 !important;
+  border-color: rgba(184, 115, 51, 0.22) !important;
+}
+
+html.light .motion-ember .ember-reserve-form label:focus-within,
+:root[data-theme-mood="light"] .motion-ember .ember-reserve-form label:focus-within {
+  background-color: #ffffff !important;
+  border-color: var(--theme-accent-primary) !important;
+}
+
+html.light .motion-ember .ember-date,
+:root[data-theme-mood="light"] .motion-ember .ember-date {
+  color-scheme: light !important;
+  color: #1c1510 !important;
+}
+
+html.light .motion-ember .ember-reserve-form select,
+:root[data-theme-mood="light"] .motion-ember .ember-reserve-form select {
+  background-color: transparent !important;
+  color: #1c1510 !important;
+}
+
+html.light .motion-ember .ember-reserve-form option,
+:root[data-theme-mood="light"] .motion-ember .ember-reserve-form option {
+  background-color: #ffffff !important;
+  color: #1c1510 !important;
+}
+
+/* Signature cuts cards */
+html.light .motion-ember #menu article,
+:root[data-theme-mood="light"] .motion-ember #menu article {
+  box-shadow: 0 12px 32px rgba(28, 21, 16, 0.06);
+}
+
+html.light .motion-ember #menu article:hover,
+:root[data-theme-mood="light"] .motion-ember #menu article:hover {
+  box-shadow: 0 22px 48px rgba(184, 98, 32, 0.14) !important;
+}
+
+html.light .motion-ember .ember-cut-fade,
+:root[data-theme-mood="light"] .motion-ember .ember-cut-fade {
+  background: linear-gradient(to top, rgba(28, 21, 16, 0.26), transparent 45%) !important;
+}
+
+html.light .motion-ember .ember-cut-badge,
+:root[data-theme-mood="light"] .motion-ember .ember-cut-badge {
+  background-color: rgba(20, 15, 11, 0.74) !important;
+  border-color: rgba(240, 179, 90, 0.42) !important;
+  color: #f5c678 !important;
+}
+
+/* The Ember experience section */
+html.light .motion-ember #specials img,
+:root[data-theme-mood="light"] .motion-ember #specials img {
+  box-shadow: 0 24px 60px rgba(28, 21, 16, 0.16) !important;
+}
+
+html.light .motion-ember .ember-flame-room-badge,
+:root[data-theme-mood="light"] .motion-ember .ember-flame-room-badge {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(184, 115, 51, 0.34) !important;
+  box-shadow: 0 14px 32px rgba(28, 21, 16, 0.16);
+}
+
+/* The Cellar & Private Dining */
+html.light .motion-ember #wine article,
+:root[data-theme-mood="light"] .motion-ember #wine article {
+  box-shadow: 0 14px 36px rgba(28, 21, 16, 0.06);
+}
+
+html.light .motion-ember .ember-private-dining-card,
+:root[data-theme-mood="light"] .motion-ember .ember-private-dining-card {
+  background: linear-gradient(135deg, #f7ead8 0%, #fffdf9 100%) !important;
+  border-color: rgba(184, 115, 51, 0.34) !important;
+}
+
+/* Reviews cards */
+html.light .motion-ember #reviews blockquote,
+:root[data-theme-mood="light"] .motion-ember #reviews blockquote {
+  box-shadow: 0 12px 30px rgba(28, 21, 16, 0.06);
+}
+
+/* Final CTA banner */
+html.light .motion-ember .ember-cta-scrim,
+:root[data-theme-mood="light"] .motion-ember .ember-cta-scrim {
+  background-color: rgba(250, 246, 240, 0.86) !important;
+}
+
+/* Footer */
+html.light .motion-ember > footer,
+:root[data-theme-mood="light"] .motion-ember > footer {
+  background-color: #ffffff !important;
+}
+`;
+
 export function EmberSteakhouse() {
   const [reserved, setReserved] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -266,14 +588,15 @@ export function EmberSteakhouse() {
 
   return (
     <main className="motion-ember min-h-screen overflow-x-hidden bg-[var(--theme-bg-base,#070606)] text-[var(--theme-text-primary,#f8f3eb)] transition-colors duration-300 lg:pl-[5.5rem]">
+      <style>{emberLightStyles}</style>
       {/* Desktop Vertical Rail Navigation */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[5.5rem] flex-col border-r border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-surface,#0b0a09)] transition-colors duration-300 lg:flex">
+      <aside className="ember-rail fixed inset-y-0 left-0 z-50 hidden w-[5.5rem] flex-col border-r border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-surface,#0b0a09)] transition-colors duration-300 lg:flex">
         <a
           href="#home"
           aria-label="Ember Steakhouse home"
-          className="grid h-[5.5rem] place-items-center border-b border-[var(--theme-border,#c67c2f)]/20 text-[var(--theme-accent-primary,#f0b35a)] transition hover:text-white"
+          className="ember-rail-brand grid h-[5.5rem] place-items-center border-b border-[var(--theme-border,#c67c2f)]/20 text-[var(--theme-accent-primary,#f0b35a)] transition hover:text-white"
         >
-          <div className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--theme-border,#c67c2f)]/40 bg-gradient-to-br from-[#7e451f]/40 to-[#b87333]/10 text-[var(--theme-accent-primary,#f0b35a)] shadow-[0_0_15px_rgba(216,137,50,0.25)]">
+          <div className="ember-brand-tile grid h-11 w-11 place-items-center rounded-xl border border-[var(--theme-border,#c67c2f)]/40 bg-gradient-to-br from-[#7e451f]/40 to-[#b87333]/10 text-[var(--theme-accent-primary,#f0b35a)] shadow-[0_0_15px_rgba(216,137,50,0.25)]">
             <Icon name="flame" className="h-6 w-6" />
           </div>
         </a>
@@ -289,8 +612,9 @@ export function EmberSteakhouse() {
                 href={item.href}
                 aria-label={item.label}
                 title={item.label}
+                data-active={isActive ? "true" : "false"}
                 onClick={() => setActiveSection(item.id)}
-                className={`group relative grid h-[4.4rem] place-items-center border-y border-transparent transition duration-300 ${
+                className={`ember-rail-link group relative grid h-[4.4rem] place-items-center border-y border-transparent transition duration-300 ${
                   isActive
                     ? "border-[var(--theme-border,#c67c2f)]/25 bg-gradient-to-r from-[#7e451f]/65 to-[#b87333]/25 text-[var(--theme-accent-primary,#f0b35a)]"
                     : "text-[var(--theme-text-muted,#80776e)] hover:border-[var(--theme-border,#c67c2f)]/20 hover:bg-[#17130f] hover:text-[var(--theme-accent-primary,#f0b35a)]"
@@ -315,13 +639,13 @@ export function EmberSteakhouse() {
       </aside>
 
       {/* Top Header Bar */}
-      <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-surface,#070606)]/95 px-4 backdrop-blur-xl transition-all duration-300 sm:px-6 lg:left-[5.5rem] lg:h-[5.5rem] lg:px-10">
+      <header className="ember-header fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-surface,#070606)]/95 px-4 backdrop-blur-xl transition-all duration-300 sm:px-6 lg:left-[5.5rem] lg:h-[5.5rem] lg:px-10">
         <a
           href="#home"
           onClick={() => setActiveSection("home")}
           className="group flex items-center gap-2.5 sm:gap-3 select-none"
         >
-          <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl border border-[var(--theme-border,#c67c2f)]/50 bg-gradient-to-br from-[#7e451f]/50 to-[#b87333]/15 text-[var(--theme-accent-primary,#f0b35a)] shadow-[0_0_18px_rgba(216,137,50,0.3)] transition-transform duration-300 group-hover:scale-105">
+          <span className="ember-brand-tile grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl border border-[var(--theme-border,#c67c2f)]/50 bg-gradient-to-br from-[#7e451f]/50 to-[#b87333]/15 text-[var(--theme-accent-primary,#f0b35a)] shadow-[0_0_18px_rgba(216,137,50,0.3)] transition-transform duration-300 group-hover:scale-105">
             <Icon name="flame" className="h-5 w-5" />
           </span>
           <span>
@@ -337,7 +661,7 @@ export function EmberSteakhouse() {
         {/* Center Nav Links for tablet / medium screens */}
         <nav
           aria-label="Tablet steakhouse navigation"
-          className="hidden md:flex lg:hidden items-center gap-1 rounded-full border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-surface,#12100e)]/90 p-1 backdrop-blur-md"
+          className="ember-tablet-nav hidden md:flex lg:hidden items-center gap-1 rounded-full border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-surface,#12100e)]/90 p-1 backdrop-blur-md"
         >
           {navigation.map((item) => {
             const isActive = activeSection === item.id;
@@ -345,6 +669,7 @@ export function EmberSteakhouse() {
               <a
                 key={item.href}
                 href={item.href}
+                data-active={isActive ? "true" : "false"}
                 onClick={() => setActiveSection(item.id)}
                 className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition ${
                   isActive
@@ -360,7 +685,7 @@ export function EmberSteakhouse() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           {/* Dinner Hours Tag (Desktop) */}
-          <div className="hidden items-center gap-2 rounded-full border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-card,#14100c)]/80 px-3.5 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[var(--theme-text-secondary,#c9b29b)] xl:flex">
+          <div className="ember-hours-pill hidden items-center gap-2 rounded-full border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-card,#14100c)]/80 px-3.5 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[var(--theme-text-secondary,#c9b29b)] xl:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--theme-accent-primary,#d88932)] shadow-[0_0_8px_currentColor] animate-pulse" />
             <span>Dinner nightly · 5 PM–12 AM</span>
           </div>
@@ -381,7 +706,7 @@ export function EmberSteakhouse() {
             aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--theme-border,#c67c2f)]/40 bg-[var(--theme-bg-surface,#12100e)] text-[var(--theme-accent-primary,#f0b35a)] transition hover:border-[var(--theme-accent-primary,#d88932)] hover:bg-[#1a1511] lg:hidden active:scale-95 shadow-sm"
+            className="ember-mobile-toggle grid h-10 w-10 place-items-center rounded-lg border border-[var(--theme-border,#c67c2f)]/40 bg-[var(--theme-bg-surface,#12100e)] text-[var(--theme-accent-primary,#f0b35a)] transition hover:border-[var(--theme-accent-primary,#d88932)] hover:bg-[#1a1511] lg:hidden active:scale-95 shadow-sm"
           >
             <span className="sr-only">Toggle navigation</span>
             <div className="relative h-4 w-5">
@@ -417,10 +742,10 @@ export function EmberSteakhouse() {
 
           {/* Slide-down Sheet */}
           <div
-            className="fixed inset-x-0 top-16 z-50 border-b border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-surface,#0a0807)]/98 px-4 pt-3 pb-6 shadow-2xl backdrop-blur-2xl lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto"
+            className="ember-mobile-drawer fixed inset-x-0 top-16 z-50 border-b border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-surface,#0a0807)]/98 px-4 pt-3 pb-6 shadow-2xl backdrop-blur-2xl lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto"
           >
             {/* Live Hearth Status */}
-            <div className="mb-3 flex items-center justify-between rounded-xl border border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-card,#14100c)] px-3.5 py-2 text-xs">
+            <div className="ember-drawer-pill mb-3 flex items-center justify-between rounded-xl border border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-card,#14100c)] px-3.5 py-2 text-xs">
               <span className="flex items-center gap-2 font-bold text-[var(--theme-accent-primary,#f0b35a)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--theme-accent-primary,#d88932)] animate-pulse shadow-[0_0_8px_currentColor]" />
                 Live Fire Hearth Open
@@ -438,11 +763,12 @@ export function EmberSteakhouse() {
                   <a
                     key={item.href}
                     href={item.href}
+                    data-active={isActive ? "true" : "false"}
                     onClick={() => {
                       setActiveSection(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`flex items-center justify-between rounded-xl p-3 transition-all ${
+                    className={`ember-drawer-link flex items-center justify-between rounded-xl p-3 transition-all ${
                       isActive
                         ? "border border-[var(--theme-accent-primary,#d88932)]/50 bg-gradient-to-r from-[#7e451f]/70 to-[#b87333]/30 text-[var(--theme-text-primary,#f8f3eb)] shadow-md"
                         : "border border-transparent bg-[var(--theme-bg-card,#14100c)]/70 text-[var(--theme-text-secondary,#c9b29b)] hover:border-[var(--theme-border,#c67c2f)]/20 hover:bg-[#1a1511] active:bg-[#201914]"
@@ -450,7 +776,8 @@ export function EmberSteakhouse() {
                   >
                     <div className="flex items-center gap-3.5">
                       <div
-                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border ${
+                        data-active={isActive ? "true" : "false"}
+                        className={`ember-drawer-icon grid h-9 w-9 shrink-0 place-items-center rounded-lg border ${
                           isActive
                             ? "border-[var(--theme-accent-primary,#d88932)]/60 bg-[#7e451f]/50 text-[var(--theme-accent-primary,#f0b35a)]"
                             : "border-[var(--theme-border,#c67c2f)]/30 bg-[#0d0c0b] text-[var(--theme-text-muted,#80776e)]"
@@ -474,7 +801,7 @@ export function EmberSteakhouse() {
             </nav>
 
             {/* Steakhouse Info Card */}
-            <div className="mt-4 rounded-2xl border border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-card,#120e0b)] p-4 shadow-sm">
+            <div className="ember-drawer-info mt-4 rounded-2xl border border-[var(--theme-border,#c67c2f)]/25 bg-[var(--theme-bg-card,#120e0b)] p-4 shadow-sm">
               <div className="grid grid-cols-2 gap-3 text-xs text-[var(--theme-text-secondary,#8f8479)] border-b border-[var(--theme-border,#c67c2f)]/20 pb-3 mb-3">
                 <div>
                   <span className="font-bold uppercase tracking-wider text-[var(--theme-accent-primary,#d88932)] block">Hours</span>
@@ -499,7 +826,7 @@ export function EmberSteakhouse() {
                 </a>
                 <a
                   href="tel:555-017-7700"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-card,#17120e)] py-2.5 text-xs font-bold text-[var(--theme-accent-primary,#d88932)] hover:bg-[#201812] transition"
+                  className="ember-drawer-call flex items-center justify-center gap-2 rounded-xl border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-card,#17120e)] py-2.5 text-xs font-bold text-[var(--theme-accent-primary,#d88932)] hover:bg-[#201812] transition"
                 >
                   <span>Call: (555) 017-7700</span>
                 </a>
@@ -518,8 +845,8 @@ export function EmberSteakhouse() {
           alt="Prime steak seared over live embers with rosemary and wine"
           className="absolute inset-0 -z-30 h-full w-full object-cover object-[64%_center]"
         />
-        <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,var(--theme-bg-base,#070606)_0%,rgba(7,6,6,0.95)_30%,rgba(7,6,6,0.52)_57%,rgba(7,6,6,0.16)_82%,rgba(7,6,6,0.34)_100%)]" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--theme-bg-base,#070606)_0%,transparent_28%,rgba(0,0,0,0.12)_100%)]" />
+        <div className="ember-hero-scrim-x absolute inset-0 -z-20 bg-[linear-gradient(90deg,var(--theme-bg-base,#070606)_0%,rgba(7,6,6,0.95)_30%,rgba(7,6,6,0.52)_57%,rgba(7,6,6,0.16)_82%,rgba(7,6,6,0.34)_100%)]" />
+        <div className="ember-hero-scrim-y absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--theme-bg-base,#070606)_0%,transparent_28%,rgba(0,0,0,0.12)_100%)]" />
         <div className="absolute left-[8%] top-[22%] -z-10 h-72 w-72 rounded-full bg-[var(--theme-accent-primary,#b87333)]/10 blur-[100px]" />
 
         <div className="mx-auto flex min-h-[755px] max-w-[1440px] items-end px-5 pb-36 sm:px-8 lg:min-h-[812px] lg:items-center lg:px-14 lg:pb-36 xl:px-20">
@@ -545,7 +872,7 @@ export function EmberSteakhouse() {
               </a>
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center rounded-sm border border-[var(--theme-border,#c67c2f)]/40 bg-black/15 px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-[var(--theme-text-primary,#f8f3eb)] backdrop-blur transition hover:-translate-y-1 hover:border-[var(--theme-accent-primary,#f0b35a)]/60 hover:bg-[#171512]"
+                className="ember-hero-secondary-btn inline-flex items-center justify-center rounded-sm border border-[var(--theme-border,#c67c2f)]/40 bg-black/15 px-7 py-4 text-xs font-black uppercase tracking-[0.16em] text-[var(--theme-text-primary,#f8f3eb)] backdrop-blur transition hover:-translate-y-1 hover:border-[var(--theme-accent-primary,#f0b35a)]/60 hover:bg-[#171512]"
               >
                 Explore cuts
               </a>
@@ -562,7 +889,7 @@ export function EmberSteakhouse() {
         </div>
 
         <div
-          className="absolute bottom-28 right-8 hidden border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-card,#0c0b0a)]/70 p-5 backdrop-blur-md xl:block"
+          className="ember-chefs-fire absolute bottom-28 right-8 hidden border border-[var(--theme-border,#c67c2f)]/30 bg-[var(--theme-bg-card,#0c0b0a)]/70 p-5 backdrop-blur-md xl:block"
           data-ember-reveal
         >
           <p className="text-[0.56rem] font-bold uppercase tracking-[0.2em] text-[var(--theme-accent-primary,#d88932)]">
@@ -578,7 +905,7 @@ export function EmberSteakhouse() {
       >
         <form
           onSubmit={submitReservation}
-          className="mx-auto grid max-w-[1320px] gap-2 border border-[var(--theme-border,#c67c2f)]/35 bg-[var(--theme-bg-surface,#0d0c0b)]/95 p-3 shadow-[0_25px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-[repeat(4,1fr)_1.05fr] transition-colors duration-300"
+          className="ember-reserve-form mx-auto grid max-w-[1320px] gap-2 border border-[var(--theme-border,#c67c2f)]/35 bg-[var(--theme-bg-surface,#0d0c0b)]/95 p-3 shadow-[0_25px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-[repeat(4,1fr)_1.05fr] transition-colors duration-300"
           data-ember-reveal
         >
           <label className="flex min-w-0 items-center gap-3 border border-[var(--theme-border,#c67c2f)]/20 bg-[var(--theme-bg-card,#171512)] px-4 py-3 text-[var(--theme-accent-primary,#d88932)]">
@@ -703,8 +1030,8 @@ export function EmberSteakhouse() {
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.08]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg-card,#11100e)]/75 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 border border-[var(--theme-border,#c67c2f)]/30 bg-black/55 px-3 py-2 text-[0.52rem] font-bold uppercase tracking-[0.18em] text-[var(--theme-accent-primary,#f0b35a)] backdrop-blur">
+                  <div className="ember-cut-fade absolute inset-0 bg-gradient-to-t from-[var(--theme-bg-card,#11100e)]/75 via-transparent to-transparent" />
+                  <span className="ember-cut-badge absolute left-4 top-4 border border-[var(--theme-border,#c67c2f)]/30 bg-black/55 px-3 py-2 text-[0.52rem] font-bold uppercase tracking-[0.18em] text-[var(--theme-accent-primary,#f0b35a)] backdrop-blur">
                     Prime selection
                   </span>
                 </div>
@@ -748,7 +1075,7 @@ export function EmberSteakhouse() {
               className="aspect-[1.22] w-full object-cover shadow-[0_28px_80px_rgba(0,0,0,0.45)]"
             />
             <div className="absolute inset-0 border border-[var(--theme-border,#c67c2f)]/25 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 border border-[var(--theme-border,#c67c2f)]/35 bg-black/65 px-5 py-4 backdrop-blur">
+            <div className="ember-flame-room-badge absolute bottom-5 left-5 border border-[var(--theme-border,#c67c2f)]/35 bg-black/65 px-5 py-4 backdrop-blur">
               <p className="text-[0.55rem] font-bold uppercase tracking-[0.2em] text-[var(--theme-accent-primary,#d88932)]">
                 The flame room
               </p>
@@ -809,7 +1136,7 @@ export function EmberSteakhouse() {
           </article>
           <article
             data-ember-reveal
-            className="relative overflow-hidden border border-[var(--theme-border,#c67c2f)]/25 bg-gradient-to-br from-[#2a160e] to-[var(--theme-bg-card,#11100e)] p-7 sm:p-10"
+            className="ember-private-dining-card relative overflow-hidden border border-[var(--theme-border,#c67c2f)]/25 bg-gradient-to-br from-[#2a160e] to-[var(--theme-bg-card,#11100e)] p-7 sm:p-10"
           >
             <Eyebrow>Private dining</Eyebrow>
             <h2 className="mt-5 max-w-xl text-3xl font-black uppercase leading-tight sm:text-5xl text-[var(--theme-text-primary,#f8f3eb)]">
@@ -881,7 +1208,7 @@ export function EmberSteakhouse() {
           loading="lazy"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-35"
         />
-        <div className="absolute inset-0 -z-10 bg-[var(--theme-bg-base,#070606)]/78" />
+        <div className="ember-cta-scrim absolute inset-0 -z-10 bg-[var(--theme-bg-base,#070606)]/78" />
         <div className="mx-auto max-w-3xl px-5" data-ember-reveal>
           <p className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--theme-border,#c67c2f)]/40 text-[var(--theme-accent-primary,#f0b35a)]">
             <Icon name="flame" />

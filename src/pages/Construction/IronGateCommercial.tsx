@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const root = "/src/assets/optimized/Construction/irongate";
+const root = "/images/Construction/irongate";
 const nav = [
   ["Services", "ig-services"],
   ["Projects", "ig-projects"],
@@ -601,24 +601,45 @@ function Logo() {
   );
 }
 function Quote() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <form className="ig-form">
+    <form className="ig-form" onSubmit={handleSubmit}>
       <h2>Request a Quote</h2>
-      <input placeholder="Full Name" />
-      <input placeholder="Company" />
-      <input placeholder="Email Address" />
-      <input placeholder="Phone Number" />
-      <select defaultValue="">
-        <option value="" disabled>
-          Project Type
-        </option>
-        <option>Office Buildout</option>
-        <option>Retail Buildout</option>
-      </select>
-      <input placeholder="Project Location" />
-      <textarea placeholder="Project Details" />
-      <button type="button">Get My Quote</button>
-      <small>We typically respond within 1 business day.</small>
+      {submitted ? (
+        <div style={{ padding: "18px 14px", borderRadius: "8px", background: "rgba(34, 197, 94, 0.12)", border: "1px solid rgba(34, 197, 94, 0.35)", marginBottom: "12px" }}>
+          <strong style={{ display: "block", marginBottom: "6px" }}>Quote Request Received</strong>
+          <small style={{ display: "block", marginBottom: "12px" }}>
+            Our commercial estimating team will respond within 1 business day.
+          </small>
+          <button type="button" onClick={() => setSubmitted(false)}>
+            Submit Another Request
+          </button>
+        </div>
+      ) : (
+        <>
+          <input placeholder="Full Name" required />
+          <input placeholder="Company" />
+          <input type="email" placeholder="Email Address" required />
+          <input placeholder="Phone Number" />
+          <select defaultValue="">
+            <option value="" disabled>
+              Project Type
+            </option>
+            <option>Office Buildout</option>
+            <option>Retail Buildout</option>
+          </select>
+          <input placeholder="Project Location" />
+          <textarea placeholder="Project Details" />
+          <button type="submit">Get My Quote</button>
+          <small>We typically respond within 1 business day.</small>
+        </>
+      )}
     </form>
   );
 }
@@ -1788,7 +1809,7 @@ const css = `
   .ig-cta {
     background:
       linear-gradient(90deg, #061f33ec, #061f33c9),
-      url("/src/assets/optimized/Construction/irongate/office.webp") center/cover;
+      url("/images/Construction/irongate/office.webp") center/cover;
     color: #fff;
   }
   .ig-cta > .ig-wrap {

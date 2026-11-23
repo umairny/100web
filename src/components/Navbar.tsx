@@ -4,6 +4,7 @@ import { Search, Heart, ChevronDown, X, LayoutGrid, ArrowLeft } from 'lucide-rea
 import { categories } from '../data/websites'
 import { prefetchRoute } from '../utils/routePrefetch'
 import { useFavorites } from '../utils/favorites'
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
 
 export interface NavbarProps {
   mode?: 'default' | 'floating'
@@ -153,13 +154,8 @@ export function Navbar({ onOpenSearch, onOpenShortlist }: NavbarProps) {
     return () => window.clearTimeout(timer)
   }, [pathname, hash])
 
-  // Lock body scroll when mobile drawer is open
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [isMobileMenuOpen])
+  // Lock body scroll safely when mobile drawer is open
+  useLockBodyScroll(isMobileMenuOpen)
 
   // ── ON OTHER PAGES: RENDER SMALL FLOATING BUTTON ON BOTTOM-LEFT ─────────────
   if (!isHomePage) {

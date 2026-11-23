@@ -20,7 +20,6 @@ import {
   ShieldCheck,
   HelpCircle,
 } from "lucide-react";
-import "./BrightBridgeAcademy.css";
 
 // WebP Image Imports
 import heroImage from "../../assets/optimized/education/brightbridge/hero.webp";
@@ -191,6 +190,7 @@ export function BrightBridgeAcademy() {
 
   return (
     <div className="brightbridge-site" id="bb-top">
+      <style>{pageStyles}</style>
       {/* 1. Desktop Left Vertical Sidebar Navbar (Visible >= 1024px) */}
       <aside className="bb-left-sidebar" aria-label="Desktop Navigation">
         <div className="bb-sidebar-top">
@@ -750,3 +750,960 @@ export function BrightBridgeAcademy() {
   </div>
   );
 }
+
+const pageStyles = `
+/* BrightBridge Academy - Ivy League Classical Editorial Design System */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,400;1,600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+.brightbridge-site {
+  --bb-ivy-emerald: #0b2b22;
+  --bb-ivy-hover: #071f18;
+  --bb-crimson-accent: #7a0f1d;
+  --bb-gold-foil: #c59b27;
+  --bb-gold-light: #e6c86e;
+  
+  --bb-parchment: #f5f2eb;
+  --bb-white: #ffffff;
+  --bb-border-subtle: #e2dcd0;
+  --bb-border-gold: rgba(197, 155, 39, 0.35);
+  
+  --bb-text-ink: #121b18;
+  --bb-text-muted: #4e5a56;
+  --bb-text-light: #f5f2eb;
+
+  background-color: var(--bb-parchment);
+  color: var(--bb-text-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+.brightbridge-site * {
+  box-sizing: border-box;
+}
+
+.brightbridge-site a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.bb-editorial-wrap {
+  width: min(1340px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .bb-editorial-wrap {
+    width: calc(100% - 32px);
+  }
+}
+/* ==========================================================================
+   NAVIGATION ARCHITECTURE:
+   1. Desktop Left Sidebar Navbar (>= 1024px)
+   2. Mobile Top Mini-Header (< 1024px)
+   3. Mobile Bottom Floating Navbar (< 1024px)
+   ========================================================================== */
+
+/* Brand Monogram Crest (Shared) */
+.bb-crest-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.bb-monogram-shield {
+  width: 36px;
+  height: 40px;
+  background: var(--bb-crimson-accent);
+  border: 1.5px solid var(--bb-gold-foil);
+  border-radius: 2px 2px 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bb-gold-foil);
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.bb-brand-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.bb-brand-name span {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--bb-gold-foil);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   1. DESKTOP LEFT VERTICAL SIDEBAR (>= 1024px)
+   ========================================================================== */
+.bb-left-sidebar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 270px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1000;
+  background: linear-gradient(180deg, #0b2b22 0%, #08211a 50%, #051611 100%);
+  border-right: 2px solid var(--bb-gold-foil);
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.35);
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bb-sidebar-top {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(197, 155, 39, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bb-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.bb-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.bb-brand-name-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+}
+
+.bb-brand-sub-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: var(--bb-gold-foil);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.bb-sidebar-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  background: rgba(197, 155, 39, 0.12);
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-radius: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--bb-gold-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Sidebar Navigation Links */
+.bb-sidebar-nav {
+  padding: 18px 14px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bb-sidebar-nav-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--bb-gold-light);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0 10px 8px;
+}
+
+.bb-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #f1f5f3;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bb-sidebar-label {
+  color: #f1f5f3;
+  transition: color 0.2s ease;
+}
+
+.bb-sidebar-icon-wrap {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.bb-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateX(2px);
+}
+
+.bb-sidebar-link:hover .bb-sidebar-label {
+  color: #ffffff;
+}
+
+.bb-sidebar-link:hover .bb-sidebar-icon-wrap {
+  background: rgba(197, 155, 39, 0.3);
+  border-color: rgba(197, 155, 39, 0.6);
+  color: var(--bb-gold-foil);
+}
+
+/* Active State for Desktop Left Sidebar */
+.bb-sidebar-link.active {
+  background: linear-gradient(90deg, rgba(197, 155, 39, 0.25) 0%, rgba(197, 155, 39, 0.08) 100%);
+  border: 1px solid var(--bb-gold-foil);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.bb-sidebar-link.active .bb-sidebar-label {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.bb-sidebar-link.active .bb-sidebar-icon-wrap {
+  background: var(--bb-gold-foil);
+  color: #0b2b22;
+  border-color: var(--bb-gold-light);
+  box-shadow: 0 0 12px rgba(197, 155, 39, 0.55);
+}
+
+.bb-sidebar-active-indicator {
+  position: absolute;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bb-gold-foil);
+  box-shadow: 0 0 8px var(--bb-gold-foil);
+}
+
+/* Sidebar Footer */
+.bb-sidebar-footer {
+  padding: 18px 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bb-sidebar-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(135deg, var(--bb-gold-foil) 0%, #b88b22 100%);
+  color: #0b2b22;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(197, 155, 39, 0.35);
+  border: 1px solid var(--bb-gold-light);
+  transition: all 0.2s ease;
+}
+
+.bb-sidebar-cta:hover {
+  background: linear-gradient(135deg, #d8ad35 0%, var(--bb-gold-foil) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(197, 155, 39, 0.45);
+}
+
+.bb-sidebar-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bb-contact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: rgba(209, 220, 216, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.bb-contact-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bb-sidebar-motto {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.76rem;
+  color: var(--bb-gold-foil);
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   2. MOBILE TOP MINI HEADER (< 1024px)
+   ========================================================================== */
+.bb-mobile-header {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 43, 34, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  border-bottom: 2px solid var(--bb-gold-foil);
+  box-shadow: 0 4px 20px rgba(11, 43, 34, 0.35);
+  transition: all 0.25s ease;
+}
+
+.bb-mobile-header.scrolled {
+  background: rgba(6, 25, 20, 0.98);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.bb-mobile-header-inner {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.bb-mobile-top-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bb-gold-foil);
+  color: #0b2b22;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(197, 155, 39, 0.3);
+}
+
+/* ==========================================================================
+   3. MOBILE FIXED BOTTOM NAVBAR (< 1024px)
+   ========================================================================== */
+.bb-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  z-index: 9999;
+  background: rgba(11, 43, 34, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1.5px solid var(--bb-gold-foil);
+  box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.4);
+  padding: 0 4px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  align-items: center;
+  justify-content: space-around;
+}
+
+.bb-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  padding: 4px 2px;
+  text-decoration: none;
+  color: #f1f5f3;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  min-width: 0;
+}
+
+.bb-bottom-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.bb-bottom-icon {
+  width: 19px;
+  height: 19px;
+  color: #ffffff;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.bb-bottom-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+  line-height: 1;
+  color: #f1f5f3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Active Class for Mobile Bottom Navbar */
+.bb-bottom-nav-item.active {
+  color: var(--bb-gold-foil);
+}
+
+.bb-bottom-nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 2.5px;
+  background: var(--bb-gold-foil);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 2px 8px rgba(197, 155, 39, 0.8);
+}
+
+.bb-bottom-nav-item.active .bb-bottom-icon {
+  transform: scale(1.12);
+  color: var(--bb-gold-foil);
+}
+
+.bb-bottom-nav-item.active .bb-bottom-label {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   4. MAIN CONTENT CONTAINER & RESPONSIVE LAYOUT
+   ========================================================================== */
+.bb-main-content {
+  width: 100%;
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .bb-left-sidebar {
+    display: flex !important;
+  }
+  .bb-mobile-header {
+    display: none !important;
+  }
+  .bb-bottom-nav {
+    display: none !important;
+  }
+  .bb-main-content {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .bb-left-sidebar {
+    display: none !important;
+  }
+  .bb-mobile-header {
+    display: block !important;
+  }
+  .bb-bottom-nav {
+    display: flex !important;
+  }
+  .bb-main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding-bottom: 74px;
+  }
+}
+/* ==========================================================================
+   HERO MAGAZINE COVER SECTION
+   ========================================================================== */
+
+.bb-hero-editorial {
+  padding: 72px 0 96px;
+  background: linear-gradient(180deg, var(--bb-ivy-emerald) 0%, #061914 100%);
+  color: #ffffff;
+  position: relative;
+}
+
+.bb-hero-magazine-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.bb-editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(197, 155, 39, 0.15);
+  border: 1px solid var(--bb-gold-foil);
+  color: var(--bb-gold-foil);
+  padding: 6px 16px;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.bb-editorial-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.bb-editorial-title em {
+  font-style: italic;
+  color: var(--bb-gold-foil);
+  font-weight: 400;
+}
+
+.bb-editorial-p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.75;
+  margin-bottom: 36px;
+}
+
+/* Magazine Image Cover Frame */
+.bb-magazine-frame {
+  position: relative;
+  background: #000000;
+  padding: 12px;
+  border: 1px solid var(--bb-gold-foil);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.bb-magazine-frame img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.bb-magazine-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: var(--bb-crimson-accent);
+  color: #ffffff;
+  padding: 6px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--bb-gold-foil);
+}
+
+/* ==========================================================================
+   STATISTICAL HUD BAND
+   ========================================================================== */
+
+.bb-editorial-stats-band {
+  background: #051410;
+  border-top: 2px solid var(--bb-gold-foil);
+  border-bottom: 2px solid var(--bb-gold-foil);
+  padding: 36px 0;
+  color: #ffffff;
+}
+
+.bb-stats-flex {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.bb-stat-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bb-stat-item:last-child {
+  border-right: none;
+}
+
+.bb-stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--bb-gold-foil);
+  line-height: 1;
+}
+
+.bb-stat-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   INTERACTIVE ACADEMIC DIVISIONS
+   ========================================================================== */
+
+.bb-section-padded {
+  padding: 96px 0;
+}
+
+.bb-editorial-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 56px;
+}
+
+.bb-editorial-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bb-gold-foil);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.bb-editorial-main-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--bb-text-ink);
+  line-height: 1.15;
+}
+
+.bg-\\[\\#0b2b22\\] .bb-editorial-main-title,
+.bb-section-padded.bg-\\[\\#0b2b22\\] .bb-editorial-main-title,
+.bb-editorial-main-title.text-white {
+  color: #ffffff !important;
+}
+
+.bb-divisions-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.bb-tab-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  background: var(--bb-white);
+  border: 1px solid var(--bb-border-subtle);
+  color: var(--bb-text-ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bb-tab-btn:hover,
+.bb-tab-btn.active {
+  background: var(--bb-ivy-emerald);
+  color: var(--bb-gold-foil);
+  border-color: var(--bb-gold-foil);
+}
+
+.bb-division-feature-card {
+  background: var(--bb-white);
+  border: 1px solid var(--bb-border-gold);
+  box-shadow: 0 15px 40px rgba(11, 43, 34, 0.05);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 0;
+  overflow: hidden;
+}
+
+.bb-division-card-body {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bb-division-card-img {
+  height: 100%;
+  min-height: 380px;
+}
+
+.bb-division-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   ENHANCED ADMISSIONS TIMELINE CONNECTOR SYSTEM
+   ========================================================================== */
+
+.bb-timeline-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.bb-timeline-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.bb-timeline-stepper::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 27px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--bb-gold-foil) 0%, rgba(197, 155, 39, 0.1) 100%);
+  z-index: 1;
+}
+
+.bb-timeline-node {
+  display: flex;
+  gap: 24px;
+  background: #051410;
+  border: 1px solid rgba(197, 155, 39, 0.25);
+  padding: 24px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.bb-timeline-node:hover {
+  border-color: var(--bb-gold-foil);
+  box-shadow: 0 10px 30px rgba(197, 155, 39, 0.15);
+  transform: translateX(6px);
+}
+
+.bb-node-num {
+  width: 56px;
+  height: 56px;
+  background: var(--bb-ivy-emerald);
+  border: 2px solid var(--bb-gold-foil);
+  color: var(--bb-gold-foil);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.bb-node-content {
+  flex-grow: 1;
+}
+
+.bb-node-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bb-gold-foil);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.bb-node-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.bb-node-desc {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   TUITION AID & SCHOLARSHIP CALCULATOR
+   ========================================================================== */
+
+.bb-tuition-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.bb-tuition-tier-card {
+  background: var(--bb-white);
+  border: 1px solid var(--bb-border-subtle);
+  border-radius: 4px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(11, 43, 34, 0.04);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.bb-tuition-tier-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bb-gold-foil);
+  box-shadow: 0 15px 35px rgba(197, 155, 39, 0.15);
+}
+
+.bb-tuition-tier-card.featured {
+  border: 2px solid var(--bb-gold-foil);
+  background: #fffdf9;
+}
+
+.bb-featured-tag {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bb-crimson-accent);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--bb-gold-foil);
+}
+
+.bb-calculator-box {
+  background: var(--bb-ivy-emerald);
+  color: #ffffff;
+  border: 2px solid var(--bb-gold-foil);
+  padding: 48px;
+  max-width: 980px;
+  margin: 0 auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .bb-tuition-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive Design Rules */
+@media (max-width: 1024px) {
+  .bb-hero-magazine-grid,
+  .bb-division-feature-card,
+  .bb-timeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .bb-stats-flex {
+    grid-template-columns: 1fr;
+  }
+  .bb-stat-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 16px;
+  }
+  .bb-calculator-box {
+    padding: 24px;
+  }
+  .bb-timeline-node {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bb-timeline-stepper::before {
+    display: none;
+  }
+}
+`;

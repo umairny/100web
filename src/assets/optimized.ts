@@ -18,4 +18,13 @@ export function imageUrl(path: string): string {
   const base = import.meta.env.BASE_URL || "/";
   const prefix = base.endsWith("/") ? base : `${base}/`;
   return `${prefix}images/${cleanPath}`;
+}
+
+/**
+ * Resolves the auto-generated live webpage card screenshot for a website slug.
+ * Generated via `npm run generate-cards` into `public/images/cards/<slug>.webp`.
+ */
+export function cardPreviewUrl(slug: string): string {
+  if (!slug) return "";
+  return imageUrl(`cards/${slug}.webp`);
 }

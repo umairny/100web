@@ -32,24 +32,10 @@ import {
   Zap,
 } from "lucide-react";
 import { Container } from "../../components";
-import { imageUrl } from "../../assets/optimized";
+import { cardPreviewUrl, imageUrl } from "../../assets/optimized";
 import { medicalWebsites, WebsiteDesign } from "../../data/websites";
 import { useFavorites } from "../../utils/favorites";
 import { prefetchRoute } from "../../utils/routePrefetch";
-
-// Direct high-resolution showcase image mappings from public/images/medical/
-const practiceCoverImages: Record<string, string> = {
-  "harbor-health-clinic": "medical/harbor-health.webp",
-  "brightpath-pediatrics": "medical/brightpath-pediatrics.webp",
-  "northstar-dental": "medical/northstar-dental.webp",
-  "clearview-optometry": "medical/clearview-optomety.webp",
-  "renew-physical-therapy": "medical/renew-physical.webp",
-  "mindwell-counseling": "medical/mindwell-counseling.webp",
-  "harbor-urgent-care": "medical/harbor-urgent-care.webp",
-  "willow-womens-health": "medical/willow-women-health.webp",
-  "pulseheart-cardiology": "medical/pulseheart-cardiology.webp",
-  "clearskin-dermatology": "medical/clearskin-dermatology.webp",
-};
 
 // Rich practice metadata to enhance the UI/UX of each card
 interface PracticeMetadata {
@@ -468,7 +454,7 @@ export function MedicalIndex() {
                 const isFavorited = favoriteIds.includes(website.id);
                 const routePath = `/medical/${website.slug}`;
                 const meta = practiceMetadataMap[website.id];
-                const coverImage = practiceCoverImages[website.id] || website.image;
+                const coverImage = website.image || cardPreviewUrl(website.slug);
 
                 return (
                   <article

@@ -183,24 +183,24 @@ function SectionHeading({
   return (
     <div className="max-w-4xl">
       <p
-        className={`reset-heading-pill inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.22em] ${
-          light ? "border-white/18 bg-white/10 text-white/70" : "border-[#C9D3D6] bg-white/60 text-[#6A7A7E]"
+        className={`reset-heading-pill inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.64rem] font-bold uppercase tracking-[0.2em] ${
+          light ? "border-white/18 bg-white/10 text-white/75" : "border-[#C9D3D6] bg-white/70 text-[#536368]"
         }`}
       >
-        <Waves className="h-3.5 w-3.5 text-[#6EAFA0]" />
+        <Waves className="reset-accent-icon h-3.5 w-3.5 text-[#5FA392]" />
         {label}
       </p>
       <h2
-        className={`reset-heading-title mt-5 text-[clamp(2.15rem,5.5vw,6.8rem)] font-semibold leading-[0.96] tracking-[-0.065em] ${
-          light ? "reset-title-light text-white" : "reset-title-dark text-[#23313B]"
+        className={`reset-heading-title mt-5 text-[clamp(2.15rem,4.4vw,4.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] ${
+          light ? "reset-title-light text-white" : "reset-title-dark text-[#1C2830]"
         }`}
       >
         {title}
       </h2>
       {text && (
         <p
-          className={`reset-heading-text mt-6 max-w-2xl text-base leading-8 md:text-lg ${
-            light ? "reset-body-light text-white/62" : "reset-body-dark text-[#607075]"
+          className={`reset-heading-text mt-5 max-w-2xl text-base leading-8 md:text-lg ${
+            light ? "reset-body-light text-white/68" : "reset-body-dark text-[#536368]"
           }`}
         >
           {text}
@@ -213,12 +213,12 @@ function SectionHeading({
 function TimerRing({ value }: { value: number }) {
   return (
     <div
-      className="grid h-24 w-24 place-items-center rounded-full p-1"
+      className="reset-timer-ring grid h-24 w-24 shrink-0 place-items-center rounded-full p-1"
       style={{
-        background: `conic-gradient(#75B7A6 ${value}%, #DDE7EA ${value}% 100%)`,
+        background: `conic-gradient(var(--reset-accent, #75B7A6) ${value}%, var(--reset-ring-track, #DDE7EA) ${value}% 100%)`,
       }}
     >
-      <div className="grid h-full w-full place-items-center rounded-full bg-white text-sm font-bold text-[#23313B]">
+      <div className="reset-timer-inner grid h-full w-full place-items-center rounded-full bg-white text-sm font-bold text-[#1C2830]">
         {value}%
       </div>
     </div>
@@ -288,38 +288,50 @@ export function ResetRecoveryClub() {
   }, []);
 
   return (
-    <main className="reset-recovery-site w-full max-w-full overflow-x-hidden bg-[#F6F8F7] text-[#23313B]">
+    <main className="reset-recovery-site w-full max-w-full overflow-x-hidden bg-[#F4F7F6] text-[#1C2830]">
       <style>{`
         .reset-recovery-site {
+          font-family: var(--site-font-body, "Inter", system-ui, sans-serif);
+          text-rendering: optimizeLegibility;
           /* Core Brand Theme Tokens */
-          --reset-accent: #75B7A6;
-          --reset-accent-hover: #64A897;
-          --reset-accent-sec: #2F6E62;
-          --reset-accent-glow: rgba(117, 183, 166, 0.28);
+          --reset-accent: #5FA392;
+          --reset-accent-hover: #4E9180;
+          --reset-accent-sec: #2B665A;
+          --reset-accent-soft: #E1EFEA;
+          --reset-accent-glow: rgba(95, 163, 146, 0.24);
           --reset-contrast: #FFFFFF;
           --reset-cyan: #7DC3D2;
-          --reset-sand: #DDEBE8;
+          --reset-ring-track: #DDE7EA;
 
           /* Surfaces - Nordic Spa-Tech Light Default */
-          --reset-bg-base: #F6F8F7;
-          --reset-bg-card: rgba(255, 255, 255, 0.65);
-          --reset-bg-card-alt: #EAF1F2;
-          --reset-bg-dark: #23313B;
-          --reset-bg-dark-hover: #324552;
+          --reset-bg-base: #F4F7F6;
+          --reset-bg-card: rgba(255, 255, 255, 0.84);
+          --reset-bg-card-solid: #FFFFFF;
+          --reset-bg-card-alt: #E9F0F0;
+          --reset-bg-glass: rgba(255, 255, 255, 0.88);
+          --reset-bg-frame: rgba(255, 255, 255, 0.72);
+          --reset-bg-dark: #1E2C35;
+          --reset-bg-dark-hover: #2C3E4A;
 
           /* Text & Line Tokens */
-          --reset-text-primary: #23313B;
-          --reset-text-muted: #607075;
-          --reset-text-faint: #809095;
-          --reset-border: #C9D3D6;
-          --reset-border-subtle: rgba(255, 255, 255, 0.70);
+          --reset-text-primary: #1C2830;
+          --reset-text-muted: #516268;
+          --reset-text-faint: #74858B;
+          --reset-border: rgba(28, 40, 48, 0.13);
+          --reset-border-subtle: rgba(255, 255, 255, 0.82);
 
           /* Header */
-          --reset-header-bg: rgba(255, 255, 255, 0.62);
-          --reset-header-border: rgba(255, 255, 255, 0.70);
-          --reset-header-text: #23313B;
-          --reset-header-link: #6A7A7E;
-          --reset-header-hover: #23313B;
+          --reset-header-bg: rgba(255, 255, 255, 0.82);
+          --reset-header-border: rgba(28, 40, 48, 0.10);
+          --reset-header-text: #1C2830;
+          --reset-header-link: #56686E;
+          --reset-header-hover: #1C2830;
+        }
+
+        .reset-recovery-site h1,
+        .reset-recovery-site h2,
+        .reset-recovery-site h3 {
+          font-family: var(--site-font-display, "Manrope", system-ui, sans-serif);
         }
 
         /* ------------------------------------------------------------ */
@@ -327,10 +339,11 @@ export function ResetRecoveryClub() {
         /* ------------------------------------------------------------ */
         [data-theme-preset]:not([data-theme-preset="original"]) .reset-recovery-site,
         [data-theme-active="true"]:not([data-theme-preset="original"]) .reset-recovery-site {
-          --reset-accent: var(--theme-accent-primary, #75B7A6) !important;
-          --reset-accent-hover: var(--theme-accent-primary-hover, #64A897) !important;
-          --reset-accent-sec: var(--theme-accent-secondary, #2F6E62) !important;
-          --reset-accent-glow: var(--theme-accent-glow, rgba(117, 183, 166, 0.28)) !important;
+          --reset-accent: var(--theme-accent-primary, #5FA392) !important;
+          --reset-accent-hover: var(--theme-accent-primary-hover, #4E9180) !important;
+          --reset-accent-sec: var(--theme-accent-secondary, #2B665A) !important;
+          --reset-accent-soft: color-mix(in srgb, var(--theme-accent-primary, #5FA392) 15%, transparent) !important;
+          --reset-accent-glow: var(--theme-accent-glow, rgba(95, 163, 146, 0.24)) !important;
           --reset-contrast: var(--theme-accent-contrast, #FFFFFF) !important;
         }
 
@@ -341,21 +354,26 @@ export function ResetRecoveryClub() {
         :root.light .reset-recovery-site,
         html.light .reset-recovery-site {
           --reset-bg-base: #F4F7F6 !important;
-          --reset-bg-card: rgba(255, 255, 255, 0.85) !important;
-          --reset-bg-card-alt: #E8F0F1 !important;
-          --reset-bg-dark: #23313B !important;
-          --reset-bg-dark-hover: #324552 !important;
+          --reset-bg-card: rgba(255, 255, 255, 0.88) !important;
+          --reset-bg-card-solid: #FFFFFF !important;
+          --reset-bg-card-alt: #E8EFEF !important;
+          --reset-bg-glass: rgba(255, 255, 255, 0.90) !important;
+          --reset-bg-frame: rgba(255, 255, 255, 0.78) !important;
+          --reset-bg-dark: #1E2C35 !important;
+          --reset-bg-dark-hover: #2C3E4A !important;
+          --reset-accent-soft: #E1EFEA !important;
+          --reset-ring-track: #DDE7EA !important;
 
           --reset-text-primary: #1C2830 !important;
-          --reset-text-muted: #536368 !important;
-          --reset-text-faint: #75868B !important;
-          --reset-border: #C4D0D3 !important;
-          --reset-border-subtle: rgba(255, 255, 255, 0.85) !important;
+          --reset-text-muted: #516268 !important;
+          --reset-text-faint: #74858B !important;
+          --reset-border: rgba(28, 40, 48, 0.13) !important;
+          --reset-border-subtle: rgba(255, 255, 255, 0.88) !important;
 
-          --reset-header-bg: rgba(255, 255, 255, 0.82) !important;
-          --reset-header-border: rgba(255, 255, 255, 0.90) !important;
+          --reset-header-bg: rgba(255, 255, 255, 0.88) !important;
+          --reset-header-border: rgba(28, 40, 48, 0.10) !important;
           --reset-header-text: #1C2830 !important;
-          --reset-header-link: #536368 !important;
+          --reset-header-link: #516268 !important;
           --reset-header-hover: #1C2830 !important;
 
           background-color: var(--reset-bg-base) !important;
@@ -371,22 +389,31 @@ export function ResetRecoveryClub() {
         :root[data-theme-mood="dark"] .reset-recovery-site,
         :root[data-theme-active="true"][data-theme-mood="dark"] .reset-recovery-site,
         :root.dark .reset-recovery-site {
-          --reset-bg-base: #0B1115 !important;
-          --reset-bg-card: rgba(18, 27, 33, 0.82) !important;
-          --reset-bg-card-alt: #10191F !important;
-          --reset-bg-dark: #192730 !important;
-          --reset-bg-dark-hover: #21333E !important;
+          --reset-accent: #7CC2B0;
+          --reset-accent-hover: #90D1C1;
+          --reset-accent-sec: #94D4C3;
+          --reset-accent-soft: rgba(124, 194, 176, 0.16) !important;
+          --reset-ring-track: rgba(255, 255, 255, 0.12) !important;
 
-          --reset-text-primary: #F0F6F7 !important;
-          --reset-text-muted: #95A9AF !important;
-          --reset-text-faint: #6D8288 !important;
-          --reset-border: rgba(255, 255, 255, 0.14) !important;
-          --reset-border-subtle: rgba(255, 255, 255, 0.08) !important;
+          --reset-bg-base: #0A1115 !important;
+          --reset-bg-card: rgba(17, 27, 34, 0.86) !important;
+          --reset-bg-card-solid: #111B22 !important;
+          --reset-bg-card-alt: #0E171D !important;
+          --reset-bg-glass: rgba(13, 22, 28, 0.86) !important;
+          --reset-bg-frame: rgba(20, 32, 40, 0.72) !important;
+          --reset-bg-dark: #16252F !important;
+          --reset-bg-dark-hover: #1E3240 !important;
 
-          --reset-header-bg: rgba(11, 17, 21, 0.88) !important;
-          --reset-header-border: rgba(255, 255, 255, 0.12) !important;
-          --reset-header-text: #FFFFFF !important;
-          --reset-header-link: rgba(255, 255, 255, 0.65) !important;
+          --reset-text-primary: #EDF4F5 !important;
+          --reset-text-muted: #9AB0B7 !important;
+          --reset-text-faint: #6F868E !important;
+          --reset-border: rgba(255, 255, 255, 0.12) !important;
+          --reset-border-subtle: rgba(255, 255, 255, 0.10) !important;
+
+          --reset-header-bg: rgba(11, 18, 23, 0.88) !important;
+          --reset-header-border: rgba(255, 255, 255, 0.11) !important;
+          --reset-header-text: #EDF4F5 !important;
+          --reset-header-link: #9AB0B7 !important;
           --reset-header-hover: #FFFFFF !important;
 
           background-color: var(--reset-bg-base) !important;
@@ -397,22 +424,26 @@ export function ResetRecoveryClub() {
         html.dark .reset-recovery-site .reset-ambient-bg,
         [data-theme-mood="dark"] .reset-recovery-site .reset-ambient-bg,
         :root.dark .reset-recovery-site .reset-ambient-bg {
-          background: radial-gradient(circle at 18% 14%, rgba(117,183,166,0.12), transparent 35%),
-                      radial-gradient(circle at 85% 18%, rgba(125,195,210,0.10), transparent 35%),
-                      linear-gradient(180deg, #0B1115, #080D10) !important;
+          background: radial-gradient(circle at 18% 12%, rgba(124, 194, 176, 0.14), transparent 36%),
+                      radial-gradient(circle at 86% 18%, rgba(125, 195, 210, 0.11), transparent 34%),
+                      linear-gradient(180deg, #0A1115, #070C0F) !important;
         }
 
         /* ------------------------------------------------------------ */
         /* CUSTOM BACKGROUND MODE                                       */
         /* ------------------------------------------------------------ */
         [data-theme-bg-mode="custom"] .reset-recovery-site {
-          --reset-bg-base: var(--theme-bg-base, #0B1115) !important;
-          --reset-bg-card: var(--theme-bg-card, rgba(18, 27, 33, 0.82)) !important;
-          --reset-bg-card-alt: var(--theme-bg-surface, #10191F) !important;
-          --reset-bg-dark: var(--theme-bg-surface, #192730) !important;
-          --reset-text-primary: var(--theme-text-primary, #F0F6F7) !important;
-          --reset-text-muted: var(--theme-text-secondary, #95A9AF) !important;
+          --reset-bg-base: var(--theme-bg-base, #0A1115) !important;
+          --reset-bg-card: var(--theme-bg-card, rgba(17, 27, 34, 0.86)) !important;
+          --reset-bg-card-solid: var(--theme-bg-card, #111B22) !important;
+          --reset-bg-card-alt: var(--theme-bg-surface, #0E171D) !important;
+          --reset-bg-glass: var(--theme-bg-card, rgba(13, 22, 28, 0.86)) !important;
+          --reset-bg-frame: var(--theme-bg-surface, rgba(20, 32, 40, 0.72)) !important;
+          --reset-bg-dark: var(--theme-bg-surface, #16252F) !important;
+          --reset-text-primary: var(--theme-text-primary, #EDF4F5) !important;
+          --reset-text-muted: var(--theme-text-secondary, #9AB0B7) !important;
           --reset-border: var(--theme-border, rgba(255, 255, 255, 0.12)) !important;
+          --reset-border-subtle: var(--theme-border, rgba(255, 255, 255, 0.10)) !important;
           background-color: var(--reset-bg-base) !important;
           color: var(--reset-text-primary) !important;
         }
@@ -425,23 +456,21 @@ export function ResetRecoveryClub() {
         .reset-recovery-site .reset-btn-solid {
           background-color: var(--reset-bg-dark) !important;
           color: #FFFFFF !important;
-          box-shadow: 0 18px 44px var(--reset-accent-glow) !important;
-        }
-        [data-theme-mood="light"] .reset-recovery-site .reset-btn-solid,
-        :root.light .reset-recovery-site .reset-btn-solid {
-          background-color: var(--reset-bg-dark) !important;
-          color: #FFFFFF !important;
+          box-shadow: 0 16px 36px rgba(28, 40, 48, 0.16) !important;
         }
         [data-theme-mood="dark"] .reset-recovery-site .reset-btn-solid,
-        :root.dark .reset-recovery-site .reset-btn-solid {
+        :root.dark .reset-recovery-site .reset-btn-solid,
+        html.dark .reset-recovery-site .reset-btn-solid {
           background-color: var(--reset-accent) !important;
-          color: #0B1115 !important;
+          color: #091115 !important;
+          box-shadow: 0 16px 36px var(--reset-accent-glow) !important;
         }
         .reset-recovery-site .reset-btn-solid:hover {
           background-color: var(--reset-bg-dark-hover) !important;
         }
         [data-theme-mood="dark"] .reset-recovery-site .reset-btn-solid:hover,
-        :root.dark .reset-recovery-site .reset-btn-solid:hover {
+        :root.dark .reset-recovery-site .reset-btn-solid:hover,
+        html.dark .reset-recovery-site .reset-btn-solid:hover {
           background-color: var(--reset-accent-hover) !important;
         }
         .reset-recovery-site .reset-btn-outline {
@@ -452,20 +481,33 @@ export function ResetRecoveryClub() {
         .reset-recovery-site .reset-btn-outline:hover {
           border-color: var(--reset-accent) !important;
           color: var(--reset-accent-sec) !important;
+          background-color: var(--reset-bg-card-solid) !important;
         }
-        [data-theme-mood="dark"] .reset-recovery-site .reset-btn-outline:hover,
-        :root.dark .reset-recovery-site .reset-btn-outline:hover {
-          border-color: var(--reset-accent) !important;
-          color: var(--reset-accent) !important;
+
+        /* Popular plan button contrast in both light & dark */
+        .reset-recovery-site .reset-plan-popular .reset-btn-outline,
+        .reset-recovery-site .reset-plan-popular .reset-btn-solid {
+          background-color: var(--reset-accent) !important;
+          border-color: transparent !important;
+          color: #091115 !important;
+        }
+        .reset-recovery-site .reset-plan-popular .reset-btn-outline:hover,
+        .reset-recovery-site .reset-plan-popular .reset-btn-solid:hover {
+          background-color: var(--reset-accent-hover) !important;
+          color: #091115 !important;
         }
 
         /* Header & Nav */
         .reset-recovery-site .reset-header-wrap {
           background-color: var(--reset-header-bg) !important;
           border-color: var(--reset-header-border) !important;
+          --tw-ring-color: var(--reset-border) !important;
+        }
+        .reset-recovery-site .reset-logo-wrap:hover {
+          background-color: var(--reset-accent-soft) !important;
         }
         .reset-recovery-site .reset-nav-box {
-          background-color: rgba(255, 255, 255, 0.08) !important;
+          background-color: var(--reset-bg-card-alt) !important;
           border-color: var(--reset-border) !important;
         }
         .reset-recovery-site .reset-logo-brand {
@@ -475,62 +517,123 @@ export function ResetRecoveryClub() {
           color: var(--reset-header-link) !important;
         }
         .reset-recovery-site .reset-logo-icon {
-          background-color: rgba(117, 183, 166, 0.20) !important;
+          background-color: var(--reset-accent-soft) !important;
           color: var(--reset-accent-sec) !important;
-        }
-        [data-theme-mood="dark"] .reset-recovery-site .reset-logo-icon,
-        :root.dark .reset-recovery-site .reset-logo-icon {
-          color: var(--reset-accent) !important;
         }
         .reset-recovery-site .reset-nav-link {
           color: var(--reset-header-link) !important;
         }
         .reset-recovery-site .reset-nav-link:hover {
           color: var(--reset-header-hover) !important;
+          background-color: var(--reset-bg-card-solid) !important;
         }
         .reset-recovery-site .reset-nav-active {
-          background-color: var(--reset-accent) !important;
+          background-color: var(--reset-bg-dark) !important;
           color: #FFFFFF !important;
         }
         [data-theme-mood="dark"] .reset-recovery-site .reset-nav-active,
-        :root.dark .reset-recovery-site .reset-nav-active {
-          color: #0B1115 !important;
+        :root.dark .reset-recovery-site .reset-nav-active,
+        html.dark .reset-recovery-site .reset-nav-active {
+          background-color: var(--reset-accent) !important;
+          color: #091115 !important;
         }
         .reset-recovery-site .reset-header-cta {
           background-color: var(--reset-accent) !important;
           color: #FFFFFF !important;
         }
         [data-theme-mood="dark"] .reset-recovery-site .reset-header-cta,
-        :root.dark .reset-recovery-site .reset-header-cta {
-          color: #0B1115 !important;
+        :root.dark .reset-recovery-site .reset-header-cta,
+        html.dark .reset-recovery-site .reset-header-cta {
+          color: #091115 !important;
         }
         .reset-recovery-site .reset-header-cta:hover {
           background-color: var(--reset-accent-hover) !important;
         }
         .reset-recovery-site .reset-menu-btn {
           border-color: var(--reset-border) !important;
+          background-color: var(--reset-bg-card) !important;
           color: var(--reset-header-text) !important;
         }
         .reset-recovery-site .reset-mobile-menu {
-          background-color: var(--reset-header-bg) !important;
-          border-color: var(--reset-header-border) !important;
+          background-color: var(--reset-bg-card-solid) !important;
+          border-color: var(--reset-border) !important;
+          --tw-ring-color: var(--reset-border) !important;
         }
 
-        /* Headings */
-        .reset-recovery-site .reset-title-dark {
+        /* Global semantic tokens inside Reset Recovery */
+        .reset-recovery-site .reset-heading-pill {
+          background-color: var(--reset-bg-card) !important;
+          border-color: var(--reset-border) !important;
+          color: var(--reset-text-muted) !important;
+        }
+        .reset-recovery-site .reset-accent-icon {
+          color: var(--reset-accent) !important;
+        }
+        .reset-recovery-site .reset-accent-pill {
+          background-color: var(--reset-accent-soft) !important;
+          color: var(--reset-accent-sec) !important;
+        }
+        .reset-recovery-site .reset-accent-text {
+          color: var(--reset-accent-sec) !important;
+        }
+        .reset-recovery-site .reset-title-dark,
+        .reset-recovery-site .reset-ink {
           color: var(--reset-text-primary) !important;
         }
-        .reset-recovery-site .reset-body-dark {
+        .reset-recovery-site .reset-body-dark,
+        .reset-recovery-site .reset-muted {
           color: var(--reset-text-muted) !important;
+        }
+        .reset-recovery-site .reset-faint {
+          color: var(--reset-text-faint) !important;
+        }
+        .reset-recovery-site .reset-surface-card {
+          background-color: var(--reset-bg-card) !important;
+          border-color: var(--reset-border) !important;
+          color: var(--reset-text-primary) !important;
+        }
+        .reset-recovery-site .reset-glass-panel {
+          background-color: var(--reset-bg-glass) !important;
+          border-color: var(--reset-border) !important;
+          color: var(--reset-text-primary) !important;
+        }
+        .reset-recovery-site .reset-photo-frame {
+          background-color: var(--reset-bg-frame) !important;
+          border-color: var(--reset-border) !important;
+        }
+        .reset-recovery-site .reset-chip {
+          background-color: var(--reset-bg-glass) !important;
+          border-color: var(--reset-border) !important;
+          color: var(--reset-text-primary) !important;
+        }
+        .reset-recovery-site .reset-step-badge {
+          background-color: var(--reset-accent-soft) !important;
+          color: var(--reset-accent-sec) !important;
+        }
+        .reset-recovery-site .reset-timer-inner {
+          background-color: var(--reset-bg-card-solid) !important;
+          color: var(--reset-text-primary) !important;
+        }
+        .reset-recovery-site .reset-bar-track {
+          background-color: var(--reset-ring-track) !important;
+        }
+        .reset-recovery-site .reset-bar-fill {
+          background-color: var(--reset-accent) !important;
+        }
+        .reset-recovery-site .reset-divider {
+          border-color: var(--reset-border) !important;
         }
 
         /* Hero */
         .reset-recovery-site .reset-hero-card {
           background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
+          border-color: var(--reset-border) !important;
         }
         .reset-recovery-site .reset-hero-title {
           color: var(--reset-text-primary) !important;
+        }
+        .reset-recovery-site .reset-hero-emphasis {
+          color: var(--reset-accent-sec) !important;
         }
         .reset-recovery-site .reset-hero-desc {
           color: var(--reset-text-muted) !important;
@@ -540,88 +643,45 @@ export function ResetRecoveryClub() {
           border-color: var(--reset-border) !important;
         }
 
-        /* Services */
+        /* Sections */
         .reset-recovery-site .reset-section-services {
           background-color: transparent !important;
         }
-        .reset-recovery-site .reset-service-card {
+        .reset-recovery-site .reset-service-card,
+        .reset-recovery-site .reset-method-box,
+        .reset-recovery-site .reset-mobility-card,
+        .reset-recovery-site .reset-journal-card,
+        .reset-recovery-site .reset-plan-card,
+        .reset-recovery-site .reset-testi-card,
+        .reset-recovery-site .reset-contact-card {
           background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
-        }
-        .reset-recovery-site .reset-service-title {
+          border-color: var(--reset-border) !important;
           color: var(--reset-text-primary) !important;
         }
-        .reset-recovery-site .reset-service-desc {
+        .reset-recovery-site .reset-service-title,
+        .reset-recovery-site .reset-method-title,
+        .reset-recovery-site .reset-journal-title {
+          color: var(--reset-text-primary) !important;
+        }
+        .reset-recovery-site .reset-service-desc,
+        .reset-recovery-site .reset-method-desc,
+        .reset-recovery-site .reset-journal-desc {
           color: var(--reset-text-muted) !important;
         }
-
-        /* Club & Method */
-        .reset-recovery-site .reset-section-club {
+        .reset-recovery-site .reset-section-club,
+        .reset-recovery-site .reset-section-mobility,
+        .reset-recovery-site .reset-section-journal,
+        .reset-recovery-site .reset-section-results {
           background-color: var(--reset-bg-card-alt) !important;
-        }
-        .reset-recovery-site .reset-method-box {
-          background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
         }
         .reset-recovery-site .reset-method-step {
           background-color: var(--reset-bg-card-alt) !important;
           border-color: var(--reset-border) !important;
         }
-        .reset-recovery-site .reset-method-title {
-          color: var(--reset-text-primary) !important;
-        }
-        .reset-recovery-site .reset-method-desc {
-          color: var(--reset-text-muted) !important;
-        }
-
-        /* Mobility */
-        .reset-recovery-site .reset-section-mobility {
-          background-color: var(--reset-bg-card-alt) !important;
-        }
-        .reset-recovery-site .reset-mobility-card {
-          background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
-        }
-
-        /* Journal */
-        .reset-recovery-site .reset-section-journal {
-          background-color: var(--reset-bg-card-alt) !important;
-        }
-        .reset-recovery-site .reset-journal-card {
-          background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
-        }
-        .reset-recovery-site .reset-journal-title {
-          color: var(--reset-text-primary) !important;
-        }
-        .reset-recovery-site .reset-journal-desc {
-          color: var(--reset-text-muted) !important;
-        }
-
-        /* Membership */
-        .reset-recovery-site .reset-plan-card {
-          background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
-        }
         .reset-recovery-site .reset-plan-popular {
           border-color: var(--reset-accent) !important;
           background-color: var(--reset-bg-dark) !important;
           color: #FFFFFF !important;
-        }
-
-        /* Results & Testimonials */
-        .reset-recovery-site .reset-section-results {
-          background-color: var(--reset-bg-card-alt) !important;
-        }
-        .reset-recovery-site .reset-testi-card {
-          background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border) !important;
-        }
-
-        /* Contact & Footer */
-        .reset-recovery-site .reset-contact-card {
-          background-color: var(--reset-bg-card) !important;
-          border-color: var(--reset-border-subtle) !important;
         }
         .reset-recovery-site .reset-footer {
           border-color: var(--reset-border) !important;
@@ -632,35 +692,39 @@ export function ResetRecoveryClub() {
         .reset-recovery-site .reset-footer-link:hover {
           color: var(--reset-accent-sec) !important;
         }
-        [data-theme-mood="dark"] .reset-recovery-site .reset-footer-link:hover,
-        :root.dark .reset-recovery-site .reset-footer-link:hover {
-          color: var(--reset-accent) !important;
+        .reset-recovery-site .reset-social-btn {
+          border-color: var(--reset-border) !important;
+          color: var(--reset-text-muted) !important;
+        }
+        .reset-recovery-site .reset-social-btn:hover {
+          border-color: var(--reset-accent) !important;
+          color: var(--reset-accent-sec) !important;
         }
       `}</style>
       <div className="reset-ambient-bg pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_18%_14%,rgba(117,183,166,.22),transparent_30%),radial-gradient(circle_at_85%_18%,rgba(125,195,210,.2),transparent_30%),linear-gradient(180deg,#F6F8F7,#EAF1F2)] opacity-85" />
 
       <header className="fixed inset-x-0 top-4 z-50 px-4">
-        <div className="reset-header-wrap mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/70 bg-white/62 px-4 py-3 shadow-[0_20px_65px_rgba(35,49,59,.12)] ring-1 ring-[#C9D3D6]/60 backdrop-blur-2xl">
+        <div className="reset-header-wrap mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/70 bg-white/82 px-4 py-2.5 shadow-[0_20px_60px_rgba(28,40,48,.10)] ring-1 ring-[#C9D3D6]/50 backdrop-blur-2xl">
           <a
             href="#home"
-            className="flex items-center gap-3 rounded-full py-1 pr-3 transition hover:bg-white/55"
+            className="reset-logo-wrap flex items-center gap-3 rounded-full py-1 pr-3 transition"
             aria-label="Reset Recovery Club home"
           >
-            <span className="reset-logo-icon grid h-11 w-11 place-items-center rounded-full bg-[#DDEBE8] text-[#2F6E62]">
+            <span className="reset-logo-icon grid h-10 w-10 place-items-center rounded-full bg-[#E1EFEA] text-[#2B665A]">
               <Leaf className="h-5 w-5" />
             </span>
             <span>
-              <span className="reset-logo-brand block text-sm font-semibold tracking-[-0.02em]">
+              <span className="reset-logo-brand block text-sm font-semibold tracking-[-0.015em]">
                 Reset Recovery Club
               </span>
-              <span className="reset-logo-sub mt-0.5 hidden text-[0.56rem] font-bold uppercase tracking-[0.2em] text-[#809095] sm:block">
+              <span className="reset-logo-sub mt-0.5 hidden text-[0.56rem] font-bold uppercase tracking-[0.2em] text-[#74858B] sm:block">
                 Spa-tech recovery
               </span>
             </span>
           </a>
 
           <nav
-            className="reset-nav-box hidden rounded-full border border-[#C9D3D6]/70 bg-white/58 p-1 lg:flex"
+            className="reset-nav-box hidden rounded-full border border-[#C9D3D6]/70 bg-[#E9F0F0] p-1 lg:flex"
             aria-label="Reset navigation"
           >
             {navLinks.map(([label, href]) => {
@@ -670,7 +734,7 @@ export function ResetRecoveryClub() {
                   key={label}
                   href={href}
                   aria-current={active ? "location" : undefined}
-                  className={`reset-nav-link rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] transition ${active ? "reset-nav-active active bg-[#23313B] text-white shadow-sm" : "text-[#6A7A7E] hover:bg-white hover:text-[#23313B]"}`}
+                  className={`reset-nav-link rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] transition ${active ? "reset-nav-active active bg-[#1E2C35] text-white shadow-sm" : "text-[#56686E] hover:bg-white hover:text-[#1C2830]"}`}
                 >
                   {label}
                 </a>
@@ -681,7 +745,7 @@ export function ResetRecoveryClub() {
           <div className="hidden lg:block">
             <a
               href="#contact"
-              className="reset-header-cta rounded-full bg-[#75B7A6] px-5 py-3 text-xs font-bold uppercase tracking-[0.13em] text-white shadow-[0_14px_32px_rgba(117,183,166,.28)] transition hover:-translate-y-0.5 hover:bg-[#64A897]"
+              className="reset-header-cta rounded-full bg-[#5FA392] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.13em] text-white shadow-[0_14px_32px_rgba(95,163,146,.28)] transition hover:-translate-y-0.5 hover:bg-[#4E9180]"
             >
               Book A Reset
             </a>
@@ -689,7 +753,7 @@ export function ResetRecoveryClub() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="reset-menu-btn grid h-11 w-11 place-items-center rounded-full border border-[#C9D3D6] bg-white/70 lg:hidden"
+            className="reset-menu-btn grid h-10 w-10 place-items-center rounded-full border border-[#C9D3D6] bg-white/75 lg:hidden"
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -706,13 +770,13 @@ export function ResetRecoveryClub() {
         {menuOpen && (
           <>
             <div
-              className="fixed inset-0 top-[4.75rem] z-40 bg-black/40 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 top-[4.75rem] z-40 bg-black/50 backdrop-blur-xs lg:hidden"
               onClick={() => setMenuOpen(false)}
               aria-hidden="true"
             />
             <nav
               id="mobile-navigation"
-              className="fixed inset-x-4 top-[4.75rem] z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-[2rem] border border-white/70 bg-white/98 p-4 shadow-2xl ring-1 ring-[#C9D3D6]/60 backdrop-blur-2xl lg:hidden"
+              className="reset-mobile-menu fixed inset-x-4 top-[4.75rem] z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-[2rem] border border-white/70 bg-white/98 p-4 shadow-2xl ring-1 ring-[#C9D3D6]/60 backdrop-blur-2xl lg:hidden"
               aria-label="Mobile navigation"
             >
               <div className="flex flex-col gap-1.5">
@@ -724,14 +788,14 @@ export function ResetRecoveryClub() {
                       href={href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? "location" : undefined}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-bold uppercase tracking-[0.11em] transition ${
+                      className={`reset-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-bold uppercase tracking-[0.11em] transition ${
                         active
-                          ? "active bg-[#23313B] text-white shadow-sm"
-                          : "text-[#6A7A7E] hover:bg-[#EDF4F3] hover:text-[#23313B]"
+                          ? "reset-nav-active active bg-[#1E2C35] text-white shadow-sm"
+                          : "text-[#56686E] hover:bg-[#EDF4F3] hover:text-[#1C2830]"
                       }`}
                     >
                       <span>{label}</span>
-                      <span className="text-xs opacity-50">→</span>
+                      <span className="text-xs opacity-60">→</span>
                     </a>
                   );
                 })}
@@ -743,75 +807,79 @@ export function ResetRecoveryClub() {
 
       <section
         id="home"
-        className="relative z-10 min-h-screen scroll-mt-28 px-5 pb-20 pt-32 lg:px-10 lg:pb-28 lg:pt-40"
+        className="relative z-10 scroll-mt-28 px-5 pb-20 pt-28 lg:px-10 lg:pb-24 lg:pt-36"
       >
-        <div className="mx-auto grid max-w-[94rem] gap-6 lg:grid-cols-[minmax(0,.98fr)_minmax(34rem,1.02fr)] lg:items-stretch">
-          <div className="relative overflow-hidden rounded-[2.6rem] border border-white/80 bg-white/68 p-6 shadow-[0_30px_100px_rgba(35,49,59,.12)] backdrop-blur-xl sm:p-8 lg:p-12">
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="inline-flex items-center gap-3 rounded-full border border-[#C9D3D6] bg-white/70 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#607075]">
-                <Wind className="h-4 w-4 text-[#75B7A6]" />
-                Mobility / Recovery / Restoration
+        <div className="mx-auto grid max-w-[94rem] gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-12">
+          {/* Left Editorial Column */}
+          <div className="flex flex-col justify-center">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="reset-heading-pill inline-flex items-center gap-2.5 rounded-full border border-[#C9D3D6] bg-white/80 px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#516268] backdrop-blur">
+                <Wind className="reset-accent-icon h-3.5 w-3.5 text-[#5FA392]" />
+                Mobility · Recovery · Restoration
               </p>
-              <span className="rounded-full bg-[#DDEBE8] px-4 py-2 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#2F6E62]">
-                Low sensory sessions
+              <span className="reset-accent-pill inline-flex items-center gap-2 rounded-full bg-[#E1EFEA] px-3.5 py-2 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-[#2B665A]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />
+                Low-sensory club
               </span>
             </div>
 
-            <h1 className="reset-hero-title mt-8 max-w-5xl text-[clamp(2.4rem,7.5vw,8.2rem)] font-semibold leading-[0.96] tracking-[-0.05em] text-[#23313B]">
-              Recovery that feels quiet, guided, and easy to repeat.
+            <h1 className="reset-hero-title mt-7 max-w-2xl text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[#1C2830]">
+              Recovery that feels{" "}
+              <span className="reset-hero-emphasis text-[#2B665A]">quiet, guided,</span>{" "}
+              and easy to repeat.
             </h1>
-            <p className="reset-hero-desc mt-7 max-w-2xl text-lg leading-8 text-[#607075]">
+
+            <p className="reset-hero-desc mt-6 max-w-xl text-base leading-8 text-[#516268] sm:text-lg">
               Reset Recovery Club blends assisted stretching, mobility work,
-              compression sessions, and breath-led restoration inside a calm
-              club built for better daily movement.
+              pneumatic compression, and breath-led restoration inside a calm
+              Nordic sanctuary built for better daily movement.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ResetButton href="#contact">Book Your First Reset</ResetButton>
               <ResetButton href="#services" outline>
                 Explore Services
               </ResetButton>
             </div>
 
-            <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            {/* Minimal Architectural Telemetry Strip */}
+            <div className="reset-divider mt-10 grid grid-cols-3 gap-4 border-t border-[#C9D3D6]/70 pt-7">
               {[
-                ["30-50", "Minute sessions"],
-                ["04", "Recovery rooms"],
-                ["Low", "Noise + light"],
+                ["30–50m", "Guided sessions"],
+                ["04", "Private suites"],
+                ["Low", "Light & sound"],
               ].map(([value, label]) => (
-                <div
-                  key={label}
-                  className="reset-hero-stat rounded-[1.4rem] border border-[#C9D3D6]/70 bg-[#F6F8F7]/90 p-4"
-                >
-                  <p className="text-3xl font-semibold leading-none text-[#23313B]">
+                <div key={label}>
+                  <p className="reset-ink text-2xl font-semibold tracking-[-0.02em] text-[#1C2830] sm:text-3xl">
                     {value}
                   </p>
-                  <p className="mt-2 text-[0.56rem] font-bold uppercase tracking-[0.16em] text-[#809095]">
+                  <p className="reset-faint mt-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-[#74858B]">
                     {label}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 grid gap-3 border-t border-[#C9D3D6]/70 pt-6 md:grid-cols-2">
+            {/* Subtle Dual Ritual Highlights */}
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
               {[
-                [Waves, "Arrive", "A softer transition from work, training, or daily tension."],
-                [Moon, "Downshift", "Guided recovery cues help your body settle before deeper work."],
+                [Waves, "Arrive quietly", "A softer transition from training, travel, or work."],
+                [Moon, "Downshift tension", "Breath-led pacing settles your body before deeper work."],
               ].map(([Icon, title, text]) => {
                 const CardIcon = Icon as typeof Waves;
                 return (
                   <div
                     key={title as string}
-                    className="flex gap-4 rounded-[1.5rem] bg-white/64 p-4"
+                    className="reset-surface-card flex items-start gap-3.5 rounded-[1.4rem] border border-white/80 bg-white/75 p-4 backdrop-blur-md transition duration-300 hover:-translate-y-0.5"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#DDEBE8] text-[#2F6E62]">
-                      <CardIcon className="h-5 w-5" />
+                    <span className="reset-step-badge grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E1EFEA] text-[#2B665A]">
+                      <CardIcon className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="font-semibold text-[#23313B]">
+                      <p className="reset-ink text-sm font-semibold text-[#1C2830]">
                         {title as string}
                       </p>
-                      <p className="mt-1 text-sm leading-6 text-[#607075]">
+                      <p className="reset-muted mt-1 text-xs leading-5 text-[#516268]">
                         {text as string}
                       </p>
                     </div>
@@ -821,77 +889,89 @@ export function ResetRecoveryClub() {
             </div>
           </div>
 
-          <div className="relative min-h-[42rem] overflow-hidden rounded-[2.8rem] border border-white bg-white/50 p-3 shadow-[0_30px_95px_rgba(35,49,59,.15)] backdrop-blur">
-            <img
-              src={images.hero}
-              alt="Reset Recovery Club serene recovery room"
-              className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] rounded-[2.35rem] object-cover"
-            />
-            <div className="absolute inset-3 rounded-[2.35rem] bg-gradient-to-t from-[#23313B]/72 via-[#23313B]/12 to-white/14" />
+          {/* Right Architectural Showcase Frame */}
+          <div className="reset-photo-frame relative min-h-[34rem] overflow-hidden rounded-[2.6rem] border border-white/80 bg-white/60 p-3 shadow-[0_32px_90px_rgba(28,40,48,.14)] backdrop-blur sm:min-h-[42rem]">
+            <div className="relative h-full min-h-[32.5rem] w-full overflow-hidden rounded-[2.1rem] sm:min-h-[40.5rem]">
+              <img
+                src={images.hero}
+                alt="Reset Recovery Club serene recovery room"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1419]/82 via-[#0B1419]/16 to-[#0B1419]/12" />
 
-            <div className="absolute left-6 right-6 top-6 flex flex-wrap gap-2">
-              {[
-                "Assisted stretch",
-                "Compression lounge",
-                "Mobility reset",
-                "Breath recovery",
-              ].map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-white/70 bg-white/78 px-4 py-2 text-[0.58rem] font-bold uppercase tracking-[0.13em] text-[#23313B] backdrop-blur"
-                >
-                  {chip}
+              {/* Top Minimal Status Pills */}
+              <div className="absolute left-5 right-5 top-5 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0C151B]/60 px-3.5 py-2 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                  <span className="h-2 w-2 rounded-full bg-[#7CC2B0]" />
+                  Quiet Lounge Active
                 </span>
-              ))}
-            </div>
-
-            <div className="absolute bottom-6 left-6 right-6 grid gap-4 lg:grid-cols-[1fr_.86fr] lg:items-end">
-              <div className="rounded-[2rem] border border-white/45 bg-white/82 p-5 shadow-2xl backdrop-blur-xl">
-                <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#6EAFA0]">
-                  First reset path
-                </p>
-                <div className="mt-5 grid gap-3">
-                  {[
-                    ["01", "Movement check-in"],
-                    ["02", "Mobility or stretch session"],
-                    ["03", "At-home reset cue"],
-                  ].map(([number, label]) => (
-                    <div key={label} className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#23313B] text-xs font-bold text-white">
-                        {number}
-                      </span>
-                      <span className="text-sm font-semibold text-[#23313B]">
-                        {label}
-                      </span>
-                    </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {["Stretch", "Compression", "Mobility"].map((chip) => (
+                    <span
+                      key={chip}
+                      className="rounded-full border border-white/25 bg-[#0C151B]/48 px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-white/90 backdrop-blur-md"
+                    >
+                      {chip}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-[2rem] border border-white/35 bg-[#23313B]/82 p-5 text-white shadow-2xl backdrop-blur-xl">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/58">
-                      Lounge mode
-                    </p>
-                    <p className="mt-2 text-3xl font-semibold leading-none">
-                      04:00
-                    </p>
-                    <p className="mt-1 text-sm text-white/62">arrival buffer</p>
+              {/* Unified Floating Bottom Dock */}
+              <div className="absolute bottom-5 left-5 right-5 grid gap-3 sm:grid-cols-[1.15fr_0.85fr] sm:items-stretch">
+                <div className="reset-glass-panel rounded-[1.6rem] border border-white/30 bg-white/88 p-5 shadow-xl backdrop-blur-xl">
+                  <p className="reset-accent-text text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#2B665A]">
+                    First reset path
+                  </p>
+                  <div className="mt-3.5 grid gap-2.5">
+                    {[
+                      ["01", "Movement check-in"],
+                      ["02", "Mobility or stretch"],
+                      ["03", "At-home reset cue"],
+                    ].map(([number, label]) => (
+                      <div key={label} className="flex items-center gap-3">
+                        <span className="reset-step-badge grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E1EFEA] text-[0.65rem] font-bold text-[#2B665A]">
+                          {number}
+                        </span>
+                        <span className="reset-ink text-sm font-semibold text-[#1C2830]">
+                          {label}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-[#75B7A6]/22 text-[#BCE5DA] ring-8 ring-white/10">
-                    <TimerReset className="h-7 w-7" />
-                  </span>
                 </div>
-                <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/16">
-                  <span className="block h-full w-2/3 rounded-full bg-[#75B7A6]" />
+
+                <div className="flex flex-col justify-between rounded-[1.6rem] border border-white/20 bg-[#132028]/88 p-5 text-white shadow-xl backdrop-blur-xl">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#94D4C3]">
+                        Lounge mode
+                      </p>
+                      <p className="mt-1.5 text-2xl font-semibold leading-none tracking-[-0.02em]">
+                        04:00
+                      </p>
+                      <p className="mt-1 text-xs text-white/65">arrival buffer</p>
+                    </div>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#7CC2B0]/20 text-[#94D4C3] ring-4 ring-white/10">
+                      <TimerReset className="h-5 w-5" />
+                    </span>
+                  </div>
+                  <div className="mt-4">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-white/15">
+                      <span className="block h-full w-2/3 rounded-full bg-[#7CC2B0]" />
+                    </div>
+                    <p className="mt-2 text-[0.62rem] font-medium text-white/55">
+                      Warm tea · Quiet breathwork
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mx-auto mt-5 grid max-w-[94rem] gap-3 md:grid-cols-4">
+        {/* 4-Step Protocol Strip */}
+        <div className="mx-auto mt-8 grid max-w-[94rem] gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             "Arrive quietly",
             "Assess movement",
@@ -900,14 +980,19 @@ export function ResetRecoveryClub() {
           ].map((step, index) => (
             <div
               key={step}
-              className="rounded-[1.5rem] border border-white/70 bg-white/50 p-5 backdrop-blur-xl transition hover:-translate-y-1 hover:bg-white/72"
+              className="reset-surface-card flex items-center justify-between rounded-[1.4rem] border border-white/75 bg-white/72 px-5 py-4 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5"
             >
-              <p className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-[#75B7A6]">
-                Protocol 0{index + 1}
-              </p>
-              <p className="mt-4 text-lg font-semibold text-[#23313B]">
-                {step}
-              </p>
+              <div>
+                <p className="reset-accent-text text-[0.58rem] font-bold uppercase tracking-[0.18em] text-[#2B665A]">
+                  Protocol 0{index + 1}
+                </p>
+                <p className="reset-ink mt-1.5 text-base font-semibold tracking-[-0.01em] text-[#1C2830]">
+                  {step}
+                </p>
+              </div>
+              <span className="reset-step-badge grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold">
+                0{index + 1}
+              </span>
             </div>
           ))}
         </div>
@@ -937,25 +1022,25 @@ export function ResetRecoveryClub() {
                     className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#23313B]/68 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/82 px-4 py-2 text-[0.58rem] font-bold uppercase tracking-[0.13em] text-[#23313B]">
+                  <span className="reset-glass-panel absolute left-4 top-4 rounded-full border px-4 py-2 text-[0.58rem] font-bold uppercase tracking-[0.13em] backdrop-blur">
                     {service.length}
                   </span>
                 </div>
                 <div className="flex flex-col justify-between p-5 sm:p-7">
                   <div>
-                    <p className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-[#75B7A6]">
+                    <p className="reset-accent-text text-[0.58rem] font-bold uppercase tracking-[0.18em] text-[#5FA392]">
                       Treatment {String(index + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="reset-service-title mt-5 text-3xl font-semibold tracking-[-0.06em]">
+                    <h3 className="reset-service-title mt-4 text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl">
                       {service.title}
                     </h3>
-                    <p className="reset-service-desc mt-3 text-sm leading-7 text-[#607075]">
+                    <p className="reset-service-desc mt-3 text-sm leading-7 text-[#516268]">
                       {service.text}
                     </p>
                   </div>
                   <a
                     href="#contact"
-                    className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#2F6E62]"
+                    className="reset-accent-text mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#2B665A]"
                   >
                     View Service <ArrowRight className="h-4 w-4" />
                   </a>
@@ -971,18 +1056,18 @@ export function ResetRecoveryClub() {
         className="reset-section-club relative z-10 scroll-mt-28 bg-[#EAF1F2] px-5 py-24 lg:px-10 lg:py-32"
       >
         <div className="mx-auto grid max-w-[94rem] gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
-          <div className="relative min-h-[42rem] overflow-hidden rounded-[3rem] border border-white bg-white/45 p-3 shadow-xl">
+          <div className="reset-photo-frame relative min-h-[42rem] overflow-hidden rounded-[3rem] border border-white bg-white/45 p-3 shadow-xl">
             <img
               src={images.lounge}
               alt="Reset Recovery Club lounge"
               className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] rounded-[2.5rem] object-cover"
             />
-            <div className="absolute inset-3 rounded-[2.5rem] bg-gradient-to-t from-[#23313B]/70 via-transparent to-transparent" />
-            <div className="absolute bottom-8 left-8 max-w-lg rounded-[1.8rem] bg-white/78 p-6 backdrop-blur-xl">
-              <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#6EAFA0]">
+            <div className="absolute inset-3 rounded-[2.5rem] bg-gradient-to-t from-[#0B1419]/72 via-transparent to-transparent" />
+            <div className="reset-glass-panel absolute bottom-8 left-8 right-8 max-w-lg rounded-[1.8rem] border p-6 backdrop-blur-xl sm:right-auto">
+              <p className="reset-accent-text text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#2B665A]">
                 Club experience
               </p>
-              <p className="mt-3 text-4xl font-semibold leading-none tracking-[-0.06em]">
+              <p className="reset-ink mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl">
                 A quiet space before your comeback.
               </p>
             </div>
@@ -1002,7 +1087,7 @@ export function ResetRecoveryClub() {
               ].map((chip) => (
                 <span
                   key={chip}
-                  className="rounded-full border border-[#C9D3D6] bg-white/62 px-4 py-2 text-xs font-bold uppercase tracking-[0.13em] text-[#607075]"
+                  className="reset-chip rounded-full border border-[#C9D3D6] bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.13em]"
                 >
                   {chip}
                 </span>
@@ -1028,13 +1113,13 @@ export function ResetRecoveryClub() {
                   {index < methodSteps.length - 1 && (
                     <span className="absolute right-[-1.2rem] top-1/2 hidden h-px w-8 bg-[#AFC5C4] lg:block" />
                   )}
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-[#DDEBE8] text-sm font-bold text-[#2F6E62]">
+                  <span className="reset-step-badge grid h-14 w-14 place-items-center rounded-full bg-[#E1EFEA] text-sm font-bold text-[#2B665A]">
                     0{index + 1}
                   </span>
-                  <h3 className="reset-method-title mt-10 text-3xl font-semibold tracking-[-0.055em]">
+                  <h3 className="reset-method-title mt-9 text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl">
                     {title}
                   </h3>
-                  <p className="reset-method-desc mt-4 text-sm leading-7 text-[#607075]">
+                  <p className="reset-method-desc mt-3 text-sm leading-7 text-[#516268]">
                     {text}
                   </p>
                 </article>
@@ -1072,56 +1157,56 @@ export function ResetRecoveryClub() {
                   className="reset-mobility-card rounded-[1.6rem] border border-white/80 bg-white/70 p-5 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:bg-white sm:p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-[#DDEBE8] text-[#2F6E62]">
-                      <Circle className="h-4 w-4 fill-[#75B7A6] text-[#75B7A6]" />
+                    <span className="reset-step-badge grid h-10 w-10 place-items-center rounded-full bg-[#E1EFEA] text-[#2B665A]">
+                      <Circle className="reset-accent-icon h-4 w-4 fill-current" />
                     </span>
-                    <span className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#809095]">
+                    <span className="reset-faint text-[0.58rem] font-bold uppercase tracking-[0.16em]">
                       0{index + 1}
                     </span>
                   </div>
-                  <p className="mt-4 text-lg font-semibold tracking-[-0.03em] text-[#23313B]">
+                  <p className="reset-ink mt-4 text-lg font-semibold tracking-[-0.015em]">
                     {title}
                   </p>
-                  <p className="mt-2 text-xs leading-5 text-[#607075]">
+                  <p className="reset-muted mt-2 text-xs leading-5">
                     {desc}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="relative min-h-[22rem] overflow-hidden rounded-[2.4rem] border border-white bg-white/45 p-2.5 shadow-xl sm:min-h-[28rem] sm:rounded-[2.8rem] sm:p-3 lg:min-h-[40rem]">
+          <div className="reset-photo-frame relative min-h-[22rem] overflow-hidden rounded-[2.4rem] border border-white bg-white/45 p-2.5 shadow-xl sm:min-h-[28rem] sm:rounded-[2.8rem] sm:p-3 lg:min-h-[40rem]">
             <img
               src={images.mobility}
               alt="Mobility studio session"
               className="absolute inset-2.5 h-[calc(100%-1.25rem)] w-[calc(100%-1.25rem)] rounded-[2rem] object-cover sm:inset-3 sm:h-[calc(100%-1.5rem)] sm:w-[calc(100%-1.5rem)] sm:rounded-[2.4rem]"
             />
-            <div className="absolute inset-2.5 rounded-[2rem] bg-gradient-to-t from-[#23313B]/75 via-[#23313B]/20 to-transparent sm:inset-3 sm:rounded-[2.4rem]" />
+            <div className="absolute inset-2.5 rounded-[2rem] bg-gradient-to-t from-[#0B1419]/75 via-[#0B1419]/20 to-transparent sm:inset-3 sm:rounded-[2.4rem]" />
 
             <div className="absolute left-5 right-5 top-5 flex flex-wrap gap-2 sm:left-6 sm:right-6 sm:top-6">
-              <span className="rounded-full border border-white/60 bg-white/80 px-3.5 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-[#23313B] shadow-sm backdrop-blur">
+              <span className="reset-glass-panel rounded-full border px-3.5 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] shadow-sm backdrop-blur">
                 Low impact
               </span>
-              <span className="rounded-full border border-white/60 bg-white/80 px-3.5 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-[#23313B] shadow-sm backdrop-blur">
+              <span className="reset-glass-panel rounded-full border px-3.5 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] shadow-sm backdrop-blur">
                 Breath-synchronized
               </span>
             </div>
 
-            <div className="absolute bottom-5 left-5 right-5 rounded-[1.6rem] border border-white/40 bg-white/85 p-4 shadow-xl backdrop-blur-xl sm:bottom-8 sm:left-8 sm:right-8 sm:p-5">
-              <div className="flex items-center justify-between">
+            <div className="reset-glass-panel absolute bottom-5 left-5 right-5 rounded-[1.6rem] border p-4 shadow-xl backdrop-blur-xl sm:bottom-8 sm:left-8 sm:right-8 sm:p-5">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#6EAFA0]">
+                  <p className="reset-accent-text text-[0.6rem] font-bold uppercase tracking-[0.18em]">
                     Movement focus
                   </p>
-                  <p className="mt-1 text-lg font-semibold tracking-[-0.03em] text-[#23313B] sm:text-2xl">
+                  <p className="reset-ink mt-1 text-lg font-semibold tracking-[-0.015em] sm:text-2xl">
                     Controlled Range & Joint Flow
                   </p>
                 </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#DDEBE8] text-[#2F6E62]">
+                <span className="reset-step-badge grid h-10 w-10 shrink-0 place-items-center rounded-full">
                   <Leaf className="h-5 w-5" />
                 </span>
               </div>
-              <div className="mt-3 flex items-center gap-2 border-t border-[#C9D3D6]/60 pt-3 text-xs text-[#607075] sm:mt-4">
-                <span className="h-2 w-2 rounded-full bg-[#75B7A6]" />
+              <div className="reset-divider reset-muted mt-3 flex items-center gap-2 border-t pt-3 text-xs sm:mt-4">
+                <span className="reset-bar-fill h-2 w-2 rounded-full" />
                 <span>Zero forced stretches • Guided tempo</span>
               </div>
             </div>
@@ -1131,39 +1216,39 @@ export function ResetRecoveryClub() {
 
       <section className="relative z-10 px-5 py-24 lg:px-10 lg:py-32">
         <div className="mx-auto grid max-w-[94rem] gap-12 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
-          <div className="relative min-h-[40rem] overflow-hidden rounded-[2.7rem] border border-white bg-white/48 p-3">
+          <div className="reset-photo-frame relative min-h-[40rem] overflow-hidden rounded-[2.7rem] border p-3">
             <img
               src={images.compression}
               alt="Compression recovery tech lounge"
               className="absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] rounded-[2.3rem] object-cover"
             />
-            <div className="absolute inset-3 rounded-[2.3rem] bg-gradient-to-t from-[#23313B]/68 via-transparent to-transparent" />
+            <div className="absolute inset-3 rounded-[2.3rem] bg-gradient-to-t from-[#0B1419]/68 via-transparent to-transparent" />
             <div className="absolute bottom-8 left-8 right-8 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-[1.5rem] bg-white/78 p-5 backdrop-blur-xl">
-                <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#6EAFA0]">
+              <div className="reset-glass-panel rounded-[1.5rem] border p-5 backdrop-blur-xl">
+                <p className="reset-accent-text text-xs font-bold uppercase tracking-[0.17em]">
                   Session timer
                 </p>
                 <div className="mt-4 flex items-center gap-4">
                   <TimerRing value={72} />
                   <div>
-                    <p className="text-3xl font-semibold tracking-[-0.05em]">
+                    <p className="reset-ink text-3xl font-semibold tracking-[-0.02em]">
                       18:00
                     </p>
-                    <p className="text-sm text-[#607075]">remaining</p>
+                    <p className="reset-muted text-sm">remaining</p>
                   </div>
                 </div>
               </div>
-              <div className="rounded-[1.5rem] bg-white/78 p-5 backdrop-blur-xl">
-                <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#6EAFA0]">
+              <div className="reset-glass-panel rounded-[1.5rem] border p-5 backdrop-blur-xl">
+                <p className="reset-accent-text text-xs font-bold uppercase tracking-[0.17em]">
                   Recovery level
                 </p>
                 {[68, 84, 52].map((bar, index) => (
                   <span
                     key={index}
-                    className="mt-4 block h-2 rounded-full bg-[#DDE7EA]"
+                    className="reset-bar-track mt-4 block h-2 rounded-full"
                   >
                     <span
-                      className="block h-full rounded-full bg-[#75B7A6]"
+                      className="reset-bar-fill block h-full rounded-full"
                       style={{ width: `${bar}%` }}
                     />
                   </span>
@@ -1186,10 +1271,10 @@ export function ResetRecoveryClub() {
               ].map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-3 rounded-2xl border border-[#C9D3D6] bg-white/58 p-4"
+                  className="reset-surface-card flex items-center gap-3 rounded-2xl border p-4"
                 >
-                  <Droplets className="h-5 w-5 text-[#75B7A6]" />
-                  <span className="font-semibold">{item}</span>
+                  <Droplets className="reset-accent-icon h-5 w-5" />
+                  <span className="reset-ink font-semibold">{item}</span>
                 </div>
               ))}
             </div>
@@ -1220,13 +1305,13 @@ export function ResetRecoveryClub() {
                   key={title}
                   className="reset-journal-card rounded-[2rem] border border-white/80 bg-white/62 p-6 transition hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <p className="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#6EAFA0]">
+                  <p className="reset-accent-text text-[0.6rem] font-bold uppercase tracking-[0.18em]">
                     Journal 0{index + 1}
                   </p>
-                  <h3 className="reset-journal-title mt-5 text-3xl font-semibold leading-none tracking-[-0.055em]">
+                  <h3 className="reset-journal-title mt-4 text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl">
                     {title}
                   </h3>
-                  <p className="reset-journal-desc mt-4 text-sm leading-7 text-[#607075]">
+                  <p className="reset-journal-desc mt-3 text-sm leading-7">
                     {text}
                   </p>
                 </article>
@@ -1256,16 +1341,16 @@ export function ResetRecoveryClub() {
                     Most Popular
                   </span>
                 )}
-                <h3 className="mt-8 text-4xl font-semibold tracking-[-0.06em]">
+                <h3 className="mt-7 text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
                   {plan.name}
                 </h3>
                 <p
-                  className={`mt-4 text-sm leading-7 ${plan.popular ? "text-white/68" : "text-[#607075]"}`}
+                  className={`mt-4 text-sm leading-7 ${plan.popular ? "text-white/75" : "reset-muted"}`}
                 >
                   {plan.text}
                 </p>
                 <div
-                  className={`mt-8 grid gap-3 border-t pt-7 ${plan.popular ? "border-white/15" : "border-[#C9D3D6]"}`}
+                  className={`mt-8 grid gap-3 border-t pt-7 ${plan.popular ? "border-white/15" : "reset-divider"}`}
                 >
                   {plan.features.map((feature) => (
                     <span
@@ -1273,7 +1358,7 @@ export function ResetRecoveryClub() {
                       className="flex items-center gap-3 text-sm font-semibold"
                     >
                       <Check
-                        className={`h-4 w-4 ${plan.popular ? "text-[#A8D7C9]" : "text-[#75B7A6]"}`}
+                        className={`h-4 w-4 ${plan.popular ? "text-[#94D4C3]" : "reset-accent-icon"}`}
                       />
                       {feature}
                     </span>
@@ -1303,12 +1388,12 @@ export function ResetRecoveryClub() {
               {results.map((item, index) => (
                 <div
                   key={item}
-                  className="flex items-center gap-4 rounded-[1.5rem] border border-white/80 bg-white/62 p-5"
+                  className="reset-surface-card flex items-center gap-4 rounded-[1.5rem] border p-5"
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[#DDEBE8] text-sm font-bold text-[#2F6E62]">
+                  <span className="reset-step-badge grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold">
                     0{index + 1}
                   </span>
-                  <p className="font-semibold">{item}</p>
+                  <p className="reset-ink font-semibold">{item}</p>
                 </div>
               ))}
             </div>
@@ -1333,11 +1418,11 @@ export function ResetRecoveryClub() {
             {testimonials.map(([quote, name]) => (
               <blockquote
                 key={name}
-                className="reset-testi-card rounded-[2rem] border border-[#C9D3D6] bg-white/58 p-7"
+                className="reset-testi-card rounded-[2rem] border p-7"
               >
-                <Moon className="h-6 w-6 text-[#75B7A6]" />
-                <p className="mt-8 text-lg leading-8 text-[#4E5E64]">{quote}</p>
-                <footer className="mt-8 border-t border-[#C9D3D6] pt-5 text-sm font-bold text-[#2F6E62]">
+                <Moon className="reset-accent-icon h-6 w-6" />
+                <p className="reset-ink mt-8 text-lg leading-8">{quote}</p>
+                <footer className="reset-divider reset-accent-text mt-8 border-t pt-5 text-sm font-bold">
                   {name}
                 </footer>
               </blockquote>
@@ -1352,14 +1437,14 @@ export function ResetRecoveryClub() {
       >
         <div className="reset-contact-card mx-auto overflow-hidden rounded-[3rem] border border-white bg-white/50 shadow-[0_28px_90px_rgba(35,49,59,.13)] lg:grid lg:max-w-[94rem] lg:grid-cols-[1fr_.85fr]">
           <div className="p-8 sm:p-12 lg:p-16">
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#DDEBE8] px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#2F6E62]">
+            <p className="reset-accent-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.2em]">
               <TimerReset className="h-4 w-4" />
               Begin again
             </p>
-            <h2 className="mt-7 text-[clamp(2.35rem,6.8vw,7.8rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
+            <h2 className="reset-ink mt-7 text-[clamp(2.35rem,5.2vw,5.2rem)] font-semibold leading-[1.04] tracking-[-0.025em]">
               Give Your Body A Place To Reset.
             </h2>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-[#607075]">
+            <p className="reset-muted mt-6 max-w-xl text-lg leading-8">
               Book a calm recovery session designed to help you slow down, move
               better, and return with more ease.
             </p>
@@ -1386,11 +1471,11 @@ export function ResetRecoveryClub() {
           <div>
             <a
               href="#home"
-              className="text-lg font-semibold tracking-[-0.03em]"
+              className="reset-ink text-lg font-semibold tracking-[-0.015em]"
             >
               Reset Recovery Club
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#607075]">
+            <p className="reset-muted mt-4 max-w-sm text-sm leading-7">
               Mobility, recovery, and restoration for better daily movement.
             </p>
           </div>
@@ -1399,14 +1484,14 @@ export function ResetRecoveryClub() {
               <a
                 key={label}
                 href={href}
-                className="reset-footer-link text-xs font-bold uppercase tracking-[0.15em] text-[#607075] hover:text-[#23313B]"
+                className="reset-footer-link text-xs font-bold uppercase tracking-[0.15em]"
               >
                 {label}
               </a>
             ))}
           </div>
           <div>
-            <p className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-[#809095]">
+            <p className="reset-faint text-[0.58rem] font-bold uppercase tracking-[0.18em]">
               Social
             </p>
             <div className="mt-3 flex gap-2">
@@ -1415,7 +1500,7 @@ export function ResetRecoveryClub() {
                   key={social}
                   href="#contact"
                   aria-label={`${social} social placeholder`}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-[#C9D3D6] text-[0.6rem] font-bold text-[#607075] hover:border-[#75B7A6] hover:text-[#2F6E62]"
+                  className="reset-social-btn grid h-10 w-10 place-items-center rounded-full border text-[0.6rem] font-bold transition"
                 >
                   {social}
                 </a>
@@ -1423,7 +1508,7 @@ export function ResetRecoveryClub() {
             </div>
           </div>
         </div>
-        <p className="mx-auto mt-10 max-w-[94rem] text-xs text-[#809095]">
+        <p className="reset-faint mx-auto mt-10 max-w-[94rem] text-xs">
           © 2026 Reset Recovery Club. Sessions support wellness routines and do
           not replace medical care.
         </p>
