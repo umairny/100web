@@ -1,124 +1,189 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import {
-  Activity,
-  AlertTriangle,
   ArrowRight,
+  ArrowUpRight,
   Award,
-  BadgeAlert,
-  BadgeCheck,
   Box,
-  Building,
-  Building2,
   Calculator,
+  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
-  CircleDollarSign,
-  Compass,
-  Cpu,
-  Droplets,
-  Eye,
-  FileCheck,
-  FileSpreadsheet,
   FileText,
-  Flame,
   Gauge,
-  Hammer,
-  HardHat,
-  HelpCircle,
   Layers,
-  Lightbulb,
-  Lock,
   Mail,
   MapPin,
-  Maximize2,
   Menu,
   Phone,
   Ruler,
-  Scale,
-  Search,
   Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Shovel,
+  SlidersHorizontal,
   Sparkles,
-  Target,
-  Trees,
   Truck,
   UploadCloud,
-  Users,
-  Wrench,
   X,
-  Zap,
 } from "lucide-react";
 import { imageUrl } from "../../assets/images";
 
-// Asset Image Resolvers
-const heroImg = imageUrl("Construction/terraform/hero.webp") || "/images/Construction/terraform/hero.webp";
-const structuralImg = imageUrl("Construction/terraform/structural.webp") || "/images/Construction/terraform/structural.webp";
-const foundationImg = imageUrl("Construction/terraform/foundation.webp") || "/images/Construction/terraform/foundation.webp";
-const architecturalImg = imageUrl("Construction/terraform/architectural.webp") || "/images/Construction/terraform/architectural.webp";
-const polishedImg = imageUrl("Construction/terraform/polished.webp") || "/images/Construction/terraform/polished.webp";
-const flatworkImg = imageUrl("Construction/terraform/flatwork.webp") || "/images/Construction/terraform/flatwork.webp";
-const stampedImg = imageUrl("Construction/terraform/stamped.webp") || "/images/Construction/terraform/stamped.webp";
+// Asset Image Resolvers (all 7 real architectural concrete assets utilized)
+const heroImg =
+  imageUrl("Construction/terraform/hero.webp") ||
+  "/images/Construction/terraform/hero.webp";
+const structuralImg =
+  imageUrl("Construction/terraform/structural.webp") ||
+  "/images/Construction/terraform/structural.webp";
+const foundationImg =
+  imageUrl("Construction/terraform/foundation.webp") ||
+  "/images/Construction/terraform/foundation.webp";
+const architecturalImg =
+  imageUrl("Construction/terraform/architectural.webp") ||
+  "/images/Construction/terraform/architectural.webp";
+const polishedImg =
+  imageUrl("Construction/terraform/polished.webp") ||
+  "/images/Construction/terraform/polished.webp";
+const flatworkImg =
+  imageUrl("Construction/terraform/flatwork.webp") ||
+  "/images/Construction/terraform/flatwork.webp";
+const stampedImg =
+  imageUrl("Construction/terraform/stamped.webp") ||
+  "/images/Construction/terraform/stamped.webp";
 
-// Nav items
+// Streamlined 6-item navigation for breathable desktop header
 const navItems = [
-  { label: "Mix Design Lab", id: "tf-lab" },
-  { label: "Finish Studio", id: "tf-finishes" },
-  { label: "Yardage Calculator", id: "tf-calculator" },
-  { label: "Capabilities", id: "tf-capabilities" },
-  { label: "Architectural Portfolio", id: "tf-portfolio" },
-  { label: "ACI Standards", id: "tf-standards" },
-  { label: "Ready-Mix Dispatch", id: "tf-dispatch" },
+  { label: "Mix Lab", id: "tf-lab" },
+  { label: "Finishes", id: "tf-finishes" },
+  { label: "Estimator", id: "tf-calculator" },
+  { label: "Divisions", id: "tf-capabilities" },
+  { label: "Archive", id: "tf-portfolio" },
+  { label: "Dispatch", id: "tf-dispatch" },
 ];
 
-// 1. Concrete Mix Design & PSI Lab Options
-const mixDesigns = [
+// Hero Interactive Showcase Plates
+const heroPlates = [
+  {
+    id: "mass",
+    num: "01",
+    label: "Mass Pour",
+    code: "PL-01 // 3,400 CY",
+    caption: "Continuous 28-Hour Mat Foundation • Zero Cold Joints",
+    image: heroImg,
+    targetId: "tf-lab",
+    actionLabel: "Inspect MX-6500 Mix",
+    mixId: "mass_pour",
+  },
+  {
+    id: "board",
+    num: "02",
+    label: "Board-Formed",
+    code: "PL-02 // 8,400 PSI SCC",
+    caption: "Rough-Sawn Cedar Form Liners • Exposed Monolithic Walls",
+    image: architecturalImg,
+    targetId: "tf-finishes",
+    actionLabel: "Open Finish Specimen",
+    finishId: "board_form",
+  },
+  {
+    id: "polished",
+    num: "03",
+    label: "Terrazzo Slab",
+    code: "PL-03 // FF 65 / FL 50",
+    caption: "Level 4 3000-Grit Diamond Ground Architectural Floor",
+    image: polishedImg,
+    targetId: "tf-finishes",
+    actionLabel: "Inspect Terrazzo Spec",
+    finishId: "polished",
+  },
+];
+
+// 1. Concrete Mix Design & PSI Lab Options (with 4-stage curing curve & unit rate)
+interface MixDesign {
+  id: string;
+  code: string;
+  shortName: string;
+  name: string;
+  category: string;
+  psi1Num: number;
+  psi3Num: number;
+  psi7Num: number;
+  psi28Num: number;
+  psi28: string;
+  slump: string;
+  wcRatio: string;
+  aggregate: string;
+  ratePerCy: number;
+  desc: string;
+}
+
+const mixDesigns: MixDesign[] = [
   {
     id: "slab",
-    name: "4,000 PSI Post-Tensioned Slab",
+    code: "MX-4000",
+    shortName: "MX-4000 Slab",
+    name: "Post-Tensioned Architectural Slab",
     category: "Residential & Multi-Family",
+    psi1Num: 1150,
+    psi3Num: 2100,
+    psi7Num: 2950,
+    psi28Num: 4200,
     psi28: "4,200 PSI",
-    psi7: "2,850 PSI",
-    slump: "4\" – 5\" Slump",
-    wcRatio: "0.45 w/c Ratio",
-    aggregate: "3/4\" Washed River Rock / Type I/II Portland",
-    desc: "Engineered for high tensile post-tensioned tendon reinforcement, minimal shrinkage cracking, and high-tolerance laser screed finishing.",
+    slump: '4" – 5" Slump',
+    wcRatio: "0.45 w/c",
+    aggregate: '3/4" Washed River Rock / Type I/II Portland',
+    ratePerCy: 195,
+    desc: "Engineered for post-tensioned tendon reinforcement, minimal shrinkage cracking, and ultra-flat Somero laser screed finishing.",
   },
   {
     id: "mass_pour",
-    name: "6,500 PSI High-Early Mat Foundation",
+    code: "MX-6500",
+    shortName: "MX-6500 Mass Mat",
+    name: "High-Early Mass Mat Foundation",
     category: "Commercial & Heavy Industrial",
+    psi1Num: 2100,
+    psi3Num: 3650,
+    psi7Num: 4850,
+    psi28Num: 6850,
     psi28: "6,850 PSI",
-    psi7: "4,600 PSI",
-    slump: "5\" – 6\" Slump (Superplasticized)",
-    wcRatio: "0.38 w/c Ratio",
+    slump: '5" – 6" Superplasticized',
+    wcRatio: "0.38 w/c",
     aggregate: "Micro-Silica Blend + #57 Crushed Granite",
-    desc: "High-early mass pour formulation for crane pads, deep footings, and structural pilings requiring rapid compressive strength gain.",
+    ratePerCy: 240,
+    desc: "Thermal-controlled high-early mass pour formulation for tower crane pads, deep footings, and continuous mat foundations.",
   },
   {
     id: "board_formed",
-    name: "8,000 PSI Self-Consolidating (SCC)",
-    category: "Architectural Board-Formed Walls",
+    code: "MX-8000",
+    shortName: "MX-8000 Arch SCC",
+    name: "Self-Consolidating Architectural (SCC)",
+    category: "Board-Formed Feature Walls",
+    psi1Num: 2800,
+    psi3Num: 4500,
+    psi7Num: 6100,
+    psi28Num: 8400,
     psi28: "8,400 PSI",
-    psi7: "5,800 PSI",
-    slump: "8\" – 10\" Flow Spread (SCC)",
-    wcRatio: "0.32 w/c Ratio",
-    aggregate: "3/8\" Pea Gravel + Polycarboxylate Superplasticizer",
-    desc: "Ultra-fluid architectural mix that fills intricate formwork tie-holes and wood-grain form liners without vibration, guaranteeing zero honeycomb defects.",
+    slump: '8" – 10" Flow Spread',
+    wcRatio: "0.32 w/c",
+    aggregate: '3/8" Pea Gravel + Polycarboxylate Admixture',
+    ratePerCy: 295,
+    desc: "Ultra-fluid architectural mix filling intricate wood-grain form liners and recessed reveal joints without mechanical vibration.",
   },
   {
     id: "uhpc",
-    name: "10,000+ PSI Ultra-High Performance (UHPC)",
-    category: "Structural High-Rise Tower Cores",
+    code: "MX-11000",
+    shortName: "MX-11000 UHPC",
+    name: "Ultra-High Performance (UHPC)",
+    category: "High-Rise Cores & Cantilevers",
+    psi1Num: 3900,
+    psi3Num: 6200,
+    psi7Num: 8300,
+    psi28Num: 11200,
     psi28: "11,200 PSI",
-    psi7: "7,900 PSI",
-    slump: "9\" Fluid Flow Spread",
-    wcRatio: "0.26 w/c Ratio",
+    slump: '9" Fluid Flow Spread',
+    wcRatio: "0.26 w/c",
     aggregate: "Silica Fume, Steel Fiber Matrix, Nano-Additives",
-    desc: "Impermeable, ductile concrete engineered for extreme seismic structural columns, post-tensioned bridge cantilevers, and heavy shear walls.",
+    ratePerCy: 420,
+    desc: "Impermeable, ductile structural concrete formulated for seismic tower cores, cantilevered slabs, and heavy transfer girders.",
   },
 ];
 
@@ -126,147 +191,293 @@ const mixDesigns = [
 const architecturalFinishes = [
   {
     id: "board_form",
+    code: "FN-01",
     title: "Board-Formed Woodgrain",
     image: architecturalImg,
-    sheen: "Matte Tactile Texture",
-    scof: "0.78 (High Traction)",
-    application: "Feature Walls, Fireplaces, Luxury Facades",
-    desc: "Cast against rough-sawn Douglas Fir or Cedar boards, transferring organic timber grain and crisp architectural tie-holes into permanent monolithic stone.",
+    sheen: "Matte Tactile Relief",
+    scof: "0.78 SCOF",
+    application: "Feature Walls, Facades, Monolithic Hearths",
+    desc: "Cast against rough-sawn Douglas Fir or Cedar planks, transferring organic timber grain and architectural tie-holes into permanent monolithic stone.",
   },
   {
     id: "polished",
+    code: "FN-02",
     title: "Diamond Polished Terrazzo",
     image: polishedImg,
-    sheen: "Level 4 High-Gloss (3000 Grit)",
-    scof: "0.62 (OSHA Compliant)",
-    application: "Showrooms, Museum Plazas, Interior Floors",
-    desc: "Progressive diamond grinding reveals multi-colored aggregate matrix, densified with lithium silicate for a mirror-like, dust-proof monolithic surface.",
+    sheen: "Level 4 Gloss (3000 Grit)",
+    scof: "0.62 SCOF",
+    application: "Galleries, Showrooms, Modern Interiors",
+    desc: "Progressive planetary diamond grinding exposes curated aggregate depth, densified with lithium silicate for a dust-proof architectural mirror finish.",
   },
   {
     id: "acid_etched",
+    code: "FN-03",
     title: "Acid-Etched Architectural",
     image: flatworkImg,
-    sheen: "Uniform Fine-Sand Matte",
-    scof: "0.82 (Wet Traction)",
-    application: "Plazas, Courtyards, Exterior Steps",
-    desc: "Controlled chemical micro-etching removes the surface cement paste to expose uniform fine sand grains with a soft, natural limestone texture.",
+    sheen: "Fine-Sand Limestone Matte",
+    scof: "0.82 SCOF",
+    application: "Civic Plazas, Courtyards, Entry Treads",
+    desc: "Controlled micro-etching removes surface cement paste to reveal uniform fine quartz grains with a soft, natural cut-stone tactile feel.",
   },
   {
     id: "stamped_slate",
+    code: "FN-04",
     title: "Stamped Ashlar Slate",
     image: stampedImg,
-    sheen: "Satin Acrylic Sealed",
-    scof: "0.74 (Slip Resistant)",
-    application: "Driveways, Patios, Pool Decks",
-    desc: "Deep-relief continuous polyurethane stamping combined with dual-tone integral iron oxide colors and antique release agents.",
+    sheen: "Satin Breathable Sealer",
+    scof: "0.74 SCOF",
+    application: "Estate Driveways, Pool Terraces, Patios",
+    desc: "Deep-relief polyurethane texturing combined with integral iron oxide pigments and hand-applied antique release accents.",
   },
   {
     id: "broomed",
-    title: "Commercial Broomed Flatwork",
+    code: "FN-05",
+    title: "Commercial Linear Broom",
     image: foundationImg,
-    sheen: "Directional Linear Traction",
-    scof: "0.88 (Maximum Grip)",
-    application: "Loading Docks, ADA Ramps, Sidewalks",
-    desc: "Precision horsehair or nylon brooming creates micro-grooves designed for heavy industrial vehicular traffic and wet weather slip prevention.",
+    sheen: "Directional Linear Grip",
+    scof: "0.88 SCOF",
+    application: "Loading Aprons, ADA Ramps, Walkways",
+    desc: "Precision horsehair brooming creates uniform micro-channels engineered for heavy vehicular loads and all-weather traction.",
   },
 ];
 
-// 3. Featured Concrete Megaprojects
-const concretePortfolio = [
-  {
-    name: "The Helix Tower Mat Foundation",
-    category: "Mass Foundation Pour",
-    metric: "3,400 CY Continuous Pour • 28 Hours",
-    image: heroImg,
-    specs: "Continuous dual-boom pump trucks • 6,500 PSI High-Early mix • Zero cold joints",
-    location: "Metropolitan Financial District",
-  },
-  {
-    name: "Ridgeview Cantilever Architectural Residence",
-    category: "Board-Formed Architectural",
-    metric: "22-ft Free-Standing Board-Formed Walls",
-    image: architecturalImg,
-    specs: "Rough-sawn cedar form liners • 8,000 PSI SCC • Custom recessed reveal joints",
-    location: "Alpine Foothills",
-  },
-  {
-    name: "AeroTech Commercial Logistics Floor",
-    category: "Super-Flat Polished Slabs",
-    metric: "180,000 SF Slab • FF 65 / FL 50",
-    image: polishedImg,
-    specs: "Laser screed placement • Diamond polished Level 3 • Armored steel construction joints",
-    location: "Logistics Airpark",
-  },
-  {
-    name: "Cascade Plaza & Sunken Amphitheater",
-    category: "Decorative & Structural Hardscape",
-    metric: "45,000 SF Acid-Etched & Stamped Plaza",
-    image: stampedImg,
-    specs: "Integral charcoal pigment • Radiant hydronic heating embedded in slab",
-    location: "Civic Cultural Center",
-  },
-];
-
-// 4. Core Capabilities
+// 3. Core Capabilities (2x2 Architectural Grid)
 const coreServices = [
   {
+    code: "DIV-01",
     title: "Structural & Mass Foundations",
-    desc: "Mass mat pours, grade beams, drilled pier caps, and post-tensioned foundation engineering.",
-    image: heroImg,
+    desc: "Continuous mass mat pours, deep grade beams, drilled pier caps, and post-tensioned structural podiums.",
+    image: structuralImg,
     badge: "Structural",
-    points: ["Laser-guided Somero S-22EZ screed", "Thermocouple heat-of-hydration monitoring", "Continuous high-output boom pumping"],
+    points: [
+      "Somero S-22EZ laser-guided screed placement",
+      "Real-time thermocouple hydration monitoring",
+      "Continuous 32m–56m dual-boom pumping",
+    ],
   },
   {
+    code: "DIV-02",
     title: "Board-Formed Architectural Walls",
-    desc: "Artisan cast-in-place walls with crisp tie-hole spacing, shadow reveals, and timber grain texture.",
+    desc: "Cast-in-place architectural walls with calibrated tie-hole grids, recessed shadow reveals, and crisp timber relief.",
     image: architecturalImg,
     badge: "Architectural",
-    points: ["Self-consolidating concrete (SCC)", "Custom formwork fabrication", "Zero honeycomb guarantee"],
+    points: [
+      "Self-consolidating architectural concrete (SCC)",
+      "Custom CNC & rough-sawn cedar formwork",
+      "Zero honeycomb surface guarantee",
+    ],
   },
   {
-    title: "High-Tolerance Super-Flat Floors",
-    desc: "Industrial warehouse slabs, VNA (Very Narrow Aisle) high-rack flooring, and automated logistics pads.",
+    code: "DIV-03",
+    title: "Super-Flat Industrial Slabs",
+    desc: "VNA high-rack logistics floors, automated robotics slabs, and high-load industrial foundations.",
     image: polishedImg,
     badge: "Industrial",
-    points: ["FF 60 / FL 50 super-flat tolerances", "Diamond dowel load-transfer systems", "Dry-shake metallic hardeners"],
+    points: [
+      "ASTM E1155 verified FF 65 / FL 50 flatness",
+      "Armored steel & diamond dowel load joints",
+      "Dry-shake metallic wear-resistant hardeners",
+    ],
   },
   {
+    code: "DIV-04",
     title: "Decorative & Polished Flatwork",
-    desc: "Diamond grinding, salt-and-pepper aggregate exposure, acid stains, and stamped slate hardscaping.",
+    desc: "Planetary diamond terrazzo polishing, salt-and-pepper exposure, acid-etched plazas, and architectural hardscapes.",
     image: stampedImg,
     badge: "Decorative",
-    points: ["Level 1 to Level 4 diamond polish", "UV-stable penetrating lithium densifiers", "Integral color batching"],
+    points: [
+      "Level 1 to Level 4 progressive diamond polish",
+      "UV-stable penetrating lithium densifiers",
+      "Computer-dosed integral mineral colorants",
+    ],
   },
+];
+
+// 4. Balanced 6-Project Archive (2 per filter category for symmetrical grids)
+interface ConcreteProject {
+  id: string;
+  filterKey: "structural" | "architectural" | "flatwork";
+  name: string;
+  category: string;
+  metric: string;
+  image: string;
+  specs: string;
+  location: string;
+  mixUsed: string;
+  duration: string;
+  highlights: string[];
+}
+
+const concretePortfolio: ConcreteProject[] = [
+  {
+    id: "helix-tower",
+    filterKey: "structural",
+    name: "The Helix Tower Mat Foundation",
+    category: "Mass Structural",
+    metric: "3,400 CY Continuous Pour • 28 Hours",
+    image: heroImg,
+    specs:
+      "Dual 56m boom pumps • 6,500 PSI High-Early mix • Zero cold joints",
+    location: "Metropolitan Financial District",
+    mixUsed: "MX-6500 Thermal-Controlled Mat Mix",
+    duration: "28-Hour Continuous Placement",
+    highlights: [
+      "340 ready-mix truck dispatches sequenced at 4-minute intervals",
+      "Embedded digital thermal sensors maintaining <35°F core delta",
+      "Exceeded 28-day ASTM C39 cylinder break targets at Day 11",
+    ],
+  },
+  {
+    id: "meridian-podium",
+    filterKey: "structural",
+    name: "Meridian Seismic Core & Podium",
+    category: "Mass Structural",
+    metric: "11,200 PSI UHPC Shear Core • 42 Floors",
+    image: structuralImg,
+    specs:
+      "Self-climbing jump forms • Steel fiber UHPC • PTI Level 2 tendons",
+    location: "Harbor Innovation District",
+    mixUsed: "MX-11000 Ultra-High Performance",
+    duration: "14 Weeks Core & Transfer Deck",
+    highlights: [
+      "4-day floor-to-floor hydraulic jump-form cycle schedule",
+      "Post-tensioned 36-inch transfer slab spanning 64-foot lobby",
+      "100% ultrasonic pulse velocity (UPV) density verification",
+    ],
+  },
+  {
+    id: "ridgeview-residence",
+    filterKey: "architectural",
+    name: "Ridgeview Cantilever Residence",
+    category: "Architectural Cast",
+    metric: "22-ft Free-Standing Board-Formed Walls",
+    image: architecturalImg,
+    specs:
+      "Rough-sawn cedar liners • 8,400 PSI SCC • Calibrated tie-hole matrix",
+    location: "Alpine Foothills",
+    mixUsed: "MX-8000 Self-Consolidating Architectural",
+    duration: "9 Weeks Formwork & Placement",
+    highlights: [
+      "Zero bugholes or honeycombing across 6,400 SF of exposed wall",
+      'Laser-aligned 1/2" recessed architectural reveal bands',
+      "Post-tensioned 16-foot cantilevered living terrace slab",
+    ],
+  },
+  {
+    id: "cascade-plaza",
+    filterKey: "architectural",
+    name: "Cascade Plaza & Sunken Amphitheater",
+    category: "Architectural Hardscape",
+    metric: "45,000 SF Acid-Etched & Integral Charcoal",
+    image: stampedImg,
+    specs:
+      "Integral charcoal pigment • Hydronic snow-melt tubing embedded",
+    location: "Civic Cultural Center",
+    mixUsed: "MX-4000 Air-Entrained Freeze-Thaw Spec",
+    duration: "10 Weeks Turnkey Concrete",
+    highlights: [
+      "Curved cast-in-place tiered amphitheater seating walls",
+      "0.82 SCOF wet-traction acid-etched pedestrian promenade",
+      "Integrated radiant snow-melt manifolds pressure-tested at 100 PSI",
+    ],
+  },
+  {
+    id: "aerotech-floor",
+    filterKey: "flatwork",
+    name: "AeroTech Robotics Logistics Floor",
+    category: "Super-Flat Slab",
+    metric: "180,000 SF Slab • FF 65 / FL 50",
+    image: polishedImg,
+    specs:
+      "Laser screed placement • Level 3 diamond polish • Armored joints",
+    location: "Logistics Airpark",
+    mixUsed: "MX-4000 Low-Shrinkage Fiber Reinforced",
+    duration: "6 Weeks Phased Placement",
+    highlights: [
+      "Third-party Dipstick® floor profiler verified FF 68 / FL 52 average",
+      "Soff-Cut early-entry control joints cut within 3 hours of troweling",
+      "Lithium silicate densified for 24/7 autonomous forklift traffic",
+    ],
+  },
+  {
+    id: "northport-apron",
+    filterKey: "flatwork",
+    name: "Northport Heavy Freight Apron",
+    category: "Super-Flat Slab",
+    metric: "115,000 SF 12\" Reinforced Apron",
+    image: flatworkImg,
+    specs:
+      "Doweled expansion grid • 0.88 SCOF linear broom • 6,850 PSI",
+    location: "Intermodal Port Terminal",
+    mixUsed: "MX-6500 Heavy-Load Abrasion Spec",
+    duration: "5 Weeks Phased Night Pours",
+    highlights: [
+      "Engineered for 110,000-lb container reach-stacker axle loads",
+      "Epoxy-coated #5 rebar mat on 12-inch centers both ways",
+      "Zero reflective cracking verified at 12-month warranty audit",
+    ],
+  },
+];
+
+// Calculator quick presets
+const slabPresets = [
+  { label: "Residential Slab", l: 40, w: 30, t: 4 },
+  { label: "Commercial Pad", l: 80, w: 50, t: 6 },
+  { label: "Warehouse Bay", l: 140, w: 80, t: 8 },
+  { label: "Mat Foundation", l: 100, w: 80, t: 12 },
+];
+
+// Quick scope chips for Dispatch form
+const dispatchScopeOptions = [
+  "Mass Foundation",
+  "Architectural Wall",
+  "Super-Flat Slab",
+  "Polished Flatwork",
 ];
 
 // FAQs
 const faqsList = [
   {
     q: "What is TerraForm's daily cubic yard placement and pump truck capacity?",
-    a: "We operate a dedicated fleet of Putzmeister and Schwing boom pumps (32m to 56m) and can place up to 1,500 cubic yards per day on single-shift structural pours, or over 3,500 cubic yards on continuous 24-hour mat foundation operations.",
+    a: "We operate a dedicated fleet of Putzmeister and Schwing boom pumps (32m to 56m) and place up to 1,500 cubic yards per day on single-shift pours, or 3,500+ cubic yards on continuous 24-hour mat foundation operations.",
   },
   {
-    q: "How do you prevent cracking in high-end architectural and polished concrete?",
-    a: "We utilize low water-cement ratio mix designs (w/c < 0.38) with polycarboxylate superplasticizers, macro-synthetic structural fibers, early-entry Soff-Cut saw joints within 4 hours of finishing, and 7-day wet cure blankets to minimize shrinkage stress.",
+    q: "How do you prevent cracking in architectural and polished concrete?",
+    a: "We engineer low water-cement ratios (w/c < 0.38) with polycarboxylate superplasticizers, structural macro-fibers, early-entry Soff-Cut saw joints within 4 hours of finishing, and 7-day wet curing protocols.",
   },
   {
-    q: "What are your floor flatness (FF) and floor levelness (FL) tolerances?",
-    a: "Our laser screed crews routinely achieve FF 50 to FF 75 (Flatness) and FL 40 to FL 60 (Levelness), meeting or exceeding ASTM E1155 standards for automated high-density warehouse robotics and industrial facilities.",
+    q: "What floor flatness (FF) and floor levelness (FL) tolerances do you hit?",
+    a: "Our Somero laser screed crews routinely achieve FF 50 to FF 75 and FL 40 to FL 60, verified under ASTM E1155 for automated warehousing and robotics facilities.",
   },
   {
-    q: "Are your formwork and finishing crews ACI and PTI certified?",
-    a: "Yes. All field superintendents hold ACI Concrete Flatwork Finisher & Technician certifications, and our structural post-tensioning teams are certified under the Post-Tensioning Institute (PTI) Level 2 standard.",
+    q: "Are your formwork and finishing superintendents ACI and PTI certified?",
+    a: "Yes. Every field lead holds ACI Concrete Flatwork Finisher & Technician credentials, and our post-tensioning crews are certified to Post-Tensioning Institute (PTI) Level 2 standards.",
   },
 ];
 
+interface QueuedSpec {
+  key: "mix" | "finish" | "volume" | "division" | "archive";
+  label: string;
+  detail: string;
+}
+
+const clamp = (val: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, Number.isNaN(val) ? min : val));
+
 export function TerraFormConcrete() {
-  const [activeMix, setActiveMix] = useState(mixDesigns[0]);
+  const [activePlate, setActivePlate] = useState(heroPlates[0]);
+  const [activeMix, setActiveMix] = useState<MixDesign>(mixDesigns[0]);
   const [activeFinish, setActiveFinish] = useState(architecturalFinishes[0]);
+  const [portfolioFilter, setPortfolioFilter] = useState<
+    "all" | "structural" | "architectural" | "flatwork"
+  >("all");
+  const [selectedProject, setSelectedProject] =
+    useState<ConcreteProject | null>(null);
 
   // Yardage Calculator States
-  const [calcLength, setCalcLength] = useState(60);
-  const [calcWidth, setCalcWidth] = useState(40);
-  const [calcThickness, setCalcThickness] = useState(6); // inches
+  const [calcLength, setCalcLength] = useState(80);
+  const [calcWidth, setCalcWidth] = useState(50);
+  const [calcThickness, setCalcThickness] = useState(6);
   const [calcIncludePump, setCalcIncludePump] = useState(true);
 
   // Nav & Header States
@@ -274,28 +485,65 @@ export function TerraFormConcrete() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("tf-lab");
 
-  // Dispatch Form States
+  // Multi-Spec Dispatch Builder & Form States
+  const [queuedSpecs, setQueuedSpecs] = useState<QueuedSpec[]>([]);
+  const [selectedScope, setSelectedScope] = useState<string>("Mass Foundation");
   const [pourProject, setPourProject] = useState("");
   const [pourContact, setPourContact] = useState("");
   const [pourEmail, setPourEmail] = useState("");
   const [pourDate, setPourDate] = useState("");
   const [pourNotes, setPourNotes] = useState("");
+  const [attachedFile, setAttachedFile] = useState<{
+    name: string;
+    size: string;
+  } | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [pourSubmitted, setPourSubmitted] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // FAQ State
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  // Ensure display & technical mono Google Fonts load reliably
+  useEffect(() => {
+    const id = "tf-concrete-fonts";
+    if (!document.getElementById(id)) {
+      const link = document.createElement("link");
+      link.id = id;
+      link.rel = "stylesheet";
+      link.href =
+        "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap";
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  // Today's ISO date for min attribute on date picker
+  const minPourDate = useMemo(() => {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-      if (window.scrollY < 200) {
-        setActiveNav("");
+      setScrolled(window.scrollY > 36);
+      if (window.scrollY < 240) {
+        setActiveNav(navItems[0].id);
         return;
       }
-      const offset = window.scrollY + 180;
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80
+      ) {
+        setActiveNav(navItems[navItems.length - 1].id);
+        return;
+      }
+      const threshold = 175;
       for (let i = navItems.length - 1; i >= 0; i--) {
         const el = document.getElementById(navItems[i].id);
-        if (el && el.offsetTop <= offset) {
+        if (el && el.getBoundingClientRect().top <= threshold) {
           setActiveNav(navItems[i].id);
           break;
         }
@@ -306,25 +554,27 @@ export function TerraFormConcrete() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll & ESC handler for mobile drawer & project modal
   useEffect(() => {
-    if (menuOpen) {
+    if (menuOpen || selectedProject) {
       document.body.style.overflow = "hidden";
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === "Escape") setMenuOpen(false);
-      };
-      window.addEventListener("keydown", handleKeyDown);
-      return () => {
-        document.body.style.overflow = "auto";
-        window.removeEventListener("keydown", handleKeyDown);
-      };
     } else {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     }
-  }, [menuOpen]);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen, selectedProject]);
 
-  const scrollTo = (e: React.MouseEvent, id: string) => {
-    e.preventDefault();
+  const scrollToId = (id: string) => {
     setMenuOpen(false);
     if (id === "tf-top") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -332,80 +582,188 @@ export function TerraFormConcrete() {
     }
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -80;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      const y = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
 
-  // Concrete Yardage Calculation
+  const scrollTo = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    scrollToId(id);
+  };
+
+  // Non-destructive Dispatch Spec Queue (stacks mix + finish + volume without overwriting!)
+  const queueSpecToDispatch = (spec: QueuedSpec, scopeHint?: string) => {
+    setQueuedSpecs((prev) => {
+      const filtered = prev.filter((item) => item.key !== spec.key);
+      return [...filtered, spec];
+    });
+    if (scopeHint) setSelectedScope(scopeHint);
+    setPourSubmitted(false);
+    setSelectedProject(null);
+    scrollToId("tf-dispatch");
+  };
+
+  const removeQueuedSpec = (key: QueuedSpec["key"]) => {
+    setQueuedSpecs((prev) => prev.filter((item) => item.key !== key));
+  };
+
+  // Concrete Yardage Calculation (synced with activeMix)
   const yardageData = useMemo(() => {
     const rawVolumeCuFt = calcLength * calcWidth * (calcThickness / 12);
     const rawCubicYards = rawVolumeCuFt / 27;
-    const safetyMarginYards = rawCubicYards * 1.10; // 10% spillage/excavation waste
-    const finalYards = Math.ceil(safetyMarginYards * 10) / 10;
-    const readyMixTrucks = Math.ceil(finalYards / 10); // 10 CY per standard truck
-    const estRebarWeightLbs = Math.round(calcLength * calcWidth * (calcThickness >= 6 ? 3.5 : 2.0));
-    
+    const finalYards = Math.ceil(rawCubicYards * 1.1 * 10) / 10;
+    const trucks = Math.ceil(finalYards / 10);
+    const rebarLbs = Math.round(
+      calcLength *
+        calcWidth *
+        (calcThickness >= 8 ? 4.2 : calcThickness >= 6 ? 3.2 : 1.9)
+    );
+    const pourHours = Math.max(
+      2,
+      Math.ceil(finalYards / (calcIncludePump ? 65 : 28))
+    );
+
     let pumpBoom = "32m Z-Boom Pump Truck";
-    if (calcLength > 100 || calcWidth > 100) pumpBoom = "47m 5-Section RZ-Boom";
-    if (finalYards > 200) pumpBoom = "56m Heavy Commercial Mast Pump";
+    let pumpFee = 1450;
+    if (calcLength > 100 || calcWidth > 100) {
+      pumpBoom = "47m 5-Section RZ-Boom";
+      pumpFee = 2250;
+    }
+    if (finalYards > 200) {
+      pumpBoom = "56m Heavy Mast Boom Pump";
+      pumpFee = 3400;
+    }
+
+    const materialAndPlace = finalYards * activeMix.ratePerCy;
+    const rebarCost = rebarLbs * 1.35;
+    const baseTotal =
+      materialAndPlace + rebarCost + (calcIncludePump ? pumpFee : 0);
+    const estLow = Math.round((baseTotal * 0.92) / 500) * 500;
+    const estHigh = Math.round((baseTotal * 1.12) / 500) * 500;
+
+    // Proportional blueprint box dimensions (max 100% x 100%)
+    const maxDim = Math.max(calcLength, calcWidth, 1);
+    const boxW = Math.max(26, Math.round((calcLength / maxDim) * 100));
+    const boxH = Math.max(26, Math.round((calcWidth / maxDim) * 100));
 
     return {
-      rawYards: rawCubicYards.toFixed(1),
       finalYards: finalYards.toFixed(1),
-      trucks: readyMixTrucks,
-      rebarWeight: estRebarWeightLbs.toLocaleString(),
-      pumpBoom,
+      trucks,
+      rebarWeight: rebarLbs.toLocaleString(),
+      pumpBoom: calcIncludePump ? pumpBoom : "Direct Chute Discharge",
+      pourHours: `${pourHours}–${pourHours + 2} Hrs`,
       sqFt: (calcLength * calcWidth).toLocaleString(),
+      estRange: `$${estLow.toLocaleString()} – $${estHigh.toLocaleString()}`,
+      boxW,
+      boxH,
     };
-  }, [calcLength, calcWidth, calcThickness]);
+  }, [calcLength, calcWidth, calcThickness, calcIncludePump, activeMix]);
+
+  const filterCounts = useMemo(
+    () => ({
+      all: concretePortfolio.length,
+      structural: concretePortfolio.filter((p) => p.filterKey === "structural")
+        .length,
+      architectural: concretePortfolio.filter(
+        (p) => p.filterKey === "architectural"
+      ).length,
+      flatwork: concretePortfolio.filter((p) => p.filterKey === "flatwork")
+        .length,
+    }),
+    []
+  );
+
+  const filteredPortfolio = useMemo(() => {
+    if (portfolioFilter === "all") return concretePortfolio;
+    return concretePortfolio.filter((p) => p.filterKey === portfolioFilter);
+  }, [portfolioFilter]);
+
+  const handleFileChange = (file: File | undefined) => {
+    if (!file) return;
+    const mb = file.size / (1024 * 1024);
+    const size =
+      mb >= 1
+        ? `${mb.toFixed(1)} MB`
+        : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+    setAttachedFile({ name: file.name, size });
+  };
 
   const handlePourSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setPourSubmitted(true);
   };
 
+  const handleHeroPlateAction = () => {
+    if (activePlate.mixId) {
+      const targetMix = mixDesigns.find((m) => m.id === activePlate.mixId);
+      if (targetMix) setActiveMix(targetMix);
+    }
+    if (activePlate.finishId) {
+      const targetFinish = architecturalFinishes.find(
+        (f) => f.id === activePlate.finishId
+      );
+      if (targetFinish) setActiveFinish(targetFinish);
+    }
+    scrollToId(activePlate.targetId);
+  };
+
+  const curingStages = [
+    { label: "24-Hr Strip", psi: activeMix.psi1Num },
+    { label: "3-Day Early", psi: activeMix.psi3Num },
+    { label: "7-Day Cure", psi: activeMix.psi7Num },
+    { label: "28-Day Peak", psi: activeMix.psi28Num, isPeak: true },
+  ];
+
   return (
     <div className="tf-site" id="tf-top">
       <style>{css}</style>
-      {/* Top Announcement Strip */}
+
+      {/* 1. Architectural Status Strip */}
       <div className="tf-topstrip">
         <div className="tf-wrap tf-topstrip-inner">
           <div className="tf-topstrip-left">
             <span className="tf-topstrip-badge">
-              <span className="tf-topstrip-dot" />
-              Accepting Commercial Pours
+              <span className="tf-topstrip-dot" aria-hidden="true" />
+              Batch Plants Online
             </span>
-            <span>ACI Certified Master Guild &bull; PTI Level 2 Post-Tensioning</span>
+            <span className="tf-topstrip-meta">
+              ACI 301 / 318 Master Guild • PTI Level 2 Post-Tensioning
+            </span>
           </div>
           <div className="tf-topstrip-right">
             <a href="tel:8005553676" className="tf-topstrip-link">
-              <Phone className="w-3 h-3" />
+              <Phone className="w-3.5 h-3.5" />
               (800) 555-FORM
             </a>
-            <a href="mailto:dispatch@terraformconcrete.com" className="tf-topstrip-link">
-              <Mail className="w-3 h-3" />
+            <a
+              href="mailto:dispatch@terraformconcrete.com"
+              className="tf-topstrip-link tf-topstrip-mail"
+            >
+              <Mail className="w-3.5 h-3.5" />
               dispatch@terraformconcrete.com
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
+      {/* 2. Swiss-Grid Sticky Header */}
       <header className={`tf-header${scrolled ? " scrolled" : ""}`}>
         <div className="tf-wrap tf-header-inner">
-          <a href="#tf-top" className="tf-brand-link" onClick={(e) => scrollTo(e, "tf-top")}>
-            <div className="tf-brand-box">
-              <Box className="w-5 h-5" style={{ color: "var(--tf-terracotta-bright)" }} />
+          <a
+            href="#tf-top"
+            className="tf-brand-link"
+            onClick={(e) => scrollTo(e, "tf-top")}
+          >
+            <div className="tf-brand-box" aria-hidden="true">
+              <Box className="w-5 h-5" />
             </div>
             <div className="tf-brand-wordmark">
-              <h2 className="tf-brand-title">TERRAFORM</h2>
+              <span className="tf-brand-title">TERRAFORM</span>
               <span className="tf-brand-sub">Architectural Concrete</span>
             </div>
           </a>
 
-          {/* Desktop Nav Links */}
           <nav className="tf-nav-links" aria-label="Main navigation">
             {navItems.map((item) => (
               <a
@@ -420,16 +778,17 @@ export function TerraFormConcrete() {
           </nav>
 
           <div className="tf-header-actions">
-            <a href="tel:8005553676" className="tf-phone-pill">
-              <Phone className="w-3.5 h-3.5" />
-              (800) 555-FORM
-            </a>
             <a
               href="#tf-dispatch"
-              className="tf-cta-btn"
+              className="tf-btn tf-btn-accent tf-btn-sm tf-nav-cta"
               onClick={(e) => scrollTo(e, "tf-dispatch")}
             >
               Schedule Pour
+              {queuedSpecs.length > 0 && (
+                <span className="tf-nav-count" aria-label={`${queuedSpecs.length} specs queued`}>
+                  {queuedSpecs.length}
+                </span>
+              )}
               <ArrowRight className="w-4 h-4" />
             </a>
 
@@ -447,251 +806,329 @@ export function TerraFormConcrete() {
       </header>
 
       {/* Mobile Portal Drawer */}
-      {menuOpen && typeof document !== "undefined" && createPortal(
-        <div className="tf-drawer-root">
-          <div
-            className="tf-drawer-backdrop"
-            onClick={() => setMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="tf-drawer-menu" role="dialog" aria-modal="true" aria-label="Concrete Navigation Menu">
-            <div className="tf-drawer-header">
-              <div className="flex items-center gap-3">
-                <div className="tf-brand-cube !w-9 !h-9">
-                  <Box className="w-5 h-5 text-[#e06820]" />
+      {menuOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="tf-drawer-root">
+            <div
+              className="tf-drawer-backdrop"
+              onClick={() => setMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              className="tf-drawer-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Concrete Navigation Menu"
+            >
+              <div className="tf-drawer-header">
+                <div className="tf-brand-link">
+                  <div className="tf-brand-box tf-brand-sm">
+                    <Box className="w-4 h-4" />
+                  </div>
+                  <div className="tf-brand-wordmark">
+                    <span className="tf-brand-title">TERRAFORM</span>
+                    <span className="tf-brand-sub">Concrete Studio</span>
+                  </div>
                 </div>
-                <div className="tf-brand-text">
-                  <h2 className="!text-white !text-lg">TERRAFORM</h2>
-                  <span className="!text-xs">Concrete Studio</span>
-                </div>
-              </div>
-              <button
-                type="button"
-                className="text-slate-400 hover:text-white p-2 bg-transparent border-0 cursor-pointer"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-
-            <div className="tf-drawer-body">
-              {navItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className={`tf-drawer-link ${activeNav === item.id ? "active" : ""}`}
-                  onClick={(e) => scrollTo(e, item.id)}
+                <button
+                  type="button"
+                  className="tf-drawer-close"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close menu"
                 >
-                  <span>{item.label}</span>
-                  <ArrowRight className="w-4 h-4 opacity-50" />
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="tf-drawer-body">
+                {navItems.map((item, idx) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className={`tf-drawer-link${activeNav === item.id ? " active" : ""}`}
+                    onClick={(e) => scrollTo(e, item.id)}
+                  >
+                    <span className="tf-drawer-link-left">
+                      <span className="tf-drawer-idx">0{idx + 1}</span>
+                      {item.label}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+
+              <div className="tf-drawer-footer">
+                <a href="tel:8005553676" className="tf-drawer-phone">
+                  <Phone className="w-4 h-4" />
+                  <span>Dispatch Desk: (800) 555-FORM</span>
                 </a>
-              ))}
+                <a
+                  href="#tf-dispatch"
+                  className="tf-btn tf-btn-accent tf-btn-full"
+                  onClick={(e) => scrollTo(e, "tf-dispatch")}
+                >
+                  Schedule Pour
+                  {queuedSpecs.length > 0 ? ` (${queuedSpecs.length} Queued)` : ""}
+                </a>
+              </div>
             </div>
+          </div>,
+          document.body
+        )}
 
-            <div className="tf-drawer-footer">
-              <a
-                href="tel:8005553676"
-                className="flex items-center justify-center gap-2 p-3 rounded bg-white/10 text-white font-mono text-xs font-bold hover:bg-white/15"
-              >
-                <Phone className="w-4 h-4 text-[#e06820]" />
-                <span>Ready-Mix Hotline: (800) 555-3676</span>
-              </a>
-              <a
-                href="#tf-dispatch"
-                className="tf-btn tf-btn-terracotta w-full"
-                onClick={(e) => scrollTo(e, "tf-dispatch")}
-              >
-                Schedule Concrete Pour
-              </a>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
-
-      {/* 3. Hero Section (Monolithic Architecture) */}
+      {/* 3. Asymmetric Split Brutalist Architectural Hero */}
       <section className="tf-hero">
-        <img
-          src={heroImg}
-          alt="Architectural concrete mass foundation pour and laser flatwork by TerraForm Concrete"
-          className="tf-hero-bg"
-        />
-        <div className="tf-hero-overlay"></div>
-        <div className="tf-wrap">
-          <div className="tf-hero-inner">
-            <div className="tf-hero-badge">
+        <div className="tf-wrap tf-hero-grid">
+          <div className="tf-hero-copy">
+            <div className="tf-hero-kicker">
               <Layers className="w-3.5 h-3.5" />
-              Architectural Cast-in-Place &amp; Structural Foundations
+              <span>ACI 318 // PTI LEVEL 2 // ASTM E1155</span>
             </div>
             <h1 className="tf-hero-h1">
-              Liquid stone crafted with <br />
-              <span>monolithic precision.</span>
+              Liquid stone.
+              <br />
+              <span>Monolithic form.</span>
             </h1>
-            <p className="tf-hero-p">
-              From mass foundation mat pours and post-tensioned high-rise slabs to glass-smooth polished terrazzo and board-formed architectural feature walls, TerraForm shapes concrete into architectural permanence.
+            <p className="tf-hero-lead">
+              Architectural cast-in-place walls, continuous mass foundation
+              pours, and laser-flat terrazzo slabs engineered for generational
+              permanence.
             </p>
-            <div className="tf-hero-ctas">
+            <div className="tf-hero-actions">
               <a
                 href="#tf-lab"
-                className="tf-btn tf-btn-terracotta tf-btn-lg"
+                className="tf-btn tf-btn-accent tf-btn-lg"
                 onClick={(e) => scrollTo(e, "tf-lab")}
               >
-                <Gauge className="w-5 h-5" />
-                Explore Mix Design Lab
+                <Gauge className="w-4 h-4" />
+                Mix Design Lab
               </a>
               <a
                 href="#tf-calculator"
-                className="tf-btn tf-btn-titanium tf-btn-lg"
+                className="tf-btn tf-btn-outline tf-btn-lg"
                 onClick={(e) => scrollTo(e, "tf-calculator")}
               >
-                <Calculator className="w-5 h-5" />
-                Yardage &amp; Pump Estimator
+                <Calculator className="w-4 h-4" />
+                Yardage Estimator
               </a>
             </div>
+
+            <div className="tf-hero-footnotes">
+              <span>
+                <CheckCircle2 className="w-4 h-4" />
+                2-Hr Dispatch &amp; Boom Staging Confirmation
+              </span>
+              <span>
+                <CheckCircle2 className="w-4 h-4" />
+                Zero-Cold-Joint 24-Hr Continuous Placement
+              </span>
+            </div>
+          </div>
+
+          {/* Interactive Architectural Specimen Plate */}
+          <div className="tf-hero-plate-wrap">
+            <div className="tf-hero-plate">
+              <div className="tf-hero-plate-media">
+                <img
+                  key={activePlate.id}
+                  src={activePlate.image}
+                  alt={activePlate.caption}
+                  className="tf-plate-img"
+                />
+                <div className="tf-plate-code">{activePlate.code}</div>
+                <button
+                  type="button"
+                  className="tf-plate-jump"
+                  onClick={handleHeroPlateAction}
+                >
+                  {activePlate.actionLabel}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="tf-hero-plate-footer">
+                <p className="tf-plate-caption">{activePlate.caption}</p>
+                <div
+                  className="tf-plate-tabs"
+                  role="tablist"
+                  aria-label="Hero showcase plates"
+                >
+                  {heroPlates.map((plate) => (
+                    <button
+                      key={plate.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activePlate.id === plate.id}
+                      className={`tf-plate-tab${
+                        activePlate.id === plate.id ? " active" : ""
+                      }`}
+                      onClick={() => setActivePlate(plate)}
+                    >
+                      <span className="tf-plate-num">{plate.num}</span>
+                      {plate.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Engineering Specs HUD */}
-      <section className="tf-specs-bar">
+      {/* 4. Hairline Spec Telemetry Strip (Single, Non-Duplicated Authority Row) */}
+      <section className="tf-specs-bar" aria-label="Engineering credentials">
         <div className="tf-wrap tf-specs-grid">
           <div className="tf-spec-stat">
-            <div className="tf-spec-icon">
-              <Gauge className="w-6 h-6" />
-            </div>
+            <Gauge className="w-5 h-5" />
             <div>
-              <h3>10,000+</h3>
-              <p>PSI Max Compressive Strength</p>
+              <strong>11,200 PSI</strong>
+              <span>Peak UHPC Compressive Spec</span>
             </div>
           </div>
-
           <div className="tf-spec-stat">
-            <div className="tf-spec-icon">
-              <Ruler className="w-6 h-6" />
-            </div>
+            <Ruler className="w-5 h-5" />
             <div>
-              <h3>FF 65 / FL 50</h3>
-              <p>Laser Screed Tolerance</p>
+              <strong>FF 65 / FL 50</strong>
+              <span>ASTM E1155 Laser Flatness</span>
             </div>
           </div>
-
           <div className="tf-spec-stat">
-            <div className="tf-spec-icon">
-              <Truck className="w-6 h-6" />
-            </div>
+            <Truck className="w-5 h-5" />
             <div>
-              <h3>3,500+ CY</h3>
-              <p>Daily Mass Pour Capacity</p>
+              <strong>3,500 CY / 24h</strong>
+              <span>32m–56m Owned Boom Fleet</span>
             </div>
           </div>
-
           <div className="tf-spec-stat">
-            <div className="tf-spec-icon">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
+            <Award className="w-5 h-5" />
             <div>
-              <h3>PTI Level 2</h3>
-              <p>Certified Post-Tensioning</p>
-            </div>
-          </div>
-
-          <div className="tf-spec-stat">
-            <div className="tf-spec-icon">
-              <Award className="w-6 h-6" />
-            </div>
-            <div>
-              <h3>ACI Star</h3>
-              <p>Master Finisher Guild</p>
+              <strong>$50M Bonded</strong>
+              <span>ACI &amp; PTI Level 2 Guild</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Interactive Concrete Mix Design & PSI Lab */}
+      {/* 5. 01 // Interactive Concrete Mix Design & PSI Lab */}
       <section id="tf-lab" className="tf-section">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <Gauge className="w-4 h-4" />
-              Materials Science
+          <div className="tf-section-header-split">
+            <div>
+              <div className="tf-section-eyebrow">01 // MATERIALS SCIENCE</div>
+              <h2 className="tf-section-title">Concrete Mix Design Lab</h2>
             </div>
-            <h2 className="tf-section-title">Interactive Concrete Mix Design Lab</h2>
-            <p className="text-slate-600 text-sm max-w-2xl mx-auto">
-              Select concrete formulations engineered for specific structural demands, workability slumps, and micro-silica curing kinetics.
+            <p className="tf-section-desc">
+              Compare 24-hour through 28-day hydration gain curves, water-cement
+              ratios, and aggregate matrices—synced live with the Yardage
+              Estimator.
             </p>
           </div>
 
-          <div className="tf-lab-card">
-            <div className="tf-lab-grid">
-              <div className="space-y-6">
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 font-mono">
-                    1. Select Engineered Formulation:
-                  </div>
-                  <div className="tf-mix-options">
-                    {mixDesigns.map((mix) => (
-                      <button
-                        key={mix.id}
-                        type="button"
-                        className={`tf-mix-btn ${activeMix.id === mix.id ? "active" : ""}`}
-                        onClick={() => setActiveMix(mix)}
-                      >
-                        <h4>{mix.name}</h4>
-                        <span>{mix.category}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+          <div className="tf-workbench">
+            <div className="tf-lab-rail">
+              <div className="tf-mono-label">Select Formulation</div>
+              <div className="tf-mix-list">
+                {mixDesigns.map((mix) => {
+                  const isActive = activeMix.id === mix.id;
+                  return (
+                    <button
+                      key={mix.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`tf-mix-btn${isActive ? " active" : ""}`}
+                      onClick={() => setActiveMix(mix)}
+                    >
+                      <div className="tf-mix-btn-top">
+                        <span className="tf-mix-code">{mix.code}</span>
+                        <span className="tf-mix-psi-tag">{mix.psi28}</span>
+                      </div>
+                      <h4>{mix.name}</h4>
+                      <span className="tf-mix-cat">{mix.category}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200">
-                  <div className="text-xs font-bold text-slate-900 uppercase font-mono mb-1">
-                    Application Details &amp; Formulation Notes:
+            <div className="tf-lab-readout">
+              <div className="tf-readout-top">
+                <div>
+                  <span className="tf-mono-kicker">
+                    ASTM C39 HYDRATION TELEMETRY // {activeMix.code}
+                  </span>
+                  <h3 className="tf-readout-title">{activeMix.name}</h3>
+                </div>
+                <div className="tf-psi-hero">{activeMix.psi28}</div>
+              </div>
+
+              <p className="tf-readout-desc">{activeMix.desc}</p>
+
+              {/* 4-Stage Hydration Curing Curve */}
+              <div className="tf-curve-panel">
+                <div className="tf-curve-panel-title">
+                  <span>Compressive Strength Curve (PSI)</span>
+                  <span>0 — 11,500 PSI Scale</span>
+                </div>
+                {curingStages.map((stage) => (
+                  <div key={stage.label} className="tf-curve-row">
+                    <div className="tf-curve-head">
+                      <span>{stage.label}</span>
+                      <strong>{stage.psi.toLocaleString()} PSI</strong>
+                    </div>
+                    <div className="tf-curve-track">
+                      <div
+                        className={`tf-curve-fill${
+                          stage.isPeak ? " tf-fill-peak" : " tf-fill-early"
+                        }`}
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            Math.round((stage.psi / 11500) * 100)
+                          )}%`,
+                        }}
+                      />
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed m-0">
-                    {activeMix.desc}
-                  </p>
+                ))}
+              </div>
+
+              <div className="tf-spec-grid-3">
+                <div className="tf-spec-cell">
+                  <span>Slump / Flow</span>
+                  <strong>{activeMix.slump}</strong>
+                </div>
+                <div className="tf-spec-cell">
+                  <span>Water-Cement</span>
+                  <strong className="tf-val-pass">{activeMix.wcRatio}</strong>
+                </div>
+                <div className="tf-spec-cell">
+                  <span>Aggregate Matrix</span>
+                  <strong>{activeMix.aggregate}</strong>
                 </div>
               </div>
 
-              {/* Live Mix Output Panel */}
-              <div className="tf-mix-output">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#e06820] mb-1">
-                  ASTM C39 Break Telemetry
-                </div>
-                <h3 className="tf-font-display text-3xl font-black text-white mb-4">
-                  {activeMix.psi28}
-                </h3>
-
-                <div className="space-y-1 mb-6">
-                  <div className="tf-spec-row">
-                    <span className="text-slate-400">7-Day Rapid Early Strength:</span>
-                    <strong className="text-[#e06820] font-mono">{activeMix.psi7}</strong>
-                  </div>
-                  <div className="tf-spec-row">
-                    <span className="text-slate-400">Slump / Flow Spread:</span>
-                    <strong className="text-white font-mono">{activeMix.slump}</strong>
-                  </div>
-                  <div className="tf-spec-row">
-                    <span className="text-slate-400">Water-Cement Ratio (w/c):</span>
-                    <strong className="text-emerald-400 font-mono">{activeMix.wcRatio}</strong>
-                  </div>
-                  <div className="tf-spec-row">
-                    <span className="text-slate-400">Aggregate Matrix:</span>
-                    <strong className="text-slate-200 text-right">{activeMix.aggregate}</strong>
-                  </div>
-                </div>
-
-                <a
-                  href="#tf-dispatch"
-                  className="tf-btn tf-btn-terracotta w-full !text-xs"
-                  onClick={(e) => {
-                    scrollTo(e, "tf-dispatch");
-                    setPourNotes(`Inquiring on Mix Design: ${activeMix.name} (${activeMix.psi28})`);
-                  }}
+              <div className="tf-readout-actions">
+                <button
+                  type="button"
+                  className="tf-btn tf-btn-accent"
+                  onClick={() =>
+                    queueSpecToDispatch({
+                      key: "mix",
+                      label: `Mix ${activeMix.code}`,
+                      detail: `${activeMix.name} (${activeMix.psi28}, ${activeMix.wcRatio})`,
+                    })
+                  }
                 >
-                  Order Ready-Mix Batch Ticket
+                  Queue Mix Ticket
                   <ArrowRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="#tf-calculator"
+                  className="tf-btn tf-btn-mono-outline"
+                  onClick={(e) => scrollTo(e, "tf-calculator")}
+                >
+                  <Calculator className="w-4 h-4" />
+                  Estimate With {activeMix.code}
                 </a>
               </div>
             </div>
@@ -699,401 +1136,655 @@ export function TerraFormConcrete() {
         </div>
       </section>
 
-      {/* 6. Interactive Architectural Finish & Texture Studio */}
-      <section id="tf-finishes" className="tf-section titanium-bg">
+      {/* 6. 02 // Architectural Surface Finish Studio */}
+      <section id="tf-finishes" className="tf-section tf-section-alt">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <Sparkles className="w-4 h-4" />
-              Surface Craftsmanship
+          <div className="tf-section-header-split">
+            <div>
+              <div className="tf-section-eyebrow">
+                02 // SURFACE CRAFTSMANSHIP
+              </div>
+              <h2 className="tf-section-title">Architectural Finish Studio</h2>
             </div>
-            <h2 className="tf-section-title">Architectural Finish Studio</h2>
-            <p className="text-slate-300 text-sm max-w-2xl mx-auto">
-              From organic board-formed timber impressions to diamond polished terrazzo sheens, explore our signature tactile concrete finishes.
+            <p className="tf-section-desc">
+              Inspect tactile cast-in-place textures—from cedar board-formed
+              reliefs to planetary diamond-ground terrazzo floors.
             </p>
           </div>
 
-          <div className="tf-swatches-grid mb-12">
-            {architecturalFinishes.map((finish) => (
-              <div
-                key={finish.id}
-                className={`tf-swatch-card ${activeFinish.id === finish.id ? "active" : ""}`}
-                onClick={() => setActiveFinish(finish)}
-              >
-                <img src={finish.image} alt={finish.title} className="tf-swatch-img" />
-                <div className="tf-swatch-body">
-                  <h4>{finish.title}</h4>
-                  <p>{finish.sheen}</p>
+          <div className="tf-finish-studio">
+            {/* Large Specimen Frame */}
+            <div className="tf-finish-stage">
+              <div className="tf-finish-stage-media">
+                <img
+                  key={activeFinish.id}
+                  src={activeFinish.image}
+                  alt={activeFinish.title}
+                  className="tf-plate-img"
+                />
+                <div className="tf-plate-code">
+                  {activeFinish.code} // {activeFinish.sheen}
                 </div>
+                <div className="tf-scof-badge">{activeFinish.scof}</div>
               </div>
-            ))}
-          </div>
-
-          {/* Active Finish Highlight Card */}
-          <div className="tf-finish-highlight">
-            <div className="tf-finish-highlight-img">
-              <img
-                src={activeFinish.image}
-                alt={activeFinish.title}
-              />
-              <div className="tf-finish-sheen-tag">
-                {activeFinish.sheen}
+              <div className="tf-finish-stage-body">
+                <h3>{activeFinish.title}</h3>
+                <p>{activeFinish.desc}</p>
+                <div className="tf-finish-stage-meta">
+                  <div>
+                    <span>Primary Applications</span>
+                    <strong>{activeFinish.application}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="tf-btn tf-btn-accent tf-btn-sm"
+                    onClick={() =>
+                      queueSpecToDispatch(
+                        {
+                          key: "finish",
+                          label: `Finish ${activeFinish.code}`,
+                          detail: `${activeFinish.title} (${activeFinish.sheen}, ${activeFinish.scof})`,
+                        },
+                        "Polished Flatwork"
+                      )
+                    }
+                  >
+                    Queue Finish Spec
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div>
-              <div className="text-xs font-mono text-[#e06820] font-bold uppercase mb-1" style={{fontFamily:"'JetBrains Mono',monospace",fontSize:"0.75rem",fontWeight:700,color:"var(--tf-terracotta-bright)",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:"6px"}}>
-                Selected Finish Specification
-              </div>
-              <h3 className="tf-font-display" style={{fontSize:"clamp(1.6rem,3vw,2.2rem)",fontWeight:900,color:"#ffffff",marginBottom:"12px"}}>
-                {activeFinish.title}
-              </h3>
-              <p style={{color:"#94a3b8",fontSize:"0.9375rem",marginBottom:"24px",lineHeight:1.7}}>
-                {activeFinish.desc}
-              </p>
-
-              <div className="tf-finish-spec-cols">
-                <div className="tf-finish-spec-cell">
-                  <span style={{color:"#64748b",display:"block",marginBottom:"4px",fontSize:"0.6875rem"}}>Slip Coefficient (SCOF):</span>
-                  <strong style={{color:"#34d399"}}>{activeFinish.scof}</strong>
-                </div>
-                <div className="tf-finish-spec-cell">
-                  <span style={{color:"#64748b",display:"block",marginBottom:"4px",fontSize:"0.6875rem"}}>Ideal Applications:</span>
-                  <strong style={{color:"#ffffff"}}>{activeFinish.application}</strong>
-                </div>
+            {/* 5-Specimen Selector Column */}
+            <div className="tf-finish-rail">
+              <div className="tf-mono-label">Select Surface Specimen</div>
+              <div className="tf-finish-list">
+                {architecturalFinishes.map((finish) => {
+                  const isActive = activeFinish.id === finish.id;
+                  return (
+                    <button
+                      key={finish.id}
+                      type="button"
+                      aria-pressed={isActive}
+                      className={`tf-finish-row${isActive ? " active" : ""}`}
+                      onClick={() => setActiveFinish(finish)}
+                    >
+                      <img
+                        src={finish.image}
+                        alt={finish.title}
+                        className="tf-finish-thumb"
+                      />
+                      <div className="tf-finish-row-info">
+                        <span className="tf-finish-code">{finish.code}</span>
+                        <h4>{finish.title}</h4>
+                        <span>{finish.sheen}</span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 tf-finish-arrow" />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Interactive Concrete Yardage & Pump Truck Calculator */}
-      <section id="tf-calculator" className="tf-section card-bg">
+      {/* 7. 03 // Interactive Yardage & Pump Estimator */}
+      <section id="tf-calculator" className="tf-section">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <Calculator className="w-4 h-4" />
-              Volume Engineering
+          <div className="tf-section-header-split">
+            <div>
+              <div className="tf-section-eyebrow">03 // VOLUME ENGINE</div>
+              <h2 className="tf-section-title">
+                Yardage, Rebar &amp; Pump Estimator
+              </h2>
             </div>
-            <h2 className="tf-section-title">Concrete Yardage &amp; Pump Estimator</h2>
-            <p className="text-slate-600 text-sm max-w-2xl mx-auto">
-              Calculate exact cubic yardage, required ready-mix trucks, structural rebar reinforcement tonnage, and boom pump sizes.
+            <p className="tf-section-desc">
+              Dial in slab geometry or type exact dimensions to calculate order
+              yardage (with 10% placement allowance), fleet count, rebar
+              tonnage, and turnkey estimate.
             </p>
           </div>
 
-          <div className="tf-calc-card">
-            <div className="tf-calc-grid">
-              <div className="space-y-6">
-                {/* Sliders */}
-                <div>
-                  <div className="flex justify-between text-xs font-bold font-mono text-slate-700 mb-2">
-                    <span>Slab Length:</span>
-                    <span className="text-[#c85a17]">{calcLength} Feet</span>
+          <div className="tf-calc-shell">
+            <div className="tf-calc-controls">
+              <div>
+                <div className="tf-mono-label">Quick Slab Presets</div>
+                <div className="tf-preset-bar">
+                  {slabPresets.map((p) => {
+                    const isMatch =
+                      calcLength === p.l &&
+                      calcWidth === p.w &&
+                      calcThickness === p.t;
+                    return (
+                      <button
+                        key={p.label}
+                        type="button"
+                        className={`tf-preset-chip${isMatch ? " active" : ""}`}
+                        onClick={() => {
+                          setCalcLength(p.l);
+                          setCalcWidth(p.w);
+                          setCalcThickness(p.t);
+                        }}
+                      >
+                        {p.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Synced Mix Grade Selector */}
+              <div>
+                <div className="tf-mono-label">Active Concrete Mix Grade</div>
+                <div className="tf-preset-bar">
+                  {mixDesigns.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      className={`tf-depth-btn${
+                        activeMix.id === m.id ? " active" : ""
+                      }`}
+                      onClick={() => setActiveMix(m)}
+                    >
+                      {m.code}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Dual Slider + Direct Numeric Entry */}
+              <div className="tf-dim-grid">
+                <div className="tf-slider-group">
+                  <div className="tf-slider-row">
+                    <label htmlFor="tf-len">Slab Length (FT)</label>
+                    <input
+                      type="number"
+                      aria-label="Slab length in feet"
+                      min={10}
+                      max={250}
+                      value={calcLength}
+                      onChange={(e) =>
+                        setCalcLength(clamp(Number(e.target.value), 10, 250))
+                      }
+                      className="tf-num-input"
+                    />
                   </div>
                   <input
+                    id="tf-len"
                     type="range"
-                    min="10"
-                    max="250"
-                    step="5"
+                    min={10}
+                    max={250}
+                    step={5}
                     value={calcLength}
                     onChange={(e) => setCalcLength(Number(e.target.value))}
-                    className="w-full accent-[#c85a17]"
+                    className="tf-range"
                   />
                 </div>
 
-                <div>
-                  <div className="flex justify-between text-xs font-bold font-mono text-slate-700 mb-2">
-                    <span>Slab Width:</span>
-                    <span className="text-[#c85a17]">{calcWidth} Feet</span>
+                <div className="tf-slider-group">
+                  <div className="tf-slider-row">
+                    <label htmlFor="tf-wid">Slab Width (FT)</label>
+                    <input
+                      type="number"
+                      aria-label="Slab width in feet"
+                      min={10}
+                      max={150}
+                      value={calcWidth}
+                      onChange={(e) =>
+                        setCalcWidth(clamp(Number(e.target.value), 10, 150))
+                      }
+                      className="tf-num-input"
+                    />
                   </div>
                   <input
+                    id="tf-wid"
                     type="range"
-                    min="10"
-                    max="150"
-                    step="5"
+                    min={10}
+                    max={150}
+                    step={5}
                     value={calcWidth}
                     onChange={(e) => setCalcWidth(Number(e.target.value))}
-                    className="w-full accent-[#c85a17]"
+                    className="tf-range"
                   />
                 </div>
+              </div>
 
+              <div>
+                <div className="tf-slider-row">
+                  <span>Slab Depth / Thickness</span>
+                  <strong>{calcThickness} INCHES</strong>
+                </div>
+                <div className="tf-depth-grid">
+                  {[4, 6, 8, 12].map((th) => (
+                    <button
+                      key={th}
+                      type="button"
+                      aria-pressed={calcThickness === th}
+                      className={`tf-depth-btn${
+                        calcThickness === th ? " active" : ""
+                      }`}
+                      onClick={() => setCalcThickness(th)}
+                    >
+                      {th}&quot; Depth
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="tf-pump-switch">
+                <input
+                  type="checkbox"
+                  checked={calcIncludePump}
+                  onChange={(e) => setCalcIncludePump(e.target.checked)}
+                />
+                <span>
+                  Include Structural Boom Pump Truck Dispatch &amp; Line Prime
+                </span>
+              </label>
+            </div>
+
+            {/* Live Engineering Volume Ticket + Proportional Blueprint */}
+            <div className="tf-calc-ticket">
+              <div>
+                <div className="tf-ticket-head">
+                  <span className="tf-mono-kicker">
+                    ORDER VOLUME // {activeMix.code} (10% ALLOWANCE)
+                  </span>
+                  <div className="tf-ticket-cy">
+                    {yardageData.finalYards} CY
+                  </div>
+                  <div className="tf-ticket-dims">
+                    {calcLength}&apos; × {calcWidth}&apos; × {calcThickness}
+                    &quot; • {yardageData.sqFt} SQ FT
+                  </div>
+                </div>
+
+                {/* Live Proportional Slab Footprint Blueprint */}
+                <div className="tf-blueprint-box" aria-hidden="true">
+                  <div
+                    className="tf-blueprint-slab"
+                    style={{
+                      width: `${yardageData.boxW}%`,
+                      height: `${yardageData.boxH}%`,
+                    }}
+                  >
+                    <span>
+                      {calcLength}&apos; × {calcWidth}&apos;
+                    </span>
+                  </div>
+                  <div className="tf-blueprint-depth">
+                    {calcThickness}&quot; THK
+                  </div>
+                </div>
+              </div>
+
+              <div className="tf-ticket-rows">
                 <div>
-                  <div className="flex justify-between text-xs font-bold font-mono text-slate-700 mb-2">
-                    <span>Slab Thickness:</span>
-                    <span className="text-[#c85a17]">{calcThickness} Inches</span>
-                  </div>
-                  <div className="grid grid-cols-4 gap-2">
-                    {[4, 6, 8, 12].map((th) => (
-                      <button
-                        key={th}
-                        type="button"
-                        className={`p-2.5 rounded border text-xs font-mono font-bold transition-all ${
-                          calcThickness === th
-                            ? "bg-[#161a22] text-white border-[#161a22]"
-                            : "bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100"
-                        }`}
-                        onClick={() => setCalcThickness(th)}
-                      >
-                        {th}" Depth
-                      </button>
-                    ))}
-                  </div>
+                  <span>Mix Specification</span>
+                  <strong>
+                    {activeMix.code} ({activeMix.psi28})
+                  </strong>
                 </div>
-
-                <div className="tf-pump-toggle">
-                  <input
-                    type="checkbox"
-                    id="includePump"
-                    checked={calcIncludePump}
-                    onChange={(e) => setCalcIncludePump(e.target.checked)}
-                    style={{width:"16px",height:"16px",accentColor:"var(--tf-terracotta)",cursor:"pointer",flexShrink:0}}
-                  />
-                  <label htmlFor="includePump" className="tf-pump-toggle">
-                    Include Boom Pump Truck Dispatch &amp; Line Prime
-                  </label>
+                <div>
+                  <span>Ready-Mix Fleet (10 CY ea)</span>
+                  <strong>{yardageData.trucks} Trucks</strong>
+                </div>
+                <div>
+                  <span>Est. Rebar Cage Weight</span>
+                  <strong className="tf-val-accent">
+                    {yardageData.rebarWeight} LBS
+                  </strong>
+                </div>
+                <div>
+                  <span>Placement Equipment</span>
+                  <strong className="tf-val-pass">
+                    {yardageData.pumpBoom}
+                  </strong>
+                </div>
+                <div>
+                  <span>Est. Pour Window</span>
+                  <strong>{yardageData.pourHours}</strong>
+                </div>
+                <div className="tf-ticket-total">
+                  <span>Est. Turnkey Range</span>
+                  <strong>{yardageData.estRange}</strong>
                 </div>
               </div>
 
-              {/* Calculation Summary Box */}
-              <div className="tf-calc-result">
-                <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",letterSpacing:"0.1em",color:"var(--tf-terracotta-bright)",marginBottom:"8px"}}>
-                  Total Order Volume (10% Waste Incl.)
-                </div>
-                <div className="tf-font-display" style={{fontSize:"clamp(2.5rem,5vw,3.5rem)",fontWeight:900,color:"#ffffff",marginBottom:"4px"}}>
-                  {yardageData.finalYards} CY
-                </div>
-                <p style={{fontSize:"0.75rem",color:"#64748b",marginBottom:"24px",fontFamily:"'JetBrains Mono',monospace"}}>
-                  {yardageData.sqFt} SQ FT Surface Area
-                </p>
-
-                <div className="tf-calc-result-details">
-                  <div className="tf-calc-result-row">
-                    <span>Ready-Mix Trucks (10 CY ea):</span>
-                    <strong style={{color:"#ffffff"}}>{yardageData.trucks} Trucks</strong>
-                  </div>
-                  <div className="tf-calc-result-row">
-                    <span>Estimated Rebar Cage Weight:</span>
-                    <strong style={{color:"var(--tf-terracotta-bright)"}}>{yardageData.rebarWeight} Lbs</strong>
-                  </div>
-                  <div className="tf-calc-result-row">
-                    <span>Recommended Pump Equipment:</span>
-                    <strong style={{color:"#34d399"}}>{yardageData.pumpBoom}</strong>
-                  </div>
-                </div>
-
-                <a
-                  href="#tf-dispatch"
-                  className="tf-btn tf-btn-terracotta"
-                  style={{width:"100%",fontSize:"0.75rem"}}
-                  onClick={(e) => {
-                    scrollTo(e, "tf-dispatch");
-                    setPourNotes(
-                      `Calculated Order: ${yardageData.finalYards} CY (${yardageData.sqFt} SF @ ${calcThickness}" depth) | ${yardageData.trucks} Trucks | Rebar: ${yardageData.rebarWeight} lbs`
-                    );
-                  }}
-                >
-                  Confirm Pour Schedule with Dispatch
-                </a>
-              </div>
+              <button
+                type="button"
+                className="tf-btn tf-btn-accent tf-btn-full"
+                onClick={() =>
+                  queueSpecToDispatch(
+                    {
+                      key: "volume",
+                      label: `${yardageData.finalYards} CY Ticket`,
+                      detail: `${yardageData.sqFt} SF @ ${calcThickness}" (${activeMix.code}) • ${yardageData.trucks} Trucks • ${yardageData.pumpBoom}`,
+                    },
+                    calcThickness >= 8 ? "Mass Foundation" : "Super-Flat Slab"
+                  )
+                }
+              >
+                Queue Volume Ticket to Dispatch
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Core Capabilities Grid */}
-      <section id="tf-capabilities" className="tf-section">
+      {/* 8. 04 // Core Divisions (2x2 Architectural Grid) */}
+      <section id="tf-capabilities" className="tf-section tf-section-alt">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <Building2 className="w-4 h-4" />
-              Specialized Divisions
+          <div className="tf-section-header-split">
+            <div>
+              <div className="tf-section-eyebrow">
+                04 // SPECIALIZED DIVISIONS
+              </div>
+              <h2 className="tf-section-title">Concrete Capabilities</h2>
             </div>
-            <h2 className="tf-section-title">Concrete Capabilities &amp; Divisions</h2>
-            <p className="text-slate-600 text-sm max-w-2xl mx-auto">
-              Self-performing commercial foundation pours, post-tensioned multi-family slabs, and luxury architectural cast-in-place concrete.
+            <p className="tf-section-desc">
+              Self-performing commercial mass foundations, architectural
+              board-formed walls, and high-tolerance industrial floors.
             </p>
           </div>
 
-          <div className="tf-services-grid">
-            {coreServices.map((srv, idx) => (
-              <div key={idx} className="tf-service-card">
-                <div className="tf-service-img-frame">
-                  <img src={srv.image} alt={srv.title} />
-                  <div className="absolute top-3 left-3 bg-slate-900/85 text-[#e06820] px-2.5 py-1 rounded text-xs font-mono font-bold">
-                    {srv.badge}
-                  </div>
+          <div className="tf-divisions-grid">
+            {coreServices.map((srv) => (
+              <article key={srv.code} className="tf-division-card">
+                <div className="tf-division-media">
+                  <img src={srv.image} alt={srv.title} loading="lazy" />
+                  <span className="tf-plate-code">
+                    {srv.code} // {srv.badge}
+                  </span>
                 </div>
-                <div className="tf-service-body">
+                <div className="tf-division-body">
                   <h3>{srv.title}</h3>
                   <p>{srv.desc}</p>
-                  <ul className="space-y-1.5 mb-6 text-xs text-slate-600">
-                    {srv.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#c85a17] shrink-0" />
+                  <ul className="tf-division-points">
+                    {srv.points.map((pt, i) => (
+                      <li key={i}>
+                        <Check className="w-4 h-4" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href="#tf-dispatch"
-                    className="mt-auto text-xs font-bold uppercase tracking-wider text-[#c85a17] hover:text-[#e06820] flex items-center gap-1.5 font-mono"
-                    onClick={(e) => {
-                      scrollTo(e, "tf-dispatch");
-                      setPourNotes(`Inquiry for Division: ${srv.title}`);
-                    }}
+                  <button
+                    type="button"
+                    className="tf-division-cta"
+                    onClick={() =>
+                      queueSpecToDispatch({
+                        key: "division",
+                        label: srv.code,
+                        detail: `Subcontractor Bid: ${srv.title}`,
+                      })
+                    }
                   >
-                    <span>Request Subcontractor Bid</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
+                    <span>Request Division Bid</span>
+                    <ArrowRight className="w-4 h-4 tf-arrow-shift" />
+                  </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. Architectural & Commercial Portfolio */}
-      <section id="tf-portfolio" className="tf-section titanium-bg">
+      {/* 9. 05 // Architectural Project Archive (Balanced 6-Project Filterable Grid + Portal Modal) */}
+      <section id="tf-portfolio" className="tf-section">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <Building className="w-4 h-4" />
-              Structural Archive
+          <div className="tf-section-header-split">
+            <div>
+              <div className="tf-section-eyebrow">05 // STRUCTURAL ARCHIVE</div>
+              <h2 className="tf-section-title">Selected Concrete Works</h2>
             </div>
-            <h2 className="tf-section-title">Architectural Project Showcase</h2>
-            <p className="text-slate-300 text-sm max-w-2xl mx-auto">
-              Engineered with zero cold-joint defects, laser flatness precision, and architectural permanence.
-            </p>
+            <div
+              className="tf-archive-filters"
+              role="tablist"
+              aria-label="Filter projects"
+            >
+              {(
+                [
+                  { id: "all", label: `All Works (${filterCounts.all})` },
+                  {
+                    id: "structural",
+                    label: `Mass Structural (${filterCounts.structural})`,
+                  },
+                  {
+                    id: "architectural",
+                    label: `Architectural (${filterCounts.architectural})`,
+                  },
+                  {
+                    id: "flatwork",
+                    label: `Super-Flat (${filterCounts.flatwork})`,
+                  },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={portfolioFilter === tab.id}
+                  className={`tf-filter-btn${
+                    portfolioFilter === tab.id ? " active" : ""
+                  }`}
+                  onClick={() => setPortfolioFilter(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="tf-portfolio-grid">
-            {concretePortfolio.map((proj, idx) => (
-              <div key={idx} className="tf-portfolio-card">
-                <div className="tf-portfolio-card-img">
-                  <img
-                    src={proj.image}
-                    alt={proj.name}
-                  />
-                  <div className="tf-portfolio-badge">{proj.category}</div>
-                  <div className="tf-portfolio-location">{proj.location}</div>
-                </div>
-
-                <div className="tf-portfolio-card-body">
-                  <div className="tf-portfolio-metric">{proj.metric}</div>
-                  <h3 className="tf-portfolio-name">{proj.name}</h3>
-                  <p className="tf-portfolio-specs">{proj.specs}</p>
-                  <a
-                    href="#tf-dispatch"
-                    className="tf-btn tf-btn-sm tf-btn-outline"
-                    onClick={(e) => scrollTo(e, "tf-dispatch")}
-                  >
-                    View Engineering Specs
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
+            {filteredPortfolio.map((proj) => (
+              <article key={proj.id} className="tf-portfolio-card">
+                <button
+                  type="button"
+                  className="tf-portfolio-trigger"
+                  onClick={() => setSelectedProject(proj)}
+                  aria-label={`Inspect specifications for ${proj.name}`}
+                >
+                  <div className="tf-portfolio-media">
+                    <img src={proj.image} alt={proj.name} loading="lazy" />
+                    <span className="tf-plate-code">{proj.category}</span>
+                    <span className="tf-portfolio-loc">
+                      <MapPin className="w-3 h-3" />
+                      {proj.location}
+                    </span>
+                  </div>
+                  <div className="tf-portfolio-body">
+                    <div className="tf-portfolio-metric">{proj.metric}</div>
+                    <h3>{proj.name}</h3>
+                    <p className="tf-portfolio-specs">{proj.specs}</p>
+                    <span className="tf-portfolio-link">
+                      <span>Inspect Spec Sheet</span>
+                      <ArrowRight className="w-4 h-4 tf-arrow-shift" />
+                    </span>
+                  </div>
+                </button>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 10. ACI & PTI Standards Matrix */}
-      <section id="tf-standards" className="tf-section">
+      {/* 10. 06 // ACI & PTI Hairline Standards Table */}
+      <section id="tf-standards" className="tf-section tf-section-alt">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <ShieldCheck className="w-4 h-4" />
-              Quality Assurance
+          <div className="tf-section-header-split">
+            <div>
+              <div className="tf-section-eyebrow">06 // QUALITY ASSURANCE</div>
+              <h2 className="tf-section-title">ACI Standards &amp; Protocols</h2>
             </div>
-            <h2 className="tf-section-title">ACI Standards &amp; QA Protocols</h2>
+            <p className="tf-section-desc">
+              Every placement is audited against federal, ACI, and ASTM testing
+              benchmarks from batch ticket through 28-day break.
+            </p>
           </div>
 
-          <div className="tf-standards-grid">
+          <div className="tf-standards-strip">
             {[
-              { title: "ACI 301 / 318", subtitle: "Structural Spec Standard" },
-              { title: "PTI Level 2", subtitle: "Post-Tensioning Institute" },
-              { title: "ASTM C39 / C143", subtitle: "Cylinder Break & Slump" },
+              { title: "ACI 301 / 318", subtitle: "Structural Concrete Spec" },
+              { title: "PTI Level 2", subtitle: "Post-Tensioning Certified" },
+              { title: "ASTM C39", subtitle: "Cylinder Break Telemetry" },
               { title: "ASTM E1155", subtitle: "FF / FL Laser Flatness" },
-              { title: "ICRI Certified", subtitle: "Surface Prep & Repair" },
-              { title: "OSHA 30", subtitle: "Zero Incident Safety" },
+              { title: "ICRI Certified", subtitle: "Surface Prep & Polish" },
+              { title: "OSHA 30", subtitle: "Zero-Incident Field Safety" },
             ].map((std, idx) => (
-              <div key={idx} className="tf-standard-card">
-                <Shield className="w-7 h-7 mx-auto" style={{color:"var(--tf-terracotta)"}} />
-                <div className="tf-standard-title">{std.title}</div>
-                <div className="tf-standard-sub">{std.subtitle}</div>
+              <div key={idx} className="tf-standard-cell">
+                <Shield className="w-5 h-5" />
+                <strong>{std.title}</strong>
+                <span>{std.subtitle}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 11. Ready-Mix Schedule & Dispatch Portal */}
-      <section id="tf-dispatch" className="tf-section card-bg">
+      {/* 11. 07 // Ready-Mix & Pump Dispatch Portal */}
+      <section id="tf-dispatch" className="tf-section">
         <div className="tf-wrap">
           <div className="tf-dispatch-card">
             <div className="tf-dispatch-grid">
               <div>
-                <div className="tf-section-eyebrow">
-                  <Truck className="w-4 h-4" />
-                  Dispatch Operations
-                </div>
-                <h2 className="tf-font-display" style={{fontSize:"clamp(1.8rem,3.5vw,2.8rem)",fontWeight:900,color:"var(--tf-titanium)",marginBottom:"16px",lineHeight:1.1}}>
-                  Schedule Concrete Pour<br />
-                  <span style={{color:"var(--tf-terracotta)"}}>&amp; Pump Dispatch</span>
+                <div className="tf-section-eyebrow">07 // FIELD DISPATCH</div>
+                <h2 className="tf-dispatch-heading">
+                  Schedule Concrete Pour
+                  <br />
+                  <span>&amp; Pump Staging</span>
                 </h2>
-                <p style={{color:"var(--tf-text-muted)",fontSize:"0.9375rem",lineHeight:1.7,marginBottom:"24px"}}>
-                  Book ready-mix truck batches, structural boom pump placement, and ACI laser screed finishing crews with 24-hour dispatch confirmation.
+                <p className="tf-dispatch-lead">
+                  Reserve ready-mix truck sequences, 32m–56m structural boom
+                  pumps, and ACI laser screed finishing crews with 2-hour
+                  coordinator confirmation.
                 </p>
 
-                <div style={{display:"flex",flexDirection:"column",gap:"10px",fontFamily:"'JetBrains Mono',monospace",fontSize:"0.75rem",color:"var(--tf-text-muted)",marginBottom:"28px"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
-                    <CheckCircle2 className="w-4 h-4" style={{color:"var(--tf-terracotta)",flexShrink:0}} />
+                <ul className="tf-dispatch-perks">
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
                     <span>Continuous batch plant supply coordination</span>
-                  </div>
-                  <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
-                    <CheckCircle2 className="w-4 h-4" style={{color:"var(--tf-terracotta)",flexShrink:0}} />
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
                     <span>Dedicated 32m – 56m boom pump truck reservation</span>
-                  </div>
-                  <div style={{display:"flex",alignItems:"center",gap:"8px"}}>
-                    <CheckCircle2 className="w-4 h-4" style={{color:"var(--tf-terracotta)",flexShrink:0}} />
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
                     <span>Third-party ASTM cylinder break testing available</span>
-                  </div>
-                </div>
+                  </li>
+                </ul>
 
-                <div style={{padding:"16px",borderRadius:"8px",background:"var(--tf-concrete-surface)",border:"1px solid var(--tf-concrete-border)",fontFamily:"'JetBrains Mono',monospace",fontSize:"0.75rem"}}>
-                  <div style={{color:"var(--tf-text-muted)"}}>Concrete Dispatch Direct:</div>
-                  <div style={{fontSize:"1.1rem",fontWeight:700,color:"var(--tf-titanium)",marginTop:"4px"}}>(800) 555-FORM</div>
-                  <div style={{fontSize:"0.6875rem",color:"var(--tf-text-muted)",marginTop:"4px"}}>dispatch@terraformconcrete.com</div>
-                </div>
+                <a href="tel:8005553676" className="tf-dispatch-hotline">
+                  <div className="tf-hotline-label">Concrete Dispatch Direct</div>
+                  <div className="tf-hotline-num">(800) 555-FORM</div>
+                  <div className="tf-hotline-sub">
+                    dispatch@terraformconcrete.com
+                  </div>
+                </a>
               </div>
 
-              {/* Dispatch Form */}
               <div>
                 {pourSubmitted ? (
-                  <div style={{padding:"32px",borderRadius:"12px",background:"#ecfdf5",border:"1px solid #6ee7b7",textAlign:"center",fontFamily:"'JetBrains Mono',monospace"}}>
-                    <div style={{width:"56px",height:"56px",background:"#d1fae5",color:"#065f46",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 12px"}}>
+                  <div className="tf-success-panel" role="status">
+                    <div className="tf-success-ico">
                       <CheckCircle2 className="w-7 h-7" />
                     </div>
-                    <h3 style={{fontSize:"1.25rem",fontWeight:700,color:"var(--tf-titanium)",marginBottom:"8px"}}>Pour Request Confirmed!</h3>
-                    <p style={{color:"var(--tf-text-muted)",fontSize:"0.8125rem",marginBottom:"20px"}}>
-                      Thank you, <strong>{pourContact || "Contractor"}</strong> ({pourProject || "Project"}). Our concrete batch coordinator is reviewing your placement date for <strong>{pourDate || "Upcoming Pour"}</strong> and will confirm pump truck staging within <strong>2 hours</strong>.
+                    <h3>Pour Reservation Logged</h3>
+                    <p>
+                      Thank you, <strong>{pourContact || "Contractor"}</strong> (
+                      {pourProject || "Project"}). Our batch coordinator is
+                      scheduling{" "}
+                      <strong>{pourDate || "your placement date"}</strong> for{" "}
+                      <strong>{selectedScope}</strong> and will confirm pump
+                      truck staging within <strong>2 hours</strong>.
                     </p>
+                    {queuedSpecs.length > 0 && (
+                      <div className="tf-success-specs">
+                        {queuedSpecs.map((spec) => (
+                          <span key={spec.key} className="tf-success-chip">
+                            {spec.label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <button
                       type="button"
-                      className="tf-btn tf-btn-terracotta tf-btn-sm"
-                      onClick={() => setPourSubmitted(false)}
+                      className="tf-btn tf-btn-outline tf-btn-sm"
+                      onClick={() => {
+                        setPourSubmitted(false);
+                        setAttachedFile(null);
+                      }}
                     >
                       Schedule Another Placement
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handlePourSubmit} style={{display:"flex",flexDirection:"column",gap:"16px"}}>
-                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px"}}>
-                      <div>
-                        <label style={{fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",color:"var(--tf-text-muted)",display:"block",marginBottom:"6px",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.06em"}}>
-                          Project Name / General Contractor *
+                  <form onSubmit={handlePourSubmit} className="tf-form-stack">
+                    {/* Stacked Non-Destructive Queued Spec Chips */}
+                    {queuedSpecs.length > 0 && (
+                      <div className="tf-spec-queue" role="status">
+                        <div className="tf-spec-queue-head">
+                          <span>
+                            <Sparkles className="w-3.5 h-3.5" />
+                            Attached Engineering Tickets ({queuedSpecs.length})
+                          </span>
+                          <button
+                            type="button"
+                            className="tf-spec-clear"
+                            onClick={() => setQueuedSpecs([])}
+                          >
+                            Clear All
+                          </button>
+                        </div>
+                        <div className="tf-spec-chips">
+                          {queuedSpecs.map((spec) => (
+                            <div key={spec.key} className="tf-spec-chip">
+                              <div>
+                                <strong>{spec.label}</strong>
+                                <span>{spec.detail}</span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeQueuedSpec(spec.key)}
+                                aria-label={`Remove ${spec.label}`}
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Quick Scope Selector */}
+                    <div className="tf-field">
+                      <span className="tf-field-label">Placement Scope</span>
+                      <div className="tf-scope-pills">
+                        {dispatchScopeOptions.map((scope) => (
+                          <button
+                            key={scope}
+                            type="button"
+                            className={`tf-scope-pill${
+                              selectedScope === scope ? " active" : ""
+                            }`}
+                            onClick={() => setSelectedScope(scope)}
+                          >
+                            {scope}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="tf-form-2col">
+                      <div className="tf-field">
+                        <label htmlFor="tf-proj">
+                          Project / General Contractor *
                         </label>
                         <input
+                          id="tf-proj"
                           type="text"
                           required
                           placeholder="e.g. Skyline Logistics Mat Pour"
@@ -1102,12 +1793,12 @@ export function TerraFormConcrete() {
                           className="tf-input"
                         />
                       </div>
-                      <div>
-                        <label style={{fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",color:"var(--tf-text-muted)",display:"block",marginBottom:"6px",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.06em"}}>
-                          Target Pour Date *
-                        </label>
+                      <div className="tf-field">
+                        <label htmlFor="tf-date">Target Pour Date *</label>
                         <input
+                          id="tf-date"
                           type="date"
+                          min={minPourDate}
                           required
                           value={pourDate}
                           onChange={(e) => setPourDate(e.target.value)}
@@ -1116,12 +1807,11 @@ export function TerraFormConcrete() {
                       </div>
                     </div>
 
-                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px"}}>
-                      <div>
-                        <label style={{fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",color:"var(--tf-text-muted)",display:"block",marginBottom:"6px",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.06em"}}>
-                          Contact Name *
-                        </label>
+                    <div className="tf-form-2col">
+                      <div className="tf-field">
+                        <label htmlFor="tf-contact">Contact Name *</label>
                         <input
+                          id="tf-contact"
                           type="text"
                           required
                           placeholder="e.g. Marcus Stone, PM"
@@ -1130,11 +1820,10 @@ export function TerraFormConcrete() {
                           className="tf-input"
                         />
                       </div>
-                      <div>
-                        <label style={{fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",color:"var(--tf-text-muted)",display:"block",marginBottom:"6px",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.06em"}}>
-                          Email Address *
-                        </label>
+                      <div className="tf-field">
+                        <label htmlFor="tf-email">Email Address *</label>
                         <input
+                          id="tf-email"
                           type="email"
                           required
                           placeholder="e.g. mstone@builder.com"
@@ -1145,34 +1834,100 @@ export function TerraFormConcrete() {
                       </div>
                     </div>
 
-                    <div>
-                      <label style={{fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",color:"var(--tf-text-muted)",display:"block",marginBottom:"6px",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.06em"}}>
-                        Mix Design &amp; Placement Specifications
+                    <div className="tf-field">
+                      <label htmlFor="tf-notes">
+                        Additional Site Access &amp; Pour Notes
                       </label>
                       <textarea
+                        id="tf-notes"
                         rows={3}
-                        placeholder="Specify estimated yardage, PSI requirement, boom pump access, or finish type..."
+                        placeholder="Add gate access instructions, pour start time, boom reach constraints, or third-party inspector info..."
                         value={pourNotes}
                         onChange={(e) => setPourNotes(e.target.value)}
                         className="tf-input"
                       />
                     </div>
 
-                    <div>
-                      <label style={{fontSize:"0.6875rem",fontWeight:700,textTransform:"uppercase",color:"var(--tf-text-muted)",display:"block",marginBottom:"6px",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.06em"}}>
+                    <div className="tf-field">
+                      <label htmlFor="tf-plans-upload">
                         Upload Structural Drawings / Formwork Plans (Optional)
                       </label>
-                      <div style={{border:"1.5px dashed var(--tf-concrete-border)",borderRadius:"8px",padding:"24px",textAlign:"center",background:"var(--tf-concrete-surface)",cursor:"pointer"}}>
-                        <UploadCloud className="w-8 h-8 mx-auto mb-2" style={{color:"var(--tf-terracotta)"}} />
-                        <p style={{fontSize:"0.75rem",color:"var(--tf-text-dark)",fontFamily:"'JetBrains Mono',monospace",fontWeight:700,margin:"0 0 4px"}}>
-                          Drag &amp; drop foundation plans, rebar schedules, or structural drawings
-                        </p>
-                        <p style={{fontSize:"0.6875rem",color:"var(--tf-text-muted)",fontFamily:"'JetBrains Mono',monospace",margin:0}}>Accepts PDF, DWG, ZIP up to 100MB</p>
-                        <input type="file" style={{display:"none"}} />
+                      <div
+                        className={`tf-dropzone${isDragOver ? " is-dragging" : ""}${
+                          attachedFile ? " has-file" : ""
+                        }`}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => fileInputRef.current?.click()}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                          }
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDragOver(true);
+                        }}
+                        onDragLeave={() => setIsDragOver(false)}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          setIsDragOver(false);
+                          handleFileChange(e.dataTransfer.files?.[0]);
+                        }}
+                      >
+                        <input
+                          ref={fileInputRef}
+                          id="tf-plans-upload"
+                          type="file"
+                          accept=".pdf,.dwg,.zip"
+                          className="tf-sr-only"
+                          onChange={(e) =>
+                            handleFileChange(e.target.files?.[0])
+                          }
+                        />
+                        {attachedFile ? (
+                          <div className="tf-dropzone-file">
+                            <div className="tf-dropzone-meta">
+                              <FileText className="w-5 h-5" />
+                              <div>
+                                <strong>{attachedFile.name}</strong>
+                                <span>{attachedFile.size} • Attached</span>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              className="tf-dropzone-rm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAttachedFile(null);
+                                if (fileInputRef.current)
+                                  fileInputRef.current.value = "";
+                              }}
+                              aria-label="Remove file"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <>
+                            <UploadCloud className="w-7 h-7 tf-dropzone-ico" />
+                            <p className="tf-dropzone-title">
+                              Drag &amp; drop structural PDFs or DWG plans, or{" "}
+                              <span>browse</span>
+                            </p>
+                            <p className="tf-dropzone-hint">
+                              Accepts PDF, DWG, ZIP up to 100MB
+                            </p>
+                          </>
+                        )}
                       </div>
                     </div>
 
-                    <button type="submit" className="tf-btn tf-btn-terracotta tf-btn-lg" style={{width:"100%",marginTop:"8px"}}>
+                    <button
+                      type="submit"
+                      className="tf-btn tf-btn-accent tf-btn-lg tf-btn-full"
+                    >
                       Transmit Pour Reservation to Dispatch
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -1184,148 +1939,387 @@ export function TerraFormConcrete() {
         </div>
       </section>
 
-      {/* 12. Concrete Engineering FAQs */}
-      <section id="tf-faq" className="tf-section">
+      {/* 12. 08 // Technical FAQs (Aligned 2-Column Swiss Layout) */}
+      <section id="tf-faq" className="tf-section tf-section-alt">
         <div className="tf-wrap">
-          <div className="tf-section-head">
-            <div className="tf-section-eyebrow">
-              <HelpCircle className="w-4 h-4" />
-              Technical FAQs
-            </div>
-            <h2 className="tf-section-title">Frequently Asked Questions</h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto">
-            {faqsList.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx} className={`p-6 rounded-lg bg-white border border-slate-200 mb-3 transition-all ${isOpen ? "border-[#c85a17] shadow-md" : ""}`}>
-                  <button
-                    type="button"
-                    className="w-full flex justify-between items-center bg-transparent border-0 text-left font-bold text-slate-900 text-base cursor-pointer gap-4 tf-font-display"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
+          <div className="tf-faq-layout">
+            <div className="tf-faq-aside">
+              <div className="tf-section-eyebrow">08 // TECHNICAL FAQ</div>
+              <h2 className="tf-section-title">Engineering Inquiries</h2>
+              <p className="tf-faq-lead">
+                Direct answers on continuous daily placement volume, Somero
+                laser flatness verification, and ACI/PTI field credentials.
+              </p>
+              <div className="tf-faq-desk">
+                <SlidersHorizontal className="w-5 h-5" />
+                <div>
+                  <strong>Need a Custom Mix Submittal?</strong>
+                  <p>
+                    Our materials engineers provide stamped ASTM C39 trial batch
+                    packets within 24 hours.
+                  </p>
+                  <a
+                    href="#tf-dispatch"
+                    className="tf-faq-desk-link"
+                    onClick={(e) => scrollTo(e, "tf-dispatch")}
                   >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#c85a17] transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="pt-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 mt-4 font-mono">
-                      {faq.a}
-                    </div>
-                  )}
+                    Contact Materials Desk
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
-              );
-            })}
+              </div>
+            </div>
+
+            <div className="tf-faq-list">
+              {faqsList.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className={`tf-faq-item${isOpen ? " is-open" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      className="tf-faq-btn"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                    >
+                      <span>{faq.q}</span>
+                      <ChevronDown className="w-5 h-5" />
+                    </button>
+                    <div className="tf-faq-panel" aria-hidden={!isOpen}>
+                      <div className="tf-faq-body">{faq.a}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 13. Footer */}
+      {/* 13. Architectural Footer */}
       <footer className="tf-footer">
         <div className="tf-wrap">
           <div className="tf-footer-grid">
             <div className="tf-footer-col">
-              <div className="tf-brand-block mb-4">
-                <div className="tf-brand-cube">
-                  <Box className="w-5 h-5 text-[#e06820]" />
+              <a
+                href="#tf-top"
+                className="tf-brand-link tf-footer-logo"
+                onClick={(e) => scrollTo(e, "tf-top")}
+              >
+                <div className="tf-brand-box">
+                  <Box className="w-5 h-5" />
                 </div>
-                <div className="tf-brand-text">
-                  <h2 className="!text-white">TERRAFORM</h2>
-                  <span>ARCHITECTURAL CONCRETE</span>
+                <div className="tf-brand-wordmark">
+                  <span className="tf-brand-title">TERRAFORM</span>
+                  <span className="tf-brand-sub">Architectural Concrete</span>
                 </div>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed mb-4 font-mono">
-                Premier architectural cast-in-place concrete, post-tensioned slabs, laser screed industrial flatwork, and structural mass foundation contractor.
+              </a>
+              <p className="tf-footer-about">
+                Architectural cast-in-place concrete, post-tensioned slabs,
+                laser-screed industrial flatwork, and continuous mass
+                foundations.
               </p>
-              <div className="text-xs text-[#e06820] font-mono font-bold">
-                ACI Certified Master Guild • Bonded &amp; Insured up to $50M
+              <div className="tf-footer-badge">
+                ACI Master Guild • Bonded &amp; Insured up to $50M
               </div>
             </div>
 
             <div className="tf-footer-col">
-              <h4>Concrete Divisions</h4>
-              <ul className="tf-footer-links font-mono">
-                <li><a href="#tf-capabilities" onClick={(e) => scrollTo(e, "tf-capabilities")}>Structural Mass Foundations</a></li>
-                <li><a href="#tf-capabilities" onClick={(e) => scrollTo(e, "tf-capabilities")}>Board-Formed Walls</a></li>
-                <li><a href="#tf-capabilities" onClick={(e) => scrollTo(e, "tf-capabilities")}>Post-Tensioned Slabs</a></li>
-                <li><a href="#tf-capabilities" onClick={(e) => scrollTo(e, "tf-capabilities")}>Diamond Polished Terrazzo</a></li>
-                <li><a href="#tf-capabilities" onClick={(e) => scrollTo(e, "tf-capabilities")}>Stamped Slate Patios</a></li>
+              <h4>Divisions</h4>
+              <ul className="tf-footer-links">
+                <li>
+                  <a
+                    href="#tf-capabilities"
+                    onClick={(e) => scrollTo(e, "tf-capabilities")}
+                  >
+                    Structural Foundations
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#tf-capabilities"
+                    onClick={(e) => scrollTo(e, "tf-capabilities")}
+                  >
+                    Board-Formed Walls
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#tf-capabilities"
+                    onClick={(e) => scrollTo(e, "tf-capabilities")}
+                  >
+                    Post-Tensioned Slabs
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#tf-finishes"
+                    onClick={(e) => scrollTo(e, "tf-finishes")}
+                  >
+                    Polished Terrazzo
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="tf-footer-col">
-              <h4>Technical Systems</h4>
-              <ul className="tf-footer-links font-mono">
-                <li><a href="#tf-lab" onClick={(e) => scrollTo(e, "tf-lab")}>Concrete Mix Design Lab</a></li>
-                <li><a href="#tf-finishes" onClick={(e) => scrollTo(e, "tf-finishes")}>Surface Finish Studio</a></li>
-                <li><a href="#tf-calculator" onClick={(e) => scrollTo(e, "tf-calculator")}>Yardage &amp; Pump Estimator</a></li>
-                <li><a href="#tf-standards" onClick={(e) => scrollTo(e, "tf-standards")}>ACI Standards Matrix</a></li>
-                <li><a href="#tf-dispatch" onClick={(e) => scrollTo(e, "tf-dispatch")}>Ready-Mix Dispatch</a></li>
+              <h4>Engineering Tools</h4>
+              <ul className="tf-footer-links">
+                <li>
+                  <a href="#tf-lab" onClick={(e) => scrollTo(e, "tf-lab")}>
+                    Mix Design Lab
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#tf-finishes"
+                    onClick={(e) => scrollTo(e, "tf-finishes")}
+                  >
+                    Finish Studio
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#tf-calculator"
+                    onClick={(e) => scrollTo(e, "tf-calculator")}
+                  >
+                    Yardage Estimator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#tf-standards"
+                    onClick={(e) => scrollTo(e, "tf-standards")}
+                  >
+                    ACI Standards
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="tf-footer-col">
               <h4>Batch Plants &amp; Dispatch</h4>
-              <div className="space-y-2 text-xs text-slate-400 font-mono">
-                <p>📍 8200 Industrial Aggregate Parkway<br />Concrete Batching &amp; Pump Staging</p>
-                <p>📞 Dispatch Desk: <strong className="text-white">(800) 555-FORM</strong></p>
-                <p>✉️ dispatch@terraformconcrete.com</p>
+              <div className="tf-footer-contacts">
+                <div className="tf-footer-contact-row">
+                  <MapPin className="w-4 h-4" />
+                  <span>
+                    8200 Industrial Aggregate Pkwy
+                    <br />
+                    Batching &amp; Boom Pump Staging
+                  </span>
+                </div>
+                <a href="tel:8005553676" className="tf-footer-contact-row">
+                  <Phone className="w-4 h-4" />
+                  <span>
+                    Dispatch: <strong>(800) 555-FORM</strong>
+                  </span>
+                </a>
+                <a
+                  href="mailto:dispatch@terraformconcrete.com"
+                  className="tf-footer-contact-row"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>dispatch@terraformconcrete.com</span>
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-white/10 flex justify-between items-center flex-wrap gap-4 text-xs font-mono text-slate-500">
-            <div>© {new Date().getFullYear()} TerraForm Concrete Contractors Inc. All Rights Reserved.</div>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-slate-400">ACI Safety Charter</a>
-              <a href="#" className="hover:text-slate-400">Quality Control Manual</a>
-              <a href="#" className="hover:text-slate-400">Surety Bond Certificate</a>
+          <div className="tf-footer-bottom">
+            <div>
+              © {new Date().getFullYear()} TerraForm Concrete Contractors Inc.
+              All Rights Reserved.
+            </div>
+            <div className="tf-footer-legal">
+              <a
+                href="#tf-standards"
+                onClick={(e) => scrollTo(e, "tf-standards")}
+              >
+                ACI Safety Charter
+              </a>
+              <a href="#tf-faq" onClick={(e) => scrollTo(e, "tf-faq")}>
+                Quality Control Manual
+              </a>
+              <a
+                href="#tf-dispatch"
+                onClick={(e) => scrollTo(e, "tf-dispatch")}
+              >
+                Dispatch Desk
+              </a>
             </div>
           </div>
         </div>
       </footer>
+
+      {/* Portaled Project Spec Sheet Modal */}
+      {selectedProject &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="tf-modal-root"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tf-modal-title"
+            onClick={() => setSelectedProject(null)}
+          >
+            <div
+              className="tf-modal-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="tf-modal-close"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project specifications"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="tf-modal-media">
+                <img src={selectedProject.image} alt={selectedProject.name} />
+                <span className="tf-plate-code">
+                  {selectedProject.category}
+                </span>
+              </div>
+              <div className="tf-modal-body">
+                <div className="tf-modal-meta">
+                  <span>
+                    <MapPin className="w-3.5 h-3.5" />
+                    {selectedProject.location}
+                  </span>
+                  <span>
+                    <Calendar className="w-3.5 h-3.5" />
+                    {selectedProject.duration}
+                  </span>
+                </div>
+                <h3 id="tf-modal-title">{selectedProject.name}</h3>
+                <div className="tf-modal-mix-bar">
+                  <span>Formulation:</span>
+                  <strong>{selectedProject.mixUsed}</strong>
+                </div>
+                <div className="tf-modal-highlights">
+                  <div className="tf-mono-label">Field Execution Metrics</div>
+                  <ul>
+                    {selectedProject.highlights.map((h, i) => (
+                      <li key={i}>
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="tf-modal-actions">
+                  <button
+                    type="button"
+                    className="tf-btn tf-btn-accent"
+                    onClick={() =>
+                      queueSpecToDispatch({
+                        key: "archive",
+                        label: "Archive Ref",
+                        detail: `${selectedProject.name} (${selectedProject.mixUsed})`,
+                      })
+                    }
+                  >
+                    Request Spec Sheet &amp; Bid
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    className="tf-btn tf-btn-outline"
+                    onClick={() => setSelectedProject(null)}
+                  >
+                    Close Archive
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
 
 export default TerraFormConcrete;
 
-const css = `
-/* TerraForm Concrete - Architectural Monolithic Concrete Design System */
+const css = `@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+/* ==========================================================================
+   TERRAFORM CONCRETE — SWISS ARCHITECTURAL TYPOGRAPHY & DESIGN SYSTEM
+   Native Original, Light Mood, Dark Mood, Accent Presets & Custom BG Support
+   ========================================================================== */
 
-.tf-site {
-  --tf-raw-concrete: #e8ecf1;
-  --tf-concrete-surface: #f4f6f9;
-  --tf-concrete-card: #ffffff;
-  --tf-concrete-border: rgba(30, 41, 59, 0.12);
-  
-  --tf-titanium: #161a22;
-  --tf-titanium-panel: #1f2530;
-  --tf-titanium-card: #28303f;
-  --tf-titanium-border: rgba(255, 255, 255, 0.1);
-  
-  --tf-terracotta: #c85a17;
-  --tf-terracotta-bright: #e06820;
-  --tf-terracotta-glow: rgba(200, 90, 23, 0.35);
-  
-  --tf-steel-cyan: #0284c7;
-  
-  --tf-text-dark: #0f172a;
-  --tf-text-muted: #526071;
-  --tf-text-light: #f8fafc;
-  --tf-text-light-muted: #94a3b8;
+.tf-site,
+.tf-drawer-menu,
+.tf-modal-root {
+  /* Architectural Font Stack */
+  --tf-font-display:   'Barlow Condensed', 'Manrope', system-ui, sans-serif;
+  --tf-font-sans:      'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif;
+  --tf-font-mono:      'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  background-color: var(--tf-concrete-surface);
-  color: var(--tf-text-dark);
-  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  overflow-x: clip;
+  /* Kiln-Fired Terracotta Accent System */
+  --tf-accent:         #c25414;
+  --tf-accent-hover:   #a3430c;
+  --tf-accent-bright:  #eb7932;
+  --tf-accent-contrast:#ffffff;
+  --tf-accent-soft:    rgba(194, 84, 20, 0.11);
+  --tf-accent-border:  rgba(194, 84, 20, 0.38);
+  --tf-accent-glow:    rgba(194, 84, 20, 0.24);
+  --tf-pass:           #047857;
+  --tf-pass-soft:      rgba(4, 120, 87, 0.12);
+
+  /* Author Original: Raw Gallery Concrete & Graphite */
+  --tf-bg-page:        #f3f2ee;
+  --tf-bg-alt:         #e8e6df;
+  --tf-bg-card:        #ffffff;
+  --tf-bg-subtle:      #f6f5f1;
+  --tf-bg-hover:       #eae7df;
+  --tf-text-primary:   #13161b;
+  --tf-text-secondary: #37404c;
+  --tf-text-muted:     #586370;
+  --tf-border:         rgba(19, 22, 27, 0.13);
+  --tf-border-strong:  rgba(19, 22, 27, 0.26);
+
+  /* Architectural Chrome & Monolithic Contrast Panels */
+  --tf-strip-bg:       #14171c;
+  --tf-strip-text:     #cbd5e1;
+  --tf-header-bg:      rgba(243, 242, 238, 0.92);
+  --tf-header-solid:   #f3f2ee;
+  --tf-mono-bg:        #14171c;
+  --tf-mono-surface:   #1d222a;
+  --tf-mono-text:      #f8fafc;
+  --tf-mono-muted:     #94a3b8;
+  --tf-mono-border:    rgba(255, 255, 255, 0.13);
+
+  --tf-drawer-bg:      #14171c;
+  --tf-drawer-surface: #0e1014;
+  --tf-drawer-text:    #f8fafc;
+  --tf-drawer-muted:   #94a3b8;
+  --tf-drawer-border:  rgba(255, 255, 255, 0.12);
+
+  --tf-footer-bg:      #14171c;
+  --tf-footer-heading: #ffffff;
+  --tf-footer-text:    #cbd5e1;
+  --tf-footer-muted:   #94a3b8;
+  --tf-footer-border:  rgba(255, 255, 255, 0.12);
 }
 
-.tf-site * {
+.tf-site {
+  background-color: var(--tf-bg-page);
+  color: var(--tf-text-primary);
+  font-family: var(--tf-font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tf-site *,
+.tf-modal-root *,
+.tf-drawer-menu * {
   box-sizing: border-box;
 }
 
@@ -1334,18 +2328,31 @@ const css = `
   color: inherit;
 }
 
-.tf-font-display {
-  font-family: 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+.tf-site :is(a, button, input, textarea, [tabindex]):focus-visible,
+.tf-modal-root :is(a, button):focus-visible,
+.tf-drawer-menu :is(a, button):focus-visible {
+  outline: 2px solid var(--tf-accent);
+  outline-offset: 2px;
 }
 
-.tf-font-mono {
-  font-family: 'JetBrains Mono', monospace;
+.tf-site section[id] {
+  scroll-margin-top: 84px;
+}
+
+.tf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .tf-wrap {
-  width: min(1380px, calc(100% - 64px));
+  width: min(1320px, calc(100% - 64px));
   margin-inline: auto;
 }
 
@@ -1355,408 +2362,19 @@ const css = `
   }
 }
 
-/* ==========================================================================
-   NAVBAR — Premium Architectural Concrete Design
-   ========================================================================== */
-
-/* Announcement strip */
-.tf-topstrip {
-  background: var(--tf-titanium);
-  border-bottom: 1px solid rgba(200, 90, 23, 0.35);
-  padding: 7px 0;
-  font-size: 0.75rem;
-  color: var(--tf-text-light-muted);
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.tf-topstrip-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.tf-topstrip-left {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.tf-topstrip-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(200, 90, 23, 0.16);
-  border: 1px solid rgba(200, 90, 23, 0.4);
-  color: var(--tf-terracotta-bright);
-  padding: 2px 10px;
-  border-radius: 4px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.tf-topstrip-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tf-terracotta-bright);
-  box-shadow: 0 0 8px var(--tf-terracotta-bright);
-  animation: tfTopDot 2s ease-in-out infinite;
-  display: inline-block;
-}
-
-@keyframes tfTopDot {
+@keyframes tfPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.4; }
 }
 
-.tf-topstrip-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #fbbf24;
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.tf-topstrip-link:hover {
-  color: #fde68a;
-}
-
-.tf-topstrip-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-/* Main header */
-.tf-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  width: 100%;
-  background: rgba(244, 246, 249, 0.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--tf-concrete-border);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-}
-
-.tf-header.scrolled {
-  background: rgba(248, 250, 252, 0.99);
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.1), 0 1px 0 rgba(200, 90, 23, 0.12);
-}
-
-.tf-header-inner {
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-/* Brand */
-.tf-brand-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.tf-brand-box {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, var(--tf-titanium) 0%, #28303f 100%);
-  color: #ffffff;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px solid rgba(200, 90, 23, 0.5);
-  box-shadow: 0 4px 14px rgba(200, 90, 23, 0.25), inset 0 1px 0 rgba(255,255,255,0.08);
-  flex-shrink: 0;
-  transition: box-shadow 0.2s ease;
-}
-
-.tf-brand-link:hover .tf-brand-box {
-  box-shadow: 0 6px 20px rgba(200, 90, 23, 0.4);
-}
-
-.tf-brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.tf-brand-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 900;
-  color: var(--tf-titanium);
-  margin: 0;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.tf-brand-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.5625rem;
-  font-weight: 700;
-  color: var(--tf-terracotta);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  line-height: 1;
-}
-
-/* Desktop nav links */
-.tf-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.tf-nav-item {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--tf-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  position: relative;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.tf-nav-item:hover {
-  color: var(--tf-titanium);
-  background: rgba(22, 26, 34, 0.06);
-}
-
-.tf-nav-item.active {
-  color: var(--tf-terracotta);
-}
-
-.tf-nav-item.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 10px;
-  right: 10px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--tf-terracotta), var(--tf-terracotta-bright));
-  border-radius: 2px 2px 0 0;
-}
-
-/* Header actions area */
-.tf-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-/* Phone pill */
-.tf-phone-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--tf-titanium);
-  background: rgba(22, 26, 34, 0.06);
-  border: 1px solid var(--tf-concrete-border);
-  border-radius: 9999px;
-  padding: 6px 14px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: all 0.18s ease;
-}
-
-.tf-phone-pill:hover {
-  background: var(--tf-titanium);
-  color: #ffffff;
-  border-color: var(--tf-titanium);
-}
-
-/* CTA button */
-.tf-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  border-radius: 8px;
-  font-size: 0.9375rem;
-  height: 38px;
-  padding: 0 18px;
-  background: linear-gradient(135deg, var(--tf-terracotta) 0%, var(--tf-terracotta-bright) 100%);
-  color: #ffffff;
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  box-shadow: 0 3px 12px rgba(200, 90, 23, 0.35);
-  transition: all 0.18s ease;
-}
-
-.tf-cta-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(200, 90, 23, 0.5);
-}
-
-/* Hamburger */
-.tf-menu-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--tf-concrete-border);
-  background: #ffffff;
-  color: var(--tf-titanium);
-  cursor: pointer;
-  transition: all 0.18s ease;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
-}
-
-.tf-menu-toggle:hover {
-  background: var(--tf-titanium);
-  color: #ffffff;
-  border-color: var(--tf-titanium);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-}
-
-/* Visibility Rules */
-@media (min-width: 921px) {
-  .tf-nav-links {
-    display: flex !important;
-  }
-  .tf-menu-toggle {
-    display: none !important;
-  }
-}
-
-@media (max-width: 920px) {
-  .tf-nav-links {
-    display: none !important;
-  }
-  .tf-menu-toggle {
-    display: flex !important;
-  }
-  .tf-header-inner {
-    height: 60px;
-  }
-  .tf-phone-pill {
-    display: none !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .tf-cta-btn {
-    display: none !important;
-  }
-  .tf-header-inner {
-    height: 56px;
-  }
-  .tf-topstrip {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .tf-pill-cta {
-    display: none !important;
-  }
-}
-
-@media (max-width: 920px) {
-  .tf-topstrip-right {
-    display: none;
-  }
-}
-
-@media (max-width: 1200px) {
-  .tf-nav-links {
-    gap: 0;
-  }
-  .tf-nav-item {
-    font-size: 0.75rem;
-    padding: 6px 8px;
-  }
-}
-
-@media (max-width: 1050px) {
-  .tf-nav-item {
-    font-size: 0.7rem;
-    padding: 5px 6px;
-  }
-  .tf-phone-pill {
-    display: none !important;
-  }
-}
-
-/* ==========================================================================
-   MOBILE PORTAL DRAWER
-   ========================================================================== */
-
-.tf-drawer-root {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 99999;
-  pointer-events: auto;
-}
-
-.tf-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 100000;
-  cursor: pointer;
-  animation: tfFadeIn 0.25s ease-out forwards;
-}
-
-.tf-drawer-menu {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(360px, 86vw);
-  height: 100%;
-  height: 100dvh;
-  background: var(--tf-titanium);
-  color: #ffffff;
-  z-index: 100001;
-  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.85);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  border-left: 2px solid var(--tf-terracotta);
-  animation: tfSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes tfFadeIn {
+@keyframes tfFade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes tfImageReveal {
+  from { opacity: 0.45; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes tfSlideIn {
@@ -1764,878 +2382,2310 @@ const css = `
   to { transform: translateX(0); }
 }
 
-.tf-drawer-header {
-  padding: 20px;
+.tf-plate-img {
+  animation: tfImageReveal 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   1. TOP STRIP & STICKY HEADER
+   ========================================================================== */
+.tf-topstrip {
+  background: var(--tf-strip-bg);
+  color: var(--tf-strip-text);
+  border-bottom: 1px solid var(--tf-mono-border);
+  padding: 7px 0;
+  font-family: var(--tf-font-mono);
+  font-size: 0.72rem;
+}
+
+.tf-topstrip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tf-topstrip-left,
+.tf-topstrip-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tf-topstrip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 9px;
+  border-radius: 2px;
+  background: var(--tf-accent-soft);
+  border: 1px solid var(--tf-accent-border);
+  color: var(--tf-accent-bright);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tf-topstrip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tf-accent-bright);
+  animation: tfPulse 2s infinite;
+}
+
+.tf-topstrip-meta {
+  opacity: 0.85;
+}
+
+.tf-topstrip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tf-accent-bright);
+  font-weight: 700;
+  transition: opacity 0.18s ease;
+}
+
+.tf-topstrip-link:hover {
+  opacity: 0.8;
+}
+
+.tf-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--tf-header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--tf-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tf-header.scrolled {
+  background: var(--tf-header-solid);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.tf-header-inner {
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0f1217;
+  gap: 20px;
+}
+
+.tf-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.tf-brand-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  background: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tf-brand-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.tf-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tf-brand-title {
+  font-family: var(--tf-font-display);
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 0.95;
+  color: var(--tf-text-primary);
+}
+
+.tf-brand-sub {
+  font-family: var(--tf-font-mono);
+  font-size: 0.59rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--tf-accent);
+  line-height: 1;
+}
+
+.tf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tf-nav-item {
+  font-family: var(--tf-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--tf-text-secondary);
+  padding: 8px 13px;
+  border-radius: 3px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.tf-nav-item:hover {
+  color: var(--tf-text-primary);
+  background: var(--tf-bg-hover);
+}
+
+.tf-nav-item.active {
+  color: var(--tf-accent);
+  background: var(--tf-accent-soft);
+}
+
+.tf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.tf-nav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.24);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.tf-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border-strong);
+  background: var(--tf-bg-card);
+  color: var(--tf-text-primary);
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.tf-drawer-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+}
+
+.tf-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 15, 20, 0.75);
+  backdrop-filter: blur(6px);
+  animation: tfFade 0.2s ease;
+}
+
+.tf-drawer-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(350px, 88vw);
+  background: var(--tf-drawer-bg);
+  color: var(--tf-drawer-text);
+  border-left: 2px solid var(--tf-accent);
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--tf-font-sans);
+  -webkit-font-smoothing: antialiased;
+  animation: tfSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tf-drawer-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--tf-drawer-border);
+  background: var(--tf-drawer-surface);
+}
+
+.tf-drawer-header .tf-brand-title {
+  color: var(--tf-drawer-text);
+}
+
+.tf-drawer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-drawer-border);
+  background: transparent;
+  color: var(--tf-drawer-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .tf-drawer-body {
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   flex-grow: 1;
+  overflow-y: auto;
 }
 
 .tf-drawer-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  border-radius: 9999px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--tf-text-light-muted);
-  transition: all 0.2s ease;
+  padding: 13px 14px;
+  border-radius: 3px;
+  font-family: var(--tf-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--tf-drawer-muted);
   text-decoration: none;
-  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.tf-drawer-link:hover,
-.tf-drawer-link.active {
-  background: rgba(200, 90, 23, 0.18);
-  color: #ffffff;
-}
-
-.tf-drawer-link.active {
-  border-left: 3px solid var(--tf-terracotta);
-  color: var(--tf-terracotta-bright);
-}
-
-.tf-drawer-footer {
-  padding: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: #0f1217;
-}
-
-/* Brand block (used in footer + drawer) */
-.tf-brand-block {
-  display: flex;
+.tf-drawer-link-left {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
-.tf-brand-cube {
-  width: 36px;
-  height: 36px;
-  background: var(--tf-titanium);
-  border: 1.5px solid var(--tf-terracotta);
-  border-radius: 6px;
+.tf-drawer-idx {
+  font-family: var(--tf-font-mono);
+  color: var(--tf-accent-bright);
+  font-size: 0.72rem;
+}
+
+.tf-drawer-link:hover,
+.tf-drawer-link.active {
+  background: var(--tf-accent-soft);
+  color: var(--tf-drawer-text);
+}
+
+.tf-drawer-link.active {
+  border-left: 3px solid var(--tf-accent);
+  color: var(--tf-accent-bright);
+}
+
+.tf-drawer-footer {
+  padding: 18px 20px;
+  border-top: 1px solid var(--tf-drawer-border);
+  background: var(--tf-drawer-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tf-drawer-phone {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-drawer-border);
+  color: var(--tf-drawer-text);
+  text-decoration: none;
+  font-family: var(--tf-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
-.tf-brand-text h2 {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: var(--tf-titanium);
-  margin: 0;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-.tf-brand-text h2.text-white,
-.tf-brand-text h2.\!text-white {
-  color: #ffffff;
-}
-
-.tf-brand-text span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.625rem;
-  font-weight: 700;
-  color: var(--tf-terracotta);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  display: block;
-  margin-top: 2px;
-}
-
-/* General Page Layout Utilities */
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
 .tf-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  border-radius: 6px;
-  font-size: 0.9375rem;
-  padding: 10px 20px;
+  font-family: var(--tf-font-sans);
+  font-weight: 700;
+  border-radius: 3px;
+  font-size: 0.84rem;
+  padding: 12px 20px;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.01em;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   white-space: nowrap;
   line-height: 1;
+  text-decoration: none;
 }
 
-.tf-btn-terracotta {
-  background: var(--tf-terracotta);
-  color: #ffffff;
-  box-shadow: 0 3px 14px var(--tf-terracotta-glow);
+.tf-btn-full {
+  width: 100%;
 }
 
-.tf-btn-terracotta:hover {
-  background: var(--tf-terracotta-bright);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px var(--tf-terracotta-glow);
+.tf-btn-sm {
+  padding: 10px 15px;
+  font-size: 0.8rem;
 }
 
-.tf-btn-titanium {
-  background: var(--tf-titanium);
-  color: #ffffff;
+.tf-btn-lg {
+  padding: 15px 24px;
+  font-size: 0.9rem;
 }
 
-.tf-btn-titanium:hover {
-  background: #28303f;
+.tf-btn-accent {
+  background: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+  box-shadow: 0 6px 20px var(--tf-accent-glow);
+}
+
+.tf-btn-accent:hover {
+  background: var(--tf-accent-hover);
   transform: translateY(-1px);
 }
 
 .tf-btn-outline {
   background: transparent;
-  border: 1px solid var(--tf-titanium);
-  color: var(--tf-titanium);
+  border-color: var(--tf-border-strong);
+  color: var(--tf-text-primary);
 }
 
 .tf-btn-outline:hover {
-  background: var(--tf-titanium);
-  color: #ffffff;
-  transform: translateY(-1px);
+  border-color: var(--tf-accent);
+  color: var(--tf-accent);
+  background: var(--tf-accent-soft);
 }
 
-.tf-btn-sm {
-  padding: 7px 14px;
-  font-size: 0.72rem;
+.tf-btn-mono-outline {
+  background: transparent;
+  border-color: var(--tf-mono-border);
+  color: var(--tf-mono-text);
 }
 
-.tf-btn-lg {
-  padding: 14px 28px;
-  font-size: 0.9375rem;
+.tf-btn-mono-outline:hover {
+  border-color: var(--tf-accent-bright);
+  color: var(--tf-accent-bright);
+  background: var(--tf-accent-soft);
 }
 
-/* 3. Hero Section (Monolithic Architecture) */
+/* ==========================================================================
+   3. ASYMMETRIC SPLIT ARCHITECTURAL HERO
+   ========================================================================== */
 .tf-hero {
-  position: relative;
-  min-height: 720px;
-  display: flex;
+  padding: 54px 0 60px;
+  border-bottom: 1px solid var(--tf-border);
+  background: var(--tf-bg-page);
+}
+
+.tf-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 48px;
   align-items: center;
-  background: var(--tf-titanium);
-  color: #ffffff;
-  overflow: hidden;
-  padding-top: 80px;
 }
 
-.tf-hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.42;
-  filter: contrast(1.15) brightness(0.9);
-}
-
-.tf-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(22, 26, 34, 0.96) 0%,
-    rgba(22, 26, 34, 0.82) 48%,
-    rgba(22, 26, 34, 0.4) 80%,
-    rgba(22, 26, 34, 0.15) 100%
-  );
-}
-
-.tf-hero-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 820px;
-  padding: 80px 0;
-}
-
-.tf-hero-badge {
+.tf-hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(200, 90, 23, 0.18);
-  border: 1px solid rgba(200, 90, 23, 0.5);
-  color: var(--tf-terracotta-bright);
-  padding: 6px 14px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-family: var(--tf-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tf-accent);
+  padding: 5px 12px;
+  border: 1px solid var(--tf-accent-border);
+  background: var(--tf-accent-soft);
+  border-radius: 2px;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .tf-hero-h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(3.6rem, 7vw, 6rem);
-  font-weight: 900;
+  font-family: var(--tf-font-display);
+  font-size: clamp(3.4rem, 6vw, 5.5rem);
+  font-weight: 800;
   line-height: 0.94;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  margin-bottom: 24px;
+  color: var(--tf-text-primary);
+  margin: 0 0 20px;
 }
 
 .tf-hero-h1 span {
-  color: var(--tf-terracotta-bright);
+  color: var(--tf-accent);
 }
 
-.tf-hero-p {
-  font-size: 1.15rem;
-  color: var(--tf-text-light-muted);
-  line-height: 1.75;
-  margin-bottom: 36px;
+.tf-hero-lead {
+  font-size: 1.05rem;
+  color: var(--tf-text-secondary);
+  line-height: 1.68;
+  max-width: 520px;
+  margin: 0 0 28px;
 }
 
-/* 4. Engineering Specs HUD */
+.tf-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.tf-hero-footnotes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--tf-border);
+  font-family: var(--tf-font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--tf-text-muted);
+}
+
+.tf-hero-footnotes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-hero-footnotes svg {
+  color: var(--tf-accent);
+  flex-shrink: 0;
+}
+
+/* Hero Specimen Plate */
+.tf-hero-plate {
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+}
+
+.tf-hero-plate-media {
+  position: relative;
+  height: 390px;
+  overflow: hidden;
+  background: var(--tf-mono-bg);
+}
+
+.tf-hero-plate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tf-plate-code {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  background: rgba(16, 19, 24, 0.88);
+  color: #ffffff;
+  font-family: var(--tf-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-left: 3px solid var(--tf-accent);
+}
+
+.tf-plate-jump {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: rgba(16, 19, 24, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  font-family: var(--tf-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.tf-plate-jump:hover {
+  background: var(--tf-accent);
+  border-color: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+}
+
+.tf-hero-plate-footer {
+  padding: 16px 18px;
+  border-top: 1px solid var(--tf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tf-plate-caption {
+  font-family: var(--tf-font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--tf-text-secondary);
+  margin: 0;
+}
+
+.tf-plate-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tf-plate-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-bg-subtle);
+  color: var(--tf-text-secondary);
+  font-family: var(--tf-font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tf-plate-num {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+.tf-plate-tab:hover {
+  color: var(--tf-text-primary);
+  border-color: var(--tf-accent-border);
+}
+
+.tf-plate-tab.active {
+  background: var(--tf-accent);
+  border-color: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+}
+
+.tf-plate-tab.active .tf-plate-num {
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   4. HAIRLINE SPECS BAR
+   ========================================================================== */
 .tf-specs-bar {
-  background: #11141a;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--tf-bg-card);
+  border-bottom: 1px solid var(--tf-border);
 }
 
 .tf-specs-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .tf-spec-stat {
-  padding: 24px 20px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px 20px;
+  border-right: 1px solid var(--tf-border);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .tf-spec-stat:last-child {
   border-right: none;
 }
 
-.tf-spec-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  background: rgba(200, 90, 23, 0.12);
-  color: var(--tf-terracotta-bright);
-  border: 1px solid rgba(200, 90, 23, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.tf-spec-stat svg {
+  color: var(--tf-accent);
   flex-shrink: 0;
 }
 
-.tf-spec-stat h3 {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.85rem;
-  font-weight: 900;
-  color: #ffffff;
+.tf-spec-stat strong {
+  display: block;
+  font-family: var(--tf-font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tf-text-primary);
   line-height: 1;
-  margin-bottom: 4px;
 }
 
-.tf-spec-stat p {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.625rem;
-  font-weight: 700;
-  color: var(--tf-text-light-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 0;
+.tf-spec-stat span {
+  display: block;
+  font-family: var(--tf-font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tf-text-muted);
+  margin-top: 4px;
 }
 
-/* Section Containers */
+/* ==========================================================================
+   COMMON SECTIONS (SWISS SPLIT HEADERS)
+   ========================================================================== */
 .tf-section {
-  padding: 96px 0;
-  position: relative;
+  padding: 84px 0;
+  background: var(--tf-bg-page);
+  border-bottom: 1px solid var(--tf-border);
+  transition: background-color 0.25s ease;
 }
 
-.tf-section.titanium-bg {
-  background: var(--tf-titanium);
-  color: #ffffff;
+.tf-section-alt {
+  background: var(--tf-bg-alt);
 }
 
-.tf-section.card-bg {
-  background: #e9eef5;
-}
-
-.tf-section-head {
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto 60px;
+.tf-section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--tf-border);
 }
 
 .tf-section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--tf-terracotta);
-  text-transform: uppercase;
+  font-family: var(--tf-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tf-accent);
   letter-spacing: 0.12em;
-  margin-bottom: 12px;
-}
-
-.tf-section.titanium-bg .tf-section-eyebrow {
-  color: var(--tf-terracotta-bright);
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .tf-section-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
-  font-weight: 900;
+  font-family: var(--tf-font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.02;
-  margin-bottom: 16px;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  margin: 0;
+  color: var(--tf-text-primary);
 }
 
-.tf-section.titanium-bg .tf-section-title {
-  color: #ffffff;
+.tf-section-desc {
+  max-width: 440px;
+  font-size: 0.94rem;
+  color: var(--tf-text-muted);
+  margin: 0;
+  line-height: 1.64;
 }
 
-/* 1. Mix Design & PSI Lab Card */
-.tf-lab-card {
-  background: #ffffff;
-  border: 1px solid var(--tf-concrete-border);
-  border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
-  padding: 48px;
+.tf-mono-label {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tf-text-muted);
+  margin-bottom: 12px;
 }
 
-.tf-lab-grid {
+.tf-mono-kicker {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tf-accent-bright);
+  display: block;
+}
+
+/* ==========================================================================
+   5. 01 // MIX DESIGN LAB WORKBENCH
+   ========================================================================== */
+.tf-workbench {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--tf-bg-card);
 }
 
-.tf-mix-options {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.tf-lab-rail {
+  padding: 28px;
+  border-right: 1px solid var(--tf-border);
+  background: var(--tf-bg-subtle);
+}
+
+.tf-mix-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .tf-mix-btn {
-  background: var(--tf-concrete-surface);
-  border: 1px solid var(--tf-concrete-border);
-  border-radius: 8px;
-  padding: 16px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  width: 100%;
   text-align: left;
+  padding: 15px 16px;
+  border-radius: 3px;
+  border: 1.5px solid var(--tf-border);
+  border-left-width: 3px;
+  background: var(--tf-bg-card);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
 .tf-mix-btn:hover {
-  border-color: var(--tf-terracotta);
+  border-color: var(--tf-accent-border);
+  transform: translateX(2px);
 }
 
 .tf-mix-btn.active {
-  border-color: var(--tf-terracotta);
-  background: rgba(200, 90, 23, 0.08);
-  box-shadow: 0 0 0 2px var(--tf-terracotta);
+  border-color: var(--tf-accent);
+  background: var(--tf-accent-soft);
 }
 
-.tf-mix-btn h4 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--tf-titanium);
-  margin: 0 0 4px;
-  letter-spacing: 0.02em;
-}
-
-.tf-mix-btn span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--tf-terracotta);
-}
-
-/* Mix Spec Output Box */
-.tf-mix-output {
-  background: var(--tf-titanium);
-  color: #ffffff;
-  border-radius: 10px;
-  padding: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-}
-
-.tf-mix-output::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--tf-terracotta);
-}
-
-.tf-spec-row {
+.tf-mix-btn-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.8125rem;
-}
-
-/* 2. Concrete Yardage & Pump Truck Configurator */
-.tf-calc-card {
-  background: #ffffff;
-  border: 1px solid var(--tf-concrete-border);
-  border-radius: 12px;
-  padding: 48px;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
-}
-
-.tf-calc-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 48px;
-  align-items: center;
-}
-
-/* Finish & Texture Swatches */
-.tf-swatches-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-}
-
-.tf-swatch-card {
-  background: var(--tf-titanium-panel);
-  border: 1px solid var(--tf-titanium-border);
-  border-radius: 10px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.tf-swatch-card:hover,
-.tf-swatch-card.active {
-  border-color: var(--tf-terracotta);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
-}
-
-.tf-swatch-card.active {
-  box-shadow: 0 0 0 2px var(--tf-terracotta);
-}
-
-.tf-swatch-img {
-  height: 140px;
-  width: 100%;
-  object-fit: cover;
-}
-
-.tf-swatch-body {
-  padding: 16px;
-  flex-grow: 1;
-}
-
-.tf-swatch-body h4 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 4px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.tf-swatch-body p {
-  font-size: 0.75rem;
-  color: var(--tf-text-light-muted);
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Capabilities Grid */
-.tf-services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-}
-
-/* Portfolio Grid */
-.tf-portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-}
-
-.tf-portfolio-card {
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: border-color 0.25s ease;
-}
-
-.tf-portfolio-card:hover {
-  border-color: var(--tf-terracotta-bright);
-}
-
-.tf-portfolio-card-img {
-  height: 260px;
-  position: relative;
-  overflow: hidden;
-}
-
-.tf-portfolio-card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.tf-portfolio-card:hover .tf-portfolio-card-img img {
-  transform: scale(1.05);
-}
-
-.tf-portfolio-badge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  background: var(--tf-terracotta);
-  color: #ffffff;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.tf-portfolio-location {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: rgba(0,0,0,0.8);
-  color: #fff;
-  font-size: 0.6875rem;
-  font-family: 'JetBrains Mono', monospace;
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.tf-portfolio-card-body {
-  padding: 24px;
-}
-
-.tf-portfolio-metric {
-  font-size: 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  color: var(--tf-terracotta-bright);
   margin-bottom: 6px;
 }
 
-.tf-portfolio-name {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin-bottom: 10px;
-  line-height: 1.1;
+.tf-mix-code {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--tf-accent);
 }
 
-.tf-portfolio-specs {
-  font-size: 0.75rem;
-  font-family: 'JetBrains Mono', monospace;
-  color: #94a3b8;
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.08);
-  padding: 10px 14px;
-  border-radius: 6px;
-  margin-bottom: 14px;
-  line-height: 1.6;
+.tf-mix-psi-tag {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--tf-text-secondary);
+  background: var(--tf-bg-subtle);
+  border: 1px solid var(--tf-border);
+  padding: 2px 7px;
+  border-radius: 2px;
 }
 
-/* Standards Grid */
-.tf-standards-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
+.tf-mix-btn.active .tf-mix-psi-tag {
+  border-color: var(--tf-accent-border);
+  color: var(--tf-accent);
 }
 
-.tf-standard-card {
-  padding: 20px 12px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--tf-concrete-border);
-  text-align: center;
-  font-family: 'JetBrains Mono', monospace;
-  transition: border-color 0.2s ease;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-
-.tf-standard-card:hover {
-  border-color: var(--tf-terracotta);
-}
-
-.tf-standard-title {
+.tf-mix-btn h4 {
+  font-family: var(--tf-font-sans);
+  font-size: 0.98rem;
   font-weight: 700;
-  font-size: 0.8125rem;
-  color: var(--tf-titanium);
-  margin: 8px 0 4px;
+  color: var(--tf-text-primary);
+  margin: 0 0 3px;
 }
 
-.tf-standard-sub {
-  font-size: 0.6875rem;
+.tf-mix-cat {
+  font-size: 0.78rem;
   color: var(--tf-text-muted);
-  line-height: 1.4;
 }
 
-/* Dispatch Section */
-.tf-dispatch-card {
-  padding: 48px;
-  border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid var(--tf-concrete-border);
-  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.07);
-}
-
-.tf-dispatch-grid {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 48px;
-  align-items: start;
-}
-
-/* Finish Highlight Card */
-.tf-finish-highlight {
-  padding: 32px;
-  border-radius: 16px;
-  background: #0f172a;
-  border: 1px solid rgba(255,255,255,0.1);
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 32px;
-  align-items: center;
-}
-
-.tf-finish-highlight-img {
-  height: 260px;
-  border-radius: 10px;
-  overflow: hidden;
-  position: relative;
-}
-
-.tf-finish-highlight-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tf-finish-sheen-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(0,0,0,0.8);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--tf-terracotta-bright);
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.tf-finish-spec-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.tf-finish-spec-cell {
-  padding: 12px;
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-}
-
-.tf-calc-result {
-  padding: 32px;
-  border-radius: 12px;
-  background: var(--tf-titanium);
-  color: #ffffff;
-  text-align: center;
-  border: 1px solid rgba(255,255,255,0.1);
-  position: relative;
-}
-
-.tf-calc-result-details {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  text-align: left;
-  background: rgba(0,0,0,0.4);
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.1);
+.tf-lab-readout {
+  padding: 32px 34px;
+  background: var(--tf-mono-bg);
+  color: var(--tf-mono-text);
+  border-top: 3px solid var(--tf-accent);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.tf-calc-result-row {
+.tf-readout-top {
   display: flex;
   justify-content: space-between;
-  color: #94a3b8;
-}
-
-.tf-pump-toggle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 8px;
-  background: var(--tf-concrete-surface);
-  border: 1px solid var(--tf-concrete-border);
-  cursor: pointer;
-}
-
-.tf-pump-toggle label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--tf-text-dark);
-  cursor: pointer;
-}
-
-/* Hero CTA row */
-.tf-hero-ctas {
-  display: flex;
+  align-items: flex-start;
   gap: 16px;
   flex-wrap: wrap;
 }
 
-.tf-service-card {
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid var(--tf-concrete-border);
+.tf-readout-title {
+  font-family: var(--tf-font-display);
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--tf-mono-text);
+  margin: 6px 0 0;
+  line-height: 1.08;
+}
+
+.tf-psi-hero {
+  font-family: var(--tf-font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--tf-accent-bright);
+  padding: 8px 14px;
+  border: 1px solid var(--tf-accent-border);
+  background: var(--tf-accent-soft);
+  border-radius: 3px;
+}
+
+.tf-readout-desc {
+  font-size: 0.92rem;
+  color: var(--tf-mono-muted);
+  line-height: 1.66;
+  margin: 0;
+}
+
+.tf-curve-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px;
+  border-radius: 3px;
+  background: var(--tf-mono-surface);
+  border: 1px solid var(--tf-mono-border);
+}
+
+.tf-curve-panel-title {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--tf-font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tf-mono-muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tf-mono-border);
+}
+
+.tf-curve-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--tf-font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 5px;
+  color: var(--tf-mono-muted);
+}
+
+.tf-curve-head strong {
+  color: var(--tf-mono-text);
+}
+
+.tf-curve-track {
+  height: 6px;
+  background: rgba(128, 128, 128, 0.22);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.tf-curve-fill {
+  height: 100%;
+  transition: width 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tf-fill-early {
+  background: var(--tf-accent-bright);
+  opacity: 0.74;
+}
+
+.tf-fill-peak {
+  background: var(--tf-accent);
+}
+
+.tf-spec-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tf-spec-cell {
+  padding: 12px;
+  border-radius: 3px;
+  background: var(--tf-mono-surface);
+  border: 1px solid var(--tf-mono-border);
+  font-family: var(--tf-font-mono);
+}
+
+.tf-spec-cell span {
+  display: block;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--tf-mono-muted);
+  margin-bottom: 4px;
+}
+
+.tf-spec-cell strong {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--tf-mono-text);
+}
+
+.tf-readout-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tf-val-pass {
+  color: #34d399 !important;
+}
+
+.tf-val-accent {
+  color: var(--tf-accent-bright) !important;
+}
+
+/* ==========================================================================
+   6. 02 // ARCHITECTURAL FINISH STUDIO
+   ========================================================================== */
+.tf-finish-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.tf-finish-stage {
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 4px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
-.tf-service-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--tf-terracotta);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
-}
-
-.tf-service-img-frame {
-  height: 210px;
+.tf-finish-stage-media {
   position: relative;
+  height: 360px;
   overflow: hidden;
+  background: var(--tf-mono-bg);
 }
 
-.tf-service-img-frame img {
+.tf-finish-stage-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  display: block;
 }
 
-.tf-service-card:hover .tf-service-img-frame img {
-  transform: scale(1.08);
+.tf-scof-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 5px 10px;
+  background: rgba(16, 19, 24, 0.88);
+  color: #34d399;
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid rgba(52, 211, 153, 0.35);
 }
 
-.tf-service-body {
-  padding: 24px;
+.tf-finish-stage-body {
+  padding: 26px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
-.tf-service-body h3 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--tf-titanium);
+.tf-finish-stage-body h3 {
+  font-family: var(--tf-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.08;
+  color: var(--tf-text-primary);
+  margin: 0 0 10px;
+}
+
+.tf-finish-stage-body p {
+  font-size: 0.94rem;
+  color: var(--tf-text-secondary);
+  line-height: 1.66;
+  margin: 0 0 20px;
+}
+
+.tf-finish-stage-meta {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--tf-border);
+}
+
+.tf-finish-stage-meta span {
+  display: block;
+  font-family: var(--tf-font-mono);
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 8px 0;
-}
-
-.tf-service-body p {
-  font-size: 0.875rem;
   color: var(--tf-text-muted);
-  line-height: 1.6;
-  margin-bottom: 16px;
 }
 
-/* Input Fields */
+.tf-finish-stage-meta strong {
+  font-size: 0.86rem;
+  color: var(--tf-text-primary);
+}
+
+.tf-finish-rail {
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border);
+  border-radius: 4px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-finish-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.tf-finish-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px;
+  border: 1.5px solid var(--tf-border);
+  border-left-width: 3px;
+  border-radius: 3px;
+  background: var(--tf-bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.tf-finish-row:hover {
+  border-color: var(--tf-accent-border);
+  transform: translateX(2px);
+}
+
+.tf-finish-row.active {
+  border-color: var(--tf-accent);
+  background: var(--tf-accent-soft);
+}
+
+.tf-finish-thumb {
+  width: 62px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tf-finish-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tf-finish-code {
+  font-family: var(--tf-font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--tf-accent);
+  display: block;
+}
+
+.tf-finish-row-info h4 {
+  font-family: var(--tf-font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--tf-text-primary);
+  margin: 1px 0;
+}
+
+.tf-finish-row-info > span:last-child {
+  font-size: 0.75rem;
+  color: var(--tf-text-muted);
+}
+
+.tf-finish-arrow {
+  color: var(--tf-text-muted);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.tf-finish-row:hover .tf-finish-arrow,
+.tf-finish-row.active .tf-finish-arrow {
+  color: var(--tf-accent);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   7. 03 // YARDAGE & PUMP ENGINE
+   ========================================================================== */
+.tf-calc-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--tf-bg-card);
+}
+
+.tf-calc-controls {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--tf-bg-subtle);
+}
+
+.tf-preset-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tf-preset-chip {
+  padding: 10px 8px;
+  border: 1px solid var(--tf-border);
+  border-radius: 3px;
+  background: var(--tf-bg-card);
+  color: var(--tf-text-secondary);
+  font-family: var(--tf-font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tf-preset-chip:hover {
+  border-color: var(--tf-accent-border);
+  color: var(--tf-text-primary);
+}
+
+.tf-preset-chip.active {
+  background: var(--tf-accent);
+  border-color: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+}
+
+.tf-dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.tf-slider-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--tf-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tf-text-secondary);
+  margin-bottom: 10px;
+}
+
+.tf-slider-row strong {
+  font-family: var(--tf-font-mono);
+  color: var(--tf-accent);
+}
+
+.tf-num-input {
+  width: 72px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border-strong);
+  background: var(--tf-bg-card);
+  color: var(--tf-accent);
+  font-family: var(--tf-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tf-range {
+  width: 100%;
+  height: 7px;
+  background: var(--tf-bg-hover);
+  border-radius: 2px;
+  accent-color: var(--tf-accent);
+  cursor: pointer;
+}
+
+.tf-depth-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tf-depth-btn {
+  padding: 11px 8px;
+  border: 1.5px solid var(--tf-border);
+  border-radius: 3px;
+  background: var(--tf-bg-card);
+  color: var(--tf-text-primary);
+  font-family: var(--tf-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tf-depth-btn:hover {
+  border-color: var(--tf-accent-border);
+}
+
+.tf-depth-btn.active {
+  border-color: var(--tf-accent);
+  background: var(--tf-accent-soft);
+  color: var(--tf-accent);
+}
+
+.tf-pump-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-bg-card);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--tf-text-primary);
+  transition: border-color 0.18s ease;
+}
+
+.tf-pump-switch:hover {
+  border-color: var(--tf-accent-border);
+}
+
+.tf-pump-switch input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--tf-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tf-calc-ticket {
+  padding: 34px;
+  background: var(--tf-mono-bg);
+  color: var(--tf-mono-text);
+  border-left: 1px solid var(--tf-mono-border);
+  border-top: 3px solid var(--tf-accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tf-ticket-cy {
+  font-family: var(--tf-font-display);
+  font-size: clamp(3rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tf-mono-text);
+  line-height: 0.96;
+  margin: 8px 0 6px;
+}
+
+.tf-ticket-dims {
+  font-family: var(--tf-font-mono);
+  font-size: 0.76rem;
+  color: var(--tf-mono-muted);
+}
+
+/* Proportional Blueprint Footprint Visualizer */
+.tf-blueprint-box {
+  position: relative;
+  margin-top: 16px;
+  height: 92px;
+  padding: 12px;
+  border-radius: 3px;
+  background: var(--tf-mono-surface);
+  border: 1px solid var(--tf-mono-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf-blueprint-slab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--tf-accent-bright);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--tf-accent-soft),
+    var(--tf-accent-soft) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  transition: width 0.22s ease, height 0.22s ease;
+}
+
+.tf-blueprint-slab span {
+  font-family: var(--tf-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--tf-mono-text);
+  background: var(--tf-mono-bg);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.tf-blueprint-depth {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  font-family: var(--tf-font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  color: var(--tf-accent-bright);
+}
+
+.tf-ticket-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid var(--tf-mono-border);
+  border-bottom: 1px solid var(--tf-mono-border);
+  font-family: var(--tf-font-mono);
+  font-size: 0.74rem;
+}
+
+.tf-ticket-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tf-ticket-rows span {
+  color: var(--tf-mono-muted);
+}
+
+.tf-ticket-rows strong {
+  color: var(--tf-mono-text);
+  text-align: right;
+}
+
+.tf-ticket-total {
+  padding-top: 10px;
+  border-top: 1px dashed var(--tf-mono-border);
+}
+
+.tf-ticket-total strong {
+  color: var(--tf-accent-bright);
+}
+
+/* ==========================================================================
+   8. 04 // DIVISIONS & 9. 05 // ARCHIVE
+   ========================================================================== */
+.tf-divisions-grid,
+.tf-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.tf-division-card,
+.tf-portfolio-card {
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tf-division-card:hover,
+.tf-portfolio-card:hover {
+  border-color: var(--tf-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.tf-division-media,
+.tf-portfolio-media {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+  width: 100%;
+  background: var(--tf-mono-bg);
+}
+
+.tf-division-media img,
+.tf-portfolio-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.tf-division-card:hover .tf-division-media img,
+.tf-portfolio-card:hover .tf-portfolio-media img {
+  transform: scale(1.05);
+}
+
+.tf-division-body {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.tf-division-body h3 {
+  font-family: var(--tf-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.08;
+  color: var(--tf-text-primary);
+  margin: 0 0 8px;
+}
+
+.tf-division-body p {
+  font-size: 0.92rem;
+  color: var(--tf-text-muted);
+  margin: 0 0 18px;
+}
+
+.tf-division-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--tf-text-secondary);
+}
+
+.tf-division-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-division-points svg {
+  color: var(--tf-accent);
+  flex-shrink: 0;
+}
+
+.tf-division-cta {
+  margin-top: auto;
+  width: 100%;
+  padding: 14px 4px 0;
+  border: none;
+  border-top: 1px solid var(--tf-border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--tf-font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--tf-accent);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.tf-division-cta:hover {
+  color: var(--tf-accent-hover);
+}
+
+.tf-arrow-shift {
+  transition: transform 0.2s ease;
+}
+
+.tf-division-cta:hover .tf-arrow-shift,
+.tf-portfolio-card:hover .tf-arrow-shift {
+  transform: translateX(4px);
+}
+
+/* Archive Filters & Cards */
+.tf-archive-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tf-filter-btn {
+  padding: 9px 14px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-bg-card);
+  color: var(--tf-text-secondary);
+  font-family: var(--tf-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tf-filter-btn:hover {
+  border-color: var(--tf-accent-border);
+  color: var(--tf-text-primary);
+}
+
+.tf-filter-btn.active {
+  background: var(--tf-accent);
+  border-color: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+}
+
+.tf-portfolio-trigger {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.tf-portfolio-loc {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(16, 19, 24, 0.86);
+  color: #ffffff;
+  font-family: var(--tf-font-mono);
+  font-size: 0.68rem;
+}
+
+.tf-portfolio-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+}
+
+.tf-portfolio-metric {
+  font-family: var(--tf-font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--tf-accent);
+  margin-bottom: 6px;
+}
+
+.tf-portfolio-body h3 {
+  font-family: var(--tf-font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--tf-text-primary);
+  margin: 0 0 10px;
+  line-height: 1.08;
+}
+
+.tf-portfolio-specs {
+  font-family: var(--tf-font-mono);
+  font-size: 0.73rem;
+  color: var(--tf-text-secondary);
+  background: var(--tf-bg-subtle);
+  border: 1px solid var(--tf-border);
+  padding: 10px 12px;
+  border-radius: 3px;
+  margin: 0 0 16px;
+}
+
+.tf-portfolio-link {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--tf-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--tf-font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--tf-accent);
+}
+
+/* ==========================================================================
+   10. 06 // ACI STANDARDS HAIRLINE GRID
+   ========================================================================== */
+.tf-standards-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--tf-border-strong);
+  background: var(--tf-bg-card);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tf-standard-cell {
+  padding: 24px 16px;
+  border-right: 1px solid var(--tf-border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.18s ease;
+}
+
+.tf-standard-cell:hover {
+  background: var(--tf-bg-subtle);
+}
+
+.tf-standard-cell:last-child {
+  border-right: none;
+}
+
+.tf-standard-cell svg {
+  color: var(--tf-accent);
+}
+
+.tf-standard-cell strong {
+  font-family: var(--tf-font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tf-text-primary);
+}
+
+.tf-standard-cell span {
+  font-size: 0.76rem;
+  color: var(--tf-text-muted);
+}
+
+/* ==========================================================================
+   11. 07 // DISPATCH PORTAL
+   ========================================================================== */
+.tf-dispatch-card {
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 4px;
+  padding: 44px;
+}
+
+.tf-dispatch-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.tf-dispatch-heading {
+  font-family: var(--tf-font-display);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  color: var(--tf-text-primary);
+  margin: 0 0 16px;
+}
+
+.tf-dispatch-heading span {
+  color: var(--tf-accent);
+}
+
+.tf-dispatch-lead {
+  font-size: 0.95rem;
+  color: var(--tf-text-muted);
+  line-height: 1.66;
+  margin: 0 0 22px;
+}
+
+.tf-dispatch-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--tf-font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--tf-text-secondary);
+}
+
+.tf-dispatch-perks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-dispatch-perks svg {
+  color: var(--tf-accent);
+  flex-shrink: 0;
+}
+
+.tf-dispatch-hotline {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 3px;
+  background: var(--tf-bg-subtle);
+  border: 1px solid var(--tf-border);
+  font-family: var(--tf-font-mono);
+  transition: border-color 0.18s ease;
+}
+
+.tf-dispatch-hotline:hover {
+  border-color: var(--tf-accent);
+}
+
+.tf-hotline-label {
+  font-size: 0.7rem;
+  color: var(--tf-text-muted);
+  text-transform: uppercase;
+}
+
+.tf-hotline-num {
+  font-family: var(--tf-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--tf-text-primary);
+  margin: 4px 0 2px;
+}
+
+.tf-hotline-sub {
+  font-size: 0.74rem;
+  color: var(--tf-accent);
+}
+
+/* Stacked Multi-Spec Ticket Queue */
+.tf-spec-queue {
+  padding: 14px;
+  border-radius: 3px;
+  background: var(--tf-accent-soft);
+  border: 1px solid var(--tf-accent-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tf-spec-queue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--tf-accent);
+}
+
+.tf-spec-queue-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tf-spec-clear {
+  background: transparent;
+  border: none;
+  color: var(--tf-text-muted);
+  font-family: inherit;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tf-spec-clear:hover {
+  color: var(--tf-text-primary);
+}
+
+.tf-spec-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tf-spec-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border);
+  font-family: var(--tf-font-mono);
+}
+
+.tf-spec-chip strong {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--tf-accent);
+}
+
+.tf-spec-chip span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--tf-text-secondary);
+}
+
+.tf-spec-chip button {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-bg-subtle);
+  color: var(--tf-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tf-spec-chip button:hover {
+  border-color: var(--tf-accent);
+  color: var(--tf-accent);
+}
+
+.tf-scope-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tf-scope-pill {
+  padding: 9px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-bg-subtle);
+  color: var(--tf-text-secondary);
+  font-family: var(--tf-font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tf-scope-pill:hover {
+  border-color: var(--tf-accent-border);
+}
+
+.tf-scope-pill.active {
+  background: var(--tf-accent);
+  border-color: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+}
+
+.tf-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tf-form-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.tf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tf-field label,
+.tf-field-label {
+  font-family: var(--tf-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tf-text-secondary);
+}
+
 .tf-input {
   width: 100%;
-  background: #ffffff;
-  border: 1px solid var(--tf-concrete-border);
-  border-radius: 6px;
-  padding: 13px 16px;
-  font-size: 0.9375rem;
+  background: var(--tf-bg-subtle);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
   font-family: inherit;
+  color: var(--tf-text-primary);
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tf-input::placeholder {
+  color: var(--tf-text-muted);
+  opacity: 0.8;
 }
 
 .tf-input:focus {
-  border-color: var(--tf-terracotta);
-  box-shadow: 0 0 0 3px var(--tf-terracotta-glow);
+  border-color: var(--tf-accent);
+  background: var(--tf-bg-card);
+  box-shadow: 0 0 0 3px var(--tf-accent-soft);
 }
 
-/* Footer */
+.tf-dropzone {
+  border: 1.5px dashed var(--tf-border-strong);
+  border-radius: 3px;
+  padding: 20px;
+  text-align: center;
+  background: var(--tf-bg-subtle);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.tf-dropzone:hover,
+.tf-dropzone.is-dragging {
+  border-color: var(--tf-accent);
+  background: var(--tf-accent-soft);
+}
+
+.tf-dropzone.has-file {
+  border-style: solid;
+  border-color: var(--tf-accent-border);
+  text-align: left;
+  padding: 12px 14px;
+}
+
+.tf-dropzone-ico {
+  color: var(--tf-accent);
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.tf-dropzone-title {
+  font-family: var(--tf-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--tf-text-primary);
+  margin: 0;
+}
+
+.tf-dropzone-title span {
+  color: var(--tf-accent);
+  text-decoration: underline;
+}
+
+.tf-dropzone-hint {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  color: var(--tf-text-muted);
+  margin: 4px 0 0;
+}
+
+.tf-dropzone-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tf-dropzone-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tf-dropzone-meta svg {
+  color: var(--tf-accent);
+  flex-shrink: 0;
+}
+
+.tf-dropzone-meta strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--tf-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-dropzone-meta span {
+  display: block;
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  color: var(--tf-text-muted);
+}
+
+.tf-dropzone-rm {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-bg-card);
+  color: var(--tf-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tf-success-panel {
+  padding: 36px 28px;
+  border-radius: 4px;
+  background: var(--tf-pass-soft);
+  border: 1px solid var(--tf-pass);
+  text-align: center;
+}
+
+.tf-success-ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--tf-pass-soft);
+  color: var(--tf-pass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.tf-success-panel h3 {
+  font-family: var(--tf-font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--tf-text-primary);
+  margin: 0 0 8px;
+}
+
+.tf-success-panel p {
+  font-size: 0.9rem;
+  color: var(--tf-text-secondary);
+  margin: 0 0 18px;
+}
+
+.tf-success-specs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tf-success-chip {
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border);
+  color: var(--tf-text-primary);
+}
+
+/* ==========================================================================
+   12. 08 // FAQ (ALIGNED 2-COLUMN SWISS LAYOUT) & 13. FOOTER
+   ========================================================================== */
+.tf-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.tf-faq-aside {
+  position: sticky;
+  top: 96px;
+}
+
+.tf-faq-lead {
+  font-size: 0.93rem;
+  color: var(--tf-text-muted);
+  line-height: 1.65;
+  margin: 14px 0 24px;
+}
+
+.tf-faq-desk {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 4px;
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border);
+}
+
+.tf-faq-desk svg {
+  color: var(--tf-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tf-faq-desk strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--tf-text-primary);
+  margin-bottom: 4px;
+}
+
+.tf-faq-desk p {
+  font-size: 0.82rem;
+  color: var(--tf-text-muted);
+  margin: 0 0 10px;
+}
+
+.tf-faq-desk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tf-font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tf-accent);
+}
+
+.tf-faq-desk-link:hover {
+  text-decoration: underline;
+}
+
+.tf-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tf-faq-item {
+  background: var(--tf-bg-card);
+  border: 1px solid var(--tf-border);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.tf-faq-item.is-open {
+  border-color: var(--tf-accent);
+}
+
+.tf-faq-btn {
+  width: 100%;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--tf-font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tf-text-primary);
+  cursor: pointer;
+  gap: 16px;
+}
+
+.tf-faq-btn svg {
+  color: var(--tf-accent);
+  transition: transform 0.24s ease;
+  flex-shrink: 0;
+}
+
+.tf-faq-item.is-open .tf-faq-btn svg {
+  transform: rotate(180deg);
+}
+
+.tf-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s ease;
+}
+
+.tf-faq-item.is-open .tf-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.tf-faq-body {
+  overflow: hidden;
+  padding: 0 22px;
+  font-size: 0.88rem;
+  color: var(--tf-text-muted);
+  line-height: 1.68;
+}
+
+.tf-faq-item.is-open .tf-faq-body {
+  padding-bottom: 20px;
+}
+
 .tf-footer {
-  background: #0d1015;
-  color: var(--tf-text-light-muted);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 80px 0 36px;
+  background: var(--tf-footer-bg);
+  color: var(--tf-footer-text);
+  border-top: 1px solid var(--tf-footer-border);
+  padding: 72px 0 98px;
+}
+
+.tf-footer-logo {
+  margin-bottom: 16px;
+}
+
+.tf-footer-logo .tf-brand-title {
+  color: var(--tf-footer-heading);
 }
 
 .tf-footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr;
-  gap: 48px;
-  margin-bottom: 64px;
+  gap: 44px;
+  margin-bottom: 48px;
+}
+
+.tf-footer-about {
+  font-size: 0.84rem;
+  color: var(--tf-footer-muted);
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+
+.tf-footer-badge {
+  display: inline-block;
+  font-family: var(--tf-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--tf-accent-bright);
+  background: var(--tf-accent-soft);
+  border: 1px solid var(--tf-accent-border);
+  padding: 5px 10px;
+  border-radius: 2px;
 }
 
 .tf-footer-col h4 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #ffffff;
+  font-family: var(--tf-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+  color: var(--tf-footer-heading);
+  margin: 0 0 16px;
 }
 
 .tf-footer-links {
@@ -2644,532 +4694,496 @@ const css = `
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 0.9rem;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--tf-footer-muted);
 }
 
 .tf-footer-links a:hover {
-  color: var(--tf-terracotta-bright);
+  color: var(--tf-accent-bright);
 }
 
-/* =============================================
+.tf-footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 0.84rem;
+  color: var(--tf-footer-text);
+}
+
+.tf-footer-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tf-footer-contact-row svg {
+  color: var(--tf-accent-bright);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.tf-footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid var(--tf-footer-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--tf-font-sans);
+  font-size: 0.8rem;
+  color: var(--tf-footer-muted);
+}
+
+.tf-footer-legal {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tf-footer-legal a:hover {
+  color: var(--tf-footer-heading);
+}
+
+/* ==========================================================================
+   PORTALED PROJECT SPEC SHEET MODAL
+   ========================================================================== */
+.tf-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: rgba(12, 15, 20, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--tf-font-sans);
+  -webkit-font-smoothing: antialiased;
+  animation: tfFade 0.2s ease;
+}
+
+.tf-modal-card {
+  position: relative;
+  width: min(740px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--tf-bg-card);
+  color: var(--tf-text-primary);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 4px;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4);
+}
+
+.tf-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(16, 19, 24, 0.84);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tf-modal-close:hover {
+  background: var(--tf-accent);
+  color: var(--tf-accent-contrast);
+}
+
+.tf-modal-media {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  background: var(--tf-mono-bg);
+}
+
+.tf-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tf-modal-body {
+  padding: 28px;
+}
+
+.tf-modal-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--tf-font-mono);
+  font-size: 0.74rem;
+  color: var(--tf-text-muted);
+  margin-bottom: 10px;
+}
+
+.tf-modal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tf-modal-meta svg {
+  color: var(--tf-accent);
+}
+
+.tf-modal-body h3 {
+  font-family: var(--tf-font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+  margin: 0 0 14px;
+  color: var(--tf-text-primary);
+}
+
+.tf-modal-mix-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--tf-accent-soft);
+  border: 1px solid var(--tf-accent-border);
+  font-family: var(--tf-font-mono);
+  font-size: 0.76rem;
+  margin-bottom: 18px;
+}
+
+.tf-modal-mix-bar span {
+  color: var(--tf-text-muted);
+}
+
+.tf-modal-mix-bar strong {
+  color: var(--tf-accent);
+}
+
+.tf-modal-highlights {
+  padding: 18px;
+  background: var(--tf-bg-subtle);
+  border: 1px solid var(--tf-border);
+  margin-bottom: 22px;
+}
+
+.tf-modal-highlights ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: var(--tf-text-secondary);
+}
+
+.tf-modal-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tf-modal-highlights svg {
+  color: var(--tf-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tf-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   THEME PRESET ACCENT OVERRIDES
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .tf-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .tf-drawer-menu,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .tf-modal-root {
+  --tf-accent:          var(--theme-accent-primary, #c25414);
+  --tf-accent-hover:    var(--theme-accent-primary-hover, #a3430c);
+  --tf-accent-bright:   var(--theme-accent-secondary, var(--theme-accent-primary, #eb7932));
+  --tf-accent-contrast: var(--theme-accent-contrast, #ffffff);
+  --tf-accent-soft:     var(--theme-accent-primary-light, rgba(194, 84, 20, 0.12));
+  --tf-accent-border:   color-mix(in srgb, var(--theme-accent-primary, #c25414) 40%, transparent);
+  --tf-accent-glow:     var(--theme-accent-glow, rgba(194, 84, 20, 0.28));
+}
+
+/* ==========================================================================
+   LIGHT MOOD OVERRIDES (CRISP LAYERED GALLERY CONCRETE LIGHT)
+   ========================================================================== */
+html.light .tf-site,
+:root[data-theme-mood="light"] .tf-site,
+html.light .tf-drawer-menu,
+:root[data-theme-mood="light"] .tf-drawer-menu,
+html.light .tf-modal-root,
+:root[data-theme-mood="light"] .tf-modal-root {
+  --tf-bg-page:        var(--theme-bg-base, #f4f3ef);
+  --tf-bg-alt:         var(--theme-bg-card, #eae8e1);
+  --tf-bg-card:        var(--theme-bg-surface, #ffffff);
+  --tf-bg-subtle:      var(--theme-bg-card, #eeece6);
+  --tf-bg-hover:       var(--theme-bg-card-hover, #e3e0d8);
+  --tf-text-primary:   var(--theme-text-primary, #13161b);
+  --tf-text-secondary: var(--theme-text-secondary, #37404c);
+  --tf-text-muted:     var(--theme-text-muted, #586370);
+  --tf-border:         var(--theme-border, rgba(19, 22, 27, 0.13));
+  --tf-border-strong:  rgba(19, 22, 27, 0.24);
+
+  --tf-strip-bg:       var(--theme-bg-card, #e6e4dc);
+  --tf-strip-text:     var(--theme-text-secondary, #37404c);
+  --tf-header-bg:      color-mix(in srgb, var(--theme-bg-surface, #ffffff) 92%, transparent);
+  --tf-header-solid:   var(--theme-bg-surface, #ffffff);
+
+  /* Crisp Elevated White Readout & Ticket contrasting cleanly against stone rail */
+  --tf-mono-bg:        var(--theme-bg-surface, #ffffff);
+  --tf-mono-surface:   var(--theme-bg-card, #f1efe9);
+  --tf-mono-text:      var(--theme-text-primary, #13161b);
+  --tf-mono-muted:     var(--theme-text-muted, #586370);
+  --tf-mono-border:    var(--theme-border, rgba(19, 22, 27, 0.14));
+
+  --tf-drawer-bg:      var(--theme-bg-surface, #ffffff);
+  --tf-drawer-surface: var(--theme-bg-card, #eeece6);
+  --tf-drawer-text:    var(--theme-text-primary, #13161b);
+  --tf-drawer-muted:   var(--theme-text-muted, #586370);
+  --tf-drawer-border:  var(--theme-border, rgba(19, 22, 27, 0.12));
+
+  --tf-footer-bg:      var(--theme-bg-card, #e8e6de);
+  --tf-footer-heading: var(--theme-text-primary, #13161b);
+  --tf-footer-text:    var(--theme-text-secondary, #37404c);
+  --tf-footer-muted:   var(--theme-text-muted, #586370);
+  --tf-footer-border:  var(--theme-border, rgba(19, 22, 27, 0.14));
+
+  --tf-accent-bright:  var(--tf-accent);
+  color-scheme: light;
+}
+
+html.light .tf-site .tf-val-pass,
+:root[data-theme-mood="light"] .tf-site .tf-val-pass {
+  color: #047857 !important;
+}
+
+/* ==========================================================================
+   DARK MOOD OVERRIDES (BASALT & GRAPHITE ARCHITECTURAL DARK)
+   ========================================================================== */
+html.dark .tf-site,
+:root[data-theme-mood="dark"] .tf-site,
+html.dark .tf-drawer-menu,
+:root[data-theme-mood="dark"] .tf-drawer-menu,
+html.dark .tf-modal-root,
+:root[data-theme-mood="dark"] .tf-modal-root {
+  --tf-bg-page:        var(--theme-bg-base, #0d1015);
+  --tf-bg-alt:         var(--theme-bg-surface, #13171f);
+  --tf-bg-card:        var(--theme-bg-card, #191f2a);
+  --tf-bg-subtle:      var(--theme-bg-surface, #131821);
+  --tf-bg-hover:       var(--theme-bg-card-hover, #232b39);
+  --tf-text-primary:   var(--theme-text-primary, #f3f5f8);
+  --tf-text-secondary: var(--theme-text-secondary, #cbd5e1);
+  --tf-text-muted:     var(--theme-text-muted, #94a3b8);
+  --tf-border:         var(--theme-border, rgba(255, 255, 255, 0.11));
+  --tf-border-strong:  rgba(255, 255, 255, 0.22);
+
+  --tf-strip-bg:       var(--theme-bg-base, #090b0f);
+  --tf-strip-text:     var(--theme-text-secondary, #cbd5e1);
+  --tf-header-bg:      color-mix(in srgb, var(--theme-bg-surface, #13171f) 92%, transparent);
+  --tf-header-solid:   var(--theme-bg-surface, #13171f);
+
+  --tf-mono-bg:        var(--theme-bg-base, #0b0e13);
+  --tf-mono-surface:   var(--theme-bg-surface, #141922);
+  --tf-mono-text:      var(--theme-text-primary, #f8fafc);
+  --tf-mono-muted:     var(--theme-text-muted, #94a3b8);
+  --tf-mono-border:    var(--theme-border, rgba(255, 255, 255, 0.12));
+
+  --tf-drawer-bg:      var(--theme-bg-surface, #13171f);
+  --tf-drawer-surface: var(--theme-bg-base, #0b0e13);
+  --tf-drawer-text:    var(--theme-text-primary, #f8fafc);
+  --tf-drawer-muted:   var(--theme-text-muted, #94a3b8);
+  --tf-drawer-border:  var(--theme-border, rgba(255, 255, 255, 0.12));
+
+  --tf-footer-bg:      var(--theme-bg-base, #090b0f);
+  --tf-footer-heading: var(--theme-text-primary, #f8fafc);
+  --tf-footer-text:    var(--theme-text-secondary, #cbd5e1);
+  --tf-footer-muted:   var(--theme-text-muted, #94a3b8);
+  --tf-footer-border:  var(--theme-border, rgba(255, 255, 255, 0.1));
+
+  --tf-pass:           #34d399;
+  --tf-pass-soft:      rgba(52, 211, 153, 0.14);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   CUSTOM BACKGROUND MODE
+   ========================================================================== */
+[data-theme-bg-mode="custom"] .tf-site,
+[data-theme-bg-mode="custom"] .tf-drawer-menu,
+[data-theme-bg-mode="custom"] .tf-modal-root {
+  --tf-bg-page:        var(--theme-bg-base);
+  --tf-bg-alt:         var(--theme-bg-card);
+  --tf-bg-card:        var(--theme-bg-surface);
+  --tf-bg-subtle:      var(--theme-bg-card);
+  --tf-bg-hover:       var(--theme-bg-card-hover);
+  --tf-text-primary:   var(--theme-text-primary);
+  --tf-text-secondary: var(--theme-text-secondary);
+  --tf-text-muted:     var(--theme-text-muted);
+  --tf-border:         var(--theme-border);
+  --tf-border-strong:  var(--theme-border);
+  --tf-strip-bg:       var(--theme-bg-card);
+  --tf-strip-text:     var(--theme-text-secondary);
+  --tf-mono-bg:        var(--theme-bg-base);
+  --tf-mono-surface:   var(--theme-bg-card);
+  --tf-mono-text:      var(--theme-text-primary);
+  --tf-mono-muted:     var(--theme-text-muted);
+  --tf-drawer-bg:      var(--theme-bg-surface);
+  --tf-drawer-surface: var(--theme-bg-card);
+  --tf-drawer-text:    var(--theme-text-primary);
+  --tf-drawer-muted:   var(--theme-text-muted);
+  --tf-drawer-border:  var(--theme-border);
+  --tf-footer-bg:      var(--theme-bg-card);
+  --tf-footer-heading: var(--theme-text-primary);
+  --tf-footer-text:    var(--theme-text-secondary);
+  --tf-footer-muted:   var(--theme-text-muted);
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
-   ============================================= */
-
-@media (max-width: 1280px) {
-  .tf-standards-grid {
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .tf-nav-links,
+  .tf-nav-cta {
+    display: none;
+  }
+  .tf-menu-toggle {
+    display: inline-flex;
+  }
+  .tf-standards-strip {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .tf-standard-cell:nth-child(3n) {
+    border-right: none;
+  }
+  .tf-standard-cell:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--tf-border);
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
+  .tf-hero-grid,
+  .tf-workbench,
+  .tf-finish-studio,
+  .tf-calc-shell,
+  .tf-dispatch-grid,
+  .tf-faq-layout {
+    grid-template-columns: 1fr;
+  }
+  .tf-faq-aside {
+    position: static;
+  }
+  .tf-lab-rail {
+    border-right: none;
+    border-bottom: 1px solid var(--tf-border);
+  }
+  .tf-calc-ticket {
+    border-left: none;
+    border-top: 3px solid var(--tf-accent);
+  }
   .tf-specs-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .tf-swatches-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .tf-services-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .tf-spec-stat:nth-child(2n) {
+    border-right: none;
+  }
+  .tf-spec-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--tf-border);
   }
   .tf-footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 1024px) {
-  .tf-finish-highlight,
-  .tf-dispatch-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tf-finish-highlight-img {
-    height: 220px;
-  }
-
-  .tf-dispatch-card {
-    padding: 32px;
-  }
-}
-
-@media (max-width: 900px) {
-  .tf-lab-grid,
-  .tf-calc-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 768px) {
-  .tf-specs-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .tf-swatches-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .tf-portfolio-grid {
-    grid-template-columns: 1fr;
-  }
   .tf-section {
     padding: 64px 0;
   }
-  .tf-hero {
-    min-height: 560px;
+  .tf-topstrip-meta,
+  .tf-topstrip-mail {
+    display: none;
   }
-  .tf-hero-inner {
-    padding: 60px 0;
-  }
-  .tf-finish-spec-cols {
+  .tf-divisions-grid,
+  .tf-portfolio-grid,
+  .tf-spec-grid-3,
+  .tf-readout-actions,
+  .tf-dim-grid,
+  .tf-form-2col,
+  .tf-footer-grid {
     grid-template-columns: 1fr;
+  }
+  .tf-preset-bar,
+  .tf-depth-grid,
+  .tf-scope-pills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tf-standards-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tf-standard-cell:nth-child(3n) {
+    border-right: 1px solid var(--tf-border);
+  }
+  .tf-standard-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .tf-standard-cell:nth-child(-n + 4) {
+    border-bottom: 1px solid var(--tf-border);
+  }
+  .tf-hero-plate-media {
+    height: 290px;
+  }
+  .tf-finish-stage-media {
+    height: 250px;
+  }
+  .tf-calc-controls,
+  .tf-calc-ticket,
+  .tf-lab-readout,
+  .tf-dispatch-card {
+    padding: 24px;
   }
 }
 
-@media (max-width: 640px) {
-  .tf-specs-grid,
-  .tf-swatches-grid,
-  .tf-services-grid,
-  .tf-footer-grid,
-  .tf-mix-options,
-  .tf-standards-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 520px) {
+  .tf-hero {
+    padding: 40px 0 48px;
   }
-  .tf-lab-card,
-  .tf-calc-card {
-    padding: 20px;
-  }
-  .tf-dispatch-card {
-    padding: 20px;
-  }
-  .tf-lab-grid,
-  .tf-calc-grid {
-    gap: 28px;
-  }
-  .tf-hero-h1 {
-    font-size: clamp(2.4rem, 9vw, 3.5rem);
-  }
-  .tf-hero-p {
-    font-size: 1rem;
-  }
-  .tf-hero-ctas {
+  .tf-hero-actions {
     flex-direction: column;
   }
-  .tf-hero-ctas .tf-btn {
+  .tf-hero-actions .tf-btn {
     width: 100%;
-    justify-content: center;
   }
-  .tf-portfolio-grid {
-    gap: 20px;
+  .tf-specs-grid {
+    grid-template-columns: 1fr;
   }
-  .tf-section-title {
-    font-size: clamp(2rem, 7vw, 2.8rem);
+  .tf-spec-stat {
+    border-right: none;
+    border-bottom: 1px solid var(--tf-border);
+  }
+  .tf-spec-stat:last-child {
+    border-bottom: none;
   }
 }
 
-/* =====================================================================
-   THEME SELECTOR & PRESET INTEGRATION
-   ===================================================================== */
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site,
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-drawer-menu,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-drawer-menu {
-  --tf-terracotta: var(--theme-accent-primary, #c85a17) !important;
-  --tf-terracotta-bright: var(--theme-accent-primary-hover, #e06820) !important;
-  --tf-terracotta-glow: var(--theme-accent-glow, rgba(200, 90, 23, 0.35)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-btn-terracotta,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-btn-terracotta {
-  background: var(--theme-accent-primary) !important;
-  color: var(--theme-accent-contrast, #ffffff) !important;
-  box-shadow: 0 4px 18px var(--theme-accent-glow, rgba(200, 90, 23, 0.35)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-btn-terracotta:hover,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-btn-terracotta:hover {
-  background: var(--theme-accent-primary-hover, var(--theme-accent-primary)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-cta-btn,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-cta-btn {
-  background: var(--theme-accent-primary) !important;
-  color: var(--theme-accent-contrast, #ffffff) !important;
-  box-shadow: 0 3px 12px var(--theme-accent-glow, rgba(200, 90, 23, 0.35)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-cta-btn:hover,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-cta-btn:hover {
-  background: var(--theme-accent-primary-hover, var(--theme-accent-primary)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-brand-sub,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-brand-sub,
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-drawer-menu .tf-brand-sub,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-drawer-menu .tf-brand-sub {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-topstrip-dot,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-topstrip-dot {
-  background: var(--theme-accent-primary) !important;
-  box-shadow: 0 0 8px var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-topstrip-badge,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-topstrip-badge {
-  color: var(--theme-accent-primary) !important;
-  border-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-hero-badge,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-hero-badge {
-  border-color: var(--theme-accent-primary) !important;
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-hero-h1 span,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-hero-h1 span {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-section-eyebrow,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-section-eyebrow {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-nav-item.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-nav-item.active {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-nav-item.active::after,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-nav-item.active::after {
-  background: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-drawer-link.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-drawer-link.active {
-  color: var(--theme-accent-primary) !important;
-  border-left-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-drawer-menu,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-drawer-menu {
-  border-left-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-mix-btn.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-mix-btn.active {
-  border-color: var(--theme-accent-primary) !important;
-  box-shadow: 0 0 0 2px var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-mix-btn span,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-mix-btn span {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-swatch-card.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-swatch-card.active {
-  border-color: var(--theme-accent-primary) !important;
-  box-shadow: 0 0 0 2px var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-portfolio-badge,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-portfolio-badge {
-  background: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-portfolio-metric,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-portfolio-metric {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-portfolio-card:hover,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-portfolio-card:hover {
-  border-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-service-card:hover,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-service-card:hover {
-  border-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-standard-card:hover,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-standard-card:hover {
-  border-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site .tf-input:focus,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site .tf-input:focus {
-  border-color: var(--theme-accent-primary) !important;
-  box-shadow: 0 0 0 3px var(--theme-accent-glow, rgba(200, 90, 23, 0.35)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site [class*="text-amber-"],
-[data-theme-preset]:not([data-theme-preset="original"]) .tf-site [class*="text-orange-"],
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site [class*="text-amber-"],
-[data-theme-active="true"]:not([data-theme-preset="original"]) .tf-site [class*="text-orange-"] {
-  color: var(--theme-accent-primary) !important;
-}
-
-/* =====================================================================
-   LIGHT MOOD (ARCHITECTURAL MONOLITHIC CONCRETE LIGHT)
-   ===================================================================== */
-html.light .tf-site,
-body.light .tf-site,
-[data-theme-mood="light"] .tf-site,
-:root[data-theme-mood="light"] .tf-site,
-:root[data-theme-active="true"][data-theme-mood="light"] .tf-site,
-:root.light .tf-site {
-  --tf-concrete-surface: var(--theme-bg-base, #f4f6f9);
-  --tf-raw-concrete: var(--theme-bg-surface, #e8ecf1);
-  --tf-concrete-card: var(--theme-bg-card, #ffffff);
-  --tf-concrete-border: var(--theme-border, rgba(30, 41, 59, 0.12));
-  --tf-text-dark: var(--theme-text-primary, #0f172a);
-  --tf-text-muted: var(--theme-text-muted, #526071);
-  background-color: var(--tf-concrete-surface);
-  color: var(--tf-text-dark);
-}
-
-/* =====================================================================
-   DARK MOOD OVERRIDES
-   ===================================================================== */
-html.dark .tf-site,
-html.dark .tf-drawer-menu,
-body.dark .tf-site,
-body.dark .tf-drawer-menu,
-[data-theme-mood="dark"] .tf-site,
-[data-theme-mood="dark"] .tf-drawer-menu,
-:root[data-theme-mood="dark"] .tf-site,
-:root[data-theme-mood="dark"] .tf-drawer-menu,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-site,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-drawer-menu,
-:root.dark .tf-site,
-:root.dark .tf-drawer-menu {
-  --tf-concrete-surface: var(--theme-bg-base, #0d1117);
-  --tf-raw-concrete: var(--theme-bg-surface, #161b22);
-  --tf-concrete-card: var(--theme-bg-card, #1c212b);
-  --tf-concrete-border: var(--theme-border, rgba(255, 255, 255, 0.1));
-  --tf-titanium: #0a0d12;
-  --tf-titanium-panel: #161a22;
-  --tf-titanium-card: #212631;
-  --tf-text-dark: var(--theme-text-primary, #f8fafc);
-  --tf-text-muted: var(--theme-text-muted, #94a3b8);
-  background-color: var(--tf-concrete-surface);
-  color: var(--tf-text-dark);
-}
-
-/* Dark mood header & elements */
-html.dark .tf-header,
-[data-theme-mood="dark"] .tf-header,
-:root[data-theme-mood="dark"] .tf-header,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-header {
-  background: rgba(13, 17, 23, 0.96);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-html.dark .tf-header.scrolled,
-[data-theme-mood="dark"] .tf-header.scrolled,
-:root[data-theme-mood="dark"] .tf-header.scrolled,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-header.scrolled {
-  background: rgba(13, 17, 23, 0.99);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-}
-
-html.dark .tf-brand-title,
-[data-theme-mood="dark"] .tf-brand-title,
-:root[data-theme-mood="dark"] .tf-brand-title,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-brand-title {
-  color: #f8fafc;
-}
-
-html.dark .tf-nav-item,
-[data-theme-mood="dark"] .tf-nav-item,
-:root[data-theme-mood="dark"] .tf-nav-item,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-nav-item {
-  color: #94a3b8;
-}
-
-html.dark .tf-nav-item:hover,
-[data-theme-mood="dark"] .tf-nav-item:hover,
-:root[data-theme-mood="dark"] .tf-nav-item:hover,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-nav-item:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-html.dark .tf-phone-pill,
-[data-theme-mood="dark"] .tf-phone-pill,
-:root[data-theme-mood="dark"] .tf-phone-pill,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-phone-pill {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-}
-
-html.dark .tf-menu-toggle,
-[data-theme-mood="dark"] .tf-menu-toggle,
-:root[data-theme-mood="dark"] .tf-menu-toggle,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-menu-toggle {
-  background: #1c212b;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-}
-
-html.dark .tf-section.card-bg,
-[data-theme-mood="dark"] .tf-section.card-bg,
-:root[data-theme-mood="dark"] .tf-section.card-bg,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-section.card-bg {
-  background: #12161f;
-}
-
-html.dark .tf-section-title,
-[data-theme-mood="dark"] .tf-section-title,
-:root[data-theme-mood="dark"] .tf-section-title,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-section-title {
-  color: #f8fafc;
-}
-
-html.dark .tf-lab-card,
-html.dark .tf-calc-card,
-html.dark .tf-service-card,
-html.dark .tf-standard-card,
-html.dark .tf-dispatch-card,
-[data-theme-mood="dark"] .tf-lab-card,
-[data-theme-mood="dark"] .tf-calc-card,
-[data-theme-mood="dark"] .tf-service-card,
-[data-theme-mood="dark"] .tf-standard-card,
-[data-theme-mood="dark"] .tf-dispatch-card,
-:root[data-theme-mood="dark"] .tf-lab-card,
-:root[data-theme-mood="dark"] .tf-calc-card,
-:root[data-theme-mood="dark"] .tf-service-card,
-:root[data-theme-mood="dark"] .tf-standard-card,
-:root[data-theme-mood="dark"] .tf-dispatch-card,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-lab-card,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-calc-card,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-service-card,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-standard-card,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-dispatch-card {
-  background: #161b22;
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-}
-
-html.dark .tf-mix-btn,
-[data-theme-mood="dark"] .tf-mix-btn,
-:root[data-theme-mood="dark"] .tf-mix-btn,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-mix-btn {
-  background: #1f2530;
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
-}
-
-html.dark .tf-mix-btn h4,
-[data-theme-mood="dark"] .tf-mix-btn h4,
-:root[data-theme-mood="dark"] .tf-mix-btn h4,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-mix-btn h4 {
-  color: #f8fafc;
-}
-
-html.dark .tf-service-body h3,
-[data-theme-mood="dark"] .tf-service-body h3,
-:root[data-theme-mood="dark"] .tf-service-body h3,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-service-body h3 {
-  color: #f8fafc;
-}
-
-html.dark .tf-service-body p,
-[data-theme-mood="dark"] .tf-service-body p,
-:root[data-theme-mood="dark"] .tf-service-body p,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-service-body p {
-  color: #94a3b8;
-}
-
-html.dark .tf-standard-title,
-[data-theme-mood="dark"] .tf-standard-title,
-:root[data-theme-mood="dark"] .tf-standard-title,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-standard-title {
-  color: #f8fafc;
-}
-
-html.dark .tf-standard-sub,
-[data-theme-mood="dark"] .tf-standard-sub,
-:root[data-theme-mood="dark"] .tf-standard-sub,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-standard-sub {
-  color: #94a3b8;
-}
-
-html.dark .tf-input,
-[data-theme-mood="dark"] .tf-input,
-:root[data-theme-mood="dark"] .tf-input,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-input {
-  background: #1f2530;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-}
-
-html.dark .tf-pump-toggle,
-[data-theme-mood="dark"] .tf-pump-toggle,
-:root[data-theme-mood="dark"] .tf-pump-toggle,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-pump-toggle {
-  background: #1f2530;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-html.dark .tf-pump-toggle label,
-[data-theme-mood="dark"] .tf-pump-toggle label,
-:root[data-theme-mood="dark"] .tf-pump-toggle label,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-pump-toggle label {
-  color: #f8fafc;
-}
-
-html.dark .tf-site .bg-white,
-[data-theme-mood="dark"] .tf-site .bg-white,
-:root[data-theme-mood="dark"] .tf-site .bg-white,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-site .bg-white {
-  background-color: #161b22 !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-html.dark .tf-site .text-slate-900,
-html.dark .tf-site .text-slate-800,
-[data-theme-mood="dark"] .tf-site .text-slate-900,
-[data-theme-mood="dark"] .tf-site .text-slate-800,
-:root[data-theme-mood="dark"] .tf-site .text-slate-900,
-:root[data-theme-mood="dark"] .tf-site .text-slate-800,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-site .text-slate-900,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-site .text-slate-800 {
-  color: #f8fafc !important;
-}
-
-html.dark .tf-site .text-slate-600,
-html.dark .tf-site .text-slate-500,
-[data-theme-mood="dark"] .tf-site .text-slate-600,
-[data-theme-mood="dark"] .tf-site .text-slate-500,
-:root[data-theme-mood="dark"] .tf-site .text-slate-600,
-:root[data-theme-mood="dark"] .tf-site .text-slate-500,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-site .text-slate-600,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-site .text-slate-500 {
-  color: #94a3b8 !important;
-}
-
-/* Dark mood mobile drawer */
-html.dark .tf-drawer-menu,
-[data-theme-mood="dark"] .tf-drawer-menu,
-:root[data-theme-mood="dark"] .tf-drawer-menu,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-drawer-menu {
-  background: #0d1117;
-  border-left-color: var(--tf-terracotta);
-}
-
-html.dark .tf-drawer-header,
-html.dark .tf-drawer-footer,
-[data-theme-mood="dark"] .tf-drawer-header,
-[data-theme-mood="dark"] .tf-drawer-footer,
-:root[data-theme-mood="dark"] .tf-drawer-header,
-:root[data-theme-mood="dark"] .tf-drawer-footer,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-drawer-header,
-:root[data-theme-active="true"][data-theme-mood="dark"] .tf-drawer-footer {
-  background: #080a0e;
-  border-color: rgba(255, 255, 255, 0.08);
+@media (prefers-reduced-motion: reduce) {
+  .tf-site *,
+  .tf-site *::before,
+  .tf-site *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 `;

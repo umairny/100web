@@ -3,16 +3,16 @@ import React from "react";
 export function LaunchGridLogo({ className = "w-8 h-8" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="36" height="36" rx="8" fill="#EFF6FF" stroke="#BFDBFE" strokeWidth="1.5" />
+      <rect width="36" height="36" rx="8" fill="var(--lg-accent-soft, #EFF6FF)" stroke="var(--lg-accent-border, #BFDBFE)" strokeWidth="1.5" />
       {/* Rocket fuselage */}
       <path
         d="M20 9C26 9 27 15 27 19C24 20 22 19 19 16C16 13 15 11 20 9Z"
-        fill="#2563EB"
+        fill="var(--lg-accent, #2563EB)"
       />
       <circle cx="21" cy="13" r="1.75" fill="#FFFFFF" />
       {/* Rocket wings */}
-      <path d="M14 20L11 25L16 23L17 20" fill="#3B82F6" />
-      <path d="M22 25L25 28L23 23" fill="#3B82F6" />
+      <path d="M14 20L11 25L16 23L17 20" fill="var(--lg-accent-secondary, #3B82F6)" />
+      <path d="M22 25L25 28L23 23" fill="var(--lg-accent-secondary, #3B82F6)" />
       {/* Rocket exhaust flame */}
       <path d="M13 24L9 28L15 26" fill="#F59E0B" />
       <path d="M12 25L10 27L14 26" fill="#EF4444" />
@@ -114,7 +114,7 @@ export function SpotifyBrandLogo({ className = "h-6" }: { className?: string }) 
 
 export function AmazonBrandLogo({ className = "h-6" }: { className?: string }) {
   return (
-    <div className={`flex items-center font-black tracking-tight text-[#111827] ${className}`}>
+    <div className={`flex items-center font-black tracking-tight text-[var(--lg-text,#111827)] ${className}`}>
       <span>amazon</span>
       <span className="text-[#FF9900] text-sm ml-0.5">smile</span>
     </div>

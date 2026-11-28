@@ -123,21 +123,33 @@ export function RecruitFlowFeatures() {
                 Active Requisition: Engineering &amp; Product Hiring
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                5 active candidates in pipeline • Average time-to-hire: 14 days
+                {candidates.length} active candidates in pipeline • Average time-to-hire: 14 days
               </p>
             </div>
 
-            <form onSubmit={handleAddCandidate} className="flex gap-2">
+            <form onSubmit={handleAddCandidate} className="flex flex-wrap gap-2">
               <input
                 type="text"
                 value={newCandidateName}
                 onChange={(e) => setNewCandidateName(e.target.value)}
                 placeholder="Candidate name..."
-                className="px-3.5 py-2 text-xs rounded-lg border border-slate-300 outline-none focus:border-blue-600 w-44"
+                aria-label="Candidate name"
+                className="px-3.5 py-2 text-xs rounded-lg border border-slate-300 outline-none focus:border-blue-600 w-40"
               />
+              <select
+                value={newCandidateRole}
+                onChange={(e) => setNewCandidateRole(e.target.value)}
+                aria-label="Candidate role"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 outline-none focus:border-blue-600 bg-white"
+              >
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Product Designer">Product Designer</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="DevOps Architect">DevOps Architect</option>
+              </select>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase shadow-sm"
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase shadow-sm cursor-pointer"
               >
                 + Add Candidate
               </button>

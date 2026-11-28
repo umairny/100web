@@ -864,8 +864,8 @@ export function DeskNestSupply() {
                   >
                     <Heart
                       size={17}
-                      fill={wishlist[prod.id] ? "#1c1917" : "none"}
-                      color={wishlist[prod.id] ? "#1c1917" : "#78716c"}
+                      fill={wishlist[prod.id] ? "var(--dn-heart-active, #1c1917)" : "none"}
+                      color={wishlist[prod.id] ? "var(--dn-heart-active, #1c1917)" : "var(--dn-text-light, #78716c)"}
                     />
                   </button>
 
@@ -880,7 +880,7 @@ export function DeskNestSupply() {
                   <div className="dn-prod-meta">
                     <span className="dn-prod-cat">{prod.category}</span>
                     <div className="dn-prod-rating">
-                      <Star size={13} fill="#d4a373" color="#d4a373" />
+                      <Star size={13} fill="var(--dn-sand, #d4a373)" color="var(--dn-sand, #d4a373)" />
                       <span>{prod.rating}</span>
                       <small>({prod.reviews})</small>
                     </div>
@@ -1692,7 +1692,7 @@ export function DeskNestSupply() {
                 <span className="dn-pill">{selectedProduct.category}</span>
                 <h2>{selectedProduct.title}</h2>
                 <div className="dn-modal-rating-row">
-                  <Star size={14} fill="#d4a373" color="#d4a373" />
+                  <Star size={14} fill="var(--dn-sand, #d4a373)" color="var(--dn-sand, #d4a373)" />
                   <strong>{selectedProduct.rating}</strong>
                   <span>({selectedProduct.reviews} customer reviews)</span>
                 </div>
@@ -1944,18 +1944,14 @@ const pageStyles = `
    Fully Responsive (320px Mobile to 4K Ultrawide Displays)
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+.dn-site,
+.dn-site *,
+.dn-site *::before,
+.dn-site *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-:root {
+.dn-site {
   --dn-dark: #181a1b;
   --dn-dark-header: #1c2024;
   --dn-walnut: #4a3525;
@@ -1964,7 +1960,11 @@ html {
   --dn-ash: #1c1917;
   --dn-sand: #d4a373;
   --dn-sand-hover: #c49262;
+  --dn-sand-ink: #9c6634;
   --dn-sand-light: #fdfaf5;
+  --dn-green: #16a34a;
+  --dn-heart-active: #1c1917;
+  --dn-btn-contrast: #181a1b;
   --dn-cream-bg: #faf8f5;
   --dn-card-bg: #ffffff;
   --dn-border: #e8e2d8;
@@ -1981,11 +1981,9 @@ html {
   --dn-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
   --dn-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
   --dn-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
-}
-
-.dn-site {
   background-color: var(--dn-cream-bg);
   color: var(--dn-text-main);
+  color-scheme: light;
   font-family: var(--dn-font-sans);
   min-height: 100vh;
   width: 100%;
@@ -2003,12 +2001,12 @@ html {
 }
 
 /* Utilities */
-.text-sand { color: var(--dn-sand) !important; }
-.text-green { color: #16a34a !important; }
-.text-muted { color: var(--dn-text-muted) !important; }
-.mt-2 { margin-top: 8px !important; }
-.full-w { width: 100% !important; }
-.text-center { text-align: center; }
+.dn-site .text-sand { color: var(--dn-sand) !important; }
+.dn-site .text-green { color: var(--dn-green, #16a34a) !important; }
+.dn-site .text-muted { color: var(--dn-text-muted) !important; }
+.dn-site .mt-2 { margin-top: 8px !important; }
+.dn-site .full-w { width: 100% !important; }
+.dn-site .text-center { text-align: center; }
 
 /* ==========================================================================
    GLOBAL ANNOUNCEMENT & HUB RETURN BAR
@@ -4965,5 +4963,570 @@ html {
   .dn-btn-dark-pill {
     width: 100%;
   }
+}
+
+/* ==========================================================================
+   BASE FORM OPTIONS & FLOATING TOOLBAR CLEARANCE
+   ========================================================================== */
+.dn-site .dn-select option {
+  background: var(--dn-card-bg);
+  color: var(--dn-text-main);
+}
+
+.dn-site .dn-subfooter {
+  padding-bottom: 92px;
+}
+
+.dn-site .dn-toast {
+  bottom: 84px;
+}
+
+@media (max-width: 768px) {
+  .dn-site .dn-subfooter {
+    padding-bottom: 100px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MOOD POLISH & EXPLICIT DAYLIGHT TOKENS
+   ========================================================================== */
+:root[data-theme-mood="light"] .dn-site,
+:root[data-theme-mood="light"] .demo-canvas .dn-site,
+html.light .dn-site,
+html.light .demo-canvas .dn-site {
+  --dn-dark: #181a1b;
+  --dn-dark-header: #1c2024;
+  --dn-walnut: #4a3525;
+  --dn-sand: #d4a373;
+  --dn-sand-hover: #c49262;
+  --dn-sand-ink: #9c6634;
+  --dn-green: #15803d;
+  --dn-heart-active: #1c1917;
+  --dn-btn-contrast: #181a1b;
+  --dn-cream-bg: var(--theme-bg-base, #faf8f5);
+  --dn-card-bg: var(--theme-bg-card, #ffffff);
+  --dn-sand-light: var(--theme-bg-surface, #f7f4ee);
+  --dn-border: var(--theme-border, #e5dfd4);
+  --dn-border-light: #efeae0;
+  --dn-text-main: var(--theme-text-primary, #1c1917);
+  --dn-text-muted: var(--theme-text-secondary, #4b4742);
+  --dn-text-light: var(--theme-text-muted, #68625c);
+  color-scheme: light;
+  background-color: var(--dn-cream-bg);
+  color: var(--dn-text-main);
+}
+
+/* Sharper AA contrast for warm sand eyebrows/categories on light cards */
+:root[data-theme-mood="light"] .dn-site .dn-eyebrow,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-eyebrow,
+:root[data-theme-mood="light"] .dn-site .dn-col-tagline,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-col-tagline,
+:root[data-theme-mood="light"] .dn-site .dn-prod-cat,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-prod-cat,
+:root[data-theme-mood="light"] .dn-site .dn-innov-badge,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-innov-badge,
+:root[data-theme-mood="light"] .dn-site .dn-summary-badge,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-summary-badge,
+:root[data-theme-mood="light"] .dn-site .dn-search-cat,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-search-cat,
+html.light .dn-site .dn-eyebrow,
+html.light .dn-site .dn-col-tagline,
+html.light .dn-site .dn-prod-cat,
+html.light .dn-site .dn-innov-badge,
+html.light .dn-site .dn-summary-badge,
+html.light .dn-site .dn-search-cat {
+  color: var(--dn-sand-ink);
+}
+
+:root[data-theme-mood="light"] .dn-site .dn-search-input-wrap input,
+:root[data-theme-mood="light"] .demo-canvas .dn-site .dn-search-input-wrap input,
+html.light .dn-site .dn-search-input-wrap input {
+  background: transparent;
+  color: var(--dn-text-main);
+}
+
+/* ==========================================================================
+   DARK MOOD SUPPORT (EXECUTIVE WALNUT & GRAPHITE STUDIO)
+   ========================================================================== */
+:root[data-theme-mood="dark"] .dn-site,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site,
+html.dark .dn-site,
+html.dark .demo-canvas .dn-site {
+  --dn-dark: #181a1b;
+  --dn-dark-header: #12100f;
+  --dn-walnut: #e2b88d;
+  --dn-sand: #d4a373;
+  --dn-sand-hover: #e2b88d;
+  --dn-sand-ink: #e2b88d;
+  --dn-green: #4ade80;
+  --dn-heart-active: var(--dn-sand);
+  --dn-btn-contrast: #14110f;
+  --dn-cream-bg: var(--theme-bg-base, #0f0d0c);
+  --dn-card-bg: var(--theme-bg-surface, #181513);
+  --dn-sand-light: var(--theme-bg-card, #211d1a);
+  --dn-border: var(--theme-border, rgba(255, 255, 255, 0.12));
+  --dn-border-light: rgba(255, 255, 255, 0.08);
+  --dn-text-main: var(--theme-text-primary, #f7f4f0);
+  --dn-text-muted: var(--theme-text-secondary, #c7bfb6);
+  --dn-text-light: var(--theme-text-muted, #9b9187);
+  --dn-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --dn-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --dn-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.58);
+  color-scheme: dark;
+  background-color: var(--dn-cream-bg);
+  color: var(--dn-text-main);
+}
+
+/* Dark Header, Announcement, Hero & Drawers */
+:root[data-theme-mood="dark"] .dn-site .dn-announcement-bar,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-announcement-bar,
+html.dark .dn-site .dn-announcement-bar {
+  background: #0a0908;
+  border-bottom-color: var(--dn-border-light);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-header,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-header,
+html.dark .dn-site .dn-header {
+  background: color-mix(in srgb, var(--dn-dark-header) 95%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dn-border-light);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-subnav,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-subnav,
+html.dark .dn-site .dn-subnav {
+  background: color-mix(in srgb, var(--dn-cream-bg) 96%, transparent);
+  border-top-color: var(--dn-border-light);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-white,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-white,
+html.dark .dn-site .dn-btn-white {
+  background: #ffffff;
+  color: #14110f;
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-white:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-white:hover,
+html.dark .dn-site .dn-btn-white:hover {
+  background: var(--dn-sand);
+  color: var(--dn-btn-contrast, #14110f);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-outline-pill:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-outline-pill:hover,
+:root[data-theme-mood="dark"] .dn-site .dn-news-form button:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-news-form button:hover,
+html.dark .dn-site .dn-btn-outline-pill:hover,
+html.dark .dn-site .dn-news-form button:hover {
+  background: #f7f4f0;
+  color: #14110f;
+}
+
+/* Dark Collections, Trust, Favorites & Buttons */
+:root[data-theme-mood="dark"] .dn-site .dn-col-img-wrap,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-col-img-wrap,
+:root[data-theme-mood="dark"] .dn-site .dn-prod-img-box,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-prod-img-box,
+:root[data-theme-mood="dark"] .dn-site .dn-innov-img,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-innov-img,
+:root[data-theme-mood="dark"] .dn-site .dn-journal-img,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-journal-img,
+:root[data-theme-mood="dark"] .dn-site .dn-community-card,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-community-card,
+:root[data-theme-mood="dark"] .dn-site .dn-cart-item img,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-cart-item img,
+:root[data-theme-mood="dark"] .dn-site .dn-modal-img img,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-modal-img img,
+html.dark .dn-site .dn-col-img-wrap,
+html.dark .dn-site .dn-prod-img-box,
+html.dark .dn-site .dn-innov-img,
+html.dark .dn-site .dn-journal-img,
+html.dark .dn-site .dn-community-card,
+html.dark .dn-site .dn-cart-item img,
+html.dark .dn-site .dn-modal-img img {
+  background: var(--dn-sand-light);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-col-btn,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-col-btn,
+html.dark .dn-site .dn-col-btn {
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--dn-text-main);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-col-btn:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-col-btn:hover,
+html.dark .dn-site .dn-col-btn:hover {
+  background: var(--dn-sand);
+  border-color: var(--dn-sand);
+  color: var(--dn-btn-contrast, #14110f);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-trust-icon-box,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-trust-icon-box,
+html.dark .dn-site .dn-trust-icon-box {
+  background: var(--dn-sand-light);
+  border-color: var(--dn-border);
+  color: var(--dn-sand);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-filter-tab:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-filter-tab:hover,
+html.dark .dn-site .dn-filter-tab:hover {
+  border-color: var(--dn-sand);
+  color: var(--dn-text-main);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-filter-tab.active,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-filter-tab.active,
+:root[data-theme-mood="dark"] .dn-site .dn-temp-btn.active,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-temp-btn.active,
+:root[data-theme-mood="dark"] .dn-site .dn-step-num,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-step-num,
+:root[data-theme-mood="dark"] .dn-site .dn-check-badge,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-check-badge,
+:root[data-theme-mood="dark"] .dn-site .dn-radio-dot,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-radio-dot,
+:root[data-theme-mood="dark"] .dn-site .dn-quick-tag:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-quick-tag:hover,
+html.dark .dn-site .dn-filter-tab.active,
+html.dark .dn-site .dn-temp-btn.active,
+html.dark .dn-site .dn-step-num,
+html.dark .dn-site .dn-check-badge,
+html.dark .dn-site .dn-radio-dot,
+html.dark .dn-site .dn-quick-tag:hover {
+  background: var(--dn-sand);
+  border-color: var(--dn-sand);
+  color: var(--dn-btn-contrast, #14110f);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-quick-add,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-quick-add,
+:root[data-theme-mood="dark"] .dn-site .dn-btn-dark-pill,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-dark-pill,
+html.dark .dn-site .dn-btn-quick-add,
+html.dark .dn-site .dn-btn-dark-pill {
+  background: #2a2522;
+  color: #f7f4f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-quick-add:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-quick-add:hover,
+:root[data-theme-mood="dark"] .dn-site .dn-btn-dark-pill:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-dark-pill:hover,
+html.dark .dn-site .dn-btn-quick-add:hover,
+html.dark .dn-site .dn-btn-dark-pill:hover {
+  background: var(--dn-sand);
+  border-color: var(--dn-sand);
+  color: var(--dn-btn-contrast, #14110f);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-quick-view-overlay span,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-quick-view-overlay span,
+:root[data-theme-mood="dark"] .dn-site .dn-temp-btn,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-temp-btn,
+:root[data-theme-mood="dark"] .dn-site .dn-cart-head button,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-cart-head button,
+:root[data-theme-mood="dark"] .dn-site .dn-cart-qty-row button,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-cart-qty-row button,
+html.dark .dn-site .dn-quick-view-overlay span,
+html.dark .dn-site .dn-temp-btn,
+html.dark .dn-site .dn-cart-head button,
+html.dark .dn-site .dn-cart-qty-row button {
+  color: var(--dn-text-main);
+}
+
+/* Dark Promo Card, Aura Lamp & Workspace Configurator */
+:root[data-theme-mood="dark"] .dn-site .dn-promo-card,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-promo-card,
+html.dark .dn-site .dn-promo-card {
+  background: linear-gradient(135deg, #211c17 0%, #161310 100%);
+  border-color: color-mix(in srgb, var(--dn-sand) 32%, transparent);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-promo-card::before,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-promo-card::before,
+html.dark .dn-site .dn-promo-card::before {
+  background: radial-gradient(circle, color-mix(in srgb, var(--dn-sand) 14%, transparent) 0%, transparent 60%);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-promo-badge-tag,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-promo-badge-tag,
+html.dark .dn-site .dn-promo-badge-tag {
+  background: color-mix(in srgb, var(--dn-sand) 14%, transparent);
+  color: var(--dn-sand);
+  border: 1px solid color-mix(in srgb, var(--dn-sand) 30%, transparent);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-promo-code-val,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-promo-code-val,
+html.dark .dn-site .dn-promo-code-val {
+  color: var(--dn-sand);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-promo-secondary,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-promo-secondary,
+html.dark .dn-site .dn-btn-promo-secondary {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--dn-text-main);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-btn-promo-secondary:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-btn-promo-secondary:hover,
+html.dark .dn-site .dn-btn-promo-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-configurator-section,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-configurator-section,
+html.dark .dn-site .dn-configurator-section {
+  background: color-mix(in srgb, var(--dn-card-bg) 55%, var(--dn-cream-bg));
+  border-color: var(--dn-border);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-lamp-controls,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-lamp-controls,
+:root[data-theme-mood="dark"] .dn-site .dn-visualizer-spec-tag,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-visualizer-spec-tag,
+:root[data-theme-mood="dark"] .dn-site .dn-wood-card,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-wood-card,
+:root[data-theme-mood="dark"] .dn-site .dn-size-card,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-size-card,
+:root[data-theme-mood="dark"] .dn-site .dn-addon-row,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-addon-row,
+:root[data-theme-mood="dark"] .dn-site .dn-journal-card,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-journal-card,
+:root[data-theme-mood="dark"] .dn-site .dn-search-input-wrap,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-search-input-wrap,
+:root[data-theme-mood="dark"] .dn-site .dn-quick-tags,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-quick-tags,
+:root[data-theme-mood="dark"] .dn-site .dn-search-item:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-search-item:hover,
+:root[data-theme-mood="dark"] .dn-site .dn-cart-qty-row button,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-cart-qty-row button,
+:root[data-theme-mood="dark"] .dn-site .dn-cart-foot,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-cart-foot,
+:root[data-theme-mood="dark"] .dn-site .dn-pill,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-pill,
+:root[data-theme-mood="dark"] .dn-site .dn-features-list,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-features-list,
+:root[data-theme-mood="dark"] .dn-site .dn-posture-tips-box,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-posture-tips-box,
+:root[data-theme-mood="dark"] .dn-site .dn-select,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-select,
+html.dark .dn-site .dn-lamp-controls,
+html.dark .dn-site .dn-visualizer-spec-tag,
+html.dark .dn-site .dn-wood-card,
+html.dark .dn-site .dn-size-card,
+html.dark .dn-site .dn-addon-row,
+html.dark .dn-site .dn-journal-card,
+html.dark .dn-site .dn-search-input-wrap,
+html.dark .dn-site .dn-quick-tags,
+html.dark .dn-site .dn-search-item:hover,
+html.dark .dn-site .dn-cart-qty-row button,
+html.dark .dn-site .dn-cart-foot,
+html.dark .dn-site .dn-pill,
+html.dark .dn-site .dn-features-list,
+html.dark .dn-site .dn-posture-tips-box,
+html.dark .dn-site .dn-select {
+  background: var(--dn-sand-light);
+  border-color: var(--dn-border);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-visualizer-spec-tag,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-visualizer-spec-tag,
+:root[data-theme-mood="dark"] .dn-site .dn-journal-link,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-journal-link,
+html.dark .dn-site .dn-visualizer-spec-tag,
+html.dark .dn-site .dn-journal-link {
+  color: var(--dn-sand);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-wood-card:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-wood-card:hover,
+:root[data-theme-mood="dark"] .dn-site .dn-size-card:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-size-card:hover,
+:root[data-theme-mood="dark"] .dn-site .dn-addon-row:hover,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-addon-row:hover,
+:root[data-theme-mood="dark"] .dn-site .dn-wood-card.active,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-wood-card.active,
+:root[data-theme-mood="dark"] .dn-site .dn-size-card.active,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-size-card.active,
+:root[data-theme-mood="dark"] .dn-site .dn-addon-row.selected,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-addon-row.selected,
+:root[data-theme-mood="dark"] .dn-site .dn-size-card.active .dn-radio-indicator,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-size-card.active .dn-radio-indicator,
+html.dark .dn-site .dn-wood-card.active,
+html.dark .dn-site .dn-size-card.active,
+html.dark .dn-site .dn-addon-row.selected,
+html.dark .dn-site .dn-size-card.active .dn-radio-indicator {
+  border-color: var(--dn-sand);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-wood-card.active,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-wood-card.active,
+:root[data-theme-mood="dark"] .dn-site .dn-size-card.active,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-size-card.active,
+:root[data-theme-mood="dark"] .dn-site .dn-addon-row.selected,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-addon-row.selected,
+html.dark .dn-site .dn-wood-card.active,
+html.dark .dn-site .dn-size-card.active,
+html.dark .dn-site .dn-addon-row.selected {
+  background: color-mix(in srgb, var(--dn-sand) 12%, var(--dn-card-bg));
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-addon-row input[type="checkbox"],
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-addon-row input[type="checkbox"],
+html.dark .dn-site .dn-addon-row input[type="checkbox"] {
+  accent-color: var(--dn-sand);
+}
+
+/* Dark Search Input Reset, Modals, Articles & Footer */
+:root[data-theme-mood="dark"] .dn-site .dn-search-input-wrap input,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-search-input-wrap input,
+html.dark .dn-site .dn-search-input-wrap input {
+  background: transparent !important;
+  border: none !important;
+  color: var(--dn-text-main);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-search-modal,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-search-modal,
+:root[data-theme-mood="dark"] .dn-site .dn-modal-card,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-modal-card,
+:root[data-theme-mood="dark"] .dn-site .dn-cart-drawer,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-cart-drawer,
+html.dark .dn-site .dn-search-modal,
+html.dark .dn-site .dn-modal-card,
+html.dark .dn-site .dn-cart-drawer {
+  background: var(--dn-card-bg);
+  border: 1px solid var(--dn-border);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-modal-save,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-modal-save,
+html.dark .dn-site .dn-modal-save {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-article-body,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-article-body,
+html.dark .dn-site .dn-article-body {
+  color: var(--dn-text-muted);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-select option,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-select option,
+html.dark .dn-site .dn-select option {
+  background: var(--dn-card-bg);
+  color: var(--dn-text-main);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-footer,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-footer,
+html.dark .dn-site .dn-footer {
+  background: #0a0908;
+  border-top-color: var(--dn-border);
+}
+
+:root[data-theme-mood="dark"] .dn-site .dn-subfooter,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-subfooter,
+:root[data-theme-mood="dark"] .dn-site .dn-subfooter-links a,
+:root[data-theme-mood="dark"] .demo-canvas .dn-site .dn-subfooter-links a,
+html.dark .dn-site .dn-subfooter,
+html.dark .dn-site .dn-subfooter-links a {
+  color: #a8a29e;
+}
+
+/* ==========================================================================
+   THEME SELECTOR (PRESETS, QUICK BRAND COLORS & CUSTOM ACCENTS)
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .dn-site {
+  --dn-sand: var(--theme-accent-primary, #d4a373);
+  --dn-sand-hover: var(--theme-accent-primary-hover, #c49262);
+  --dn-sand-ink: var(--theme-accent-primary, #9c6634);
+  --dn-walnut: var(--theme-accent-primary, #4a3525);
+  --dn-heart-active: var(--theme-accent-primary, #d4a373);
+  --dn-btn-contrast: var(--theme-accent-contrast, #ffffff);
+}
+
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .dn-site,
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .dn-site {
+  --dn-sand: var(--theme-accent-primary-light, var(--theme-accent-primary, #d4a373));
+  --dn-sand-ink: var(--theme-accent-primary-light, var(--theme-accent-primary, #d4a373));
+  --dn-walnut: var(--theme-accent-primary-light, var(--theme-accent-primary, #d4a373));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-hub-back-btn {
+  color: var(--dn-sand);
+  background: color-mix(in srgb, var(--theme-accent-primary) 16%, transparent);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-announcement-text .dn-highlight {
+  color: var(--dn-sand);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-badge,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-news-form button,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-filter-tab.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-temp-btn.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-step-num,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-check-badge,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-radio-dot {
+  background: var(--theme-accent-gradient, var(--theme-accent-primary));
+  border-color: var(--theme-accent-primary);
+  color: var(--dn-btn-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-btn-white:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-btn-quick-add:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-btn-dark-pill:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-col-btn:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-btn-hub-link:hover {
+  background: var(--theme-accent-primary);
+  border-color: var(--theme-accent-primary);
+  color: var(--dn-btn-contrast, #ffffff);
+  box-shadow: 0 6px 18px var(--theme-accent-glow, rgba(212, 163, 115, 0.35));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-btn-hub-link {
+  background: color-mix(in srgb, var(--theme-accent-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 34%, transparent);
+  color: var(--dn-sand);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-wood-card.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-size-card.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-addon-row.selected,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-size-card.active .dn-radio-indicator {
+  border-color: var(--theme-accent-primary);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .dn-site .dn-addon-row input[type="checkbox"] {
+  accent-color: var(--theme-accent-primary);
+}
+
+/* ==========================================================================
+   CUSTOM / IMMERSIVE BACKGROUND SUPPORT
+   ========================================================================== */
+:root[data-theme-bg-mode="custom"] .dn-site,
+:root[data-theme-bg-mode="custom"] .demo-canvas .dn-site,
+:root[data-theme-bg-immersive="true"] .dn-site,
+:root[data-theme-bg-immersive="true"] .demo-canvas .dn-site {
+  --dn-cream-bg: var(--theme-bg-base, var(--dn-cream-bg));
+  --dn-card-bg: var(--theme-bg-card, var(--dn-card-bg));
+  --dn-sand-light: var(--theme-bg-surface, var(--dn-sand-light));
+  --dn-border: var(--theme-border, var(--dn-border));
+  background-color: var(--dn-cream-bg);
+}
+
+:root[data-theme-bg-mode="custom"] .dn-site .dn-configurator-section,
+:root[data-theme-bg-immersive="true"] .dn-site .dn-configurator-section {
+  background: var(--dn-sand-light);
 }
 `;

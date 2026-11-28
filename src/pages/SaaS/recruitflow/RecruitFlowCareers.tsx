@@ -148,8 +148,17 @@ export function RecruitFlowCareers() {
 
       {/* Apply Modal */}
       {appliedJob && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Apply for ${appliedJob.title}`}
+          onClick={() => setAppliedJob(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200"
+          >
             <h3 className="font-black text-slate-900 text-lg mb-1">
               Apply: {appliedJob.title}
             </h3>

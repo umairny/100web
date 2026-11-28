@@ -50,7 +50,7 @@ export function SupportDockTrial() {
 
   return (
     <SupportDockLayout>
-      <section className="bg-gradient-to-b from-[#E8FBF4] via-[#F3FCF8] to-white py-16 md:py-24">
+      <section className="sd-hero-bg py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {toastAlert && (
             <div className="fixed top-24 right-6 z-50 bg-[#061E2D] text-white px-5 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2">
@@ -79,8 +79,9 @@ export function SupportDockTrial() {
                 className="mt-8 space-y-4 text-left"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+                  <label htmlFor="sd-trial-name" className="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
                   <input
+                    id="sd-trial-name"
                     type="text"
                     required
                     value={formData.name}
@@ -90,8 +91,9 @@ export function SupportDockTrial() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
+                  <label htmlFor="sd-trial-email" className="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
                   <input
+                    id="sd-trial-email"
                     type="email"
                     required
                     value={formData.email}
@@ -101,8 +103,9 @@ export function SupportDockTrial() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Primary Help Desk / Tool</label>
+                  <label htmlFor="sd-trial-tool" className="block text-xs font-bold text-slate-700 mb-1">Primary Help Desk / Tool</label>
                   <select
+                    id="sd-trial-tool"
                     value={formData.primaryTool}
                     onChange={(e) => setFormData({ ...formData, primaryTool: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#10B981] focus:outline-none bg-white"
@@ -144,13 +147,34 @@ export function SupportDockTrial() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800">
-                    Deflected: {resolvedCount} tickets
+                    Deflected: {resolvedCount} / {tickets.length}
                   </span>
+                  {resolvedCount < tickets.length && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTickets((prev) =>
+                          prev.map((t) => ({ ...t, status: 'Resolved autonomously ✓' }))
+                        )
+                        setResolvedCount(tickets.length)
+                        setToastAlert('All remaining tickets auto-resolved in 0.4s!')
+                        setTimeout(() => setToastAlert(null), 3000)
+                      }}
+                      className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#059669] text-white transition cursor-pointer"
+                    >
+                      Resolve All
+                    </button>
+                  )}
                   <button
-                    onClick={() => setStep('form')}
-                    className="text-xs font-bold text-slate-500 hover:text-slate-800 underline"
+                    type="button"
+                    onClick={() => {
+                      setTickets(sampleTickets)
+                      setResolvedCount(0)
+                      setStep('form')
+                    }}
+                    className="text-xs font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer"
                   >
                     Reset
                   </button>

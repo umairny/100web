@@ -52,10 +52,10 @@ function CycleBoxLogo({ size = 36 }: { size?: number }) {
       <path
         d="M20 2L35 7V19C35 29.5 28.5 36.5 20 39C11.5 36.5 5 29.5 5 19V7L20 2Z"
         fill="#0f172a"
-        stroke="#1e293b"
+        stroke="var(--cbx-logo-stroke, #1e293b)"
         strokeWidth="1.5"
       />
-      <circle cx="20" cy="19" r="10" stroke="#f97316" strokeWidth="2.2" fill="#0f172a" />
+      <circle cx="20" cy="19" r="10" stroke="var(--cbx-orange-bright, #f97316)" strokeWidth="2.2" fill="#0f172a" />
       <circle cx="20" cy="19" r="3.2" fill="#ffffff" />
       <line x1="20" y1="9" x2="20" y2="29" stroke="#94a3b8" strokeWidth="1.5" />
       <line x1="10" y1="19" x2="30" y2="19" stroke="#94a3b8" strokeWidth="1.5" />
@@ -813,8 +813,8 @@ export function CycleBoxGear() {
                     >
                       <Heart
                         size={15}
-                        fill={wishlist[prod.id] ? "#f97316" : "none"}
-                        color={wishlist[prod.id] ? "#f97316" : "#64748b"}
+                        fill={wishlist[prod.id] ? "var(--cbx-orange-bright, #f97316)" : "none"}
+                        color={wishlist[prod.id] ? "var(--cbx-orange-bright, #f97316)" : "var(--cbx-text-light, #64748b)"}
                       />
                     </button>
                   </div>
@@ -1486,30 +1486,25 @@ const pageStyles = `
    Pixel-perfect design system matching master mockup cyclebox.png
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+.cbx-site,
+.cbx-site *,
+.cbx-site *::before,
+.cbx-site *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-}
-
-:root {
+.cbx-site {
   --cbx-navy: #0f172a;
   --cbx-navy-dark: #020617;
   --cbx-navy-light: #1e293b;
   --cbx-orange: #ea580c;
   --cbx-orange-bright: #f97316;
   --cbx-orange-hover: #c2410c;
+  --cbx-green: #16a34a;
   --cbx-green-banner: #143d31;
   --cbx-green-dark: #0f2e25;
+  --cbx-btn-contrast: #ffffff;
+  --cbx-logo-stroke: #1e293b;
   --cbx-cream-bg: #f9f7f2;
   --cbx-card-bg: #ffffff;
   --cbx-sand: #f1ede4;
@@ -1525,11 +1520,9 @@ body {
   --cbx-radius-sm: 4px;
   --cbx-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --cbx-heading-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-.cbx-site {
   background-color: var(--cbx-cream-bg);
   color: var(--cbx-text-main);
+  color-scheme: light;
   font-family: var(--cbx-font);
   min-height: 100vh;
   width: 100%;
@@ -1547,12 +1540,12 @@ body {
   box-sizing: border-box;
 }
 
-.text-orange { color: var(--cbx-orange-bright) !important; }
-.text-green { color: #16a34a !important; }
-.text-muted { color: var(--cbx-text-muted) !important; }
-.font-bold { font-weight: 800 !important; }
-.full-w { width: 100% !important; }
-.mt-2 { margin-top: 8px !important; }
+.cbx-site .text-orange { color: var(--cbx-orange-bright) !important; }
+.cbx-site .text-green { color: var(--cbx-green, #16a34a) !important; }
+.cbx-site .text-muted { color: var(--cbx-text-muted) !important; }
+.cbx-site .font-bold { font-weight: 800 !important; }
+.cbx-site .full-w { width: 100% !important; }
+.cbx-site .mt-2 { margin-top: 8px !important; }
 
 /* ==========================================================================
    TOAST NOTIFICATION
@@ -3367,5 +3360,422 @@ body {
   .cbx-collections-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   BASE FORM OPTIONS & FLOATING TOOLBAR CLEARANCE
+   ========================================================================== */
+.cbx-site .cbx-select option {
+  background: var(--cbx-card-bg);
+  color: var(--cbx-text-main);
+}
+
+.cbx-site .cbx-subfooter {
+  padding-bottom: 92px;
+}
+
+.cbx-site .cbx-toast {
+  bottom: 84px;
+}
+
+@media (max-width: 768px) {
+  .cbx-site .cbx-subfooter {
+    padding-bottom: 100px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MOOD POLISH & EXPLICIT DAYLIGHT TOKENS
+   ========================================================================== */
+:root[data-theme-mood="light"] .cbx-site,
+:root[data-theme-mood="light"] .demo-canvas .cbx-site,
+html.light .cbx-site,
+html.light .demo-canvas .cbx-site {
+  --cbx-navy: #0f172a;
+  --cbx-navy-dark: #020617;
+  --cbx-navy-light: #1e293b;
+  --cbx-orange: #ea580c;
+  --cbx-orange-bright: #f97316;
+  --cbx-orange-hover: #c2410c;
+  --cbx-green: #15803d;
+  --cbx-btn-contrast: #ffffff;
+  --cbx-logo-stroke: #1e293b;
+  --cbx-cream-bg: var(--theme-bg-base, #f9f7f2);
+  --cbx-card-bg: var(--theme-bg-card, #ffffff);
+  --cbx-sand: var(--theme-bg-surface, #f1ede4);
+  --cbx-sand-light: var(--theme-bg-surface, #f5f3ec);
+  --cbx-text-main: var(--theme-text-primary, #0f172a);
+  --cbx-text-muted: var(--theme-text-secondary, #475569);
+  --cbx-text-light: var(--theme-text-muted, #64748b);
+  --cbx-border: var(--theme-border, #e2ddd2);
+  --cbx-border-soft: #ece8de;
+  color-scheme: light;
+  background-color: var(--cbx-cream-bg);
+  color: var(--cbx-text-main);
+}
+
+:root[data-theme-mood="light"] .cbx-site .cbx-header,
+:root[data-theme-mood="light"] .demo-canvas .cbx-site .cbx-header,
+html.light .cbx-site .cbx-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--cbx-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme-mood="light"] .cbx-site .cbx-search-input-box input,
+:root[data-theme-mood="light"] .demo-canvas .cbx-site .cbx-search-input-box input,
+html.light .cbx-site .cbx-search-input-box input {
+  background: transparent;
+  color: var(--cbx-text-main);
+}
+
+/* ==========================================================================
+   DARK MOOD SUPPORT (MIDNIGHT CARBON & HIGH-CONTRAST TRAIL ORANGE)
+   ========================================================================== */
+:root[data-theme-mood="dark"] .cbx-site,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site,
+html.dark .cbx-site,
+html.dark .demo-canvas .cbx-site {
+  --cbx-navy: var(--theme-text-primary, #f8fafc);
+  --cbx-navy-dark: #020617;
+  --cbx-navy-light: #263348;
+  --cbx-orange: #f97316;
+  --cbx-orange-bright: #fb923c;
+  --cbx-orange-hover: #ea580c;
+  --cbx-green: #4ade80;
+  --cbx-btn-contrast: #ffffff;
+  --cbx-logo-stroke: rgba(255, 255, 255, 0.25);
+  --cbx-cream-bg: var(--theme-bg-base, #090d16);
+  --cbx-card-bg: var(--theme-bg-surface, #111827);
+  --cbx-sand: var(--theme-bg-card, #182234);
+  --cbx-sand-light: var(--theme-bg-card, #141d2e);
+  --cbx-text-main: var(--theme-text-primary, #f8fafc);
+  --cbx-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --cbx-text-light: var(--theme-text-muted, #94a3b8);
+  --cbx-border: var(--theme-border, rgba(255, 255, 255, 0.12));
+  --cbx-border-soft: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+  background-color: var(--cbx-cream-bg);
+  color: var(--cbx-text-main);
+}
+
+/* Dark Topbar, Header & Navigation */
+:root[data-theme-mood="dark"] .cbx-site .cbx-topbar,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-topbar,
+html.dark .cbx-site .cbx-topbar {
+  background: #050810;
+  border-bottom: 1px solid var(--cbx-border-soft);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-header,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-header,
+html.dark .cbx-site .cbx-header {
+  background: color-mix(in srgb, var(--cbx-card-bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--cbx-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-header-search-row,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-header-search-row,
+html.dark .cbx-site .cbx-header-search-row {
+  background: var(--cbx-card-bg);
+  border-top-color: var(--cbx-border-soft);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-search-input-box input,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-search-input-box input,
+html.dark .cbx-site .cbx-search-input-box input {
+  background: transparent !important;
+  border: none !important;
+  color: var(--cbx-text-main);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-badge,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-badge,
+html.dark .cbx-site .cbx-badge {
+  background: #334155;
+  color: #ffffff;
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-badge-orange,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-badge-orange,
+html.dark .cbx-site .cbx-badge-orange {
+  background: var(--cbx-orange);
+  color: var(--cbx-btn-contrast, #ffffff);
+}
+
+/* Dark Hero, Collections, Buttons & Promo Card */
+:root[data-theme-mood="dark"] .cbx-site .cbx-hero-card,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-hero-card,
+html.dark .cbx-site .cbx-hero-card {
+  border: 1px solid var(--cbx-border);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-hero-overlay,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-hero-overlay,
+html.dark .cbx-site .cbx-hero-overlay {
+  background: rgba(9, 13, 22, 0.34);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-collection-card,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-collection-card,
+:root[data-theme-mood="dark"] .cbx-site .cbx-product-card,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-product-card,
+:root[data-theme-mood="dark"] .cbx-site .cbx-guide-card,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-guide-card,
+html.dark .cbx-site .cbx-collection-card,
+html.dark .cbx-site .cbx-product-card,
+html.dark .cbx-site .cbx-guide-card {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-collection-card:hover,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-collection-card:hover,
+:root[data-theme-mood="dark"] .cbx-site .cbx-product-card:hover,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-product-card:hover,
+html.dark .cbx-site .cbx-collection-card:hover,
+html.dark .cbx-site .cbx-product-card:hover {
+  border-color: color-mix(in srgb, var(--cbx-orange-bright) 48%, transparent);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Soft studio framing for product cutouts in Dark Mood */
+:root[data-theme-mood="dark"] .cbx-site .cbx-col-img-wrap,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-col-img-wrap,
+html.dark .cbx-site .cbx-col-img-wrap {
+  background: #162033;
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-prod-img-box,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-prod-img-box,
+:root[data-theme-mood="dark"] .cbx-site .cbx-cart-item img,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-cart-item img,
+:root[data-theme-mood="dark"] .cbx-site .cbx-modal-img,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-modal-img,
+html.dark .cbx-site .cbx-prod-img-box,
+html.dark .cbx-site .cbx-cart-item img,
+html.dark .cbx-site .cbx-modal-img {
+  background: #e9eef5;
+  border-radius: var(--cbx-radius-sm);
+  padding: 6px;
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-wish-btn,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-wish-btn,
+html.dark .cbx-site .cbx-wish-btn {
+  top: 6px;
+  right: 6px;
+  background: rgba(15, 23, 42, 0.84);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-btn-navy,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-btn-navy,
+:root[data-theme-mood="dark"] .cbx-site .cbx-news-form button,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-news-form button,
+html.dark .cbx-site .cbx-btn-navy,
+html.dark .cbx-site .cbx-news-form button {
+  background: #243247;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-btn-navy:hover,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-btn-navy:hover,
+:root[data-theme-mood="dark"] .cbx-site .cbx-news-form button:hover,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-news-form button:hover,
+html.dark .cbx-site .cbx-btn-navy:hover,
+html.dark .cbx-site .cbx-news-form button:hover {
+  background: var(--cbx-orange);
+  border-color: var(--cbx-orange);
+  color: var(--cbx-btn-contrast, #ffffff);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-promo-card,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-promo-card,
+html.dark .cbx-site .cbx-promo-card {
+  border: 1px solid rgba(167, 243, 208, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-btn-pill-white,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-btn-pill-white,
+html.dark .cbx-site .cbx-btn-pill-white {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-btn-pill-white:hover,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-btn-pill-white:hover,
+html.dark .cbx-site .cbx-btn-pill-white:hover {
+  background: #ffffff;
+  color: #020617;
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-qty-input-box input,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-qty-input-box input,
+:root[data-theme-mood="dark"] .cbx-site .cbx-news-form input,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-news-form input,
+:root[data-theme-mood="dark"] .cbx-site .cbx-select,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-select,
+html.dark .cbx-site .cbx-qty-input-box input,
+html.dark .cbx-site .cbx-news-form input,
+html.dark .cbx-site .cbx-select {
+  background: var(--cbx-sand);
+  color: var(--cbx-text-main);
+  border-color: var(--cbx-border);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-select option,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-select option,
+html.dark .cbx-site .cbx-select option {
+  background: var(--cbx-card-bg);
+  color: var(--cbx-text-main);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .social-pill:hover,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .social-pill:hover,
+html.dark .cbx-site .social-pill:hover {
+  background: var(--cbx-orange);
+  border-color: var(--cbx-orange);
+  color: var(--cbx-btn-contrast, #ffffff);
+}
+
+/* Dark Drawers, Modals & Toast */
+:root[data-theme-mood="dark"] .cbx-site .cbx-drawer-overlay,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-drawer-overlay,
+:root[data-theme-mood="dark"] .cbx-site .cbx-modal-backdrop,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-modal-backdrop,
+html.dark .cbx-site .cbx-drawer-overlay,
+html.dark .cbx-site .cbx-modal-backdrop {
+  background: rgba(2, 6, 16, 0.78);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-modal-card,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-modal-card,
+:root[data-theme-mood="dark"] .cbx-site .cbx-cart-drawer,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-cart-drawer,
+:root[data-theme-mood="dark"] .cbx-site .cbx-mobile-drawer,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-mobile-drawer,
+html.dark .cbx-site .cbx-modal-card,
+html.dark .cbx-site .cbx-cart-drawer,
+html.dark .cbx-site .cbx-mobile-drawer {
+  background: var(--cbx-card-bg);
+  border: 1px solid var(--cbx-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-modal-close,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-modal-close,
+:root[data-theme-mood="dark"] .cbx-site .cbx-cart-qty-row button,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-cart-qty-row button,
+:root[data-theme-mood="dark"] .cbx-site .cbx-cart-qty-row span,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-cart-qty-row span,
+:root[data-theme-mood="dark"] .cbx-site .cbx-option-card strong,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-option-card strong,
+:root[data-theme-mood="dark"] .cbx-site .cbx-spec-row strong,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-spec-row strong,
+html.dark .cbx-site .cbx-modal-close,
+html.dark .cbx-site .cbx-cart-qty-row button,
+html.dark .cbx-site .cbx-cart-qty-row span,
+html.dark .cbx-site .cbx-option-card strong,
+html.dark .cbx-site .cbx-spec-row strong {
+  color: var(--cbx-text-main);
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-option-card.active,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-option-card.active,
+html.dark .cbx-site .cbx-option-card.active {
+  border-color: var(--cbx-orange-bright);
+  background: color-mix(in srgb, var(--cbx-orange-bright) 14%, var(--cbx-card-bg));
+}
+
+:root[data-theme-mood="dark"] .cbx-site .cbx-toast,
+:root[data-theme-mood="dark"] .demo-canvas .cbx-site .cbx-toast,
+html.dark .cbx-site .cbx-toast {
+  background: var(--cbx-sand);
+  color: var(--cbx-text-main);
+  border-color: var(--cbx-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   THEME SELECTOR (PRESETS, QUICK BRAND COLORS & CUSTOM ACCENTS)
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .cbx-site {
+  --cbx-orange: var(--theme-accent-primary, #ea580c);
+  --cbx-orange-bright: var(--theme-accent-primary-light, var(--theme-accent-primary, #f97316));
+  --cbx-orange-hover: var(--theme-accent-primary-hover, #c2410c);
+  --cbx-btn-contrast: var(--theme-accent-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-hero-cta-btn,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-btn-orange,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-badge-orange,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-meter-fill {
+  background: var(--theme-accent-gradient, var(--cbx-orange));
+  color: var(--cbx-btn-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-hero-cta-btn {
+  box-shadow: 0 6px 18px var(--theme-accent-glow, rgba(234, 88, 12, 0.35));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-hero-cta-btn:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-btn-orange:hover {
+  background: var(--cbx-orange-hover);
+  color: var(--cbx-btn-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-btn-navy:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-news-form button:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .social-pill:hover {
+  background: var(--cbx-orange);
+  border-color: var(--cbx-orange);
+  color: var(--cbx-btn-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-promo-card {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--theme-accent-primary, #143d31) 36%, #0f172a) 0%,
+    color-mix(in srgb, var(--theme-accent-secondary, #0f2e25) 28%, #090d16) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--theme-accent-primary, #f97316) 35%, transparent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--theme-accent-primary, #143d31) 24%, rgba(0, 0, 0, 0.25));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-promo-eyebrow {
+  color: var(--theme-accent-primary-light, #fed7aa);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cbx-site .cbx-option-card.active {
+  border-color: var(--cbx-orange);
+}
+
+/* ==========================================================================
+   CUSTOM / IMMERSIVE BACKGROUND SUPPORT
+   ========================================================================== */
+:root[data-theme-bg-mode="custom"] .cbx-site,
+:root[data-theme-bg-mode="custom"] .demo-canvas .cbx-site,
+:root[data-theme-bg-immersive="true"] .cbx-site,
+:root[data-theme-bg-immersive="true"] .demo-canvas .cbx-site {
+  --cbx-cream-bg: var(--theme-bg-base, var(--cbx-cream-bg));
+  --cbx-card-bg: var(--theme-bg-card, var(--cbx-card-bg));
+  --cbx-sand: var(--theme-bg-surface, var(--cbx-sand));
+  --cbx-sand-light: var(--theme-bg-surface, var(--cbx-sand-light));
+  --cbx-border: var(--theme-border, var(--cbx-border));
+  background-color: var(--cbx-cream-bg);
+}
+
+:root[data-theme-bg-mode="custom"] .cbx-site .cbx-footer,
+:root[data-theme-bg-immersive="true"] .cbx-site .cbx-footer {
+  background: var(--cbx-sand);
 }
 `;

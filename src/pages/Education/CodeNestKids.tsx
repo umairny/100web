@@ -412,6 +412,27 @@ export function CodeNestKids() {
     ? programs 
     : programs.filter((p) => p.category === ageFilter);
 
+  // Lock body scroll & Escape key handler for drawer & modals
+  useEffect(() => {
+    if (menuOpen || selectedProject || trialModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setSelectedProject(null);
+        setTrialModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen, selectedProject, trialModalOpen]);
+
   const handleTrialSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setTrialBooked(true);
@@ -481,14 +502,15 @@ export function CodeNestKids() {
             <div className="cn-drawer-header">
               <div className="flex items-center gap-2">
                 <div className="cn-brand-icon-box !w-8 !h-8">
-                  <Bot className="w-4 h-4 text-slate-950" />
+                  <Bot className="w-4 h-4" />
                 </div>
-                <span className="font-extrabold text-white text-lg">CodeNest Kids</span>
+                <span className="cn-drawer-brand">CodeNest Kids</span>
               </div>
               <button
                 type="button"
-                className="p-2 text-slate-400 hover:text-white"
+                className="cn-drawer-close"
                 onClick={() => setMenuOpen(false)}
+                aria-label="Close navigation menu"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -503,7 +525,7 @@ export function CodeNestKids() {
                   onClick={(e) => scrollTo(e, item.id)}
                 >
                   {item.label}
-                  <ArrowRight className="w-4 h-4 text-slate-400" />
+                  <ArrowRight className="w-4 h-4 cn-drawer-arrow" />
                 </a>
               ))}
             </div>
@@ -511,7 +533,7 @@ export function CodeNestKids() {
             <div className="cn-drawer-footer">
               <button
                 type="button"
-                className="w-full bg-amber-400 text-slate-950 font-extrabold py-3 text-center rounded-full flex items-center justify-center gap-2"
+                className="cn-drawer-cta"
                 onClick={() => {
                   setMenuOpen(false);
                   setTrialModalOpen(true);
@@ -696,7 +718,7 @@ export function CodeNestKids() {
         <div className="cn-wrap">
           <div className="cn-stats-grid">
             <div className="cn-stat-box">
-              <Users className="w-8 h-8 text-amber-400" />
+              <Users className="w-8 h-8 cn-stat-icon" />
               <div>
                 <h3>4,500+</h3>
                 <p>Happy Young Students</p>
@@ -704,7 +726,7 @@ export function CodeNestKids() {
             </div>
 
             <div className="cn-stat-box">
-              <Star className="w-8 h-8 text-amber-400" />
+              <Star className="w-8 h-8 cn-stat-icon" />
               <div>
                 <h3>96%</h3>
                 <p>Parent Rating Score</p>
@@ -712,7 +734,7 @@ export function CodeNestKids() {
             </div>
 
             <div className="cn-stat-box">
-              <Award className="w-8 h-8 text-amber-400" />
+              <Award className="w-8 h-8 cn-stat-icon" />
               <div>
                 <h3>12 Max</h3>
                 <p>Students per Class</p>
@@ -720,7 +742,7 @@ export function CodeNestKids() {
             </div>
 
             <div className="cn-stat-box">
-              <Code2 className="w-8 h-8 text-amber-400" />
+              <Code2 className="w-8 h-8 cn-stat-icon" />
               <div>
                 <h3>200+</h3>
                 <p>Projects Published</p>
@@ -785,13 +807,13 @@ export function CodeNestKids() {
               <div key={program.id} className="cn-program-card">
                 <div className="cn-program-img-wrap">
                   <img src={program.img} alt={program.title} />
-                  <span className="absolute top-4 right-4 bg-slate-950/85 backdrop-blur-md text-amber-300 border border-amber-500/30 text-xs font-mono font-bold px-3 py-1 rounded-full">
+                  <span className="cn-program-img-badge">
                     {program.tag}
                   </span>
                 </div>
 
                 <div className="cn-program-body">
-                  <span className="text-xs font-mono font-bold text-purple-600 mb-1">{program.age}</span>
+                  <span className="cn-program-age">{program.age}</span>
                   <h3>{program.title}</h3>
                   <p>{program.desc}</p>
 
@@ -801,11 +823,11 @@ export function CodeNestKids() {
                     ))}
                   </div>
 
-                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-500 italic">{program.milestone}</span>
+                  <div className="cn-program-footer">
+                    <span className="cn-program-milestone">{program.milestone}</span>
                     <button
                       type="button"
-                      className="text-sm font-extrabold text-purple-700 hover:text-purple-900 inline-flex items-center gap-1"
+                      className="cn-program-trial-btn"
                       onClick={() => setTrialModalOpen(true)}
                     >
                       Book Trial
@@ -823,12 +845,12 @@ export function CodeNestKids() {
       <section id="cn-arcade" className="cn-arcade-section">
         <div className="cn-wrap">
           <div className="cn-section-head">
-            <span className="cn-eyebrow">
-              <Gamepad2 className="w-3.5 h-3.5 text-amber-300" />
+            <span className="cn-eyebrow cn-eyebrow-panel">
+              <Gamepad2 className="w-3.5 h-3.5" />
               STUDENT PROJECT ARCADE
             </span>
-            <h2 className="cn-section-title !text-white">Real Games & Apps Built by Our Students</h2>
-            <p className="text-slate-300 text-sm mt-3 max-w-xl mx-auto">
+            <h2 className="cn-section-title cn-title-panel">Real Games &amp; Apps Built by Our Students</h2>
+            <p className="cn-sub-panel">
               Every student publishes interactive games, web apps, and robotic prototypes to share with their class and family.
             </p>
           </div>
@@ -871,13 +893,14 @@ export function CodeNestKids() {
           <div className="cn-modal-card">
             <div className="cn-modal-header">
               <div className="flex items-center gap-2">
-                <Gamepad2 className="w-5 h-5 text-amber-300" />
-                <h3 className="font-extrabold text-white text-lg">{selectedProject.title}</h3>
+                <Gamepad2 className="w-5 h-5 cn-modal-accent-ico" />
+                <h3 className="cn-modal-title">{selectedProject.title}</h3>
               </div>
               <button
                 type="button"
-                className="p-1 text-slate-400 hover:text-white"
+                className="cn-modal-close"
                 onClick={() => setSelectedProject(null)}
+                aria-label="Close project modal"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -887,24 +910,24 @@ export function CodeNestKids() {
               <img
                 src={selectedProject.img}
                 alt={selectedProject.title}
-                className="w-full h-56 object-cover rounded-xl mb-4 border border-slate-700"
+                className="cn-modal-hero-img"
               />
 
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold text-amber-300">{selectedProject.student}</span>
-                <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+              <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
+                <span className="cn-modal-student">{selectedProject.student}</span>
+                <span className="cn-modal-metric">
                   {selectedProject.metrics}
                 </span>
               </div>
 
-              <p className="text-sm text-slate-300 mb-4 leading-relaxed">
+              <p className="cn-modal-desc">
                 {selectedProject.details}
               </p>
 
-              <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies Used:</h4>
+              <h4 className="cn-modal-subhead">Technologies Used:</h4>
               <div className="flex flex-wrap gap-2 mb-6">
                 {selectedProject.tech.map((t, idx) => (
-                  <span key={idx} className="bg-slate-800 text-purple-300 border border-purple-500/30 text-xs font-mono px-3 py-1 rounded-md">
+                  <span key={idx} className="cn-modal-tech-chip">
                     {t}
                   </span>
                 ))}
@@ -912,7 +935,7 @@ export function CodeNestKids() {
 
               <button
                 type="button"
-                className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2"
+                className="cn-modal-submit"
                 onClick={() => {
                   setSelectedProject(null);
                   setTrialModalOpen(true);
@@ -931,22 +954,22 @@ export function CodeNestKids() {
       <section id="cn-curriculum" className="cn-section bg-navy">
         <div className="cn-wrap">
           <div className="cn-section-head">
-            <span className="cn-eyebrow">
+            <span className="cn-eyebrow cn-eyebrow-panel">
               <Sparkles className="w-3.5 h-3.5" />
               CURRICULUM ROADMAP
             </span>
-            <h2 className="cn-section-title">Six Milestones from First Code to Capstone</h2>
+            <h2 className="cn-section-title cn-title-panel">Six Milestones from First Code to Capstone</h2>
           </div>
 
           <div className="cn-roadmap-grid">
             {roadmapSteps.map((step) => (
               <div key={step.num} className="cn-roadmap-card">
                 <span className="cn-roadmap-num">#{step.num}</span>
-                <span className="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full mb-3 inline-block">
+                <span className="cn-roadmap-status">
                   {step.status}
                 </span>
-                <h3 className="font-extrabold text-lg text-white mb-2">{step.title}</h3>
-                <p className="text-slate-300 text-xs leading-relaxed">{step.desc}</p>
+                <h3 className="cn-roadmap-title">{step.title}</h3>
+                <p className="cn-roadmap-desc">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -1002,35 +1025,35 @@ export function CodeNestKids() {
             <div>
               <span className="cn-eyebrow">
                 <Heart className="w-3.5 h-3.5 text-pink-500" />
-                INSPIRE & EMPOWER
+                INSPIRE &amp; EMPOWER
               </span>
               <h2 className="cn-section-title mb-6">
-                Learn from Patient & Encouraging STEM Mentors
+                Learn from Patient &amp; Encouraging STEM Mentors
               </h2>
-              <p className="text-slate-600 text-base leading-relaxed mb-6">
+              <p className="cn-mentor-lead">
                 Our instructors hold Computer Science degrees and pass strict background checks. They bring patience, enthusiasm, and hands-on coding expertise to every session.
               </p>
 
               <div className="space-y-4">
-                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-4">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-500 flex-shrink-0" />
+                <div className="cn-mentor-perk">
+                  <CheckCircle2 className="w-6 h-6 cn-check-icon flex-shrink-0" />
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Small Class Guarantee (12 Students Max)</h4>
-                    <p className="text-xs text-slate-600">Every child gets direct mentor attention and live project feedback.</p>
+                    <h4 className="cn-mentor-perk-title">Small Class Guarantee (12 Students Max)</h4>
+                    <p className="cn-mentor-perk-desc">Every child gets direct mentor attention and live project feedback.</p>
                   </div>
                 </div>
 
-                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-4">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-500 flex-shrink-0" />
+                <div className="cn-mentor-perk">
+                  <CheckCircle2 className="w-6 h-6 cn-check-icon flex-shrink-0" />
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">Weekly Parent Progress Reports</h4>
-                    <p className="text-xs text-slate-600">Track your child’s milestone achievements and project badges.</p>
+                    <h4 className="cn-mentor-perk-title">Weekly Parent Progress Reports</h4>
+                    <p className="cn-mentor-perk-desc">Track your child’s milestone achievements and project badges.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+            <div className="cn-mentor-img-frame">
               <img src={showcaseImage} alt="CodeNest Kids Mentor & Student Showcase" className="w-full h-[460px] object-cover" />
             </div>
           </div>
@@ -1042,7 +1065,7 @@ export function CodeNestKids() {
         <div className="cn-wrap">
           <div className="cn-section-head">
             <span className="cn-eyebrow">
-              <Rocket className="w-3.5 h-3.5 text-amber-500" />
+              <Rocket className="w-3.5 h-3.5" />
               SIMPLE TRANSPARENT PLANS
             </span>
             <h2 className="cn-section-title">Start with a Free Trial Class</h2>
@@ -1068,24 +1091,24 @@ export function CodeNestKids() {
 
           <div className="cn-pricing-grid">
             <div className="cn-price-card">
-              <h3 className="font-extrabold text-xl text-slate-900 mb-2">Starter Explorer</h3>
-              <p className="text-slate-600 text-sm mb-6">1 Live Class per week with group coding labs.</p>
-              <div className="text-4xl font-extrabold text-slate-900 mb-1">
+              <h3 className="cn-price-title">Starter Explorer</h3>
+              <p className="cn-price-desc">1 Live Class per week with group coding labs.</p>
+              <div className="cn-price-amount">
                 {billingCycle === "monthly" ? "$129" : "$103"}
               </div>
-              <span className="text-xs font-mono text-slate-500 mb-6">
+              <span className="cn-price-cycle">
                 per month {billingCycle === "semester" ? "(billed semesterly)" : "(cancel anytime)"}
               </span>
 
-              <ul className="space-y-3 text-sm text-slate-700 mb-8 flex-grow">
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> 12 Students max per class</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Weekly hands-on projects</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Parent progress updates</li>
+              <ul className="cn-price-list">
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> 12 Students max per class</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Weekly hands-on projects</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Parent progress updates</li>
               </ul>
 
               <button
                 type="button"
-                className="w-full bg-slate-900 text-white font-bold py-3.5 rounded-xl hover:bg-slate-800 transition-colors"
+                className="cn-price-btn"
                 onClick={() => setTrialModalOpen(true)}
               >
                 Book Free Trial
@@ -1094,25 +1117,25 @@ export function CodeNestKids() {
 
             <div className="cn-price-card popular">
               <span className="cn-popular-badge">MOST POPULAR</span>
-              <h3 className="font-extrabold text-xl text-slate-900 mb-2">Junior Coder</h3>
-              <p className="text-slate-600 text-sm mb-6">2 Live Classes per week + project showcase feedback.</p>
-              <div className="text-4xl font-extrabold text-purple-700 mb-1">
+              <h3 className="cn-price-title">Junior Coder</h3>
+              <p className="cn-price-desc">2 Live Classes per week + project showcase feedback.</p>
+              <div className="cn-price-amount cn-price-amount-accent">
                 {billingCycle === "monthly" ? "$199" : "$159"}
               </div>
-              <span className="text-xs font-mono text-slate-500 mb-6">
+              <span className="cn-price-cycle">
                 per month {billingCycle === "semester" ? "(billed semesterly)" : "(cancel anytime)"}
               </span>
 
-              <ul className="space-y-3 text-sm text-slate-700 mb-8 flex-grow">
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Everything in Starter plan</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> 2 Live sessions per week</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Capstone game publishing</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Certificate of Achievement</li>
+              <ul className="cn-price-list">
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Everything in Starter plan</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> 2 Live sessions per week</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Capstone game publishing</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Certificate of Achievement</li>
               </ul>
 
               <button
                 type="button"
-                className="w-full bg-purple-600 text-white font-bold py-3.5 rounded-xl hover:bg-purple-700 transition-colors shadow-lg"
+                className="cn-price-btn cn-price-btn-popular"
                 onClick={() => setTrialModalOpen(true)}
               >
                 Book Free Trial
@@ -1120,24 +1143,24 @@ export function CodeNestKids() {
             </div>
 
             <div className="cn-price-card">
-              <h3 className="font-extrabold text-xl text-slate-900 mb-2">Advanced STEM</h3>
-              <p className="text-slate-600 text-sm mb-6">Robotics, AI modules, and 1-on-1 mentor guidance.</p>
-              <div className="text-4xl font-extrabold text-slate-900 mb-1">
+              <h3 className="cn-price-title">Advanced STEM</h3>
+              <p className="cn-price-desc">Robotics, AI modules, and 1-on-1 mentor guidance.</p>
+              <div className="cn-price-amount">
                 {billingCycle === "monthly" ? "$249" : "$199"}
               </div>
-              <span className="text-xs font-mono text-slate-500 mb-6">
+              <span className="cn-price-cycle">
                 per month {billingCycle === "semester" ? "(billed semesterly)" : "(cancel anytime)"}
               </span>
 
-              <ul className="space-y-3 text-sm text-slate-700 mb-8 flex-grow">
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Everything in Junior Coder</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Robotics hardware kits included</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Python & AI project labs</li>
+              <ul className="cn-price-list">
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Everything in Junior Coder</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Robotics hardware kits included</li>
+                <li><CheckCircle2 className="w-4 h-4 cn-check-icon" /> Python &amp; AI project labs</li>
               </ul>
 
               <button
                 type="button"
-                className="w-full bg-slate-900 text-white font-bold py-3.5 rounded-xl hover:bg-slate-800 transition-colors"
+                className="cn-price-btn"
                 onClick={() => setTrialModalOpen(true)}
               >
                 Book Free Trial
@@ -1146,10 +1169,10 @@ export function CodeNestKids() {
           </div>
 
           {trialBooked && (
-            <div className="mt-8 max-w-md mx-auto bg-emerald-900/90 text-white p-4 rounded-xl border border-emerald-500/40 text-center">
-              <CheckCircle2 className="w-6 h-6 text-emerald-300 mx-auto mb-1" />
-              <h4 className="font-bold text-sm">Free Trial Reserved!</h4>
-              <p className="text-xs text-emerald-200 mt-1">Check your email for your access code and chosen class date.</p>
+            <div className="cn-trial-confirmed" role="status">
+              <CheckCircle2 className="w-6 h-6 cn-check-icon mx-auto mb-1" />
+              <h4 className="cn-trial-confirmed-title">Free Trial Reserved!</h4>
+              <p className="cn-trial-confirmed-desc">Check your email for your access code and chosen class date.</p>
             </div>
           )}
         </div>
@@ -1165,13 +1188,14 @@ export function CodeNestKids() {
           <div className="cn-modal-card">
             <div className="cn-modal-header">
               <div className="flex items-center gap-2">
-                <Rocket className="w-5 h-5 text-amber-300" />
-                <h3 className="font-extrabold text-white text-lg">Book a Free Live Trial Class</h3>
+                <Rocket className="w-5 h-5 cn-modal-accent-ico" />
+                <h3 className="cn-modal-title">Book a Free Live Trial Class</h3>
               </div>
               <button
                 type="button"
-                className="p-1 text-slate-400 hover:text-white"
+                className="cn-modal-close"
                 onClick={() => setTrialModalOpen(false)}
+                aria-label="Close booking modal"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -1180,36 +1204,36 @@ export function CodeNestKids() {
             <form onSubmit={handleTrialSubmit} className="cn-modal-body">
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1">Parent or Guardian Name</label>
+                  <label className="cn-modal-label">Parent or Guardian Name</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Sarah Mitchell"
                     value={trialForm.parentName}
                     onChange={(e) => setTrialForm({ ...trialForm, parentName: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400"
+                    className="cn-modal-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1">Parent Email</label>
+                  <label className="cn-modal-label">Parent Email</label>
                   <input
                     type="email"
                     required
                     placeholder="parent@example.com"
                     value={trialForm.email}
                     onChange={(e) => setTrialForm({ ...trialForm, email: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400"
+                    className="cn-modal-input"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-mono text-slate-300 mb-1">Child Age</label>
+                    <label className="cn-modal-label">Child Age</label>
                     <select
                       value={trialForm.childAge}
                       onChange={(e) => setTrialForm({ ...trialForm, childAge: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400"
+                      className="cn-modal-input"
                     >
                       <option value="6">Age 6</option>
                       <option value="7">Age 7</option>
@@ -1224,11 +1248,11 @@ export function CodeNestKids() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-slate-300 mb-1">Program Track</label>
+                    <label className="cn-modal-label">Program Track</label>
                     <select
                       value={trialForm.track}
                       onChange={(e) => setTrialForm({ ...trialForm, track: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-amber-400"
+                      className="cn-modal-input"
                     >
                       <option value="Little Coders (Ages 6-8)">Little Coders (6-8)</option>
                       <option value="Junior Builders (Ages 9-11)">Junior Builders (9-11)</option>
@@ -1238,13 +1262,13 @@ export function CodeNestKids() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-amber-400/10 border border-amber-400/20 rounded-xl text-xs text-amber-200">
+                <div className="cn-modal-callout">
                   ⚡ 100% Free • No credit card required • Includes 45-minute live mentor lesson.
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-3.5 rounded-xl transition-all shadow-lg"
+                  className="cn-modal-submit"
                 >
                   Confirm Free Trial Reservation
                 </button>
@@ -1260,7 +1284,7 @@ export function CodeNestKids() {
         <div className="cn-wrap max-w-3xl">
           <div className="cn-section-head">
             <span className="cn-eyebrow">
-              <Brain className="w-3.5 h-3.5 text-purple-600" />
+              <Brain className="w-3.5 h-3.5" />
               PARENT QUESTIONS ANSWERED
             </span>
             <h2 className="cn-section-title">Frequently Asked Questions</h2>
@@ -1268,18 +1292,19 @@ export function CodeNestKids() {
 
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="border border-slate-200 rounded-xl overflow-hidden">
+              <div key={idx} className={`cn-faq-item ${openFaqIndex === idx ? "is-open" : ""}`}>
                 <button
                   type="button"
-                  className="w-full p-5 text-left font-bold text-slate-900 flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors"
+                  className="cn-faq-btn"
+                  aria-expanded={openFaqIndex === idx}
                   onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
                 >
                   <span>{faq.q}</span>
-                  <ChevronDown className={`w-5 h-5 text-slate-500 transition-transform ${openFaqIndex === idx ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-5 h-5 cn-faq-chevron ${openFaqIndex === idx ? "rotate-180" : ""}`} />
                 </button>
 
                 {openFaqIndex === idx && (
-                  <div className="p-5 text-slate-600 text-sm bg-white border-t border-slate-200 leading-relaxed">
+                  <div className="cn-faq-answer">
                     {faq.a}
                   </div>
                 )}
@@ -1296,43 +1321,43 @@ export function CodeNestKids() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="cn-brand-icon-box !w-8 !h-8">
-                  <Bot className="w-4 h-4 text-slate-950" />
+                  <Bot className="w-4 h-4" />
                 </div>
-                <span className="font-extrabold text-white text-xl">CodeNest Kids</span>
+                <span className="cn-footer-brand">CodeNest Kids</span>
               </div>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="cn-footer-about">
                 Inspiring young innovators to build, create, and shape the future with code.
               </p>
             </div>
 
-            <div>
+            <div className="cn-footer-col">
               <h4>Programs</h4>
               <ul className="cn-footer-links">
                 <li><a href="#cn-programs" onClick={(e) => scrollTo(e, "cn-programs")}>Little Coders (6–8)</a></li>
                 <li><a href="#cn-programs" onClick={(e) => scrollTo(e, "cn-programs")}>Junior Builders (9–11)</a></li>
                 <li><a href="#cn-programs" onClick={(e) => scrollTo(e, "cn-programs")}>Future Developers (12–14)</a></li>
-                <li><a href="#cn-programs" onClick={(e) => scrollTo(e, "cn-programs")}>Robotics & AI Lab</a></li>
+                <li><a href="#cn-programs" onClick={(e) => scrollTo(e, "cn-programs")}>Robotics &amp; AI Lab</a></li>
               </ul>
             </div>
 
-            <div>
+            <div className="cn-footer-col">
               <h4>Quick Links</h4>
               <ul className="cn-footer-links">
                 <li><a href="#cn-arcade" onClick={(e) => scrollTo(e, "cn-arcade")}>Student Project Arcade</a></li>
                 <li><a href="#cn-curriculum" onClick={(e) => scrollTo(e, "cn-curriculum")}>Curriculum Roadmap</a></li>
                 <li><a href="#cn-schedule" onClick={(e) => scrollTo(e, "cn-schedule")}>Weekly Schedule</a></li>
-                <li><a href="#cn-pricing" onClick={(e) => scrollTo(e, "cn-pricing")}>Tuition & Trial</a></li>
+                <li><a href="#cn-pricing" onClick={(e) => scrollTo(e, "cn-pricing")}>Tuition &amp; Trial</a></li>
                 <li><a href="#cn-faq" onClick={(e) => scrollTo(e, "cn-faq")}>FAQ</a></li>
               </ul>
             </div>
 
-            <div>
+            <div className="cn-footer-col">
               <h4>Contact Us</h4>
-              <p className="text-sm text-slate-300 mb-2">hello@codenestkids.com</p>
-              <p className="text-xs text-slate-400 mb-4">(555) 123-4567 • New York, NY</p>
+              <p className="cn-footer-email">hello@codenestkids.com</p>
+              <p className="cn-footer-meta">(555) 123-4567 • New York, NY</p>
               <button
                 type="button"
-                className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3 rounded-full text-xs transition-colors"
+                className="cn-footer-cta"
                 onClick={() => setTrialModalOpen(true)}
               >
                 Book Free Trial Class
@@ -1340,7 +1365,7 @@ export function CodeNestKids() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-800 text-center text-xs text-slate-400">
+          <div className="cn-footer-bottom">
             © {new Date().getFullYear()} CodeNest Kids LLC. All rights reserved. STEM Education Provider.
           </div>
         </div>
@@ -1381,40 +1406,79 @@ export function CodeNestKids() {
   );
 }
 
-const pageStyles = `
+const pageStyles = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap');
+
 /* CodeNest Kids - Modern STEM & Coding Academy Design System */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap');
-
-.cn-site {
+.cn-site,
+.cn-drawer-menu,
+.cn-modal-root {
   --cn-navy-dark: #06163a;
   --cn-navy-surface: #0a1f50;
   --cn-navy-card: #0f2969;
   --cn-navy-border: rgba(255, 255, 255, 0.12);
   --cn-navy-glow: rgba(121, 82, 236, 0.25);
-  
+
   --cn-yellow-bright: #ffd21d;
   --cn-yellow-hover: #f5c400;
+  --cn-yellow-contrast: #06163a;
   --cn-purple-primary: #7952ec;
+  --cn-purple-text: #6d28d9;
   --cn-purple-light: #9d7df9;
+  --cn-purple-soft: rgba(121, 82, 236, 0.12);
   --cn-teal-bright: #00e5c0;
   --cn-coral-bright: #ff5e62;
   --cn-green-bright: #10b981;
-  
+
   --cn-light-bg: #f8fafc;
   --cn-light-card: #ffffff;
+  --cn-light-subtle: #f1f5f9;
   --cn-light-border: #e2e8f0;
-  
+
   --cn-text-dark: #071536;
+  --cn-text-secondary: #334155;
   --cn-text-muted: #475569;
   --cn-text-light: #f8fafc;
   --cn-text-light-muted: #94a3b8;
 
+  /* Contrast Panels & Portaled Modals / Drawer (Author Original Deep Space Navy) */
+  --cn-panel-bg: #06163a;
+  --cn-panel-deep: #04102c;
+  --cn-panel-grad: linear-gradient(180deg, #06163a 0%, #091f53 100%);
+  --cn-panel-card: rgba(15, 41, 105, 0.72);
+  --cn-panel-card-hover: rgba(20, 52, 130, 0.84);
+  --cn-panel-border: rgba(255, 255, 255, 0.13);
+  --cn-panel-heading: #ffffff;
+  --cn-panel-text: #cbd5e1;
+  --cn-panel-muted: #94a3b8;
+  --cn-panel-accent: #ffd21d;
+  --cn-panel-teal: #00e5c0;
+  --cn-panel-pass: #34d399;
+  --cn-panel-pass-bg: rgba(16, 185, 129, 0.12);
+  --cn-panel-pass-bdr: rgba(16, 185, 129, 0.34);
+
+  --cn-modal-bg: #0a1f50;
+  --cn-modal-input-bg: #07163a;
+  --cn-modal-border: rgba(255, 255, 255, 0.18);
+  --cn-modal-callout-bg: rgba(255, 210, 29, 0.12);
+  --cn-modal-callout-bdr: rgba(255, 210, 29, 0.28);
+  --cn-modal-callout-text: #fde68a;
+  --cn-modal-chip-bg: rgba(121, 82, 236, 0.2);
+  --cn-modal-chip-text: #ddd6fe;
+  --cn-modal-chip-bdr: rgba(167, 139, 250, 0.36);
+
+  --cn-btn-dark-bg: #0b1736;
+  --cn-btn-dark-hover: #172752;
+  --cn-btn-dark-text: #ffffff;
+}
+
+.cn-site {
   background-color: var(--cn-light-bg);
   color: var(--cn-text-dark);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .cn-site * {
@@ -2893,5 +2957,970 @@ const pageStyles = `
   .cn-schedule-card {
     overflow-x: auto;
   }
+}
+
+/* ==========================================================================
+   SEMANTIC COMPONENT STYLES (ORIGINAL + THEME-AWARE)
+   ========================================================================== */
+.cn-drawer-brand {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--cn-panel-heading);
+}
+
+.cn-drawer-close {
+  padding: 6px;
+  background: transparent;
+  border: none;
+  color: var(--cn-panel-muted);
+  cursor: pointer;
+}
+
+.cn-drawer-close:hover {
+  color: var(--cn-panel-heading);
+}
+
+.cn-drawer-arrow {
+  color: var(--cn-panel-muted);
+}
+
+.cn-drawer-cta {
+  width: 100%;
+  background: var(--cn-yellow-bright);
+  color: var(--cn-yellow-contrast);
+  font-weight: 800;
+  padding: 13px 16px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.cn-drawer-cta:hover {
+  background: var(--cn-yellow-hover);
+}
+
+.cn-stat-icon {
+  color: var(--cn-panel-accent);
+  flex-shrink: 0;
+}
+
+.cn-program-img-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(6, 22, 58, 0.88);
+  backdrop-filter: blur(8px);
+  color: #ffd21d;
+  border: 1px solid rgba(255, 210, 29, 0.35);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 9999px;
+}
+
+.cn-program-age {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cn-purple-text);
+  margin-bottom: 4px;
+}
+
+.cn-program-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--cn-light-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cn-program-milestone {
+  font-size: 0.75rem;
+  color: var(--cn-text-muted);
+  font-style: italic;
+}
+
+.cn-program-trial-btn {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--cn-purple-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.cn-program-trial-btn:hover {
+  opacity: 0.82;
+}
+
+.cn-eyebrow-panel {
+  color: var(--cn-panel-accent) !important;
+}
+
+.cn-title-panel {
+  color: var(--cn-panel-heading) !important;
+}
+
+.cn-sub-panel {
+  color: var(--cn-panel-text);
+  font-size: 0.9rem;
+  margin: 12px auto 0;
+  max-width: 560px;
+}
+
+.cn-roadmap-status {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cn-panel-pass);
+  background: var(--cn-panel-pass-bg);
+  border: 1px solid var(--cn-panel-pass-bdr);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  margin-bottom: 12px;
+}
+
+.cn-roadmap-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--cn-panel-heading);
+  margin: 0 0 8px;
+}
+
+.cn-roadmap-desc {
+  color: var(--cn-panel-text);
+  font-size: 0.82rem;
+  line-height: 1.62;
+  margin: 0;
+}
+
+.cn-mentor-lead {
+  color: var(--cn-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  margin: 0 0 24px;
+}
+
+.cn-mentor-perk {
+  padding: 16px;
+  background: var(--cn-light-subtle);
+  border: 1px solid var(--cn-light-border);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cn-check-icon {
+  color: var(--cn-green-bright);
+  flex-shrink: 0;
+}
+
+.cn-mentor-perk-title {
+  font-weight: 700;
+  color: var(--cn-text-dark);
+  font-size: 0.9rem;
+  margin: 0 0 2px;
+}
+
+.cn-mentor-perk-desc {
+  font-size: 0.78rem;
+  color: var(--cn-text-muted);
+  margin: 0;
+}
+
+.cn-mentor-img-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(7, 21, 54, 0.14);
+  border: 1px solid var(--cn-light-border);
+}
+
+/* Pricing Card Semantic Classes */
+.cn-price-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.28rem;
+  color: var(--cn-text-dark);
+  margin: 0 0 8px;
+}
+
+.cn-price-desc {
+  color: var(--cn-text-muted);
+  font-size: 0.88rem;
+  margin: 0 0 22px;
+}
+
+.cn-price-amount {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: var(--cn-text-dark);
+  line-height: 1.05;
+  margin-bottom: 4px;
+}
+
+.cn-price-amount-accent {
+  color: var(--cn-purple-text);
+}
+
+.cn-price-cycle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--cn-text-muted);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.cn-price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 0.88rem;
+  color: var(--cn-text-secondary);
+  flex-grow: 1;
+}
+
+.cn-price-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cn-price-btn {
+  width: 100%;
+  background: var(--cn-btn-dark-bg);
+  color: var(--cn-btn-dark-text);
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--cn-light-border);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cn-price-btn:hover {
+  background: var(--cn-btn-dark-hover);
+  transform: translateY(-1px);
+}
+
+.cn-price-btn-popular {
+  background: var(--cn-purple-primary);
+  color: #ffffff;
+  border-color: var(--cn-purple-primary);
+  box-shadow: 0 10px 24px rgba(121, 82, 236, 0.3);
+}
+
+.cn-price-btn-popular:hover {
+  background: var(--cn-purple-text);
+}
+
+.cn-trial-confirmed {
+  margin: 32px auto 0;
+  max-width: 440px;
+  background: var(--cn-panel-pass-bg);
+  border: 1px solid var(--cn-panel-pass-bdr);
+  padding: 18px 20px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.cn-trial-confirmed-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--cn-text-dark);
+  margin: 0;
+}
+
+.cn-trial-confirmed-desc {
+  font-size: 0.78rem;
+  color: var(--cn-text-muted);
+  margin: 4px 0 0;
+}
+
+/* FAQ Semantic Classes */
+.cn-faq-item {
+  border: 1px solid var(--cn-light-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cn-light-card);
+  transition: border-color 0.2s ease;
+}
+
+.cn-faq-item.is-open {
+  border-color: var(--cn-purple-primary);
+}
+
+.cn-faq-btn {
+  width: 100%;
+  padding: 20px 22px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--cn-text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--cn-light-subtle);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.cn-faq-btn:hover {
+  background: var(--cn-purple-soft);
+}
+
+.cn-faq-chevron {
+  color: var(--cn-purple-text);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cn-faq-answer {
+  padding: 18px 22px;
+  color: var(--cn-text-muted);
+  font-size: 0.9rem;
+  background: var(--cn-light-card);
+  border-top: 1px solid var(--cn-light-border);
+  line-height: 1.65;
+}
+
+/* Portaled Modal Semantic Classes */
+.cn-modal-card {
+  background: var(--cn-modal-bg);
+  border-color: var(--cn-modal-border);
+  color: var(--cn-panel-heading);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.cn-modal-header {
+  border-bottom-color: var(--cn-panel-border);
+}
+
+.cn-modal-accent-ico {
+  color: var(--cn-panel-accent);
+}
+
+.cn-modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--cn-panel-heading);
+  margin: 0;
+}
+
+.cn-modal-close {
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: var(--cn-panel-muted);
+  cursor: pointer;
+}
+
+.cn-modal-close:hover {
+  color: var(--cn-panel-heading);
+}
+
+.cn-modal-hero-img {
+  width: 100%;
+  height: 224px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--cn-panel-border);
+}
+
+.cn-modal-student {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cn-panel-accent);
+}
+
+.cn-modal-metric {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cn-panel-pass);
+  background: var(--cn-panel-pass-bg);
+  border: 1px solid var(--cn-panel-pass-bdr);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.cn-modal-desc {
+  font-size: 0.88rem;
+  color: var(--cn-panel-text);
+  margin: 0 0 16px;
+  line-height: 1.65;
+}
+
+.cn-modal-subhead {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cn-panel-muted);
+  margin: 0 0 8px;
+}
+
+.cn-modal-tech-chip {
+  background: var(--cn-modal-chip-bg);
+  color: var(--cn-modal-chip-text);
+  border: 1px solid var(--cn-modal-chip-bdr);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 6px;
+}
+
+.cn-modal-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cn-panel-text);
+  margin-bottom: 6px;
+}
+
+.cn-modal-input {
+  width: 100%;
+  background: var(--cn-modal-input-bg);
+  border: 1px solid var(--cn-modal-border);
+  color: var(--cn-panel-heading);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.cn-modal-input:focus {
+  border-color: var(--cn-panel-accent);
+}
+
+.cn-modal-callout {
+  padding: 12px 14px;
+  background: var(--cn-modal-callout-bg);
+  border: 1px solid var(--cn-modal-callout-bdr);
+  border-radius: 12px;
+  font-size: 0.78rem;
+  color: var(--cn-modal-callout-text);
+}
+
+.cn-modal-submit {
+  width: 100%;
+  background: var(--cn-yellow-bright);
+  color: var(--cn-yellow-contrast);
+  font-weight: 800;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.cn-modal-submit:hover {
+  background: var(--cn-yellow-hover);
+  transform: translateY(-1px);
+}
+
+/* Footer Semantic Classes + Toolbar Clearance */
+.cn-footer {
+  background: var(--cn-panel-deep);
+  color: var(--cn-panel-text);
+  padding: 76px 0 96px;
+  border-top: 1px solid var(--cn-panel-border);
+}
+
+.cn-footer-brand {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: var(--cn-panel-heading);
+  font-size: 1.2rem;
+}
+
+.cn-footer-about {
+  font-size: 0.875rem;
+  color: var(--cn-panel-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.cn-footer-col h4 {
+  color: var(--cn-panel-heading);
+}
+
+.cn-footer-links a {
+  color: var(--cn-panel-muted);
+}
+
+.cn-footer-links a:hover {
+  color: var(--cn-panel-accent);
+}
+
+.cn-footer-email {
+  font-size: 0.88rem;
+  color: var(--cn-panel-heading);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.cn-footer-meta {
+  font-size: 0.78rem;
+  color: var(--cn-panel-muted);
+  margin: 0 0 16px;
+}
+
+.cn-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cn-yellow-bright);
+  color: var(--cn-yellow-contrast);
+  font-weight: 800;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.cn-footer-cta:hover {
+  background: var(--cn-yellow-hover);
+  transform: translateY(-1px);
+}
+
+.cn-footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid var(--cn-panel-border);
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--cn-panel-muted);
+}
+
+/* ==========================================================================
+   THEME PRESET ACCENT OVERRIDES
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-drawer-menu,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-modal-root {
+  --cn-purple-primary:  var(--theme-accent-primary, #7952ec);
+  --cn-purple-text:     var(--theme-accent-primary, #6d28d9);
+  --cn-purple-light:    var(--theme-accent-secondary, var(--theme-accent-primary, #9d7df9));
+  --cn-purple-soft:     var(--theme-accent-primary-light, rgba(121, 82, 236, 0.14));
+  --cn-yellow-bright:   var(--theme-accent-primary, #ffd21d);
+  --cn-yellow-hover:    var(--theme-accent-primary-hover, #f5c400);
+  --cn-yellow-contrast: var(--theme-accent-contrast, #06163a);
+  --cn-panel-accent:    var(--theme-accent-secondary, var(--theme-accent-primary, #ffd21d));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-site .cn-cta-btn,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-site .cn-btn-primary,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-site .cn-brand-icon-box,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .cn-drawer-menu .cn-brand-icon-box {
+  background: var(--cn-yellow-bright);
+  color: var(--cn-yellow-contrast);
+}
+
+/* ==========================================================================
+   LIGHT MOOD OVERRIDES (BRIGHT STEM STUDIO ACROSS CHROME, ARCADE, ROADMAP, MODALS & FOOTER)
+   ========================================================================== */
+html.light .cn-site,
+:root[data-theme-mood="light"] .cn-site,
+html.light .demo-canvas .cn-site,
+:root[data-theme-mood="light"] .demo-canvas .cn-site,
+html.light .cn-drawer-menu,
+:root[data-theme-mood="light"] .cn-drawer-menu,
+html.light .cn-modal-root,
+:root[data-theme-mood="light"] .cn-modal-root {
+  --cn-light-bg:         var(--theme-bg-base, #f6f8fc);
+  --cn-light-card:       var(--theme-bg-surface, #ffffff);
+  --cn-light-subtle:     var(--theme-bg-card, #eef2f8);
+  --cn-light-border:     var(--theme-border, #dce3ef);
+
+  --cn-text-dark:        var(--theme-text-primary, #0b1736);
+  --cn-text-secondary:   var(--theme-text-secondary, #334155);
+  --cn-text-muted:       var(--theme-text-muted, #475569);
+
+  /* Crisp Light-Harmonized Panels, Arcade, Roadmap, Drawer, Modals & Footer */
+  --cn-panel-bg:         var(--theme-bg-card, #edf2fb);
+  --cn-panel-deep:       var(--theme-bg-card, #e8eef8);
+  --cn-panel-grad:       linear-gradient(180deg, var(--theme-bg-card, #eef2fb) 0%, var(--theme-bg-base, #f6f8fc) 100%);
+  --cn-panel-card:       var(--theme-bg-surface, #ffffff);
+  --cn-panel-card-hover: var(--theme-bg-surface, #ffffff);
+  --cn-panel-border:     var(--theme-border, #d5dfee);
+  --cn-panel-heading:    var(--theme-text-primary, #0b1736);
+  --cn-panel-text:       var(--theme-text-secondary, #334155);
+  --cn-panel-muted:      var(--theme-text-muted, #475569);
+  --cn-panel-accent:     #b45309;
+  --cn-panel-teal:       #0f766e;
+  --cn-panel-pass:       #047857;
+  --cn-panel-pass-bg:    rgba(4, 120, 87, 0.1);
+  --cn-panel-pass-bdr:   rgba(4, 120, 87, 0.34);
+
+  --cn-modal-bg:         var(--theme-bg-surface, #ffffff);
+  --cn-modal-input-bg:   var(--theme-bg-base, #f6f8fc);
+  --cn-modal-border:     var(--theme-border, #cbd5e1);
+  --cn-modal-callout-bg: rgba(180, 83, 9, 0.08);
+  --cn-modal-callout-bdr:rgba(180, 83, 9, 0.28);
+  --cn-modal-callout-text:#92400e;
+  --cn-modal-chip-bg:    var(--cn-purple-soft);
+  --cn-modal-chip-text:  var(--cn-purple-text);
+  --cn-modal-chip-bdr:   rgba(109, 40, 217, 0.28);
+
+  color-scheme: light;
+}
+
+/* Light Mood Header, Bottom Nav, Drawer, Stats, Arcade & Roadmap */
+html.light .cn-site .cn-header,
+:root[data-theme-mood="light"] .cn-site .cn-header {
+  background: color-mix(in srgb, var(--theme-bg-surface, #ffffff) 94%, transparent);
+  color: var(--cn-text-dark);
+  border-bottom-color: var(--cn-light-border);
+  box-shadow: 0 4px 18px rgba(11, 23, 54, 0.06);
+}
+
+html.light .cn-site .cn-header.scrolled,
+:root[data-theme-mood="light"] .cn-site .cn-header.scrolled {
+  background: var(--theme-bg-surface, #ffffff);
+  box-shadow: 0 8px 24px rgba(11, 23, 54, 0.08);
+}
+
+html.light .cn-site .cn-brand-title,
+:root[data-theme-mood="light"] .cn-site .cn-brand-title {
+  color: var(--cn-text-dark);
+}
+
+html.light .cn-site .cn-brand-title span,
+:root[data-theme-mood="light"] .cn-site .cn-brand-title span {
+  color: var(--cn-purple-text);
+}
+
+html.light .cn-site .cn-nav-item,
+:root[data-theme-mood="light"] .cn-site .cn-nav-item {
+  color: var(--cn-text-muted);
+}
+
+html.light .cn-site .cn-nav-item:hover,
+:root[data-theme-mood="light"] .cn-site .cn-nav-item:hover,
+html.light .cn-site .cn-nav-item.active,
+:root[data-theme-mood="light"] .cn-site .cn-nav-item.active {
+  color: var(--cn-purple-text);
+}
+
+html.light .cn-site .cn-nav-item.active::after,
+:root[data-theme-mood="light"] .cn-site .cn-nav-item.active::after {
+  background: var(--cn-purple-text);
+  box-shadow: none;
+}
+
+html.light .cn-site .cn-menu-toggle,
+:root[data-theme-mood="light"] .cn-site .cn-menu-toggle {
+  background: var(--cn-light-subtle);
+  border-color: var(--cn-light-border);
+  color: var(--cn-text-dark);
+}
+
+html.light .cn-site .cn-bottom-nav,
+:root[data-theme-mood="light"] .cn-site .cn-bottom-nav {
+  background: color-mix(in srgb, var(--theme-bg-surface, #ffffff) 96%, transparent);
+  border-top-color: var(--cn-light-border);
+  box-shadow: 0 -4px 20px rgba(11, 23, 54, 0.08);
+}
+
+html.light .cn-site .cn-bottom-icon,
+:root[data-theme-mood="light"] .cn-site .cn-bottom-icon,
+html.light .cn-site .cn-bottom-label,
+:root[data-theme-mood="light"] .cn-site .cn-bottom-label {
+  color: var(--cn-text-muted);
+}
+
+html.light .cn-site .cn-bottom-nav-item.active::before,
+:root[data-theme-mood="light"] .cn-site .cn-bottom-nav-item.active::before {
+  background: var(--cn-purple-text);
+  box-shadow: none;
+}
+
+html.light .cn-site .cn-bottom-nav-item.active .cn-bottom-icon,
+:root[data-theme-mood="light"] .cn-site .cn-bottom-nav-item.active .cn-bottom-icon,
+html.light .cn-site .cn-bottom-nav-item.active .cn-bottom-label,
+:root[data-theme-mood="light"] .cn-site .cn-bottom-nav-item.active .cn-bottom-label {
+  color: var(--cn-purple-text);
+}
+
+html.light .cn-drawer-menu,
+:root[data-theme-mood="light"] .cn-drawer-menu {
+  background: var(--cn-light-card);
+  color: var(--cn-text-dark);
+  border-left-color: var(--cn-light-border);
+}
+
+html.light .cn-drawer-header,
+:root[data-theme-mood="light"] .cn-drawer-header,
+html.light .cn-drawer-footer,
+:root[data-theme-mood="light"] .cn-drawer-footer {
+  border-color: var(--cn-light-border);
+  background: var(--cn-light-subtle);
+}
+
+html.light .cn-drawer-link,
+:root[data-theme-mood="light"] .cn-drawer-link {
+  color: var(--cn-text-dark);
+}
+
+html.light .cn-drawer-link:hover,
+:root[data-theme-mood="light"] .cn-drawer-link:hover,
+html.light .cn-drawer-link.active,
+:root[data-theme-mood="light"] .cn-drawer-link.active {
+  background: var(--cn-purple-soft);
+  color: var(--cn-purple-text);
+}
+
+html.light .cn-site .cn-stats-bar,
+:root[data-theme-mood="light"] .cn-site .cn-stats-bar {
+  background: var(--cn-panel-bg);
+  color: var(--cn-panel-heading);
+  border-color: var(--cn-panel-border);
+}
+
+html.light .cn-site .cn-stat-box,
+:root[data-theme-mood="light"] .cn-site .cn-stat-box {
+  border-color: var(--cn-panel-border);
+}
+
+html.light .cn-site .cn-stat-box h3,
+:root[data-theme-mood="light"] .cn-site .cn-stat-box h3 {
+  color: var(--cn-panel-heading);
+}
+
+html.light .cn-site .cn-stat-box p,
+:root[data-theme-mood="light"] .cn-site .cn-stat-box p {
+  color: var(--cn-panel-muted);
+}
+
+html.light .cn-site .cn-arcade-section,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-section {
+  background: var(--cn-panel-grad);
+  color: var(--cn-panel-heading);
+  border-top: 1px solid var(--cn-panel-border);
+  border-bottom: 1px solid var(--cn-panel-border);
+}
+
+html.light .cn-site .cn-arcade-card,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-card,
+html.light .cn-site .cn-roadmap-card,
+:root[data-theme-mood="light"] .cn-site .cn-roadmap-card {
+  background: var(--cn-panel-card);
+  border-color: var(--cn-panel-border);
+  box-shadow: 0 10px 28px rgba(11, 23, 54, 0.06);
+}
+
+html.light .cn-site .cn-arcade-card:hover,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-card:hover,
+html.light .cn-site .cn-roadmap-card:hover,
+:root[data-theme-mood="light"] .cn-site .cn-roadmap-card:hover {
+  border-color: var(--cn-purple-primary);
+  box-shadow: 0 16px 36px rgba(121, 82, 236, 0.14);
+}
+
+html.light .cn-site .cn-arcade-student,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-student {
+  color: var(--cn-panel-teal);
+}
+
+html.light .cn-site .cn-arcade-body h3,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-body h3 {
+  color: var(--cn-panel-heading);
+}
+
+html.light .cn-site .cn-arcade-body p,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-body p {
+  color: var(--cn-panel-muted);
+}
+
+html.light .cn-site .cn-arcade-btn,
+:root[data-theme-mood="light"] .cn-site .cn-arcade-btn {
+  color: var(--cn-purple-text);
+}
+
+html.light .cn-site .cn-section.bg-navy,
+:root[data-theme-mood="light"] .cn-site .cn-section.bg-navy {
+  background: var(--cn-panel-bg);
+  color: var(--cn-panel-heading);
+}
+
+html.light .cn-site .cn-roadmap-num,
+:root[data-theme-mood="light"] .cn-site .cn-roadmap-num {
+  color: rgba(109, 40, 217, 0.16);
+}
+
+/* ==========================================================================
+   DARK MOOD OVERRIDES (DEEP SPACE CODING LAB DARK)
+   ========================================================================== */
+html.dark .cn-site,
+:root[data-theme-mood="dark"] .cn-site,
+html.dark .demo-canvas .cn-site,
+:root[data-theme-mood="dark"] .demo-canvas .cn-site,
+html.dark .cn-drawer-menu,
+:root[data-theme-mood="dark"] .cn-drawer-menu,
+html.dark .cn-modal-root,
+:root[data-theme-mood="dark"] .cn-modal-root {
+  --cn-light-bg:         var(--theme-bg-base, #070e22);
+  --cn-light-card:       var(--theme-bg-card, #0e1a3a);
+  --cn-light-subtle:     var(--theme-bg-surface, #0a1530);
+  --cn-light-border:     var(--theme-border, rgba(255, 255, 255, 0.13));
+
+  --cn-text-dark:        var(--theme-text-primary, #f8fafc);
+  --cn-text-secondary:   var(--theme-text-secondary, #cbd5e1);
+  --cn-text-muted:       var(--theme-text-muted, #94a3b8);
+
+  --cn-purple-text:      #c4b5fd;
+  --cn-purple-soft:      rgba(167, 139, 250, 0.16);
+  --cn-btn-dark-bg:      #1a2d5e;
+  --cn-btn-dark-hover:   #243d7c;
+  --cn-btn-dark-text:    #f8fafc;
+
+  --cn-panel-bg:         var(--theme-bg-base, #050b1c);
+  --cn-panel-deep:       var(--theme-bg-base, #040917);
+  --cn-panel-grad:       linear-gradient(180deg, var(--theme-bg-surface, #07112a) 0%, var(--theme-bg-base, #050b1c) 100%);
+  --cn-panel-card:       var(--theme-bg-card, #0e1a3a);
+  --cn-panel-card-hover: var(--theme-bg-card-hover, #152550);
+  --cn-panel-border:     var(--theme-border, rgba(255, 255, 255, 0.12));
+  --cn-panel-heading:    var(--theme-text-primary, #f8fafc);
+  --cn-panel-text:       var(--theme-text-secondary, #cbd5e1);
+  --cn-panel-muted:      var(--theme-text-muted, #94a3b8);
+
+  --cn-modal-bg:         var(--theme-bg-card, #0e1a3a);
+  --cn-modal-input-bg:   var(--theme-bg-surface, #08122b);
+  --cn-modal-border:     var(--theme-border, rgba(255, 255, 255, 0.16));
+
+  background-color: var(--cn-light-bg);
+  color: var(--cn-text-dark);
+  color-scheme: dark;
+}
+
+/* Re-apply preset accent in Dark Mood */
+html.dark[data-theme-preset]:not([data-theme-preset="original"]) .cn-site,
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .cn-site {
+  --cn-purple-text: var(--theme-accent-secondary, var(--theme-accent-primary, #c4b5fd));
+}
+
+/* Fix hardcoded light elements in Dark Mood (Filters, Tool Badges, Table Header, Toggle, Section BG) */
+html.dark .cn-site .cn-section.bg-white,
+:root[data-theme-mood="dark"] .cn-site .cn-section.bg-white {
+  background: var(--theme-bg-surface, #0a142d);
+}
+
+html.dark .cn-site .cn-filter-btn,
+:root[data-theme-mood="dark"] .cn-site .cn-filter-btn,
+html.dark .cn-site .cn-tool-badge,
+:root[data-theme-mood="dark"] .cn-site .cn-tool-badge {
+  background: var(--cn-light-subtle);
+  border-color: var(--cn-light-border);
+  color: var(--cn-text-secondary);
+}
+
+html.dark .cn-site .cn-filter-btn:hover,
+:root[data-theme-mood="dark"] .cn-site .cn-filter-btn:hover {
+  background: var(--cn-purple-soft);
+  color: var(--cn-text-dark);
+}
+
+html.dark .cn-site .cn-filter-btn.active,
+:root[data-theme-mood="dark"] .cn-site .cn-filter-btn.active {
+  background: var(--cn-purple-primary);
+  border-color: var(--cn-purple-primary);
+  color: #ffffff;
+}
+
+html.dark .cn-site .cn-tool-badge,
+:root[data-theme-mood="dark"] .cn-site .cn-tool-badge {
+  color: var(--cn-purple-text);
+}
+
+html.dark .cn-site .cn-schedule-table th,
+:root[data-theme-mood="dark"] .cn-site .cn-schedule-table th {
+  background: var(--cn-light-subtle);
+  color: var(--cn-text-dark);
+  border-bottom-color: var(--cn-light-border);
+}
+
+html.dark .cn-site .cn-slot-pill,
+:root[data-theme-mood="dark"] .cn-site .cn-slot-pill {
+  background: var(--cn-purple-soft);
+  color: var(--cn-purple-text);
+}
+
+html.dark .cn-site .cn-toggle-btn,
+:root[data-theme-mood="dark"] .cn-site .cn-toggle-btn {
+  border-color: var(--cn-light-border);
+  background: var(--cn-light-card);
+  color: var(--cn-text-muted);
+}
+
+html.dark .cn-site .cn-toggle-btn.active,
+:root[data-theme-mood="dark"] .cn-site .cn-toggle-btn.active {
+  background: var(--cn-purple-primary);
+  border-color: var(--cn-purple-primary);
+  color: #ffffff;
+}
+
+html.dark .cn-site .cn-eyebrow,
+:root[data-theme-mood="dark"] .cn-site .cn-eyebrow {
+  color: var(--cn-purple-text);
+}
+
+/* ==========================================================================
+   CUSTOM BACKGROUND MODE
+   ========================================================================== */
+[data-theme-bg-mode="custom"] .cn-site,
+[data-theme-bg-mode="custom"] .cn-drawer-menu,
+[data-theme-bg-mode="custom"] .cn-modal-root {
+  --cn-light-bg:         var(--theme-bg-base);
+  --cn-light-card:       var(--theme-bg-surface);
+  --cn-light-subtle:     var(--theme-bg-card);
+  --cn-light-border:     var(--theme-border);
+  --cn-text-dark:        var(--theme-text-primary);
+  --cn-text-secondary:   var(--theme-text-secondary);
+  --cn-text-muted:       var(--theme-text-muted);
+  --cn-panel-bg:         var(--theme-bg-card);
+  --cn-panel-deep:       var(--theme-bg-card);
+  --cn-panel-grad:       var(--theme-bg-card);
+  --cn-panel-card:       var(--theme-bg-surface);
+  --cn-panel-border:     var(--theme-border);
+  --cn-panel-heading:    var(--theme-text-primary);
+  --cn-panel-text:       var(--theme-text-secondary);
+  --cn-panel-muted:      var(--theme-text-muted);
+  --cn-modal-bg:         var(--theme-bg-surface);
+  --cn-modal-input-bg:   var(--theme-bg-card);
+  --cn-modal-border:     var(--theme-border);
 }
 `;

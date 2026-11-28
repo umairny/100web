@@ -8,6 +8,8 @@ export function FlowPilotFeatures() {
 
   // Interactive Action Queue simulator
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'urgent' | 'health' | 'automations'>('all')
+  const [executedIds, setExecutedIds] = useState<Record<number, boolean>>({})
+  const [legalBumpSent, setLegalBumpSent] = useState(false)
 
   const queueItems = [
     {
@@ -71,7 +73,7 @@ export function FlowPilotFeatures() {
   return (
     <FlowPilotLayout>
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-[#F0FDF9] to-white py-16 md:py-24 border-b border-sky-100">
+      <section className="fp-page-header py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             Product Capabilities
@@ -179,12 +181,22 @@ export function FlowPilotFeatures() {
                       💡 {item.reason}
                     </p>
 
-                    <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
                       <span className="text-[11px] font-semibold text-[#0D9488]">
                         Next: {item.suggestedAction}
                       </span>
-                      <button className="text-[11px] font-bold px-3 py-1 rounded bg-[#0D9488] text-white hover:bg-[#0F766E] transition">
-                        Execute →
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExecutedIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                        }
+                        className={`shrink-0 text-[11px] font-bold px-3 py-1 rounded transition cursor-pointer ${
+                          executedIds[item.id]
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-[#0D9488] text-white hover:bg-[#0F766E]'
+                        }`}
+                      >
+                        {executedIds[item.id] ? '✓ Executed' : 'Execute →'}
                       </button>
                     </div>
                   </div>
@@ -218,8 +230,12 @@ export function FlowPilotFeatures() {
                     Average contract turnaround is usually 4 days. These deals have been sitting for 9 days without redline updates.
                   </p>
                   <div className="mt-3 flex items-center gap-3">
-                    <button className="text-[10px] font-bold px-2.5 py-1 rounded bg-white text-amber-900 border border-amber-300">
-                      Send Pre-Built Legal Bump
+                    <button
+                      type="button"
+                      onClick={() => setLegalBumpSent(true)}
+                      className="text-[10px] font-bold px-2.5 py-1 rounded bg-white text-amber-900 border border-amber-300 hover:border-amber-400 transition cursor-pointer"
+                    >
+                      {legalBumpSent ? '✓ Legal Bump Queued' : 'Send Pre-Built Legal Bump'}
                     </button>
                   </div>
                 </div>

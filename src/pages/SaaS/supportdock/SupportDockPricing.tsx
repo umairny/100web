@@ -39,7 +39,7 @@ export function SupportDockPricing() {
   return (
     <SupportDockLayout>
       {/* Header */}
-      <section className="bg-[#E8FBF4] py-16 md:py-24 text-center border-b border-emerald-100">
+      <section className="sd-page-header py-16 md:py-24 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-black uppercase tracking-widest text-[#10B981]">
             Transparent Pricing

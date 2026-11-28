@@ -44,30 +44,39 @@ interface ShowreelModalProps {
   onClose: () => void;
   projectTitle: string;
   category: string;
+  previewImage?: string;
 }
 
-function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModalProps) {
+function ShowreelModal({ isOpen, onClose, projectTitle, category, previewImage }: ShowreelModalProps) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(28);
   const [fps, setFps] = useState<24 | 60 | 120>(60);
 
   useEffect(() => {
-    let timer: any;
+    let timer: ReturnType<typeof setInterval> | undefined;
     if (isOpen && isPlaying) {
       timer = setInterval(() => {
         setProgress((prev) => (prev >= 100 ? 0 : prev + 0.5));
       }, 100);
     }
-    return () => clearInterval(timer);
+    return () => {
+      if (timer) clearInterval(timer);
+    };
   }, [isOpen, isPlaying]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-xl"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-4xl rounded-2xl border border-blue-500/30 bg-[#0a0d16] p-4 sm:p-6 shadow-2xl text-left motiondesk-modal-anim"
+        role="dialog"
+        aria-modal="true"
+        aria-label={projectTitle}
+        className="motiondesk-modal-surface relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-blue-500/30 bg-[#0a0d16] p-4 sm:p-6 shadow-2xl text-left motiondesk-modal-anim"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -85,7 +94,7 @@ function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModa
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
             aria-label="Close Showreel"
           >
             <X className="w-5 h-5" />
@@ -93,11 +102,11 @@ function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModa
         </div>
 
         {/* Video Canvas Simulation */}
-        <div className="relative my-4 aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center group">
+        <div className="motiondesk-media-stage relative my-4 aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center group">
           <img
-            src="/images/motiondesk/hero-fluid-glass.webp"
-            alt="Showreel Preview"
-            className="w-full h-full object-cover opacity-80"
+            src={previewImage || "/images/motiondesk/hero-fluid-glass.webp"}
+            alt={projectTitle}
+            className="w-full h-full object-cover opacity-85"
           />
 
           {/* Animated Waveform Overlay */}
@@ -119,7 +128,7 @@ function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModa
                 key={i}
                 className="w-1 bg-blue-400 rounded-full transition-all duration-150"
                 style={{
-                  height: isPlaying ? `${Math.max(15, (h * (progress % 10)) / 8)}%` : "20%",
+                  height: isPlaying && !isMuted ? `${Math.max(15, (h * ((progress + i * 2) % 10)) / 8)}%` : "20%",
                 }}
               />
             ))}
@@ -127,10 +136,10 @@ function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModa
 
           {/* Resolution Badge */}
           <div className="absolute top-4 right-4 flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-black/60 border border-white/20 text-[10px] font-mono text-white">
+            <span className="px-2 py-0.5 rounded bg-black/70 border border-white/20 text-[10px] font-mono text-white">
               {fps} FPS
             </span>
-            <span className="px-2 py-0.5 rounded bg-blue-600/80 text-[10px] font-mono text-white font-bold">
+            <span className="px-2 py-0.5 rounded bg-blue-600 text-[10px] font-mono text-white font-bold">
               4K UHD
             </span>
           </div>
@@ -148,13 +157,14 @@ function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModa
               max="100"
               value={progress}
               onChange={(e) => setProgress(parseFloat(e.target.value))}
+              aria-label="Seek showreel timeline"
               className="w-full accent-blue-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
             />
             <span className="text-xs font-mono text-slate-400">00:33:00</span>
           </div>
 
           {/* Playback Controls & FPS Selector */}
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
@@ -174,10 +184,10 @@ function ShowreelModal({ isOpen, onClose, projectTitle, category }: ShowreelModa
 
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-mono text-slate-500 uppercase">Frame Rate:</span>
-              {[24, 60, 120].map((rate) => (
+              {([24, 60, 120] as const).map((rate) => (
                 <button
                   key={rate}
-                  onClick={() => setFps(rate as any)}
+                  onClick={() => setFps(rate)}
                   className={`px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
                     fps === rate
                       ? "bg-blue-600 text-white font-bold"
@@ -214,9 +224,15 @@ function ProcessStepModal({ step, onClose }: ProcessStepModalProps) {
   if (!step) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-lg rounded-2xl border border-blue-500/40 bg-[#0d1424] p-6 text-left shadow-2xl motiondesk-modal-anim"
+        role="dialog"
+        aria-modal="true"
+        aria-label={step.title}
+        className="motiondesk-modal-surface w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-blue-500/40 bg-[#0d1424] p-6 text-left shadow-2xl motiondesk-modal-anim"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -301,7 +317,16 @@ export function MotionDeskStudio() {
   const [selectedShowreel, setSelectedShowreel] = useState({
     title: "Project Alpha: Brand Identity Motion System",
     category: "Brand Motion",
+    image: "/images/motiondesk/project-alpha-card.webp",
   });
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 2800);
+  };
 
   // Process Step Modal State
   const [selectedProcessStep, setSelectedProcessStep] = useState<{
@@ -312,6 +337,24 @@ export function MotionDeskStudio() {
     tools: string[];
     timeline: string;
   } | null>(null);
+
+  // Escape key & body scroll lock for modals
+  useEffect(() => {
+    const anyOpen = showreelOpen || Boolean(selectedProcessStep);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowreelOpen(false);
+        setSelectedProcessStep(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.body.style.overflow = anyOpen ? "hidden" : "";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [showreelOpen, selectedProcessStep]);
 
   // Active Featured Project (Controlled by thumbnails or arrows)
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
@@ -367,28 +410,31 @@ export function MotionDeskStudio() {
   const projects = [
     {
       id: "alpha",
+      filterKey: "brand",
       title: "Project Alpha: Brand Identity Motion System",
       client: "Alpha Protocol",
       category: "Brand Motion",
       description:
-        "Brief identity exists transition dockershaft and animation, and motion design systems for next-generation multi-platform experiences.",
+        "Comprehensive kinetic identity system spanning 3D logo stings, interactive UI transitions, and broadcast motion guidelines for multi-platform experiences.",
       image: "/images/motiondesk/project-alpha-card.webp",
       thumb: "/images/motiondesk/thumb-2-iridescent-sphere.webp",
       deliverables: ["Dynamic 3D Logo Stings", "Interactive UI Transitions", "Lottie Vector Mesh"],
     },
     {
       id: "beta",
+      filterKey: "product",
       title: "Beta Corp: Product Launch Animation",
       client: "Beta Corp",
       category: "Product Launch",
       description:
-        "Beta Corp is complete and remain sane animation, product launch animation highlighting sleek hardware finishes and fluid optics.",
+        "Photorealistic product launch film highlighting precision-machined hardware finishes, exploded internal architecture, and fluid optical caustics.",
       image: "/images/motiondesk/project-beta-card.webp",
       thumb: "/images/motiondesk/thumb-4-glass-prism.webp",
       deliverables: ["4K Hero Commercial", "Social Cutdowns (9:16)", "Exploded Hardware View"],
     },
     {
       id: "gamma",
+      filterKey: "3d",
       title: "Neon Flux: Audio Reactive Particle Field",
       client: "SoundLab Audio",
       category: "3D & Procedural",
@@ -400,6 +446,7 @@ export function MotionDeskStudio() {
     },
     {
       id: "delta",
+      filterKey: "experimental",
       title: "Prism Flow: Generative Fluid Glass Ribbons",
       client: "Aura Creative",
       category: "Experimental",
@@ -417,7 +464,7 @@ export function MotionDeskStudio() {
       num: "01",
       title: "1. Discovery & Strategy",
       description:
-        "MotionDesk is admission animations, snorkeling and motion designers. We analyze brand personality, narrative cadence, and creative objectives.",
+        "Deep-dive alignment on brand personality, narrative cadence, audience touchpoints, and measurable motion objectives.",
       deliverables: ["Creative Direction Deck", "Kinetic Moodboard", "Timing & Cadence Analysis"],
       tools: ["Figma", "Notion", "Miro"],
       timeline: "Week 1 - 2",
@@ -426,7 +473,7 @@ export function MotionDeskStudio() {
       num: "02",
       title: "2. Concept & Storyboard",
       description:
-        "Decide animation constating and concept & storyboard starts. Rapid styleframes, 3D animatics, and kinetic typography tests.",
+        "Rapid visual exploration through high-fidelity styleframes, 3D pre-vis animatics, and kinetic typography pacing studies.",
       deliverables: ["Keyframe Styleframes", "Rough 3D Animatics", "Sound Design Scratch Track"],
       tools: ["Photoshop", "After Effects", "Cinema 4D"],
       timeline: "Week 2 - 3",
@@ -435,7 +482,7 @@ export function MotionDeskStudio() {
       num: "03",
       title: "3. Design & Animation",
       description:
-        "Design artcaps and animation is and design and animation opportunities. Full 3D rendering, simulation, and procedural shading.",
+        "Full-fidelity 3D production, procedural Houdini simulations, ACEScg raytraced lighting, and precision easing curves.",
       deliverables: ["Procedural Simulations", "High-Fidelity Render Passes", "Lighting & Texturing"],
       tools: ["Houdini", "Octane Render", "Blender"],
       timeline: "Week 3 - 5",
@@ -444,7 +491,7 @@ export function MotionDeskStudio() {
       num: "04",
       title: "4. Delivery & Support",
       description:
-        "Deliver and support continuous animation and delivery & support cohort. Multi-format mastering for web, broadcast, and DOOH.",
+        "Multi-format mastering for web, broadcast, and DOOH alongside engineering-ready Lottie, Rive, and CSS motion specs.",
       deliverables: ["ProRes 4444 Master", "Optimized WebM / Lottie", "Design System Motion Spec"],
       tools: ["Media Encoder", "LottieFiles", "Premiere Pro"],
       timeline: "Week 5 - 6",
@@ -639,10 +686,22 @@ export function MotionDeskStudio() {
   };
 
   const handleCopyCode = (text: string) => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard?.writeText(text).catch(() => {});
     setCodeCopied(true);
+    showToast("Motion token CSS copied to clipboard");
     setTimeout(() => setCodeCopied(false), 2000);
   };
+
+  const handleCategorySelect = (cat: string) => {
+    setActiveCategory(cat);
+    if (cat !== "all") {
+      const idx = projects.findIndex((p) => p.filterKey === cat);
+      if (idx !== -1) setActiveProjectIndex(idx);
+    }
+  };
+
+  const prevProjectIndex = (activeProjectIndex - 1 + projects.length) % projects.length;
+  const nextProjectIndex = (activeProjectIndex + 1) % projects.length;
 
   const handleApplyEstimate = () => {
     const typeLabel =
@@ -737,62 +796,79 @@ export function MotionDeskStudio() {
           transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* ===== LIGHT MOOD: flip light sections to use theme-bg variables ===== */
-        html.light .motiondesk-container,
-        body.light .motiondesk-container,
-        [data-theme-mood="light"] .motiondesk-container,
-        :root[data-theme-mood="light"] .motiondesk-container,
-        :root[data-theme-active="true"][data-theme-mood="light"] .motiondesk-container,
-        :root.light .motiondesk-container {
-          --md-bg:          var(--theme-bg-base,    #f8fafc);
-          --md-surface:     var(--theme-bg-surface, #ffffff);
-          --md-card:        var(--theme-bg-card,    #ffffff);
-          --md-card-hover:  var(--theme-bg-card-hover, #f1f5f9);
+        /* ===== LIGHT MOOD: crisp daylight surfaces & high contrast ===== */
+        :is(html.light, body.light, [data-theme-mood="light"], :root[data-theme-mood="light"], :root.light) .motiondesk-container {
+          --md-bg:           #f8fafc;
+          --md-surface:      #f1f5f9;
+          --md-card:         #ffffff;
+          --md-card-hover:   #f1f5f9;
 
-          --md-text:       var(--theme-text-primary, #0f172a);
-          --md-text-muted: var(--theme-text-muted,   #64748b);
-          --md-border:     var(--theme-border,       rgba(0,0,0,0.08));
+          --md-text:         #0f172a;
+          --md-text-muted:   #475569;
+          --md-border:       #e2e8f0;
 
-          --md-light-bg:      var(--theme-bg-base,    #f8fafc);
-          --md-light-surface: var(--theme-bg-surface, #ffffff);
-          --md-light-card:    var(--theme-bg-card,    #ffffff);
-          --md-light-border:  var(--theme-border,     rgba(0,0,0,0.08));
-          --md-light-text:    var(--theme-text-primary, #0f172a);
-          --md-light-muted:   var(--theme-text-muted,   #64748b);
+          --md-dark-bg:      #f8fafc;
+          --md-dark-surface: #f1f5f9;
+          --md-dark-card:    #ffffff;
+          --md-dark-border:  #e2e8f0;
+          --md-dark-text:    #0f172a;
+          --md-dark-muted:   #475569;
 
-          --md-nav-bg:       rgba(248,250,252, 0.88);
-          --md-nav-bg-scroll: rgba(255,255,255, 0.97);
-          --md-nav-border:   rgba(0,0,0,0.08);
-          --md-nav-border-scroll: rgba(37,99,235,0.2);
+          --md-light-bg:      #ffffff;
+          --md-light-surface: #f8fafc;
+          --md-light-card:    #ffffff;
+          --md-light-border:  #e2e8f0;
+          --md-light-text:    #0f172a;
+          --md-light-muted:   #475569;
+
+          --md-nav-bg:        rgba(248, 250, 252, 0.9);
+          --md-nav-bg-scroll: rgba(255, 255, 255, 0.97);
+          --md-nav-border:    #e2e8f0;
+          --md-nav-border-scroll: rgba(37, 99, 235, 0.25);
+          color-scheme: light;
         }
 
         /* ===== DARK MOOD (explicit) ===== */
-        html.dark .motiondesk-container,
-        body.dark .motiondesk-container,
-        [data-theme-mood="dark"] .motiondesk-container,
-        :root[data-theme-mood="dark"] .motiondesk-container,
-        :root[data-theme-active="true"][data-theme-mood="dark"] .motiondesk-container,
-        :root.dark .motiondesk-container {
-          --md-bg:          var(--theme-bg-base,    #07090f);
-          --md-surface:     var(--theme-bg-surface, #0d1117);
-          --md-card:        var(--theme-bg-card,    #0f1520);
-          --md-card-hover:  var(--theme-bg-card-hover, #151e2e);
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root[data-theme-mood="dark"], :root.dark) .motiondesk-container {
+          --md-bg:           var(--theme-bg-base,    #07090f);
+          --md-surface:      var(--theme-bg-surface, #0d1117);
+          --md-card:         var(--theme-bg-card,    #0f1520);
+          --md-card-hover:   var(--theme-bg-card-hover, #151e2e);
 
-          --md-text:       var(--theme-text-primary, #f1f5f9);
-          --md-text-muted: var(--theme-text-muted,   #64748b);
-          --md-border:     var(--theme-border,       rgba(255,255,255,0.07));
+          --md-text:         var(--theme-text-primary,   #f1f5f9);
+          --md-text-muted:   var(--theme-text-secondary, #94a3b8);
+          --md-border:       var(--theme-border, rgba(255, 255, 255, 0.09));
+
+          --md-dark-bg:      var(--theme-bg-base,    #07090f);
+          --md-dark-surface: var(--theme-bg-surface, #0d1117);
+          --md-dark-card:    var(--theme-bg-card,    #0f1520);
+          --md-dark-border:  rgba(255, 255, 255, 0.09);
+          --md-dark-text:    #f1f5f9;
+          --md-dark-muted:   #94a3b8;
 
           --md-light-bg:      var(--theme-bg-base,    #07090f);
           --md-light-surface: var(--theme-bg-surface, #0d1117);
-          --md-light-card:    var(--theme-bg-card,    #0f1520);
-          --md-light-border:  var(--theme-border,     rgba(255,255,255,0.07));
+          --md-light-card:    var(--theme-bg-card,    #111827);
+          --md-light-border:  rgba(255, 255, 255, 0.09);
           --md-light-text:    var(--theme-text-primary, #f1f5f9);
-          --md-light-muted:   var(--theme-text-muted,   #64748b);
+          --md-light-muted:   var(--theme-text-secondary, #94a3b8);
 
-          --md-nav-bg:       rgba(7, 9, 15, 0.82);
-          --md-nav-bg-scroll: rgba(5, 8, 15, 0.95);
-          --md-nav-border:   rgba(255,255,255,0.07);
-          --md-nav-border-scroll: rgba(37,99,235,0.2);
+          --md-nav-bg:        rgba(7, 9, 15, 0.86);
+          --md-nav-bg-scroll: rgba(5, 8, 15, 0.96);
+          --md-nav-border:    rgba(255, 255, 255, 0.08);
+          --md-nav-border-scroll: rgba(37, 99, 235, 0.25);
+          color-scheme: dark;
+        }
+
+        /* Custom / Immersive Background Support */
+        :is(:root[data-theme-bg-mode="custom"], :root[data-theme-bg-immersive="true"]) .motiondesk-container {
+          --md-bg:            var(--theme-bg-base, var(--md-bg));
+          --md-surface:       var(--theme-bg-card, var(--md-surface));
+          --md-card:          var(--theme-bg-surface, var(--md-card));
+          --md-light-bg:      var(--theme-bg-base, var(--md-light-bg));
+          --md-light-surface: var(--theme-bg-card, var(--md-light-surface));
+          --md-light-card:    var(--theme-bg-surface, var(--md-light-card));
+          --md-border:        var(--theme-border, var(--md-border));
         }
 
         /* ===== Non-original preset: use theme accent ===== */
@@ -817,11 +893,11 @@ export function MotionDeskStudio() {
 
         /* ===== NAVIGATION ===== */
         .motiondesk-nav-sticky {
-          position: fixed;
+          position: sticky;
           top: 0;
           left: 0;
           right: 0;
-          z-index: 50;
+          z-index: 40;
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
           background-color: var(--md-nav-bg);
@@ -992,135 +1068,175 @@ export function MotionDeskStudio() {
         /* ============================================================ */
         /* LIGHT MOOD: TEXT & BACKGROUND INVERSION OVERRIDES            */
         /* ============================================================ */
-        html.light .motiondesk-container,
-        body.light .motiondesk-container,
-        [data-theme-mood="light"] .motiondesk-container,
-        :root[data-theme-mood="light"] .motiondesk-container,
-        :root[data-theme-active="true"][data-theme-mood="light"] .motiondesk-container,
-        :root.light .motiondesk-container {
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container {
           background-color: var(--md-bg) !important;
           color: var(--md-text) !important;
         }
 
-        /* Override hardcoded text colors in light mode */
-        html.light .motiondesk-container .text-white,
-        body.light .motiondesk-container .text-white,
-        [data-theme-mood="light"] .motiondesk-container .text-white,
-        :root[data-theme-mood="light"] .motiondesk-container .text-white,
-        :root.light .motiondesk-container .text-white {
+        /* Keep Hero typography & media stages crisp white over 3D artwork */
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container .text-white:not(.motiondesk-hero-preserve):not(.motiondesk-hero-preserve *):not(.motiondesk-media-stage *):not(.motiondesk-code-box *):not(.motiondesk-logo-tile):not(.motiondesk-logo-tile *) {
           color: var(--md-text) !important;
         }
 
-        html.light .motiondesk-container .text-slate-100,
-        html.light .motiondesk-container .text-slate-200,
-        html.light .motiondesk-container .text-slate-300,
-        html.light .motiondesk-container .text-gray-100,
-        html.light .motiondesk-container .text-gray-200,
-        html.light .motiondesk-container .text-gray-300,
-        html.light .motiondesk-container .text-zinc-100,
-        html.light .motiondesk-container .text-zinc-200,
-        html.light .motiondesk-container .text-zinc-300,
-        body.light .motiondesk-container .text-slate-100,
-        body.light .motiondesk-container .text-slate-200,
-        body.light .motiondesk-container .text-slate-300,
-        [data-theme-mood="light"] .motiondesk-container .text-slate-100,
-        [data-theme-mood="light"] .motiondesk-container .text-slate-200,
-        [data-theme-mood="light"] .motiondesk-container .text-slate-300,
-        [data-theme-mood="light"] .motiondesk-container .text-gray-100,
-        [data-theme-mood="light"] .motiondesk-container .text-gray-200,
-        [data-theme-mood="light"] .motiondesk-container .text-gray-300,
-        :root.light .motiondesk-container .text-slate-100,
-        :root.light .motiondesk-container .text-slate-200,
-        :root.light .motiondesk-container .text-slate-300 {
-          color: var(--md-text-muted) !important;
-        }
-
-        html.light .motiondesk-container .text-slate-400,
-        html.light .motiondesk-container .text-slate-500,
-        html.light .motiondesk-container .text-gray-400,
-        html.light .motiondesk-container .text-gray-500,
-        html.light .motiondesk-container .text-zinc-400,
-        html.light .motiondesk-container .text-zinc-500,
-        body.light .motiondesk-container .text-slate-400,
-        body.light .motiondesk-container .text-slate-500,
-        [data-theme-mood="light"] .motiondesk-container .text-slate-400,
-        [data-theme-mood="light"] .motiondesk-container .text-slate-500,
-        [data-theme-mood="light"] .motiondesk-container .text-gray-400,
-        [data-theme-mood="light"] .motiondesk-container .text-gray-500,
-        :root.light .motiondesk-container .text-slate-400,
-        :root.light .motiondesk-container .text-slate-500 {
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container :is(
+          .text-slate-100,
+          .text-slate-200,
+          .text-slate-300,
+          .text-slate-400,
+          .text-slate-500,
+          .text-gray-100,
+          .text-gray-200,
+          .text-gray-300,
+          .text-gray-400,
+          .text-gray-500
+        ):not(.motiondesk-hero-preserve *):not(.motiondesk-media-stage *):not(.motiondesk-code-box *) {
           color: var(--md-text-muted) !important;
         }
 
         /* Keep button text white for solid colored buttons */
-        html.light .motiondesk-container button.bg-blue-600,
-        html.light .motiondesk-container a.bg-blue-600,
-        html.light .motiondesk-container a.bg-\[\#2563eb\],
-        html.light .motiondesk-container .bg-blue-600,
-        html.light .motiondesk-container .bg-\[\#2563eb\],
-        html.light .motiondesk-container .bg-blue-600 .text-white,
-        html.light .motiondesk-container .bg-\[\#2563eb\] .text-white,
-        html.light .motiondesk-container .bg-blue-600 span,
-        html.light .motiondesk-container .bg-\[\#2563eb\] span,
-        [data-theme-mood="light"] .motiondesk-container button.bg-blue-600,
-        [data-theme-mood="light"] .motiondesk-container a.bg-blue-600,
-        [data-theme-mood="light"] .motiondesk-container a.bg-\[\#2563eb\],
-        [data-theme-mood="light"] .motiondesk-container .bg-blue-600,
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#2563eb\],
-        [data-theme-mood="light"] .motiondesk-container .bg-blue-600 .text-white,
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#2563eb\] .text-white,
-        [data-theme-mood="light"] .motiondesk-container .bg-blue-600 span,
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#2563eb\] span {
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container :is(
+          button.bg-blue-600,
+          a.bg-blue-600,
+          .bg-blue-600,
+          .bg-blue-600 *,
+          [class*="bg-[#2563eb]"],
+          [class*="bg-[#2563eb]"] *,
+          .motiondesk-nav-active,
+          .motiondesk-nav-active *
+        ) {
           color: #ffffff !important;
         }
 
-        /* Backgrounds: convert dark hardcoded sections/cards to light in light mode */
-        html.light .motiondesk-container .bg-\[\#060810\],
-        html.light .motiondesk-container .bg-\[\#07090f\],
-        html.light .motiondesk-container .bg-\[\#0d1117\],
-        html.light .motiondesk-container .bg-\[\#0f1520\],
-        html.light .motiondesk-container .bg-\[\#070b14\],
-        html.light .motiondesk-container .bg-slate-900,
-        html.light .motiondesk-container .bg-slate-950,
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#060810\],
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#07090f\],
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#0d1117\],
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#0f1520\],
-        [data-theme-mood="light"] .motiondesk-container .bg-\[\#070b14\],
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-900,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-950 {
+        /* Convert ALL dark hex & dark slate sections/cards to crisp light surfaces in Light Mood */
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container :is(
+          [class*="bg-[#0"],
+          [class*="bg-[#1"],
+          .bg-slate-900,
+          .bg-slate-950
+        ):not(.motiondesk-hero-preserve):not(.motiondesk-media-stage):not(.motiondesk-code-box):not(.motiondesk-logo-tile) {
           background-color: var(--md-card) !important;
         }
 
-        html.light .motiondesk-container .bg-slate-900\/80,
-        html.light .motiondesk-container .bg-slate-900\/60,
-        html.light .motiondesk-container .bg-slate-900\/50,
-        html.light .motiondesk-container .bg-slate-900\/40,
-        html.light .motiondesk-container .bg-slate-950\/80,
-        html.light .motiondesk-container .bg-slate-950\/60,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-900\/80,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-900\/60,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-900\/50,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-900\/40,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-950\/80,
-        [data-theme-mood="light"] .motiondesk-container .bg-slate-950\/60 {
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container section:is(
+          [class*="bg-[#0"],
+          [class*="bg-[#1"]
+        ):not(.motiondesk-hero-preserve) {
           background-color: var(--md-surface) !important;
         }
 
-        /* Light borders */
-        html.light .motiondesk-container .border-slate-800,
-        html.light .motiondesk-container .border-slate-700,
-        html.light .motiondesk-container .border-slate-800\/80,
-        html.light .motiondesk-container .border-slate-800\/60,
-        html.light .motiondesk-container .border-slate-800\/50,
-        [data-theme-mood="light"] .motiondesk-container .border-slate-800,
-        [data-theme-mood="light"] .motiondesk-container .border-slate-700,
-        [data-theme-mood="light"] .motiondesk-container .border-slate-800\/80,
-        [data-theme-mood="light"] .motiondesk-container .border-slate-800\/60,
-        [data-theme-mood="light"] .motiondesk-container .border-slate-800\/50 {
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container :is(
+          [class*="bg-slate-900/"],
+          [class*="bg-slate-950/"]
+        ):not(.motiondesk-hero-preserve *):not(.motiondesk-media-stage *) {
+          background-color: var(--md-surface) !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container .motiondesk-bento-card {
+          background: var(--md-card) !important;
+          border-color: var(--md-border) !important;
+          box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container .motiondesk-logo-tile {
+          background-color: #0f172a !important;
+          color: #ffffff !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container :is(
+          [class*="border-slate-800"],
+          [class*="border-slate-700"]
+        ):not(.motiondesk-code-box) {
           border-color: var(--md-border) !important;
         }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container :is(input:not([type="range"]), textarea) {
+          background-color: #ffffff !important;
+          border-color: #cbd5e1 !important;
+          color: #0f172a !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .motiondesk-container .motiondesk-nav-scrolled {
+          box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        /* ============================================================ */
+        /* DARK MOOD: FIX HARDCODED LIGHT CONTROLS & TEXT               */
+        /* ============================================================ */
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container .motiondesk-light-section {
+          background-color: var(--md-bg) !important;
+          color: var(--md-text) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container :is(
+          .text-slate-900,
+          .text-slate-800,
+          .text-slate-700
+        ):not(.motiondesk-hero-cta) {
+          color: var(--md-text) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container :is(
+          .text-slate-600
+        ) {
+          color: var(--md-text-muted) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container :is(
+          .bg-slate-50,
+          .bg-slate-100,
+          .bg-white
+        ):not(.motiondesk-hero-cta):not(.motiondesk-split-handle) {
+          background-color: var(--md-surface) !important;
+          color: var(--md-text) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container .bg-blue-50 {
+          background-color: rgba(37, 99, 235, 0.14) !important;
+          border-color: rgba(59, 130, 246, 0.35) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container :is(
+          .border-slate-100,
+          .border-slate-200,
+          .border-slate-300,
+          [class*="border-slate-200/"]
+        ) {
+          border-color: var(--md-border) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container .motiondesk-pill-active {
+          background-color: var(--md-accent) !important;
+          color: #ffffff !important;
+          border-color: var(--md-accent) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .motiondesk-container .motiondesk-logo-tile {
+          background-color: #0b1120 !important;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          color: #f1f5f9 !important;
+        }
+
+        .motiondesk-hero-fade {
+          background: linear-gradient(180deg, rgba(6, 8, 16, 0.48) 0%, rgba(6, 8, 16, 0.12) 55%, var(--md-light-bg, #ffffff) 100%);
+        }
       `}</style>
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 right-5 z-[90] flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-mono font-semibold shadow-xl backdrop-blur-md motiondesk-modal-anim"
+          style={{
+            backgroundColor: "var(--md-card)",
+            borderColor: "var(--md-accent)",
+            color: "var(--md-text)",
+          }}
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--md-accent)" }} />
+          <span>{toastMessage}</span>
+        </div>
+      )}
 
       {/* Showreel Video Modal */}
       <ShowreelModal
@@ -1128,6 +1244,7 @@ export function MotionDeskStudio() {
         onClose={() => setShowreelOpen(false)}
         projectTitle={selectedShowreel.title}
         category={selectedShowreel.category}
+        previewImage={selectedShowreel.image}
       />
 
       {/* Process Step Detail Modal */}
@@ -1195,6 +1312,7 @@ export function MotionDeskStudio() {
                 setSelectedShowreel({
                   title: "MotionDesk Master Showreel 2025",
                   category: "Studio Showreel",
+                  image: "/images/motiondesk/hero-fluid-glass.webp",
                 });
                 setShowreelOpen(true);
               }}
@@ -1254,7 +1372,7 @@ export function MotionDeskStudio() {
       {/* ======================================================================= */}
       {/* HERO SECTION                                                            */}
       {/* ======================================================================= */}
-      <section className="relative z-10 pt-24 pb-20 sm:pt-36 sm:pb-32 bg-[#060810] text-white text-center overflow-hidden">
+      <section className="motiondesk-hero-preserve relative z-10 pt-16 pb-20 sm:pt-24 sm:pb-32 bg-[#060810] text-white text-center overflow-hidden">
         {/* Dynamic 3D Fluid Glass Ribbon Art Backdrop */}
         <div className="absolute inset-0 z-0 pointer-events-none opacity-85 overflow-hidden">
           <img
@@ -1267,13 +1385,13 @@ export function MotionDeskStudio() {
             alt="MotionDesk Fluid 3D Ribbon Art"
             className="w-full h-full object-cover object-center motiondesk-float-anim scale-105 transition-opacity duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#060810]/50 via-transparent to-[#ffffff]" />
+          <div className="motiondesk-hero-fade absolute inset-0" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Aesthetic Style Toggle Pill */}
           <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-slate-900/80 border border-white/15 backdrop-blur-md text-[11px] font-mono text-slate-300 mb-6 shadow-lg">
-            <span className="px-2.5 py-0.5 text-slate-400 uppercase tracking-widest text-[10px]">
+            <span className="px-2.5 py-0.5 text-slate-300 uppercase tracking-widest text-[10px]">
               CANVAS THEME:
             </span>
             <button
@@ -1282,7 +1400,7 @@ export function MotionDeskStudio() {
               className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
                 heroImageStyle === "prism"
                   ? "bg-blue-600 text-white font-bold shadow-[0_0_12px_rgba(37,99,235,0.5)]"
-                  : "hover:text-white text-slate-400"
+                  : "hover:text-white text-slate-300"
               }`}
             >
               3D Optical Prism
@@ -1293,7 +1411,7 @@ export function MotionDeskStudio() {
               className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
                 heroImageStyle === "fluid"
                   ? "bg-blue-600 text-white font-bold shadow-[0_0_12px_rgba(37,99,235,0.5)]"
-                  : "hover:text-white text-slate-400"
+                  : "hover:text-white text-slate-300"
               }`}
             >
               Ethereal Caustics
@@ -1301,18 +1419,18 @@ export function MotionDeskStudio() {
           </div>
 
           {/* Main Title & Subtitle */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white motiondesk-display">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white motiondesk-display drop-shadow-md">
             MotionDesk Studio
           </h1>
-          <p className="mt-3 text-lg sm:text-2xl text-slate-300 font-normal tracking-wide">
-            animation and motion design
+          <p className="mt-3 text-lg sm:text-2xl text-slate-200 font-normal tracking-wide drop-shadow-sm">
+            Animation, 3D CGI &amp; Kinetic Brand Systems
           </p>
 
           {/* Hero Call to Action Button */}
           <div className="mt-8 flex justify-center">
             <button
               onClick={() => scrollToSection("work")}
-              className="px-8 py-3.5 rounded-full bg-white hover:bg-slate-100 text-[#060810] font-mono text-xs font-extrabold uppercase tracking-wider transition-all duration-200 shadow-[0_4px_25px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_35px_rgba(255,255,255,0.4)] hover:scale-105 cursor-pointer"
+              className="motiondesk-hero-cta px-8 py-3.5 rounded-full bg-white hover:bg-slate-100 text-[#060810] font-mono text-xs font-extrabold uppercase tracking-wider transition-all duration-200 shadow-[0_4px_25px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_35px_rgba(255,255,255,0.4)] hover:scale-105 cursor-pointer"
             >
               VIEW SELECTED WORK
             </button>
@@ -1356,11 +1474,11 @@ export function MotionDeskStudio() {
             {["all", "brand", "3d", "product", "experimental"].map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full uppercase tracking-wider transition-all cursor-pointer ${
+                onClick={() => handleCategorySelect(cat)}
+                className={`px-3.5 py-1.5 rounded-full uppercase tracking-wider transition-all cursor-pointer border ${
                   activeCategory === cat
-                    ? "bg-slate-900 text-white font-bold shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                    ? "motiondesk-pill-active bg-slate-900 border-slate-900 text-white font-bold shadow-sm"
+                    : "bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
                 }`}
               >
                 {cat === "all" ? "All Projects" : cat}
@@ -1370,33 +1488,40 @@ export function MotionDeskStudio() {
 
           {/* Flagship Work Showcase: 3 Cards Row */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            {/* Left Card Preview: Project Gamma */}
-            <div className="hidden lg:block lg:col-span-3 rounded-2xl border border-slate-800 bg-[#080b13] overflow-hidden text-left p-5 opacity-90 hover:opacity-100 transition-all cursor-pointer motiondesk-card">
+            {/* Left Card Preview: Dynamic Previous Project */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveProjectIndex(prevProjectIndex);
+                setActiveCategory("all");
+              }}
+              className="hidden lg:block lg:col-span-3 rounded-2xl border border-slate-800 bg-[#080b13] overflow-hidden text-left p-5 opacity-85 hover:opacity-100 transition-all cursor-pointer motiondesk-card"
+            >
               <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-slate-950">
                 <img
-                  src="/images/motiondesk/project-gamma-card.webp"
-                  alt="Neon Flux Particle Field"
+                  src={projects[prevProjectIndex].image}
+                  alt={projects[prevProjectIndex].title}
                   className="w-full h-full object-cover"
                 />
               </div>
               <span className="text-[10px] font-mono text-slate-400 block mb-1">
-                Case Study
+                ← {projects[prevProjectIndex].category}
               </span>
               <h4 className="text-sm font-bold text-white leading-snug motiondesk-display">
-                Neon Flux: Point Cloud Particle System
+                {projects[prevProjectIndex].title}
               </h4>
               <p className="mt-1 text-[11px] text-slate-400 line-clamp-2">
-                Real-time audio-reactive point cloud simulations and GPU rendering.
+                {projects[prevProjectIndex].description}
               </p>
-            </div>
+            </button>
 
-            {/* Center Active Flagship Card: Project Alpha */}
+            {/* Center Active Flagship Card */}
             <div className="lg:col-span-6 rounded-3xl border border-slate-800 bg-[#0a0e1a] text-white p-6 sm:p-8 relative overflow-hidden shadow-2xl motiondesk-card group">
               {/* Subtle ambient lighting */}
               <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-blue-600/15 blur-[100px] pointer-events-none" />
 
               {/* 3D Orb Visual Preview */}
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/80 mb-6 flex items-center justify-center">
+              <div className="motiondesk-media-stage relative aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/80 mb-6 flex items-center justify-center">
                 <img
                   src={projects[activeProjectIndex].image}
                   alt={projects[activeProjectIndex].title}
@@ -1409,6 +1534,7 @@ export function MotionDeskStudio() {
                     setSelectedShowreel({
                       title: projects[activeProjectIndex].title,
                       category: projects[activeProjectIndex].category,
+                      image: projects[activeProjectIndex].image,
                     });
                     setShowreelOpen(true);
                   }}
@@ -1421,8 +1547,8 @@ export function MotionDeskStudio() {
 
               {/* Card Meta & Typography */}
               <div className="text-left space-y-2">
-                <span className="text-xs font-mono text-slate-400 block">
-                  Case Study
+                <span className="text-xs font-mono text-blue-400 block uppercase tracking-wider">
+                  {projects[activeProjectIndex].category} • {projects[activeProjectIndex].client}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-white motiondesk-display leading-tight">
                   {projects[activeProjectIndex].title}
@@ -1432,7 +1558,7 @@ export function MotionDeskStudio() {
                 </p>
 
                 <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {projects[activeProjectIndex].deliverables.map((item, idx) => (
                       <span
                         key={idx}
@@ -1448,10 +1574,11 @@ export function MotionDeskStudio() {
                       setSelectedShowreel({
                         title: projects[activeProjectIndex].title,
                         category: projects[activeProjectIndex].category,
+                        image: projects[activeProjectIndex].image,
                       });
                       setShowreelOpen(true);
                     }}
-                    className="text-xs font-mono text-blue-400 hover:text-blue-300 flex items-center gap-1 font-bold cursor-pointer"
+                    className="text-xs font-mono text-blue-500 hover:text-blue-400 flex items-center gap-1 font-bold cursor-pointer"
                   >
                     <span>Watch Full Case Film</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1460,25 +1587,32 @@ export function MotionDeskStudio() {
               </div>
             </div>
 
-            {/* Right Card Preview: Beta Corp */}
-            <div className="hidden lg:block lg:col-span-3 rounded-2xl border border-slate-800 bg-[#080b13] overflow-hidden text-left p-5 opacity-90 hover:opacity-100 transition-all cursor-pointer motiondesk-card">
+            {/* Right Card Preview: Dynamic Next Project */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveProjectIndex(nextProjectIndex);
+                setActiveCategory("all");
+              }}
+              className="hidden lg:block lg:col-span-3 rounded-2xl border border-slate-800 bg-[#080b13] overflow-hidden text-left p-5 opacity-85 hover:opacity-100 transition-all cursor-pointer motiondesk-card"
+            >
               <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-slate-950">
                 <img
-                  src="/images/motiondesk/project-beta-card.webp"
-                  alt="Beta Corp Product Launch"
+                  src={projects[nextProjectIndex].image}
+                  alt={projects[nextProjectIndex].title}
                   className="w-full h-full object-cover"
                 />
               </div>
               <span className="text-[10px] font-mono text-slate-400 block mb-1">
-                Case Study
+                {projects[nextProjectIndex].category} →
               </span>
               <h4 className="text-sm font-bold text-white leading-snug motiondesk-display">
-                Beta Corp: Product Launch Animation
+                {projects[nextProjectIndex].title}
               </h4>
               <p className="mt-1 text-[11px] text-slate-400 line-clamp-2">
-                Beta Corp is complete and remain sane animation, product launch animation.
+                {projects[nextProjectIndex].description}
               </p>
-            </div>
+            </button>
           </div>
 
           {/* Thumbnail Carousel Strip (With Arrows) */}
@@ -1622,7 +1756,7 @@ export function MotionDeskStudio() {
                   onClick={() => setBreakdownView(mode)}
                   className={`px-3 py-1.5 rounded-lg capitalize transition-all cursor-pointer ${
                     breakdownView === mode
-                      ? "bg-slate-900 text-white font-bold shadow-sm"
+                      ? "motiondesk-pill-active bg-slate-900 text-white font-bold shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -1647,7 +1781,7 @@ export function MotionDeskStudio() {
                 className="w-full h-auto object-cover"
               />
             ) : (
-              <div className="relative w-full aspect-[16/10] overflow-hidden select-none">
+              <div className="motiondesk-media-stage relative w-full aspect-[16/10] overflow-hidden select-none">
                 {/* Background: Final Raytraced */}
                 <img
                   src="/images/motiondesk/breakdown-final.webp"
@@ -1655,23 +1789,28 @@ export function MotionDeskStudio() {
                   className="absolute inset-0 w-full h-full object-cover"
                 />
 
-                {/* Foreground Clip: Wireframe Pass */}
+                {/* Foreground Clip: Wireframe Pass (pixel-aligned via clip-path) */}
                 <div
-                  className="absolute inset-0 overflow-hidden border-r-2 border-white shadow-[0_0_20px_rgba(255,255,255,0.8)]"
-                  style={{ width: `${compareSplit}%` }}
+                  className="absolute inset-0 overflow-hidden"
+                  style={{ clipPath: `inset(0 ${100 - compareSplit}% 0 0)` }}
                 >
                   <img
                     src="/images/motiondesk/breakdown-wireframe.webp"
                     alt="Wireframe Pass"
-                    className="absolute inset-0 w-full h-full object-cover max-w-none"
-                    style={{ width: "100%", height: "100%" }}
+                    className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-mono text-cyan-300 font-bold uppercase">
+                  <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/20 text-[10px] font-mono text-cyan-300 font-bold uppercase">
                     01 // Clay Wireframe (4.8M Polys)
                   </div>
                 </div>
 
-                <div className="absolute top-4 right-4 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-mono text-blue-300 font-bold uppercase">
+                {/* Vertical Divider Line */}
+                <div
+                  className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_16px_rgba(255,255,255,0.9)] pointer-events-none"
+                  style={{ left: `${compareSplit}%` }}
+                />
+
+                <div className="absolute top-4 right-4 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/20 text-[10px] font-mono text-blue-300 font-bold uppercase">
                   02 // Octane ACEScg Master
                 </div>
 
@@ -1680,7 +1819,7 @@ export function MotionDeskStudio() {
                   className="absolute top-0 bottom-0 flex items-center justify-center pointer-events-none"
                   style={{ left: `${compareSplit}%`, transform: "translateX(-50%)" }}
                 >
-                  <div className="w-9 h-9 rounded-full bg-white text-slate-900 shadow-xl flex items-center justify-center font-bold text-xs pointer-events-auto cursor-ew-resize">
+                  <div className="motiondesk-split-handle w-9 h-9 rounded-full bg-white text-slate-900 shadow-xl flex items-center justify-center font-bold text-xs">
                     ↔
                   </div>
                 </div>
@@ -1737,81 +1876,37 @@ export function MotionDeskStudio() {
 
           {/* Connected Process Flow */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative">
-            {/* Step 1 */}
-            <div
-              onClick={() => setSelectedProcessStep(processSteps[0])}
-              className="flex flex-col items-center text-center cursor-pointer group"
-            >
-              <div className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(37,99,235,0.4)] group-hover:scale-110 transition-transform">
-                <Search className="w-6 h-6" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 motiondesk-display mb-1 group-hover:text-blue-600 transition-colors">
-                1. Discovery &amp; Strategy
-              </h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                MotionDesk is admission animations, snorkeling and motion designers.
-              </p>
-              <span className="mt-2 text-[10px] font-mono text-blue-600 font-bold uppercase tracking-wider">
-                Click to explore &rarr;
-              </span>
-            </div>
-
-            {/* Step 2 */}
-            <div
-              onClick={() => setSelectedProcessStep(processSteps[1])}
-              className="flex flex-col items-center text-center cursor-pointer group"
-            >
-              <div className="w-14 h-14 rounded-full bg-[#111827] text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform">
-                <ImageIcon className="w-6 h-6" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 motiondesk-display mb-1 group-hover:text-blue-600 transition-colors">
-                2. Concept &amp; Storyboard
-              </h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Decide animation constating and concept &amp; storyboard starts.
-              </p>
-              <span className="mt-2 text-[10px] font-mono text-blue-600 font-bold uppercase tracking-wider">
-                Click to explore &rarr;
-              </span>
-            </div>
-
-            {/* Step 3 */}
-            <div
-              onClick={() => setSelectedProcessStep(processSteps[2])}
-              className="flex flex-col items-center text-center cursor-pointer group"
-            >
-              <div className="w-14 h-14 rounded-full bg-[#111827] text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform">
-                <Monitor className="w-6 h-6" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 motiondesk-display mb-1 group-hover:text-blue-600 transition-colors">
-                3. Design &amp; Animation
-              </h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Design artcaps and animation is and design and animation opportunities.
-              </p>
-              <span className="mt-2 text-[10px] font-mono text-blue-600 font-bold uppercase tracking-wider">
-                Click to explore &rarr;
-              </span>
-            </div>
-
-            {/* Step 4 */}
-            <div
-              onClick={() => setSelectedProcessStep(processSteps[3])}
-              className="flex flex-col items-center text-center cursor-pointer group"
-            >
-              <div className="w-14 h-14 rounded-full bg-[#111827] text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 motiondesk-display mb-1 group-hover:text-blue-600 transition-colors">
-                4. Delivery &amp; Support
-              </h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Deliver and support continuous animation and delivery &amp; support cohort.
-              </p>
-              <span className="mt-2 text-[10px] font-mono text-blue-600 font-bold uppercase tracking-wider">
-                Click to explore &rarr;
-              </span>
-            </div>
+            {processSteps.map((step, idx) => {
+              const Icon =
+                idx === 0 ? Search : idx === 1 ? ImageIcon : idx === 2 ? Monitor : Sparkles;
+              return (
+                <button
+                  key={step.num}
+                  type="button"
+                  onClick={() => setSelectedProcessStep(step)}
+                  className="flex flex-col items-center text-center cursor-pointer group"
+                >
+                  <div
+                    className={`w-14 h-14 rounded-full flex items-center justify-center mb-4 transition-transform group-hover:scale-110 ${
+                      idx === 0
+                        ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]"
+                        : "motiondesk-logo-tile bg-[#111827] text-white shadow-md"
+                    }`}
+                  >
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900 motiondesk-display mb-1 group-hover:text-blue-600 transition-colors">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    {step.description}
+                  </p>
+                  <span className="mt-2 text-[10px] font-mono text-blue-600 font-bold uppercase tracking-wider">
+                    Click to explore &rarr;
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1927,18 +2022,18 @@ export function MotionDeskStudio() {
 
                 {/* Sound Style Filter */}
                 <div className="pt-2 flex flex-wrap gap-2">
-                  {[
+                  {([
                     { id: "synth", label: "Analog Modular Synth" },
                     { id: "ambient", label: "Organic Ambient Caustics" },
                     { id: "orchestral", label: "Cinematic Orchestral" },
-                  ].map((style) => (
+                  ] as const).map((style) => (
                     <button
                       key={style.id}
-                      onClick={() => setSoundStyle(style.id as any)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                      onClick={() => setSoundStyle(style.id)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer border ${
                         soundStyle === style.id
-                          ? "bg-slate-900 text-white font-bold"
-                          : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                          ? "motiondesk-pill-active bg-slate-900 border-slate-900 text-white font-bold"
+                          : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
                       }`}
                     >
                       {style.label}
@@ -1948,19 +2043,34 @@ export function MotionDeskStudio() {
               </div>
 
               {/* Soundstage Visualizer */}
-              <div className="lg:col-span-6 rounded-2xl bg-[#060812] border border-slate-800 p-6 text-center text-white overflow-hidden shadow-xl">
+              <div className="motiondesk-media-stage lg:col-span-6 rounded-2xl bg-[#060812] border border-slate-800 p-6 text-center text-white overflow-hidden shadow-xl">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-800 text-xs font-mono">
-                  <span className="text-slate-400">SOUNDSTAGE SPECTRUM</span>
+                  <button
+                    type="button"
+                    onClick={() => setIsPlayingAudioSim(!isPlayingAudioSim)}
+                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white cursor-pointer"
+                  >
+                    {isPlayingAudioSim ? (
+                      <Pause className="w-3.5 h-3.5 text-blue-400" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 text-blue-400" />
+                    )}
+                    <span>{soundStyle.toUpperCase()} SPECTRUM</span>
+                  </button>
                   <span className="text-emerald-400 font-bold">● 48kHz / 24-BIT MASTER</span>
                 </div>
 
                 <div className="py-6 flex items-end justify-center gap-1.5 h-36">
                   {Array.from({ length: 28 }).map((_, i) => {
-                    const h = 20 + Math.abs(Math.sin(i * 0.4 + (isPlayingAudioSim ? 1 : 0)) * 80);
+                    const phase = soundStyle === "synth" ? 0.55 : soundStyle === "ambient" ? 0.25 : 0.38;
+                    const offset = soundStyle === "synth" ? 1.2 : soundStyle === "ambient" ? 2.4 : 0.4;
+                    const h = isPlayingAudioSim
+                      ? 18 + Math.abs(Math.sin(i * phase + offset) * 80)
+                      : 16;
                     return (
                       <div
                         key={i}
-                        className="w-1.5 rounded-t bg-gradient-to-t from-blue-600 to-sky-400 transition-all duration-150"
+                        className="w-1.5 rounded-t bg-gradient-to-t from-blue-600 to-sky-400 transition-all duration-300"
                         style={{ height: `${h}%` }}
                       />
                     );
@@ -2074,14 +2184,14 @@ export function MotionDeskStudio() {
                     "SoundCloud",
                     "FILA",
                     "IKEA",
-                    "developer",
-                    "dingfloor",
+                    "Figma",
+                    "Linear",
                     "Polestar",
                     "VW",
                   ].map((brand, i) => (
                     <div
                       key={i}
-                      className="aspect-square rounded-xl bg-black text-white flex items-center justify-center p-2 text-center transition-transform hover:scale-105 hover:bg-slate-900 shadow-sm cursor-pointer select-none"
+                      className="motiondesk-logo-tile aspect-square rounded-xl bg-black text-white flex items-center justify-center p-2 text-center transition-transform hover:scale-105 hover:bg-slate-900 shadow-sm select-none"
                     >
                       <span className="text-[11px] sm:text-xs font-bold font-mono tracking-tight">
                         {brand}
@@ -2355,7 +2465,7 @@ export function MotionDeskStudio() {
       {/* ======================================================================= */}
       {/* CONFIDENT INQUIRY PATH (FOOTER CONTACT SECTION)                         */}
       {/* ======================================================================= */}
-      <section id="contact" className="relative z-10 pt-20 pb-12 bg-[#000000] text-white">
+      <section id="contact" className="relative z-10 pt-20 pb-24 bg-[#000000] text-white border-t border-slate-800/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 text-left pb-16 border-b border-slate-800/80">
             {/* Left Column: Heading & Contact Info */}
@@ -2368,14 +2478,32 @@ export function MotionDeskStudio() {
                 <br />
                 COLLABORATE?
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400 font-normal max-w-sm">
-                Open your portfolio website for animation and motion design. We partner with world-class brands on visual storytelling.
+              <p className="text-xs sm:text-sm text-slate-400 font-normal max-w-sm leading-relaxed">
+                Partner directly with our creative directors on 3D product reveals, kinetic brand systems, and broadcast-grade motion design.
               </p>
 
-              <div className="pt-6 space-y-1 text-xs font-mono">
+              <div className="pt-6 space-y-2 text-xs font-mono">
                 <div className="text-slate-500 uppercase tracking-wider font-bold">Contact Us</div>
-                <div className="text-white hover:text-blue-400 transition-colors">+1 234 567 8900</div>
-                <div className="text-blue-400 hover:underline cursor-pointer">video@motiondesk.com</div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText("+1 234 567 8900").catch(() => {});
+                    showToast("Studio phone copied: +1 234 567 8900");
+                  }}
+                  className="block text-white hover:text-blue-400 transition-colors cursor-pointer"
+                >
+                  +1 234 567 8900
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText("video@motiondesk.com").catch(() => {});
+                    showToast("Studio email copied: video@motiondesk.com");
+                  }}
+                  className="block text-blue-500 hover:underline cursor-pointer"
+                >
+                  video@motiondesk.com
+                </button>
               </div>
             </div>
 

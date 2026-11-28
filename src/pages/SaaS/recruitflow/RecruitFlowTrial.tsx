@@ -1,15 +1,23 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { RecruitFlowLayout } from "./RecruitFlowLayout";
 import { RecruitFlowLogo } from "./RecruitFlowIcons";
 
 export function RecruitFlowTrial() {
+  const [searchParams] = useSearchParams();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [firstRole, setFirstRole] = useState("Senior Fullstack Engineer");
   const [isProvisioning, setIsProvisioning] = useState(false);
   const [sandboxReady, setSandboxReady] = useState(false);
+
+  useEffect(() => {
+    const qEmail = searchParams.get("email");
+    const qCompany = searchParams.get("company");
+    if (qEmail) setEmail(qEmail);
+    if (qCompany) setCompany(qCompany);
+  }, [searchParams]);
 
   const handleLaunch = () => {
     setIsProvisioning(true);

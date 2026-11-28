@@ -47,7 +47,7 @@ export function SupportDockFeatures() {
   return (
     <SupportDockLayout>
       {/* Header */}
-      <section className="bg-[#E8FBF4] py-16 md:py-24 text-center border-b border-emerald-100">
+      <section className="sd-page-header py-16 md:py-24 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-black uppercase tracking-widest text-[#10B981]">
             AI Support Capabilities
@@ -87,7 +87,7 @@ export function SupportDockFeatures() {
                 <button
                   key={s.key}
                   onClick={() => setActiveScenario(s.key as any)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     activeScenario === s.key
                       ? 'bg-[#10B981] text-white shadow-sm'
                       : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'

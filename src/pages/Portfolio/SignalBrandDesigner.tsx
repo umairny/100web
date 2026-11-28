@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Compass,
@@ -10,29 +10,20 @@ import {
   CheckCircle2,
   ArrowUpRight,
   ChevronRight,
+  ChevronDown,
   Menu,
   X,
-  Sparkles,
   ExternalLink,
-  Layers,
-  BarChart3,
-  ShieldCheck,
   Send,
-  Sliders,
   SlidersHorizontal,
-  Volume2,
-  VolumeX,
   Copy,
   Check,
-  Cpu,
-  ShoppingBag,
-  TrendingUp,
-  Zap,
 } from "lucide-react";
 
 interface CaseStudyModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onInquire: (studyTitle: string) => void;
   study: {
     id: string;
     title: string;
@@ -44,15 +35,18 @@ interface CaseStudyModalProps {
   } | null;
 }
 
-function CaseStudyModal({ isOpen, onClose, study }: CaseStudyModalProps) {
+function CaseStudyModal({ isOpen, onClose, onInquire, study }: CaseStudyModalProps) {
   if (!isOpen || !study) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={study.title}
         className="relative w-full max-w-4xl rounded-2xl border border-sky-500/30 bg-[#060c18] p-5 sm:p-8 shadow-[0_0_60px_rgba(14,165,233,0.3)] signal-modal-animate text-left my-6 max-h-[90vh] overflow-y-auto signal-custom-scroll"
         onClick={(e) => e.stopPropagation()}
       >
@@ -133,12 +127,19 @@ function CaseStudyModal({ isOpen, onClose, study }: CaseStudyModalProps) {
           </div>
         </div>
 
-        <div className="mt-8 pt-4 border-t border-slate-800 flex justify-end">
+        <div className="mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-end gap-3">
           <button
             onClick={onClose}
-            className="signal-capsule-btn signal-capsule-btn-active px-6 py-2.5 rounded-full font-bold text-sm tracking-wide"
+            className="signal-capsule-btn px-5 py-2.5 rounded-full font-semibold text-xs uppercase tracking-wider"
           >
             Close Overview
+          </button>
+          <button
+            onClick={() => onInquire(study.title)}
+            className="signal-capsule-btn signal-capsule-btn-active px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider"
+          >
+            <span>Start a Similar System</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -177,8 +178,9 @@ export function SignalBrandDesigner() {
   // Testimonial selector
   const [activeTestimonial, setActiveTestimonial] = useState<0 | 1 | 2>(0);
 
-  // Copy hex token toast
+  // Copy hex token toast & global toast
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Brand readiness assessment state
   const [auditStage, setAuditStage] = useState<"seed" | "growth" | "enterprise">("growth");
@@ -197,6 +199,37 @@ export function SignalBrandDesigner() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 2800);
+  };
+
+  // Keyboard Escape & body scroll lock for CaseStudyModal
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedCaseStudy(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    if (selectedCaseStudy) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [selectedCaseStudy]);
+
+  // Dynamic waveform telemetry derived from frequency
+  const computedSnr = (40 + ((frequency - 100) / 100) * 14.5).toFixed(1);
+  const computedQFactor = (6.4 + ((frequency - 100) / 100) * 5.2).toFixed(1);
+
   // Calculate brand signal score
   const signalScore = useMemo(() => {
     let score = 40;
@@ -208,10 +241,22 @@ export function SignalBrandDesigner() {
     return Math.min(score, 96);
   }, [auditStage, auditTouchpoints, auditConsistency]);
 
-  const copyToken = (hex: string) => {
-    navigator.clipboard.writeText(hex);
+  const copyToken = (hex: string, name?: string) => {
+    navigator.clipboard?.writeText(hex).catch(() => {});
     setCopiedHex(hex);
+    showToast(`Copied ${name ? `${name} (${hex})` : hex} to clipboard`);
     setTimeout(() => setCopiedHex(null), 2000);
+  };
+
+  const handleInquireFromStudy = (studyTitle: string) => {
+    setSelectedCaseStudy(null);
+    setFormData((prev) => ({
+      ...prev,
+      message: `Interested in a brand system inspired by ${studyTitle}. We are looking to elevate our identity and design tokens.`,
+    }));
+    showToast("Pre-filled inquiry brief from case study");
+    const el = document.getElementById("inquire");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -344,31 +389,32 @@ export function SignalBrandDesigner() {
         /* SIGNAL DESIGN TOKENS — Default: Cyber Cyan Dark Studio       */
         /* ============================================================ */
         .signal-container {
-          --signal-accent:         var(--theme-accent-primary,       #38bdf8);
-          --signal-accent-hover:   var(--theme-accent-primary-hover, #0284c7);
-          --signal-accent-glow:    var(--theme-accent-glow,          rgba(56, 189, 248, 0.4));
-          --signal-accent-sec:     var(--theme-accent-secondary,     #60a5fa);
+          --signal-accent:         #38bdf8;
+          --signal-accent-hover:   #0284c7;
+          --signal-accent-glow:    rgba(56, 189, 248, 0.38);
+          --signal-accent-sec:     #60a5fa;
 
-          --signal-bg:             var(--theme-bg-base,    #030712);
-          --signal-surface:        var(--theme-bg-surface, #060c18);
-          --signal-card:           var(--theme-bg-card,    #0a1122);
-          --signal-card2:          var(--theme-bg-card,    #0d152a);
+          --signal-bg:             #030712;
+          --signal-surface:        #060c18;
+          --signal-card:           #0a1122;
+          --signal-card2:          #0d152a;
 
-          --signal-text:           var(--theme-text-primary,   #f3f4f6);
-          --signal-text-muted:     var(--theme-text-muted,     #94a3b8);
-          --signal-text-dim:       var(--theme-text-secondary, #64748b);
+          --signal-text:           #f3f4f6;
+          --signal-text-muted:     #cbd5e1;
+          --signal-text-dim:       #94a3b8;
 
-          --signal-border:         var(--theme-border, rgba(51, 65, 85, 0.6));
-          --signal-border-dim:     var(--theme-border, rgba(30, 41, 59, 0.6));
+          --signal-border:         rgba(51, 65, 85, 0.65);
+          --signal-border-dim:     rgba(30, 41, 59, 0.7);
 
-          --signal-nav-bg:         rgba(3, 7, 18, 0.88);
+          --signal-nav-bg:         rgba(3, 7, 18, 0.9);
           --signal-nav-border:     rgba(51, 65, 85, 0.6);
 
-          --signal-input-bg:       rgba(11, 19, 36, 0.8);
-          --signal-input-border:   rgba(51, 65, 85, 0.8);
+          --signal-input-bg:       rgba(11, 19, 36, 0.85);
+          --signal-input-border:   rgba(51, 65, 85, 0.85);
 
           background-color: var(--signal-bg);
           color: var(--signal-text);
+          color-scheme: dark;
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
           overflow-x: clip;
           position: relative;
@@ -376,55 +422,65 @@ export function SignalBrandDesigner() {
         }
 
         /* ===== LIGHT MOOD overrides ===== */
-        html.light .signal-container,
-        body.light .signal-container,
-        [data-theme-mood="light"] .signal-container,
-        :root[data-theme-mood="light"] .signal-container,
-        :root[data-theme-active="true"][data-theme-mood="light"] .signal-container,
-        :root.light .signal-container {
-          --signal-bg:             var(--theme-bg-base,    #f8fafc);
-          --signal-surface:        var(--theme-bg-surface, #f1f5f9);
-          --signal-card:           var(--theme-bg-card,    #ffffff);
-          --signal-card2:          var(--theme-bg-card,    #f8fafc);
+        :is(html.light, body.light, [data-theme-mood="light"], :root[data-theme-mood="light"], :root.light) .signal-container {
+          --signal-accent:         #0284c7;
+          --signal-accent-hover:   #0369a1;
+          --signal-accent-glow:    rgba(2, 132, 199, 0.22);
+          --signal-accent-sec:     #0ea5e9;
 
-          --signal-text:           var(--theme-text-primary,   #0f172a);
-          --signal-text-muted:     var(--theme-text-muted,     #334155);
-          --signal-text-dim:       var(--theme-text-secondary, #64748b);
+          --signal-bg:             #f8fafc;
+          --signal-surface:        #f1f5f9;
+          --signal-card:           #ffffff;
+          --signal-card2:          #f8fafc;
 
-          --signal-border:         var(--theme-border, rgba(203, 213, 225, 0.8));
-          --signal-border-dim:     var(--theme-border, rgba(226, 232, 240, 0.8));
+          --signal-text:           #0f172a;
+          --signal-text-muted:     #334155;
+          --signal-text-dim:       #64748b;
+
+          --signal-border:         #cbd5e1;
+          --signal-border-dim:     #e2e8f0;
 
           --signal-nav-bg:         rgba(248, 250, 252, 0.94);
-          --signal-nav-border:     rgba(203, 213, 225, 0.8);
+          --signal-nav-border:     #e2e8f0;
 
           --signal-input-bg:       #ffffff;
-          --signal-input-border:   rgba(203, 213, 225, 0.9);
+          --signal-input-border:   #cbd5e1;
+          color-scheme: light;
         }
 
         /* ===== DARK MOOD (explicit) ===== */
-        html.dark .signal-container,
-        body.dark .signal-container,
-        [data-theme-mood="dark"] .signal-container,
-        :root[data-theme-mood="dark"] .signal-container,
-        :root[data-theme-active="true"][data-theme-mood="dark"] .signal-container,
-        :root.dark .signal-container {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root[data-theme-mood="dark"], :root.dark) .signal-container {
+          --signal-accent:         #38bdf8;
+          --signal-accent-hover:   #0284c7;
+          --signal-accent-glow:    rgba(56, 189, 248, 0.38);
+          --signal-accent-sec:     #60a5fa;
+
           --signal-bg:             var(--theme-bg-base,    #030712);
           --signal-surface:        var(--theme-bg-surface, #060c18);
           --signal-card:           var(--theme-bg-card,    #0a1122);
-          --signal-card2:          var(--theme-bg-card,    #0d152a);
+          --signal-card2:          var(--theme-bg-card-hover, #0d152a);
 
           --signal-text:           var(--theme-text-primary,   #f3f4f6);
-          --signal-text-muted:     var(--theme-text-muted,     #94a3b8);
-          --signal-text-dim:       var(--theme-text-secondary, #64748b);
+          --signal-text-muted:     var(--theme-text-secondary, #cbd5e1);
+          --signal-text-dim:       var(--theme-text-muted,     #94a3b8);
 
-          --signal-border:         var(--theme-border, rgba(51, 65, 85, 0.6));
-          --signal-border-dim:     var(--theme-border, rgba(30, 41, 59, 0.6));
+          --signal-border:         var(--theme-border, rgba(51, 65, 85, 0.65));
+          --signal-border-dim:     rgba(30, 41, 59, 0.7);
 
-          --signal-nav-bg:         rgba(3, 7, 18, 0.88);
+          --signal-nav-bg:         rgba(3, 7, 18, 0.9);
           --signal-nav-border:     rgba(51, 65, 85, 0.6);
 
-          --signal-input-bg:       rgba(11, 19, 36, 0.8);
-          --signal-input-border:   rgba(51, 65, 85, 0.8);
+          --signal-input-bg:       rgba(11, 19, 36, 0.85);
+          --signal-input-border:   rgba(51, 65, 85, 0.85);
+          color-scheme: dark;
+        }
+
+        /* Custom / Immersive Background Support */
+        :is(:root[data-theme-bg-mode="custom"], :root[data-theme-bg-immersive="true"]) .signal-container {
+          --signal-bg:      var(--theme-bg-base, var(--signal-bg));
+          --signal-surface: var(--theme-bg-card, var(--signal-surface));
+          --signal-card:    var(--theme-bg-surface, var(--signal-card));
+          --signal-border:  var(--theme-border, var(--signal-border));
         }
 
         /* ===== Non-original preset: use theme accent ===== */
@@ -478,11 +534,11 @@ export function SignalBrandDesigner() {
         }
 
         .signal-navbar-sticky {
-          position: fixed;
+          position: sticky;
           top: 0;
           left: 0;
           right: 0;
-          z-index: 50;
+          z-index: 40;
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
           background-color: var(--signal-nav-bg);
@@ -855,25 +911,48 @@ export function SignalBrandDesigner() {
           color: #ffffff !important;
         }
 
-        /* Backgrounds: convert dark cards, containers & gradients into light card backgrounds */
-        html.light .signal-container [class*="bg-[#0"],
-        html.light .signal-container [class*="bg-[#1"],
-        html.light .signal-container .bg-slate-900,
-        html.light .signal-container .bg-slate-950,
-        [data-theme-mood="light"] .signal-container [class*="bg-[#0"],
-        [data-theme-mood="light"] .signal-container [class*="bg-[#1"],
-        [data-theme-mood="light"] .signal-container .bg-slate-900,
-        [data-theme-mood="light"] .signal-container .bg-slate-950 {
+        /* Backgrounds: convert dark cards, containers & dark gradients into crisp light surfaces */
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container :is(
+          [class*="bg-[#0"],
+          [class*="bg-[#1"],
+          .bg-slate-900,
+          .bg-slate-950,
+          [class*="from-[#0"],
+          [class*="from-[#1"],
+          [class*="from-sky-950"],
+          [class*="to-slate-950"]
+        ):not(.signal-swatch-pill) {
           background: var(--signal-card) !important;
           background-image: none !important;
         }
 
-        html.light .signal-container [class*="bg-slate-900/"],
-        html.light .signal-container [class*="bg-slate-950/"],
-        [data-theme-mood="light"] .signal-container [class*="bg-slate-900/"],
-        [data-theme-mood="light"] .signal-container [class*="bg-slate-950/"] {
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container :is(
+          [class*="bg-slate-900/"],
+          [class*="bg-slate-950/"]
+        ):not(.signal-swatch-pill) {
           background: var(--signal-surface) !important;
           background-image: none !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container .bg-slate-800 {
+          background-color: #e2e8f0 !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container .signal-swatch-pill {
+          background-color: rgba(15, 23, 42, 0.84) !important;
+          color: #ffffff !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container footer a:hover {
+          color: var(--signal-accent) !important;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container .signal-ambient-layer {
+          opacity: 0.45;
+        }
+
+        :is(html.light, body.light, [data-theme-mood="light"], :root.light) .signal-container .signal-range-slider {
+          background: #cbd5e1 !important;
         }
 
         /* Section backgrounds in light mode */
@@ -1068,25 +1147,43 @@ export function SignalBrandDesigner() {
         }
       `}</style>
       {/* Background Ambience & Glows */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+      <div className="signal-ambient-layer fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute top-[-10%] left-[20%] w-[550px] h-[550px] rounded-full bg-sky-600/10 blur-[140px]" />
         <div className="absolute top-[40%] right-[-5%] w-[500px] h-[500px] rounded-full bg-blue-600/10 blur-[150px]" />
         <div className="absolute bottom-[20%] left-[-5%] w-[450px] h-[450px] rounded-full bg-cyan-600/10 blur-[130px]" />
         <div className="absolute bottom-[5%] right-[20%] w-[500px] h-[500px] rounded-full bg-amber-600/5 blur-[160px]" />
         {/* Subtle grid pattern */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.04]"
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #38bdf8 1px, transparent 0)`,
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--signal-accent, #38bdf8) 1px, transparent 0)`,
             backgroundSize: "36px 36px",
           }}
         />
       </div>
 
+      {/* Toast Feedback */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 right-5 z-[90] flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-mono font-semibold shadow-xl backdrop-blur-md signal-modal-animate"
+          style={{
+            backgroundColor: "var(--signal-card)",
+            borderColor: "var(--signal-accent)",
+            color: "var(--signal-text)",
+          }}
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--signal-accent)" }} />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
       {/* Case Study Modal */}
       <CaseStudyModal
         isOpen={!!selectedCaseStudy}
         onClose={() => setSelectedCaseStudy(null)}
+        onInquire={handleInquireFromStudy}
         study={selectedCaseStudy}
       />
 
@@ -1215,11 +1312,8 @@ export function SignalBrandDesigner() {
         )}
       </header>
 
-      {/* Spacer for fixed navbar */}
-      <div className="h-20" />
-
       {/* HERO SECTION WITH INTERACTIVE WAVEFORM TUNER */}
-      <section className="relative z-10 pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+      <section className="relative z-10 pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Copy */}
@@ -1264,7 +1358,7 @@ export function SignalBrandDesigner() {
             <div className="lg:col-span-5 relative flex flex-col items-center justify-center">
               <div className="relative w-full max-w-md rounded-2xl border border-sky-500/20 bg-gradient-to-b from-sky-950/20 to-slate-950/60 p-6 flex flex-col justify-center items-center overflow-hidden signal-card-glow">
                 {/* Horizontal Waveform Vector */}
-                <div className="w-full signal-wave-glow py-2">
+                <div className={`w-full py-2 transition-opacity duration-300 ${isSignalLive ? "signal-wave-glow" : "opacity-60"}`}>
                   <svg
                     viewBox="0 0 400 160"
                     fill="none"
@@ -1336,8 +1430,8 @@ export function SignalBrandDesigner() {
                       <span className={`w-1.5 h-1.5 rounded-full ${isSignalLive ? "bg-sky-400 animate-ping" : "bg-slate-600"}`} />
                       <span>{isSignalLive ? "SIGNAL ACTIVE" : "SIGNAL PAUSED"}</span>
                     </button>
-                    <span>SNR: +46.4 dB</span>
-                    <span>Q-FACTOR: 8.9</span>
+                    <span>SNR: +{computedSnr} dB</span>
+                    <span>Q-FACTOR: {computedQFactor}</span>
                   </div>
                 </div>
               </div>
@@ -1349,7 +1443,7 @@ export function SignalBrandDesigner() {
       {/* POSITIONING / PHILOSOPHY SECTION */}
       <section
         id="philosophy"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#02050e]/60"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#02050e]/60"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-left">
@@ -1425,7 +1519,7 @@ export function SignalBrandDesigner() {
       {/* SELECTED WORK SECTION WITH CATEGORY FILTER */}
       <section
         id="work"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
@@ -1464,7 +1558,7 @@ export function SignalBrandDesigner() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             {/* CASE STUDY 1: QUANTUM LEAP (FinTech / SaaS) */}
             {(activeCategory === "all" || activeCategory === "fintech") && (
-              <div className="rounded-2xl border border-slate-800 bg-[#060c18]/90 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-sky-500/50 signal-card-glow text-left">
+              <div className={`${activeCategory === "fintech" ? "lg:col-span-2" : ""} rounded-2xl border border-slate-800 bg-[#060c18]/90 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-sky-500/50 signal-card-glow text-left`}>
                 <div>
                   <div className="flex items-start justify-between mb-4">
                     <div>
@@ -1584,7 +1678,7 @@ export function SignalBrandDesigner() {
 
             {/* CASE STUDY 2: AURORA HOME (Lifestyle / E-commerce) */}
             {(activeCategory === "all" || activeCategory === "lifestyle") && (
-              <div className="rounded-2xl border border-slate-800 bg-[#060c18]/90 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-sky-500/50 signal-card-glow text-left">
+              <div className={`${activeCategory === "lifestyle" ? "lg:col-span-2" : ""} rounded-2xl border border-slate-800 bg-[#060c18]/90 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-sky-500/50 signal-card-glow text-left`}>
                 <div>
                   <div className="flex items-start justify-between mb-4">
                     <div>
@@ -1818,7 +1912,7 @@ export function SignalBrandDesigner() {
       {/* INTERACTIVE DESIGN TOKEN & COLOR PALETTE INSPECTOR */}
       <section
         id="tokens"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#020612]/70"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#020612]/70"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-left">
@@ -1842,21 +1936,23 @@ export function SignalBrandDesigner() {
               { name: "Amber 500", hex: "#F59E0B", role: "High-Priority Action" },
               { name: "Violet 500", hex: "#A855F7", role: "Neural Cluster" },
             ].map((token, idx) => (
-              <div
+              <button
                 key={idx}
-                onClick={() => copyToken(token.hex)}
-                className="p-3 rounded-xl border border-slate-800 bg-[#060c18] hover:border-sky-500/50 cursor-pointer transition-all group flex flex-col justify-between"
+                type="button"
+                onClick={() => copyToken(token.hex, token.name)}
+                aria-label={`Copy ${token.name} ${token.hex}`}
+                className="p-3 rounded-xl border border-slate-800 bg-[#060c18] hover:border-sky-500/50 cursor-pointer transition-all group flex flex-col justify-between text-left"
               >
                 <div
                   className="w-full h-14 rounded-lg mb-3 shadow-inner relative flex items-center justify-center"
                   style={{ backgroundColor: token.hex }}
                 >
                   {copiedHex === token.hex ? (
-                    <span className="px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-mono text-cyan-300 flex items-center gap-1 font-bold">
+                    <span className="signal-swatch-pill px-2 py-0.5 rounded bg-slate-950/85 text-[10px] font-mono text-cyan-300 flex items-center gap-1 font-bold">
                       <Check className="w-3 h-3" /> Copied
                     </span>
                   ) : (
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-2 py-0.5 rounded bg-slate-950/70 text-[10px] font-mono text-white flex items-center gap-1">
+                    <span className="signal-swatch-pill opacity-0 group-hover:opacity-100 transition-opacity px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-mono text-white flex items-center gap-1">
                       <Copy className="w-3 h-3" /> Copy
                     </span>
                   )}
@@ -1866,7 +1962,7 @@ export function SignalBrandDesigner() {
                   <div className="text-[11px] text-sky-400 font-mono font-semibold">{token.hex}</div>
                   <div className="text-[9px] text-slate-500 uppercase tracking-wider mt-1">{token.role}</div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -1875,7 +1971,7 @@ export function SignalBrandDesigner() {
       {/* THE PROCESS SECTION */}
       <section
         id="process"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#020611]/80"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#020611]/80"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-left">
@@ -1980,7 +2076,7 @@ export function SignalBrandDesigner() {
       {/* INTERACTIVE "SIGNAL STRENGTH" BRAND READINESS AUDIT CALCULATOR */}
       <section
         id="audit"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#030815]/90"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#030815]/90"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-sky-500/30 bg-[#060c18] p-6 sm:p-10 signal-card-glow text-left">
@@ -2114,8 +2210,9 @@ export function SignalBrandDesigner() {
                     projectType: "Full Brand Identity",
                     message: `Signal Strength Score: ${signalScore}%. Growth Stage: ${auditStage}. Touchpoints: ${auditTouchpoints}. Consistency: ${auditConsistency}. We need to amplify our brand clarity.`,
                   }));
+                  showToast(`Audit score (${signalScore}%) loaded into inquiry brief`);
                 }}
-                className="px-5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0 text-center"
+                className="px-5 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0 text-center"
               >
                 Transmit to Brief &rarr;
               </a>
@@ -2127,7 +2224,7 @@ export function SignalBrandDesigner() {
       {/* CREDIBLE OUTCOMES & MULTI-FOUNDER TESTIMONIALS */}
       <section
         id="outcomes"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-10">
@@ -2136,9 +2233,9 @@ export function SignalBrandDesigner() {
             </h2>
 
             {/* Client Logo Strip */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-60 font-mono text-xs sm:text-sm tracking-widest uppercase">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-70 font-mono text-xs sm:text-sm tracking-widest uppercase">
               <span className="hover:opacity-100 hover:text-sky-400 transition-all cursor-default">
-                client
+                ◈ aetheris
               </span>
               <span className="hover:opacity-100 hover:text-sky-400 transition-all cursor-default">
                 • quantpulse
@@ -2240,7 +2337,7 @@ export function SignalBrandDesigner() {
       {/* CONFIDENT INQUIRY PATH (CONTACT FORM) */}
       <section
         id="inquire"
-        className="relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#02050e]"
+        className="scroll-mt-24 relative z-10 py-16 sm:py-24 border-t border-slate-800/80 bg-[#02050e]"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-slate-800 bg-[#060c18]/95 p-6 sm:p-10 signal-card-glow text-center">
@@ -2284,10 +2381,17 @@ export function SignalBrandDesigner() {
               <form onSubmit={handleSubmit} className="space-y-4 text-left">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
+                    <label
+                      htmlFor="signal-name"
+                      className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                    >
+                      Name *
+                    </label>
                     <input
+                      id="signal-name"
                       type="text"
                       required
-                      placeholder="Name"
+                      placeholder="Alex Mercer"
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
@@ -2297,9 +2401,16 @@ export function SignalBrandDesigner() {
                   </div>
 
                   <div>
+                    <label
+                      htmlFor="signal-company"
+                      className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                    >
+                      Company / Organization
+                    </label>
                     <input
+                      id="signal-company"
                       type="text"
-                      placeholder="Company / Organization"
+                      placeholder="Quantum Leap"
                       value={formData.company}
                       onChange={(e) =>
                         setFormData({ ...formData, company: e.target.value })
@@ -2310,10 +2421,17 @@ export function SignalBrandDesigner() {
                 </div>
 
                 <div>
+                  <label
+                    htmlFor="signal-email"
+                    className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                  >
+                    Work Email *
+                  </label>
                   <input
+                    id="signal-email"
                     type="email"
                     required
-                    placeholder="Work Email"
+                    placeholder="alex@company.com"
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
@@ -2324,51 +2442,78 @@ export function SignalBrandDesigner() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <select
-                      value={formData.projectType}
-                      onChange={(e) =>
-                        setFormData({ ...formData, projectType: e.target.value })
-                      }
-                      className="signal-input w-full rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer"
+                    <label
+                      htmlFor="signal-project-type"
+                      className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5"
                     >
-                      <option value="Full Brand Identity" className="bg-slate-900 text-white">
-                        Project: Full Brand Identity
-                      </option>
-                      <option value="Design System & Guidelines" className="bg-slate-900 text-white">
-                        Project: Design System &amp; Tokens
-                      </option>
-                      <option value="Deep Tech & AI Visual Platform" className="bg-slate-900 text-white">
-                        Project: Deep Tech / AI Platform
-                      </option>
-                      <option value="Lifestyle Storefront & Packaging" className="bg-slate-900 text-white">
-                        Project: Storefront &amp; Packaging
-                      </option>
-                    </select>
+                      Project Scope
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="signal-project-type"
+                        value={formData.projectType}
+                        onChange={(e) =>
+                          setFormData({ ...formData, projectType: e.target.value })
+                        }
+                        className="signal-input w-full rounded-xl pl-4 pr-10 py-3 text-sm appearance-none cursor-pointer"
+                      >
+                        <option value="Full Brand Identity" className="bg-slate-900 text-white">
+                          Full Brand Identity
+                        </option>
+                        <option value="Design System & Guidelines" className="bg-slate-900 text-white">
+                          Design System &amp; Tokens
+                        </option>
+                        <option value="Deep Tech & AI Visual Platform" className="bg-slate-900 text-white">
+                          Deep Tech / AI Platform
+                        </option>
+                        <option value="Lifestyle Storefront & Packaging" className="bg-slate-900 text-white">
+                          Storefront &amp; Packaging
+                        </option>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                    </div>
                   </div>
 
                   <div>
-                    <select
-                      value={formData.budget}
-                      onChange={(e) =>
-                        setFormData({ ...formData, budget: e.target.value })
-                      }
-                      className="signal-input w-full rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer"
+                    <label
+                      htmlFor="signal-budget"
+                      className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5"
                     >
-                      <option value="$15k - $25k" className="bg-slate-900 text-white">
-                        Estimated Budget: $15k - $25k
-                      </option>
-                      <option value="$25k - $50k" className="bg-slate-900 text-white">
-                        Estimated Budget: $25k - $50k
-                      </option>
-                      <option value="$50k+" className="bg-slate-900 text-white">
-                        Estimated Budget: $50k+ (Comprehensive)
-                      </option>
-                    </select>
+                      Estimated Budget
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="signal-budget"
+                        value={formData.budget}
+                        onChange={(e) =>
+                          setFormData({ ...formData, budget: e.target.value })
+                        }
+                        className="signal-input w-full rounded-xl pl-4 pr-10 py-3 text-sm appearance-none cursor-pointer"
+                      >
+                        <option value="$15k - $25k" className="bg-slate-900 text-white">
+                          $15k - $25k
+                        </option>
+                        <option value="$25k - $50k" className="bg-slate-900 text-white">
+                          $25k - $50k
+                        </option>
+                        <option value="$50k+" className="bg-slate-900 text-white">
+                          $50k+ (Comprehensive)
+                        </option>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                    </div>
                   </div>
                 </div>
 
                 <div>
+                  <label
+                    htmlFor="signal-message"
+                    className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5"
+                  >
+                    Project Brief &amp; Timeline *
+                  </label>
                   <textarea
+                    id="signal-message"
                     rows={4}
                     required
                     placeholder="Tell me about your project, current brand challenges, and timeline..."
@@ -2403,7 +2548,7 @@ export function SignalBrandDesigner() {
       </section>
 
       {/* FOOTER */}
-      <footer className="relative z-10 border-t border-slate-800/80 bg-[#02050c] py-12">
+      <footer className="relative z-10 border-t border-slate-800/80 bg-[#02050c] pt-12 pb-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
             {/* Logo */}

@@ -16,7 +16,123 @@ export function PeoplePulseLayout({ children }: PeoplePulseLayoutProps) {
   const basePath = isShortPath ? '/peoplepulse' : '/saas/peoplepulse-hr'
 
   return (
-    <div className="min-h-screen bg-[#FAFAFC] text-[#0F172A] font-sans antialiased selection:bg-[#2563EB] selection:text-white">
+    <div className="peoplepulse-theme min-h-screen bg-[#FAFAFC] text-[#0F172A] font-sans antialiased selection:bg-[#2563EB] selection:text-white">
+      <style>{`
+        .peoplepulse-theme {
+          --pp-bg: #fafafc;
+          --pp-surface: #ffffff;
+          --pp-surface-alt: #f3f6fb;
+          --pp-border: rgba(15, 23, 42, 0.1);
+          --pp-text: #0f172a;
+          --pp-text-secondary: #334155;
+          --pp-text-muted: #64748b;
+          --pp-accent: #2563eb;
+          --pp-accent-hover: #1d4ed8;
+          --pp-accent-secondary: #0d9488;
+          --pp-hero-grad-from: #1d4ed8;
+          --pp-hero-grad-via: #0d9488;
+          --pp-hero-grad-to: #0f766e;
+
+          color-scheme: light;
+          background-color: var(--pp-bg);
+          color: var(--pp-text);
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        :root[data-theme-preset]:not([data-theme-preset="original"]) .peoplepulse-theme {
+          --pp-accent: var(--theme-accent-primary, #2563eb);
+          --pp-accent-hover: var(--theme-accent-primary-hover, #1d4ed8);
+          --pp-accent-secondary: var(--theme-accent-secondary, #0d9488);
+          --pp-hero-grad-from: var(--theme-accent-primary, #1d4ed8);
+          --pp-hero-grad-via: var(--theme-accent-secondary, #0d9488);
+          --pp-hero-grad-to: var(--theme-accent-primary-hover, #0f766e);
+        }
+
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme {
+          --pp-bg: #070c17;
+          --pp-surface: #0e1628;
+          --pp-surface-alt: #131f38;
+          --pp-border: rgba(148, 163, 184, 0.16);
+          --pp-text: #f8fafc;
+          --pp-text-secondary: #cbd5e1;
+          --pp-text-muted: #94a3b8;
+          --pp-accent: #3b82f6;
+          --pp-accent-hover: #60a5fa;
+          --pp-accent-secondary: #2dd4bf;
+          --pp-hero-grad-from: #60a5fa;
+          --pp-hero-grad-via: #2dd4bf;
+          --pp-hero-grad-to: #5eead4;
+
+          color-scheme: dark;
+          background-color: var(--pp-bg) !important;
+          color: var(--pp-text) !important;
+        }
+
+        :root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .peoplepulse-theme {
+          --pp-hero-grad-from: var(--theme-accent-primary, #60a5fa);
+          --pp-hero-grad-via: var(--theme-accent-secondary, #2dd4bf);
+          --pp-hero-grad-to: var(--theme-accent-primary-hover, #5eead4);
+        }
+
+        /* Hero Heading & Gradient Colors (Light & Dark) */
+        .peoplepulse-theme .pp-hero-heading {
+          color: var(--pp-text) !important;
+        }
+        .peoplepulse-theme .pp-hero-gradient {
+          background-image: linear-gradient(
+            90deg,
+            var(--pp-hero-grad-from) 0%,
+            var(--pp-hero-grad-via) 52%,
+            var(--pp-hero-grad-to) 100%
+          );
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+
+        /* Adaptive Hero Section & Dark Mode Cascade */
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .pp-hero-section {
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--pp-accent) 14%, var(--pp-bg)) 0%,
+            color-mix(in srgb, var(--pp-accent-secondary) 8%, var(--pp-bg)) 55%,
+            var(--pp-bg) 100%
+          ) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-white,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-white\\/95 {
+          background-color: var(--pp-surface) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-\\[\\#FAFAFC\\],
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-slate-50,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-\\[\\#EFF6FF\\],
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-\\[\\#F5F3FF\\],
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-\\[\\#ECFDF5\\],
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .bg-\\[\\#FFFBEB\\] {
+          background-color: var(--pp-surface-alt) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-\\[\\#0F172A\\],
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-slate-900,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-slate-800 {
+          color: var(--pp-text) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-slate-700,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-slate-600 {
+          color: var(--pp-text-secondary) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-slate-500,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .text-slate-400 {
+          color: var(--pp-text-muted) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .border-slate-100,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .border-slate-200,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .border-blue-100,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .border-purple-100,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .border-emerald-100,
+        :is(html.dark, [data-theme-mood="dark"]) .peoplepulse-theme .border-amber-100 {
+          border-color: var(--pp-border) !important;
+        }
+      `}</style>
       {/* Top Main Navbar */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">

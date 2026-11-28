@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   ArrowRight,
   Award,
-  BadgeCheck,
   Building2,
   Calculator,
   Camera,
@@ -14,24 +13,17 @@ import {
   CloudRain,
   Eye,
   FileCheck2,
-  Flame,
   Hammer,
   HelpCircle,
   Home,
   Layers,
-  Mail,
-  MapPin,
   Menu,
   Phone,
-  Search,
   Shield,
-  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Star,
-  Umbrella,
   UploadCloud,
-  Wind,
   Wrench,
   X,
   Zap,
@@ -39,25 +31,42 @@ import {
 import { imageUrl } from "../../assets/images";
 
 // Asset Image Resolvers
-const heroImg = imageUrl("Construction/summitroof/hero.webp") || "/images/Construction/summitroof/hero.webp";
-const homeImg = imageUrl("Construction/summitroof/home.webp") || "/images/Construction/summitroof/home.webp";
-const inspectionImg = imageUrl("Construction/summitroof/inspection.webp") || "/images/Construction/summitroof/inspection.webp";
-const leakDetectionImg = imageUrl("Construction/summitroof/leakdetaction.webp") || "/images/Construction/summitroof/leakdetaction.webp";
-const repairImg = imageUrl("Construction/summitroof/repair.webp") || "/images/Construction/summitroof/repair.webp";
-const replacementImg = imageUrl("Construction/summitroof/replacement.webp") || "/images/Construction/summitroof/replacement.webp";
-const roofImg = imageUrl("Construction/summitroof/roof.webp") || "/images/Construction/summitroof/roof.webp";
-const stormRepairImg = imageUrl("Construction/summitroof/stromrepair.webp") || "/images/Construction/summitroof/stromrepair.webp";
-const supportImg = imageUrl("Construction/summitroof/support.webp") || "/images/Construction/summitroof/support.webp";
-const teamImg = imageUrl("Construction/summitroof/team.webp") || "/images/Construction/summitroof/team.webp";
+const heroImg =
+  imageUrl("Construction/summitroof/hero.webp") ||
+  "/images/Construction/summitroof/hero.webp";
+const homeImg =
+  imageUrl("Construction/summitroof/home.webp") ||
+  "/images/Construction/summitroof/home.webp";
+const inspectionImg =
+  imageUrl("Construction/summitroof/inspection.webp") ||
+  "/images/Construction/summitroof/inspection.webp";
+const repairImg =
+  imageUrl("Construction/summitroof/repair.webp") ||
+  "/images/Construction/summitroof/repair.webp";
+const replacementImg =
+  imageUrl("Construction/summitroof/replacement.webp") ||
+  "/images/Construction/summitroof/replacement.webp";
+const roofImg =
+  imageUrl("Construction/summitroof/roof.webp") ||
+  "/images/Construction/summitroof/roof.webp";
+const stormRepairImg =
+  imageUrl("Construction/summitroof/stromrepair.webp") ||
+  "/images/Construction/summitroof/stromrepair.webp";
+const supportImg =
+  imageUrl("Construction/summitroof/support.webp") ||
+  "/images/Construction/summitroof/support.webp";
+const teamImg =
+  imageUrl("Construction/summitroof/team.webp") ||
+  "/images/Construction/summitroof/team.webp";
 
 // Nav Items
 const navItems = [
   { label: "Roof Anatomy", id: "sr-anatomy" },
   { label: "Before & After", id: "sr-compare" },
   { label: "Hail Diagnostic", id: "sr-hail" },
+  { label: "Color Studio", id: "sr-colors" },
   { label: "Cost Estimator", id: "sr-estimator" },
   { label: "Services", id: "sr-services" },
-  { label: "Color Studio", id: "sr-colors" },
   { label: "Process", id: "sr-process" },
   { label: "FAQs", id: "sr-faq" },
 ];
@@ -70,7 +79,11 @@ const roofLayers = [
     tag: "Substrate Layer",
     desc: "1/2-inch CDX plywood or OSB sheathing that forms the structural foundation. We inspect and replace all rot, water stains, and sagging sheets before installing underlayment.",
     badge: "Structural Base",
-    specs: ["Meets TN IRC Building Code", "H-Clip expansion spacing", "Galvanized 8d ring shank nails"],
+    specs: [
+      "Meets TN IRC Building Code",
+      "H-Clip expansion spacing",
+      "Galvanized 8d ring shank nails",
+    ],
   },
   {
     id: 2,
@@ -78,7 +91,11 @@ const roofLayers = [
     tag: "Ice & Water Shield",
     desc: "Self-sealing SBS-modified asphalt membrane installed in valleys, eaves, rakes, and chimney flashings to prevent wind-driven rain and ice dam backups from penetrating.",
     badge: "Waterproof Shield",
-    specs: ["100% waterproof adhesion", "Self-seals around fastener penetrations", "ASTM D1970 certified"],
+    specs: [
+      "100% waterproof adhesion",
+      "Self-seals around fastener penetrations",
+      "ASTM D1970 certified",
+    ],
   },
   {
     id: 3,
@@ -86,7 +103,11 @@ const roofLayers = [
     tag: "Breathing Membrane",
     desc: "High-traction spunbound polypropylene synthetic underlayment that repels moisture while allowing internal attic moisture vapors to escape cleanly.",
     badge: "Vapor Control",
-    specs: ["10x stronger than felt paper", "UV-stabilized for 180 days", "Class A fire rating"],
+    specs: [
+      "10x stronger than felt paper",
+      "UV-stabilized for 180 days",
+      "Class A fire rating",
+    ],
   },
   {
     id: 4,
@@ -94,7 +115,11 @@ const roofLayers = [
     tag: "Perimeter Lock",
     desc: "Factory-applied DuraGrip™ adhesive starter courses that lock the perimeter shingles tight against extreme upward wind shear along the roof edges.",
     badge: "130 MPH Wind Lock",
-    specs: ["Prevents shingle blow-off", "Pre-cut clean edge alignment", "Meets high-velocity hurricane zones"],
+    specs: [
+      "Prevents shingle blow-off",
+      "Pre-cut clean edge alignment",
+      "Meets high-velocity hurricane zones",
+    ],
   },
   {
     id: 5,
@@ -102,15 +127,23 @@ const roofLayers = [
     tag: "Primary Armor",
     desc: "Architectural shingles with StrikeZone™ nailing area and LayerLock™ dual-phase mechanical bond for maximum wind and impact resistance.",
     badge: "Lifetime Defense",
-    specs: ["Class A Fire Resistance", "StainGuard Plus™ Algae Defense", "50-Year Non-Prorated Warranty"],
+    specs: [
+      "Class A Fire Resistance",
+      "StainGuard Plus™ Algae Defense",
+      "50-Year Non-Prorated Warranty",
+    ],
   },
   {
     id: 6,
     name: "Cobra® Attic Ridge Ventilation",
-    tag: "Exhaust Exhaust",
+    tag: "Attic Exhaust",
     desc: "Continuous ridge vent combined with TimberTex® premium ridge caps to exhaust scorching summer attic heat and prevent winter condensation rot.",
     badge: "Thermal Balance",
-    specs: ["Low-profile architectural fit", "Exceeds 1:150 intake/exhaust ratio", "Prevents mold & roof deck warp"],
+    specs: [
+      "Low-profile architectural fit",
+      "Exceeds 1:150 intake/exhaust ratio",
+      "Prevents mold & roof deck warp",
+    ],
   },
 ];
 
@@ -164,32 +197,32 @@ const hailTiers = [
     size: '0.75" (Dime / Penny)',
     wind: "40–50 MPH",
     risk: "Low / Cosmetic",
+    severity: "low" as const,
     prob: "25% Claim Approval",
-    color: "#eab308",
     desc: "Light granule loss on older shingles. Minor gutter spatter. Recommended for 21-point check to verify sealant strip intactness.",
   },
   {
     size: '1.25" (Half Dollar)',
     wind: "50–65 MPH",
     risk: "Moderate Structural",
+    severity: "moderate" as const,
     prob: "75% Claim Approval",
-    color: "#f97316",
     desc: "Fractured fiberglass matting beneath granules, bruised asphalt cores, and dented soft metal roof vents. Insurance inspection advised.",
   },
   {
     size: '1.75" (Golf Ball)',
     wind: "65–80 MPH",
     risk: "Severe Damage",
+    severity: "severe" as const,
     prob: "95% Claim Approval",
-    color: "#ea580c",
     desc: "Punctured shingles, cracked underlayment, shattered ridge caps, and dented AC fins. High risk of immediate internal water infiltration.",
   },
   {
     size: '2.50"+ (Tennis / Baseball)',
     wind: "80+ MPH",
     risk: "Catastrophic Emergency",
+    severity: "critical" as const,
     prob: "100% Full Replacement",
-    color: "#ef4444",
     desc: "Severe deck penetration, shattered tile/shingles, and total flashing tear-away. Requires immediate 24/7 emergency tarp dispatch.",
   },
 ];
@@ -233,7 +266,7 @@ export function SummitRoofCo() {
 
   // Estimator State
   const [estService, setEstService] = useState("hdz_shingles");
-  const [estSquares, setEstSquares] = useState(32); // 32 squares = ~3,200 sq ft
+  const [estSquares, setEstSquares] = useState(32);
 
   // Nav scroll state
   const [scrolled, setScrolled] = useState(false);
@@ -247,12 +280,16 @@ export function SummitRoofCo() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
   // Close menu on ESC key
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -275,10 +312,10 @@ export function SummitRoofCo() {
         setActiveNav("");
         return;
       }
-      const offset = window.scrollY + 180;
+      const threshold = 180;
       for (let i = navItems.length - 1; i >= 0; i--) {
         const el = document.getElementById(navItems[i].id);
-        if (el && el.offsetTop <= offset) {
+        if (el && el.getBoundingClientRect().top <= threshold) {
           setActiveNav(navItems[i].id);
           break;
         }
@@ -295,8 +332,8 @@ export function SummitRoofCo() {
     const el = document.getElementById(id);
     if (el) {
       const yOffset = -80;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
 
@@ -313,7 +350,10 @@ export function SummitRoofCo() {
   };
 
   const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    handleSliderMove(e.touches[0].clientX, e.currentTarget.getBoundingClientRect());
+    handleSliderMove(
+      e.touches[0].clientX,
+      e.currentTarget.getBoundingClientRect()
+    );
   };
 
   // Estimator Calculation
@@ -337,6 +377,7 @@ export function SummitRoofCo() {
   return (
     <div className="sr-site" id="sr-top">
       <style>{css}</style>
+
       {/* 1. Top Emergency Dispatch Bar */}
       <div className="sr-dispatch-bar">
         <div className="sr-wrap sr-dispatch-content">
@@ -345,13 +386,15 @@ export function SummitRoofCo() {
               <span className="sr-pulse-dot"></span>
               24/7 Rapid Storm &amp; Leak Dispatch Active
             </span>
-            <span className="hidden md:inline text-xs text-slate-400">
+            <span className="hidden md:inline text-xs sr-text-muted">
               State General Contractor License: TN #68492 • GAF Master Elite® #ME40918
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold">
-            <span className="hidden sm:inline text-slate-300">Middle Tennessee Command Center</span>
-            <a href="tel:8333657663" className="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-1">
+            <span className="hidden sm:inline sr-text-secondary">
+              Middle Tennessee Command Center
+            </span>
+            <a href="tel:8333657663" className="sr-dispatch-phone">
               <Phone className="w-3.5 h-3.5" /> (833) 365-ROOF (7663)
             </a>
           </div>
@@ -361,7 +404,11 @@ export function SummitRoofCo() {
       {/* 2. Main Sticky Header */}
       <header className={`sr-header-nav${scrolled ? " scrolled" : ""}`}>
         <div className="sr-wrap sr-nav-container">
-          <a href="#sr-top" className="sr-brand-logo" onClick={(e) => scrollTo(e, "sr-top")}>
+          <a
+            href="#sr-top"
+            className="sr-brand-logo"
+            onClick={(e) => scrollTo(e, "sr-top")}
+          >
             <div className="sr-logo-icon">
               <Shield className="w-6 h-6" />
             </div>
@@ -418,7 +465,10 @@ export function SummitRoofCo() {
       )}
 
       {/* Mobile Slide-In Drawer */}
-      <div className={`sr-mobile-drawer${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
+      <div
+        className={`sr-mobile-drawer${menuOpen ? " is-open" : ""}`}
+        aria-hidden={!menuOpen}
+      >
         <div className="sr-mobile-drawer-header">
           <div className="sr-brand-logo">
             <div className="sr-logo-icon">
@@ -474,7 +524,7 @@ export function SummitRoofCo() {
         </div>
       </div>
 
-      {/* 3. Hero Section (Obsidian & Alpine Copper) */}
+      {/* 3. Hero Section (Obsidian & Alpine Copper / Clean Alpine Light) */}
       <section className="sr-hero-split">
         <img
           src={heroImg}
@@ -494,7 +544,9 @@ export function SummitRoofCo() {
                 <span>Crafted for generations.</span>
               </h1>
               <p className="sr-hero-lead">
-                Middle Tennessee's premier architectural roofing contractor. Specializing in 4K aerial drone forensics, seamless insurance claim negotiation, and 50-year non-prorated roof armor.
+                Middle Tennessee&apos;s premier architectural roofing contractor.
+                Specializing in 4K aerial drone forensics, seamless insurance
+                claim negotiation, and 50-year non-prorated roof armor.
               </p>
               <div className="sr-hero-actions-row">
                 <a
@@ -516,17 +568,17 @@ export function SummitRoofCo() {
               </div>
 
               {/* Trust Matrix */}
-              <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 text-xs font-semibold text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Star className="w-4 h-4 text-amber-400 fill-current" />
+              <div className="sr-trust-matrix">
+                <div className="sr-trust-item">
+                  <Star className="w-4 h-4 sr-icon-gold fill-current" />
                   <span>5.0 Star Rated (450+ Reviews)</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-orange-400" />
+                <div className="sr-trust-item">
+                  <Award className="w-4 h-4 sr-icon-accent" />
                   <span>50-Yr Golden Pledge®</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Clock3 className="w-4 h-4 text-emerald-400" />
+                <div className="sr-trust-item">
+                  <Clock3 className="w-4 h-4 sr-icon-emerald" />
                   <span>&lt; 60m Storm Dispatch</span>
                 </div>
               </div>
@@ -535,31 +587,30 @@ export function SummitRoofCo() {
             {/* Quick Diagnostic Card in Hero */}
             <div className="sr-hero-card">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-extrabold uppercase tracking-widest text-orange-400">
+                <span className="text-xs font-extrabold uppercase tracking-widest sr-text-accent">
                   Storm Damage Diagnostic
                 </span>
-                <span className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  Live Dispatch
-                </span>
+                <span className="sr-status-pill">Live Dispatch</span>
               </div>
-              <h3 className="sr-font-display text-xl text-white font-bold mb-2">
+              <h3 className="sr-font-display text-xl sr-text-primary font-bold mb-2">
                 Middle TN Storm Assessment
               </h3>
-              <p className="text-xs text-slate-300 mb-5 leading-relaxed">
-                Hail storms in Nashville, Franklin, and Gallatin frequently cause hidden fiberglass mat fractures that lead to interior leaks.
+              <p className="text-xs sr-text-secondary mb-5 leading-relaxed">
+                Hail storms in Nashville, Franklin, and Gallatin frequently cause
+                hidden fiberglass mat fractures that lead to interior leaks.
               </p>
-              <div className="space-y-3 text-xs mb-6 text-slate-200">
-                <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 flex justify-between">
+              <div className="sr-hero-metrics-list">
+                <div className="sr-hero-metric-row">
                   <span>Current Hail Threat Level:</span>
-                  <span className="font-bold text-orange-400">Severe (Spring/Summer)</span>
+                  <strong className="sr-text-accent">Severe (Spring/Summer)</strong>
                 </div>
-                <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 flex justify-between">
+                <div className="sr-hero-metric-row">
                   <span>Inspection Wait Time:</span>
-                  <span className="font-bold text-emerald-400">&lt; 24 Hours Guaranteed</span>
+                  <strong className="sr-text-emerald">&lt; 24 Hours Guaranteed</strong>
                 </div>
-                <div className="p-2.5 rounded-lg bg-white/5 border border-white/10 flex justify-between">
+                <div className="sr-hero-metric-row">
                   <span>Zero Out-Of-Pocket Scope:</span>
-                  <span className="font-bold text-white">Full Insurance Billing</span>
+                  <strong className="sr-text-primary">Full Insurance Billing</strong>
                 </div>
               </div>
               <a
@@ -584,7 +635,9 @@ export function SummitRoofCo() {
             </div>
             <h2 className="sr-section-heading">Interactive 6-Layer Roof Anatomy</h2>
             <p className="sr-section-subtitle">
-              A complete roofing system is much more than shingles. Click through each engineered layer to see how Summit builds storm-proof armor for your home.
+              A complete roofing system is much more than shingles. Click through
+              each engineered layer to see how Summit builds storm-proof armor for
+              your home.
             </p>
           </div>
 
@@ -593,9 +646,12 @@ export function SummitRoofCo() {
               {/* Layer Selection Column */}
               <div className="sr-layer-list">
                 {roofLayers.map((layer) => (
-                  <div
+                  <button
                     key={layer.id}
-                    className={`sr-layer-item ${activeLayer.id === layer.id ? "active" : ""}`}
+                    type="button"
+                    className={`sr-layer-item ${
+                      activeLayer.id === layer.id ? "active" : ""
+                    }`}
                     onClick={() => setActiveLayer(layer)}
                   >
                     <div className="sr-layer-number">{layer.id}</div>
@@ -603,7 +659,7 @@ export function SummitRoofCo() {
                       <h4>{layer.name}</h4>
                       <p>{layer.tag}</p>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
 
@@ -616,14 +672,14 @@ export function SummitRoofCo() {
                 <h3>{activeLayer.name}</h3>
                 <p>{activeLayer.desc}</p>
 
-                <div className="pt-4 border-t border-white/10">
-                  <div className="text-xs font-bold uppercase tracking-wider text-orange-400 mb-3">
+                <div className="sr-layer-specs-wrap">
+                  <div className="text-xs font-bold uppercase tracking-wider sr-text-accent mb-3">
                     Engineered Specifications:
                   </div>
-                  <ul className="space-y-2 text-xs text-slate-300">
+                  <ul className="space-y-2 text-xs sr-text-secondary">
                     {activeLayer.specs.map((spec, idx) => (
                       <li key={idx} className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <Check className="w-4 h-4 sr-icon-emerald shrink-0" />
                         <span>{spec}</span>
                       </li>
                     ))}
@@ -643,9 +699,13 @@ export function SummitRoofCo() {
               <Eye className="w-4 h-4" />
               Real Transformations
             </div>
-            <h2 className="sr-section-heading">Interactive Before &amp; After Comparison</h2>
+            <h2 className="sr-section-heading">
+              Interactive Before &amp; After Comparison
+            </h2>
             <p className="sr-section-subtitle">
-              Drag the center slider left and right to inspect how Summit transformed this wind-damaged, leaking Hendersonville roof into a lifetime GAF architectural system.
+              Drag the center slider left and right to inspect how Summit
+              transformed this wind-damaged, leaking Hendersonville roof into a
+              lifetime GAF architectural system.
             </p>
           </div>
 
@@ -676,7 +736,9 @@ export function SummitRoofCo() {
                 className="sr-comp-img"
                 style={{ width: "960px", maxWidth: "none" }}
               />
-              <div className="sr-comp-tag before">Before: Hail &amp; Wind Damage</div>
+              <div className="sr-comp-tag before">
+                Before: Hail &amp; Wind Damage
+              </div>
             </div>
 
             {/* Vertical Divider Bar */}
@@ -690,8 +752,9 @@ export function SummitRoofCo() {
             </div>
           </div>
 
-          <div className="text-center mt-6 text-xs text-slate-400">
-            👈 Drag or click across the image to reveal before &amp; after comparison 👉
+          <div className="text-center mt-6 text-xs sr-text-muted">
+            👈 Drag or click across the image to reveal before &amp; after
+            comparison 👉
           </div>
         </div>
       </section>
@@ -704,51 +767,62 @@ export function SummitRoofCo() {
               <CloudRain className="w-4 h-4" />
               Storm Threat Matrix
             </div>
-            <h2 className="sr-section-heading">Hail Diameter &amp; Wind Threat Meter</h2>
+            <h2 className="sr-section-heading">
+              Hail Diameter &amp; Wind Threat Meter
+            </h2>
             <p className="sr-section-subtitle">
-              Select the estimated hailstone size from your recent storm to evaluate your structural risk and insurance approval probability.
+              Select the estimated hailstone size from your recent storm to
+              evaluate your structural risk and insurance approval probability.
             </p>
           </div>
 
           <div className="sr-threat-box">
             <div className="sr-threat-scale">
               {hailTiers.map((tier, idx) => (
-                <div
+                <button
                   key={idx}
-                  className={`sr-threat-card ${activeHail.size === tier.size ? "active" : ""}`}
+                  type="button"
+                  className={`sr-threat-card ${
+                    activeHail.size === tier.size ? "active" : ""
+                  }`}
                   onClick={() => setActiveHail(tier)}
                 >
-                  <div className="text-xs font-bold text-slate-400 mb-1">Hail Diameter</div>
-                  <div className="text-base font-extrabold text-white mb-2">{tier.size}</div>
-                  <div className="text-xs font-semibold px-2 py-1 rounded bg-white/5 text-orange-400 mb-2">
-                    Wind: {tier.wind}
+                  <div className="text-xs font-bold sr-text-muted mb-1">
+                    Hail Diameter
                   </div>
-                  <div
-                    className="text-xs font-bold"
-                    style={{ color: tier.color }}
-                  >
+                  <div className="text-base font-extrabold sr-text-primary mb-2">
+                    {tier.size}
+                  </div>
+                  <div className="sr-threat-wind-pill">Wind: {tier.wind}</div>
+                  <div className={`text-xs font-bold sr-risk-${tier.severity}`}>
                     {tier.risk}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
             {/* Diagnostic Output */}
-            <div className="p-8 rounded-2xl bg-[#090f18] border border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            <div className="sr-hail-output">
               <div>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <div className="text-xs font-bold sr-text-muted uppercase tracking-wider mb-1">
                   Selected Storm Profile:
                 </div>
-                <h4 className="text-xl font-bold text-white mb-1">{activeHail.size}</h4>
-                <p className="text-xs text-orange-400 font-semibold">{activeHail.wind} Wind Shear</p>
+                <h4 className="text-xl font-bold sr-text-primary mb-1">
+                  {activeHail.size}
+                </h4>
+                <p className="text-xs sr-text-accent font-semibold">
+                  {activeHail.wind} Wind Shear
+                </p>
               </div>
 
               <div>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <div className="text-xs font-bold sr-text-muted uppercase tracking-wider mb-1">
                   Insurance Claim Probability:
                 </div>
-                <div className="text-2xl font-black text-emerald-400">{activeHail.prob}</div>
-                <p className="text-xs text-slate-300 mt-1">{activeHail.desc}</p>
+                <div className="text-2xl font-black sr-text-emerald">
+                  {activeHail.prob}
+                </div>
+                <p className="text-xs sr-text-secondary mt-1">{activeHail.desc}</p>
               </div>
 
               <div className="text-right md:text-center">
@@ -773,49 +847,58 @@ export function SummitRoofCo() {
               <Sparkles className="w-4 h-4" />
               Design Studio
             </div>
-            <h2 className="sr-section-heading">Architectural Shingle Color Studio</h2>
+            <h2 className="sr-section-heading">
+              Architectural Shingle Color Studio
+            </h2>
             <p className="sr-section-subtitle">
-              Explore high-definition shingle colorways engineered to elevate your curb appeal while reflecting harsh summer thermal heat.
+              Explore high-definition shingle colorways engineered to elevate your
+              curb appeal while reflecting harsh summer thermal heat.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Color Details Card */}
-            <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <div className="sr-color-panel">
               <div className="flex items-center gap-3 mb-4">
                 <div
-                  className="w-8 h-8 rounded-full border-2 border-white/20"
+                  className="sr-color-preview-dot"
                   style={{ backgroundColor: selectedColor.hex }}
                 ></div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white">{selectedColor.name}</h3>
-                  <p className="text-xs text-orange-400 font-semibold">{selectedColor.type}</p>
+                  <h3 className="text-2xl font-bold sr-text-primary">
+                    {selectedColor.name}
+                  </h3>
+                  <p className="text-xs sr-text-accent font-semibold">
+                    {selectedColor.type}
+                  </p>
                 </div>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
+              <p className="text-sm sr-text-secondary leading-relaxed mb-6">
                 {selectedColor.desc}
               </p>
 
-              <div className="grid grid-cols-2 gap-4 text-xs text-slate-300 pt-4 border-t border-slate-800 mb-6">
+              <div className="sr-color-specs-grid">
                 <div>
-                  <span className="text-slate-500 block">Algae Protection:</span>
-                  <strong>StainGuard Plus™ 25-Yr</strong>
+                  <span className="sr-text-muted block">Algae Protection:</span>
+                  <strong className="sr-text-primary">
+                    StainGuard Plus™ 25-Yr
+                  </strong>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">Wind Rating:</span>
-                  <strong>130 MPH Unlimited</strong>
+                  <span className="sr-text-muted block">Wind Rating:</span>
+                  <strong className="sr-text-primary">130 MPH Unlimited</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">Fire Rating:</span>
-                  <strong>Class A (Highest)</strong>
+                  <span className="sr-text-muted block">Fire Rating:</span>
+                  <strong className="sr-text-primary">Class A (Highest)</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">Solar Reflectance:</span>
-                  <strong>Cool Roof Rated</strong>
+                  <span className="sr-text-muted block">Solar Reflectance:</span>
+                  <strong className="sr-text-primary">Cool Roof Rated</strong>
                 </div>
               </div>
 
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              <div className="text-xs font-bold uppercase tracking-wider sr-text-muted mb-3">
                 Select Color Profile:
               </div>
               <div className="sr-color-selector-grid">
@@ -823,30 +906,38 @@ export function SummitRoofCo() {
                   <button
                     key={color.id}
                     type="button"
-                    className={`sr-color-swatch-btn ${selectedColor.id === color.id ? "active" : ""}`}
+                    className={`sr-color-swatch-btn ${
+                      selectedColor.id === color.id ? "active" : ""
+                    }`}
                     onClick={() => setSelectedColor(color)}
                   >
                     <div
                       className="sr-swatch-circle"
                       style={{ backgroundColor: color.hex }}
                     ></div>
-                    <span className="text-xs font-bold text-white text-center">{color.name}</span>
+                    <span className="text-xs font-bold sr-text-primary text-center">
+                      {color.name}
+                    </span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Visual Photo Card */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
+            <div className="sr-color-photo-frame">
               <img
                 src={homeImg}
                 alt="Luxury estate roof installation by Summit Roof Co."
                 className="w-full h-[420px] object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 text-white">
+              <div className="sr-color-photo-caption">
                 <div className="flex justify-between items-center text-xs">
-                  <span>Selected Palette: <strong>{selectedColor.name}</strong></span>
-                  <span className="text-orange-400 font-bold">50-Yr Warranty</span>
+                  <span>
+                    Selected Palette: <strong>{selectedColor.name}</strong>
+                  </span>
+                  <span className="sr-caption-accent font-bold">
+                    50-Yr Warranty
+                  </span>
                 </div>
               </div>
             </div>
@@ -862,9 +953,12 @@ export function SummitRoofCo() {
               <Calculator className="w-4 h-4" />
               Instant Pre-Con Pricing
             </div>
-            <h2 className="sr-section-heading">Roof Replacement Cost Calculator</h2>
+            <h2 className="sr-section-heading">
+              Roof Replacement Cost Calculator
+            </h2>
             <p className="sr-section-subtitle">
-              Adjust your target roof size and material specification to get a transparent ballpark calculation.
+              Adjust your target roof size and material specification to get a
+              transparent ballpark calculation.
             </p>
           </div>
 
@@ -873,7 +967,7 @@ export function SummitRoofCo() {
               <div className="lg:col-span-7 space-y-8">
                 {/* Service Selection */}
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-3">
+                  <label className="text-xs font-bold uppercase tracking-wider sr-text-secondary block mb-3">
                     1. Select Material System:
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -881,15 +975,17 @@ export function SummitRoofCo() {
                       <button
                         key={s.id}
                         type="button"
-                        className={`p-4 rounded-xl text-left border transition-all ${
-                          estService === s.id
-                            ? "bg-orange-500/10 border-orange-500 text-white shadow-lg shadow-orange-500/20"
-                            : "bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700"
+                        className={`sr-est-option-btn ${
+                          estService === s.id ? "active" : ""
                         }`}
                         onClick={() => setEstService(s.id)}
                       >
-                        <div className="text-sm font-bold text-white mb-1">{s.name}</div>
-                        <div className="text-xs text-orange-400">From ${s.rate}/Square</div>
+                        <div className="text-sm font-bold sr-text-primary mb-1">
+                          {s.name}
+                        </div>
+                        <div className="text-xs sr-text-accent font-semibold">
+                          From ${s.rate}/Square
+                        </div>
                       </button>
                     ))}
                   </div>
@@ -897,24 +993,29 @@ export function SummitRoofCo() {
 
                 {/* Square Footage Slider */}
                 <div>
-                  <div className="flex justify-between items-center mb-3">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <div className="flex justify-between items-center mb-3 gap-2 flex-wrap">
+                    <label
+                      htmlFor="sr-squares-range"
+                      className="text-xs font-bold uppercase tracking-wider sr-text-secondary"
+                    >
                       2. Estimated Roof Size (Squares):
                     </label>
-                    <span className="text-base font-extrabold text-orange-400">
-                      {estSquares} Squares (~{(estSquares * 100).toLocaleString()} Sq Ft)
+                    <span className="text-base font-extrabold sr-text-accent">
+                      {estSquares} Squares (~{(estSquares * 100).toLocaleString()}{" "}
+                      Sq Ft)
                     </span>
                   </div>
                   <input
+                    id="sr-squares-range"
                     type="range"
                     min="15"
                     max="75"
                     step="1"
                     value={estSquares}
                     onChange={(e) => setEstSquares(Number(e.target.value))}
-                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-orange-500"
+                    className="sr-range-slider"
                   />
-                  <div className="flex justify-between text-[11px] text-slate-500 mt-2">
+                  <div className="flex justify-between text-[11px] sr-text-muted mt-2">
                     <span>15 Squares (Townhome)</span>
                     <span>32 Squares (Avg Home)</span>
                     <span>50 Squares (Large Estate)</span>
@@ -924,28 +1025,28 @@ export function SummitRoofCo() {
               </div>
 
               {/* Estimate Calculation Result Card */}
-              <div className="lg:col-span-5 p-8 rounded-2xl bg-[#090f18] border border-orange-500/40 text-center relative overflow-hidden">
-                <div className="text-xs font-extrabold uppercase tracking-widest text-orange-400 mb-2">
+              <div className="lg:col-span-5 sr-est-result-card">
+                <div className="text-xs font-extrabold uppercase tracking-widest sr-text-accent mb-2">
                   Estimated Ballpark Range
                 </div>
-                <div className="text-4xl font-black text-white my-3">
+                <div className="text-3xl sm:text-4xl font-black sr-text-primary my-3">
                   ${calculatedBudget.min} - ${calculatedBudget.max}
                 </div>
-                <p className="text-xs text-slate-400 mb-6">
+                <p className="text-xs sr-text-muted mb-6">
                   {calculatedBudget.name} • {estSquares} Squares
                 </p>
 
-                <ul className="text-left space-y-2.5 text-xs text-slate-300 py-4 border-t border-b border-slate-800 mb-6">
+                <ul className="sr-est-result-list">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 sr-icon-emerald shrink-0" />
                     <span>Complete 1-day tear-off and haul-away</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 sr-icon-emerald shrink-0" />
                     <span>GAF WeatherWatch® Ice &amp; Water Barrier</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 sr-icon-emerald shrink-0" />
                     <span>50-Year Non-Prorated Lifetime Warranty</span>
                   </li>
                 </ul>
@@ -955,7 +1056,9 @@ export function SummitRoofCo() {
                   className="sr-btn sr-btn-copper w-full"
                   onClick={(e) => {
                     scrollTo(e, "sr-inspection-form");
-                    setFormNotes(`Estimator Scope: ${calculatedBudget.name} (${estSquares} Squares) | $${calculatedBudget.min} - $${calculatedBudget.max}`);
+                    setFormNotes(
+                      `Estimator Scope: ${calculatedBudget.name} (${estSquares} Squares) | $${calculatedBudget.min} - $${calculatedBudget.max}`
+                    );
                   }}
                 >
                   Apply Scope to Free Inspection
@@ -975,22 +1078,35 @@ export function SummitRoofCo() {
               <Wrench className="w-4 h-4" />
               Complete Roofing Capabilities
             </div>
-            <h2 className="sr-section-heading">Full-Spectrum Exterior Services</h2>
+            <h2 className="sr-section-heading">
+              Full-Spectrum Exterior Services
+            </h2>
             <p className="sr-section-subtitle">
-              From emergency midnight leak stops to large-scale commercial flat roof restorations.
+              From emergency midnight leak stops to large-scale commercial flat
+              roof restorations.
             </p>
           </div>
 
           <div className="sr-services-obsidian-grid">
             <div className="sr-service-obsidian-card">
               <div className="sr-service-img-frame">
-                <img src={replacementImg} alt="Architectural shingle replacement" />
+                <img
+                  src={replacementImg}
+                  alt="Architectural shingle replacement"
+                />
               </div>
               <div className="sr-service-card-body">
-                <Home className="w-6 h-6 text-orange-500" />
+                <Home className="w-6 h-6 sr-icon-accent" />
                 <h3>Full Roof Replacement</h3>
-                <p>Complete tear-off with GAF Timberline HDZ® lifetime architectural shingles and 130 MPH wind lock.</p>
-                <a href="#sr-inspection-form" onClick={(e) => scrollTo(e, "sr-inspection-form")} className="text-xs font-bold text-orange-400 flex items-center gap-1.5 mt-auto">
+                <p>
+                  Complete tear-off with GAF Timberline HDZ® lifetime
+                  architectural shingles and 130 MPH wind lock.
+                </p>
+                <a
+                  href="#sr-inspection-form"
+                  onClick={(e) => scrollTo(e, "sr-inspection-form")}
+                  className="sr-service-link"
+                >
                   Book Free Assessment <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1001,10 +1117,17 @@ export function SummitRoofCo() {
                 <img src={stormRepairImg} alt="Hail and storm damage repair" />
               </div>
               <div className="sr-service-card-body">
-                <Hammer className="w-6 h-6 text-orange-500" />
+                <Hammer className="w-6 h-6 sr-icon-accent" />
                 <h3>Storm &amp; Hail Claims</h3>
-                <p>Free 4K drone damage reports, Xactimate® line-item writing, and on-roof meeting with insurance adjusters.</p>
-                <a href="#sr-inspection-form" onClick={(e) => scrollTo(e, "sr-inspection-form")} className="text-xs font-bold text-orange-400 flex items-center gap-1.5 mt-auto">
+                <p>
+                  Free 4K drone damage reports, Xactimate® line-item writing, and
+                  on-roof meeting with insurance adjusters.
+                </p>
+                <a
+                  href="#sr-inspection-form"
+                  onClick={(e) => scrollTo(e, "sr-inspection-form")}
+                  className="sr-service-link"
+                >
                   Start Claim Advocacy <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1015,10 +1138,13 @@ export function SummitRoofCo() {
                 <img src={repairImg} alt="Emergency leak detection" />
               </div>
               <div className="sr-service-card-body">
-                <Zap className="w-6 h-6 text-orange-500" />
+                <Zap className="w-6 h-6 sr-icon-accent" />
                 <h3>Emergency Leak Tarping</h3>
-                <p>24/7 rapid dispatch across Middle Tennessee with under 60-minute emergency tarp response.</p>
-                <a href="tel:8333657663" className="text-xs font-bold text-orange-400 flex items-center gap-1.5 mt-auto">
+                <p>
+                  24/7 rapid dispatch across Middle Tennessee with under
+                  60-minute emergency tarp response.
+                </p>
+                <a href="tel:8333657663" className="sr-service-link">
                   Call Emergency Line <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1029,10 +1155,17 @@ export function SummitRoofCo() {
                 <img src={teamImg} alt="Commercial TPO installation" />
               </div>
               <div className="sr-service-card-body">
-                <Building2 className="w-6 h-6 text-orange-500" />
+                <Building2 className="w-6 h-6 sr-icon-accent" />
                 <h3>Commercial Flat TPO</h3>
-                <p>60-mil energy-reflective white TPO, tapered ISO board drainage, and 20-year manufacturer NDL warranties.</p>
-                <a href="#sr-inspection-form" onClick={(e) => scrollTo(e, "sr-inspection-form")} className="text-xs font-bold text-orange-400 flex items-center gap-1.5 mt-auto">
+                <p>
+                  60-mil energy-reflective white TPO, tapered ISO board drainage,
+                  and 20-year manufacturer NDL warranties.
+                </p>
+                <a
+                  href="#sr-inspection-form"
+                  onClick={(e) => scrollTo(e, "sr-inspection-form")}
+                  className="sr-service-link"
+                >
                   Commercial Bid Request <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1043,10 +1176,17 @@ export function SummitRoofCo() {
                 <img src={inspectionImg} alt="Comprehensive roof inspection" />
               </div>
               <div className="sr-service-card-body">
-                <ClipboardCheck className="w-6 h-6 text-orange-500" />
+                <ClipboardCheck className="w-6 h-6 sr-icon-accent" />
                 <h3>21-Point Drone Scans</h3>
-                <p>Detailed high-resolution photo certificates assessing decking, flashings, chimneys, and attic ventilation.</p>
-                <a href="#sr-inspection-form" onClick={(e) => scrollTo(e, "sr-inspection-form")} className="text-xs font-bold text-orange-400 flex items-center gap-1.5 mt-auto">
+                <p>
+                  Detailed high-resolution photo certificates assessing decking,
+                  flashings, chimneys, and attic ventilation.
+                </p>
+                <a
+                  href="#sr-inspection-form"
+                  onClick={(e) => scrollTo(e, "sr-inspection-form")}
+                  className="sr-service-link"
+                >
                   Schedule Drone Scan <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1057,10 +1197,17 @@ export function SummitRoofCo() {
                 <img src={supportImg} alt="Insurance claims advocacy" />
               </div>
               <div className="sr-service-card-body">
-                <FileCheck2 className="w-6 h-6 text-orange-500" />
+                <FileCheck2 className="w-6 h-6 sr-icon-accent" />
                 <h3>Claims Advocacy</h3>
-                <p>Ensuring full coverage for all municipal building code upgrades with zero out-of-pocket beyond deductible.</p>
-                <a href="#sr-inspection-form" onClick={(e) => scrollTo(e, "sr-inspection-form")} className="text-xs font-bold text-orange-400 flex items-center gap-1.5 mt-auto">
+                <p>
+                  Ensuring full coverage for all municipal building code upgrades
+                  with zero out-of-pocket beyond deductible.
+                </p>
+                <a
+                  href="#sr-inspection-form"
+                  onClick={(e) => scrollTo(e, "sr-inspection-form")}
+                  className="sr-service-link"
+                >
                   Claims Consultation <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1077,9 +1224,12 @@ export function SummitRoofCo() {
               <CheckCircle2 className="w-4 h-4" />
               Methodical Execution
             </div>
-            <h2 className="sr-section-heading">Our 5-Step Storm Restoration Flow</h2>
+            <h2 className="sr-section-heading">
+              Our 5-Step Storm Restoration Flow
+            </h2>
             <p className="sr-section-subtitle">
-              From our first 4K drone scan to registering your 50-year Golden Pledge warranty, we guarantee total transparency.
+              From our first 4K drone scan to registering your 50-year Golden
+              Pledge warranty, we guarantee total transparency.
             </p>
           </div>
 
@@ -1087,27 +1237,42 @@ export function SummitRoofCo() {
             <div className="sr-timeline-card">
               <div className="sr-step-hex">01</div>
               <h4>Free 4K Drone Scan</h4>
-              <p>We photograph every elevation, shingle line, and soft metal vent with high-resolution aerial sensors.</p>
+              <p>
+                We photograph every elevation, shingle line, and soft metal vent
+                with high-resolution aerial sensors.
+              </p>
             </div>
             <div className="sr-timeline-card">
               <div className="sr-step-hex">02</div>
               <h4>Xactimate® Report</h4>
-              <p>We write line-item estimates using standard insurance pricing to ensure full replacement approval.</p>
+              <p>
+                We write line-item estimates using standard insurance pricing to
+                ensure full replacement approval.
+              </p>
             </div>
             <div className="sr-timeline-card">
               <div className="sr-step-hex">03</div>
               <h4>Adjuster Walk</h4>
-              <p>Our claims specialist walks the roof alongside your adjuster to point out all code upgrade items.</p>
+              <p>
+                Our claims specialist walks the roof alongside your adjuster to
+                point out all code upgrade items.
+              </p>
             </div>
             <div className="sr-timeline-card">
               <div className="sr-step-hex">04</div>
               <h4>1-Day Installation</h4>
-              <p>Factory-certified crews install the complete 6-layer system with magnetic yard sweeps.</p>
+              <p>
+                Factory-certified crews install the complete 6-layer system with
+                magnetic yard sweeps.
+              </p>
             </div>
             <div className="sr-timeline-card">
               <div className="sr-step-hex">05</div>
               <h4>50-Yr Warranty</h4>
-              <p>We deliver your certificate of completion and register your non-prorated manufacturer warranty.</p>
+              <p>
+                We deliver your certificate of completion and register your
+                non-prorated manufacturer warranty.
+              </p>
             </div>
           </div>
         </div>
@@ -1123,48 +1288,63 @@ export function SummitRoofCo() {
                   <Camera className="w-4 h-4" />
                   No-Obligation Assessment
                 </div>
-                <h2 className="sr-font-display text-3xl font-extrabold text-white mb-4">
+                <h2 className="sr-font-display text-3xl font-extrabold sr-text-primary mb-4">
                   Schedule Your Free <br />
-                  <span className="text-orange-400">4K Drone Inspection</span>
+                  <span className="sr-text-accent">4K Drone Inspection</span>
                 </h2>
-                <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                  Fill out your property details. A certified roofing inspector will deploy an aerial drone to capture 4K high-res photos and provide an itemized report within 24 hours.
+                <p className="sr-text-secondary text-sm leading-relaxed mb-6">
+                  Fill out your property details. A certified roofing inspector
+                  will deploy an aerial drone to capture 4K high-res photos and
+                  provide an itemized report within 24 hours.
                 </p>
 
-                <div className="space-y-3.5 text-xs text-slate-300 mb-8">
+                <div className="space-y-3.5 text-xs sr-text-secondary mb-8">
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 sr-icon-emerald shrink-0" />
                     <span>Complimentary aerial 4K damage forensics report</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Xactimate® insurance claim assistance with zero obligation</span>
+                    <CheckCircle2 className="w-4 h-4 sr-icon-emerald shrink-0" />
+                    <span>
+                      Xactimate® insurance claim assistance with zero obligation
+                    </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>GAF Master Elite® 50-Year Non-Prorated Warranty options</span>
+                    <CheckCircle2 className="w-4 h-4 sr-icon-emerald shrink-0" />
+                    <span>
+                      GAF Master Elite® 50-Year Non-Prorated Warranty options
+                    </span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-4">
-                  <Phone className="w-8 h-8 text-orange-400" />
+                <a href="tel:8333657663" className="sr-form-hotline-box">
+                  <Phone className="w-7 h-7 sr-icon-accent shrink-0" />
                   <div>
-                    <div className="text-xs text-slate-400">24/7 Middle TN Dispatch Line:</div>
-                    <div className="text-base font-bold text-white">(833) 365-7663 (ROOF)</div>
+                    <div className="text-xs sr-text-muted">
+                      24/7 Middle TN Dispatch Line:
+                    </div>
+                    <div className="text-base font-bold sr-text-primary">
+                      (833) 365-7663 (ROOF)
+                    </div>
                   </div>
-                </div>
+                </a>
               </div>
 
               {/* Form Input Side */}
               <div className="lg:col-span-7">
                 {formSubmitted ? (
-                  <div className="bg-emerald-950/60 border border-emerald-500/40 rounded-2xl p-8 text-center animate-in fade-in">
-                    <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="sr-success-panel">
+                    <div className="sr-success-icon-ring">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl font-bold text-white mb-2">Inspection Request Dispatched!</h3>
-                    <p className="text-slate-300 text-sm mb-6">
-                      Thank you, <strong>{formName || "Homeowner"}</strong>. Our drone inspection pilot has received your property details and will contact you within <strong>2 hours</strong> to confirm timing.
+                    <h3 className="text-2xl font-bold sr-text-primary mb-2">
+                      Inspection Request Dispatched!
+                    </h3>
+                    <p className="sr-text-secondary text-sm mb-6">
+                      Thank you, <strong>{formName || "Homeowner"}</strong>. Our
+                      drone inspection pilot has received your property details
+                      and will contact you within <strong>2 hours</strong> to
+                      confirm timing.
                     </p>
                     <button
                       type="button"
@@ -1178,9 +1358,7 @@ export function SummitRoofCo() {
                   <form onSubmit={handleFormSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
-                          Full Name *
-                        </label>
+                        <label className="sr-form-label">Full Name *</label>
                         <input
                           type="text"
                           required
@@ -1191,9 +1369,7 @@ export function SummitRoofCo() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
-                          Phone Number *
-                        </label>
+                        <label className="sr-form-label">Phone Number *</label>
                         <input
                           type="tel"
                           required
@@ -1207,9 +1383,7 @@ export function SummitRoofCo() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
-                          Email Address *
-                        </label>
+                        <label className="sr-form-label">Email Address *</label>
                         <input
                           type="email"
                           required
@@ -1220,7 +1394,7 @@ export function SummitRoofCo() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
+                        <label className="sr-form-label">
                           Property Address / City *
                         </label>
                         <input
@@ -1235,7 +1409,7 @@ export function SummitRoofCo() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
+                      <label className="sr-form-label">
                         Current Roof Issues &amp; Scope Details
                       </label>
                       <textarea
@@ -1248,20 +1422,28 @@ export function SummitRoofCo() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold uppercase text-slate-400 block mb-1.5">
+                      <label className="sr-form-label">
                         Attach Roof Photos or Insurance Paperwork (Optional)
                       </label>
-                      <div className="border border-dashed border-slate-700 rounded-xl p-6 text-center bg-slate-900/40 hover:bg-slate-900/80 transition-colors cursor-pointer">
-                        <UploadCloud className="w-8 h-8 text-orange-400 mx-auto mb-2" />
-                        <p className="text-xs text-slate-300 font-medium">
-                          Drag &amp; drop photos or adjuster estimates, or <span className="text-orange-400 underline">browse files</span>
+                      <label className="sr-upload-dropzone">
+                        <UploadCloud className="w-8 h-8 sr-icon-accent mx-auto mb-2" />
+                        <p className="text-xs sr-text-secondary font-medium">
+                          Drag &amp; drop photos or adjuster estimates, or{" "}
+                          <span className="sr-text-accent underline">
+                            browse files
+                          </span>
                         </p>
-                        <p className="text-[11px] text-slate-500 mt-1">Accepts PDF, JPG, PNG up to 25MB</p>
+                        <p className="text-[11px] sr-text-muted mt-1">
+                          Accepts PDF, JPG, PNG up to 25MB
+                        </p>
                         <input type="file" className="hidden" />
-                      </div>
+                      </label>
                     </div>
 
-                    <button type="submit" className="sr-btn sr-btn-copper sr-btn-lg w-full mt-2">
+                    <button
+                      type="submit"
+                      className="sr-btn sr-btn-copper sr-btn-lg w-full mt-2"
+                    >
                       Dispatch Free Drone Inspection
                       <ArrowRight className="w-5 h-5" />
                     </button>
@@ -1283,7 +1465,8 @@ export function SummitRoofCo() {
             </div>
             <h2 className="sr-section-heading">Frequently Asked Questions</h2>
             <p className="sr-section-subtitle">
-              Clear, transparent answers about storm damage claims, roofing warranties, and Middle Tennessee building codes.
+              Clear, transparent answers about storm damage claims, roofing
+              warranties, and Middle Tennessee building codes.
             </p>
           </div>
 
@@ -1291,7 +1474,10 @@ export function SummitRoofCo() {
             {faqsList.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className={`sr-faq-dark-item ${isOpen ? "active" : ""}`}>
+                <div
+                  key={idx}
+                  className={`sr-faq-dark-item ${isOpen ? "active" : ""}`}
+                >
                   <button
                     type="button"
                     className="sr-faq-btn-dark"
@@ -1310,7 +1496,7 @@ export function SummitRoofCo() {
       </section>
 
       {/* 13. Footer */}
-      <footer className="bg-[#04070c] border-t border-slate-900 py-16 text-slate-400 text-sm">
+      <footer className="sr-footer">
         <div className="sr-wrap">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
             <div>
@@ -1319,62 +1505,140 @@ export function SummitRoofCo() {
                   <Shield className="w-5 h-5" />
                 </div>
                 <div className="sr-brand-text">
-                  <h2 className="text-white">SUMMIT ROOF CO.</h2>
+                  <h2>SUMMIT ROOF CO.</h2>
                   <span>Alpine Armor Systems</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                Middle Tennessee’s premier architectural roofing and storm restoration contractor. GAF Master Elite® certified.
+              <p className="text-xs sr-text-muted leading-relaxed mb-4">
+                Middle Tennessee&apos;s premier architectural roofing and storm
+                restoration contractor. GAF Master Elite® certified.
               </p>
-              <div className="text-xs text-orange-400 font-bold">
+              <div className="text-xs sr-text-accent font-bold">
                 Tennessee General Contractor License #68492
               </div>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-                Engineered Solutions
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li><a href="#sr-services" onClick={(e) => scrollTo(e, "sr-services")} className="hover:text-orange-400">Architectural Shingles</a></li>
-                <li><a href="#sr-services" onClick={(e) => scrollTo(e, "sr-services")} className="hover:text-orange-400">Standing Seam Metal Roofs</a></li>
-                <li><a href="#sr-services" onClick={(e) => scrollTo(e, "sr-services")} className="hover:text-orange-400">Hail Damage Claims Advocacy</a></li>
-                <li><a href="#sr-services" onClick={(e) => scrollTo(e, "sr-services")} className="hover:text-orange-400">Emergency Leak Tarping</a></li>
-                <li><a href="#sr-services" onClick={(e) => scrollTo(e, "sr-services")} className="hover:text-orange-400">Commercial TPO &amp; EPDM</a></li>
+              <h4 className="sr-footer-heading">Engineered Solutions</h4>
+              <ul className="sr-footer-links">
+                <li>
+                  <a
+                    href="#sr-services"
+                    onClick={(e) => scrollTo(e, "sr-services")}
+                  >
+                    Architectural Shingles
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-services"
+                    onClick={(e) => scrollTo(e, "sr-services")}
+                  >
+                    Standing Seam Metal Roofs
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-services"
+                    onClick={(e) => scrollTo(e, "sr-services")}
+                  >
+                    Hail Damage Claims Advocacy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-services"
+                    onClick={(e) => scrollTo(e, "sr-services")}
+                  >
+                    Emergency Leak Tarping
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-services"
+                    onClick={(e) => scrollTo(e, "sr-services")}
+                  >
+                    Commercial TPO &amp; EPDM
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-                Interactive Tools
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li><a href="#sr-anatomy" onClick={(e) => scrollTo(e, "sr-anatomy")} className="hover:text-orange-400">6-Layer Roof Anatomy</a></li>
-                <li><a href="#sr-compare" onClick={(e) => scrollTo(e, "sr-compare")} className="hover:text-orange-400">Before &amp; After Slider</a></li>
-                <li><a href="#sr-hail" onClick={(e) => scrollTo(e, "sr-hail")} className="hover:text-orange-400">Hail Threat Meter</a></li>
-                <li><a href="#sr-colors" onClick={(e) => scrollTo(e, "sr-colors")} className="hover:text-orange-400">Shingle Color Studio</a></li>
-                <li><a href="#sr-estimator" onClick={(e) => scrollTo(e, "sr-estimator")} className="hover:text-orange-400">Cost Calculator</a></li>
+              <h4 className="sr-footer-heading">Interactive Tools</h4>
+              <ul className="sr-footer-links">
+                <li>
+                  <a
+                    href="#sr-anatomy"
+                    onClick={(e) => scrollTo(e, "sr-anatomy")}
+                  >
+                    6-Layer Roof Anatomy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-compare"
+                    onClick={(e) => scrollTo(e, "sr-compare")}
+                  >
+                    Before &amp; After Slider
+                  </a>
+                </li>
+                <li>
+                  <a href="#sr-hail" onClick={(e) => scrollTo(e, "sr-hail")}>
+                    Hail Threat Meter
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-colors"
+                    onClick={(e) => scrollTo(e, "sr-colors")}
+                  >
+                    Shingle Color Studio
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#sr-estimator"
+                    onClick={(e) => scrollTo(e, "sr-estimator")}
+                  >
+                    Cost Calculator
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-                Middle TN Headquarters
-              </h4>
-              <div className="space-y-2 text-xs text-slate-400">
-                <p>📍 500 Mainstream Drive, Suite 300<br />Nashville, TN 37228</p>
-                <p>📞 24/7 Hotline: <strong className="text-white">(833) 365-7663</strong></p>
+              <h4 className="sr-footer-heading">Middle TN Headquarters</h4>
+              <div className="space-y-2 text-xs sr-text-secondary">
+                <p>
+                  📍 500 Mainstream Drive, Suite 300
+                  <br />
+                  Nashville, TN 37228
+                </p>
+                <p>
+                  📞 24/7 Hotline:{" "}
+                  <strong className="sr-text-primary">(833) 365-7663</strong>
+                </p>
                 <p>✉️ claims@summitroofco.com</p>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-900 flex justify-between items-center flex-wrap gap-4 text-xs text-slate-600">
-            <div>© {new Date().getFullYear()} Summit Roof Co. LLC. All Rights Reserved.</div>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-slate-400">Privacy Policy</a>
-              <a href="#" className="hover:text-slate-400">Terms of Service</a>
-              <a href="#" className="hover:text-slate-400">GAF Golden Pledge® Terms</a>
+          <div className="sr-footer-bottom">
+            <div>
+              © {new Date().getFullYear()} Summit Roof Co. LLC. All Rights
+              Reserved.
+            </div>
+            <div className="flex gap-6 flex-wrap">
+              <a href="#sr-faq" onClick={(e) => scrollTo(e, "sr-faq")}>
+                Privacy Policy
+              </a>
+              <a href="#sr-faq" onClick={(e) => scrollTo(e, "sr-faq")}>
+                Terms of Service
+              </a>
+              <a href="#sr-faq" onClick={(e) => scrollTo(e, "sr-faq")}>
+                GAF Golden Pledge® Terms
+              </a>
             </div>
           </div>
         </div>
@@ -1386,39 +1650,73 @@ export function SummitRoofCo() {
 export default SummitRoofCo;
 
 const css = `
-/* Summit Roof Co. - Alpine Copper & Obsidian Slate Design System */
+/* Summit Roof Co. - Alpine Copper & Obsidian Slate Design System
+   Complete Original, Dark Mood, Light Mood, Preset & Custom BG Support */
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap');
 
 .sr-site {
+  /* Base Dark / Original Palette */
   --sr-bg-obsidian: #080c14;
+  --sr-bg-deep: #04070c;
   --sr-bg-slate: #0e1622;
   --sr-bg-elevated: #141f2e;
-  --sr-bg-card: rgba(20, 31, 46, 0.7);
-  --sr-bg-glass: rgba(14, 22, 34, 0.82);
-  
+  --sr-bg-card: #121c2b;
+  --sr-bg-inset: #090f18;
+  --sr-bg-glass: rgba(14, 22, 34, 0.86);
+  --sr-bg-surface-soft: rgba(255, 255, 255, 0.04);
+  --sr-bg-surface-hover: rgba(255, 255, 255, 0.08);
+  --sr-header-bg: rgba(8, 12, 20, 0.92);
+  --sr-header-bg-scrolled: rgba(8, 12, 20, 0.98);
+  --sr-hero-bg: radial-gradient(circle at 80% 20%, #172438 0%, #080c14 70%);
+  --sr-grid-line: rgba(255, 255, 255, 0.035);
+  --sr-input-bg: rgba(8, 12, 20, 0.85);
+  --sr-slider-track: #1e293b;
+
+  /* Alpine Copper Accents */
   --sr-copper: #e06824;
   --sr-copper-light: #f78d48;
+  --sr-copper-text: #fb923c;
   --sr-copper-dark: #b84e12;
+  --sr-copper-soft: rgba(224, 104, 36, 0.14);
   --sr-copper-glow: rgba(224, 104, 36, 0.28);
-  
-  --sr-gold: #eab308;
+
+  /* Semantic Status & Risk Accents */
+  --sr-gold: #fbbf24;
   --sr-emerald: #10b981;
-  --sr-emerald-glow: rgba(16, 185, 129, 0.25);
-  
-  --sr-border-subtle: rgba(255, 255, 255, 0.08);
-  --sr-border-copper: rgba(224, 104, 36, 0.35);
+  --sr-emerald-text: #34d399;
+  --sr-emerald-soft: rgba(16, 185, 129, 0.16);
+  --sr-emerald-border: rgba(16, 185, 129, 0.35);
+  --sr-success-bg: rgba(6, 78, 59, 0.35);
+  --sr-risk-low: #facc15;
+  --sr-risk-moderate: #fb923c;
+  --sr-risk-severe: #f97316;
+  --sr-risk-critical: #f87171;
+
+  /* Borders & Shadows */
+  --sr-border-subtle: rgba(255, 255, 255, 0.09);
+  --sr-border-strong: rgba(255, 255, 255, 0.18);
+  --sr-border-copper: rgba(224, 104, 36, 0.38);
   --sr-border-active: #e06824;
-  
+  --sr-shadow-card: 0 20px 55px rgba(0, 0, 0, 0.45);
+  --sr-shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.58);
+
+  /* Typography */
   --sr-text-primary: #f8fafc;
-  --sr-text-secondary: #94a3b8;
-  --sr-text-muted: #64748b;
-  
+  --sr-text-secondary: #cbd5e1;
+  --sr-text-muted: #94a3b8;
+  --sr-logo-icon-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  --sr-layer-num-bg: #1e293b;
+  --sr-layer-num-text: #f8fafc;
+  --sr-ghost-bg: rgba(255, 255, 255, 0.06);
+  --sr-ghost-hover: rgba(255, 255, 255, 0.14);
+
   background-color: var(--sr-bg-obsidian);
   color: var(--sr-text-primary);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .sr-site * {
@@ -1433,6 +1731,20 @@ const css = `
 .sr-font-display {
   font-family: 'Cinzel', Georgia, serif;
 }
+
+/* Semantic Text & Icon Utilities */
+.sr-text-primary { color: var(--sr-text-primary); }
+.sr-text-secondary { color: var(--sr-text-secondary); }
+.sr-text-muted { color: var(--sr-text-muted); }
+.sr-text-accent { color: var(--sr-copper-text); }
+.sr-text-emerald { color: var(--sr-emerald-text); }
+.sr-icon-accent { color: var(--sr-copper-text); }
+.sr-icon-emerald { color: var(--sr-emerald-text); }
+.sr-icon-gold { color: var(--sr-gold); }
+.sr-risk-low { color: var(--sr-risk-low); }
+.sr-risk-moderate { color: var(--sr-risk-moderate); }
+.sr-risk-severe { color: var(--sr-risk-severe); }
+.sr-risk-critical { color: var(--sr-risk-critical); }
 
 .sr-wrap {
   width: min(1400px, calc(100% - 64px));
@@ -1451,11 +1763,6 @@ const css = `
   50% { opacity: 0.6; transform: scale(1.1); }
 }
 
-@keyframes topoFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(0.5deg); }
-}
-
 .sr-pulse-dot {
   width: 8px;
   height: 8px;
@@ -1466,18 +1773,14 @@ const css = `
   display: inline-block;
 }
 
-.sr-pulse-dot.green {
-  background: var(--sr-emerald);
-  box-shadow: 0 0 12px var(--sr-emerald);
-}
-
 /* Top Dispatch Banner */
 .sr-dispatch-bar {
-  background: #04070c;
+  background: var(--sr-bg-deep);
   border-bottom: 1px solid var(--sr-border-subtle);
-  padding: 8px 0;
+  padding: 9px 0;
   font-size: 0.8125rem;
   color: var(--sr-text-secondary);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .sr-dispatch-content {
@@ -1492,13 +1795,26 @@ const css = `
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(224, 104, 36, 0.12);
-  border: 1px solid rgba(224, 104, 36, 0.3);
-  padding: 2px 10px;
+  background: var(--sr-copper-soft);
+  border: 1px solid var(--sr-border-copper);
+  padding: 3px 10px;
   border-radius: 6px;
-  color: var(--sr-copper-light);
+  color: var(--sr-copper-text);
   font-weight: 700;
   font-size: 0.75rem;
+}
+
+.sr-dispatch-phone {
+  color: var(--sr-copper-text);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: opacity 0.2s ease;
+}
+
+.sr-dispatch-phone:hover {
+  opacity: 0.85;
 }
 
 /* Sticky Header */
@@ -1506,20 +1822,20 @@ const css = `
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(8, 12, 20, 0.92);
+  background: var(--sr-header-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--sr-border-subtle);
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .sr-header-nav.scrolled {
-  background: rgba(8, 12, 20, 0.98);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+  background: var(--sr-header-bg-scrolled);
+  box-shadow: var(--sr-shadow-card);
 }
 
 .sr-nav-container {
-  height: 86px;
+  height: 84px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1534,7 +1850,7 @@ const css = `
 .sr-logo-icon {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: var(--sr-logo-icon-bg);
   border: 1px solid var(--sr-border-copper);
   border-radius: 10px;
   display: flex;
@@ -1542,6 +1858,7 @@ const css = `
   justify-content: center;
   color: var(--sr-copper);
   box-shadow: 0 4px 16px var(--sr-copper-glow);
+  flex-shrink: 0;
 }
 
 .sr-brand-text h2 {
@@ -1550,7 +1867,7 @@ const css = `
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1;
-  color: #ffffff;
+  color: var(--sr-text-primary);
   margin: 0;
 }
 
@@ -1559,27 +1876,27 @@ const css = `
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--sr-copper);
+  color: var(--sr-copper-text);
 }
 
 .sr-nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .sr-nav-links a {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--sr-text-secondary);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease;
   position: relative;
   padding: 8px 0;
 }
 
 .sr-nav-links a:hover,
 .sr-nav-links a.active {
-  color: #ffffff;
+  color: var(--sr-text-primary);
 }
 
 .sr-nav-links a.active::after {
@@ -1613,7 +1930,7 @@ const css = `
 .sr-btn-copper {
   background: linear-gradient(135deg, var(--sr-copper) 0%, var(--sr-copper-dark) 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 4px 20px var(--sr-copper-glow);
 }
 
@@ -1624,14 +1941,14 @@ const css = `
 }
 
 .sr-btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: var(--sr-ghost-bg);
+  border: 1px solid var(--sr-border-strong);
+  color: var(--sr-text-primary);
 }
 
 .sr-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--sr-ghost-hover);
+  border-color: var(--sr-border-copper);
   transform: translateY(-2px);
 }
 
@@ -1645,7 +1962,6 @@ const css = `
   font-size: 1rem;
 }
 
-/* Nav actions container */
 .sr-nav-actions {
   display: flex;
   align-items: center;
@@ -1653,7 +1969,6 @@ const css = `
   flex-shrink: 0;
 }
 
-/* Hamburger button */
 .sr-hamburger {
   display: none;
   align-items: center;
@@ -1661,19 +1976,18 @@ const css = `
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(224, 104, 36, 0.3);
-  color: #ffffff;
+  background: var(--sr-bg-surface-soft);
+  border: 1px solid var(--sr-border-copper);
+  color: var(--sr-text-primary);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .sr-hamburger:hover {
-  background: rgba(224, 104, 36, 0.15);
+  background: var(--sr-copper-soft);
   border-color: var(--sr-copper);
 }
 
-/* Mobile overlay backdrop */
 .sr-mobile-backdrop {
   position: fixed;
   inset: 0;
@@ -1688,7 +2002,6 @@ const css = `
   to { opacity: 1; }
 }
 
-/* Mobile slide-in drawer */
 .sr-mobile-drawer {
   position: fixed;
   top: 0;
@@ -1696,17 +2009,18 @@ const css = `
   bottom: 0;
   width: min(380px, 90vw);
   background: var(--sr-bg-obsidian);
+  color: var(--sr-text-primary);
   border-left: 1px solid var(--sr-border-copper);
   z-index: 99;
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
 }
 
 .sr-mobile-drawer.is-open {
   transform: translateX(0);
-  box-shadow: -24px 0 70px rgba(0, 0, 0, 0.7);
+  box-shadow: -24px 0 70px rgba(0, 0, 0, 0.55);
 }
 
 .sr-mobile-drawer-header {
@@ -1725,19 +2039,18 @@ const css = `
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: var(--sr-bg-surface-soft);
+  border: 1px solid var(--sr-border-subtle);
+  color: var(--sr-text-primary);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .sr-drawer-close:hover {
-  background: rgba(224, 104, 36, 0.15);
+  background: var(--sr-copper-soft);
   border-color: var(--sr-border-copper);
 }
 
-/* Mobile nav links list */
 .sr-mobile-nav {
   flex: 1;
   overflow-y: auto;
@@ -1754,25 +2067,25 @@ const css = `
   font-size: 1rem;
   font-weight: 700;
   color: var(--sr-text-secondary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--sr-border-subtle);
   transition: all 0.18s ease;
 }
 
 .sr-mobile-nav-link svg {
-  opacity: 0.3;
+  opacity: 0.4;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .sr-mobile-nav-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--sr-text-primary);
+  background: var(--sr-bg-surface-soft);
 }
 
 .sr-mobile-nav-link.active {
-  color: var(--sr-copper-light);
+  color: var(--sr-copper-text);
   border-left: 3px solid var(--sr-copper);
   padding-left: 21px;
-  background: rgba(224, 104, 36, 0.06);
+  background: var(--sr-copper-soft);
 }
 
 .sr-mobile-nav-link:hover svg,
@@ -1781,7 +2094,6 @@ const css = `
   transform: translateX(3px);
 }
 
-/* Mobile drawer footer */
 .sr-mobile-drawer-footer {
   padding: 24px;
   border-top: 1px solid var(--sr-border-subtle);
@@ -1794,11 +2106,11 @@ const css = `
 /* Dramatic Hero Section */
 .sr-hero-split {
   position: relative;
-  min-height: 700px;
+  min-height: 680px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: radial-gradient(circle at 80% 20%, #172438 0%, var(--sr-bg-obsidian) 70%);
+  background: var(--sr-hero-bg);
   border-bottom: 1px solid var(--sr-border-subtle);
 }
 
@@ -1811,16 +2123,18 @@ const css = `
   opacity: 0.28;
   mix-blend-mode: luminosity;
   filter: contrast(1.2) brightness(0.8);
+  pointer-events: none;
 }
 
 .sr-hero-grid-overlay {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, var(--sr-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sr-grid-line) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  pointer-events: none;
 }
 
 .sr-hero-content-wrap {
@@ -1837,9 +2151,9 @@ const css = `
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(224, 104, 36, 0.15);
-  border: 1px solid rgba(224, 104, 36, 0.35);
-  color: var(--sr-copper-light);
+  background: var(--sr-copper-soft);
+  border: 1px solid var(--sr-border-copper);
+  color: var(--sr-copper-text);
   padding: 6px 14px;
   border-radius: 9999px;
   font-size: 0.8125rem;
@@ -1854,12 +2168,12 @@ const css = `
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--sr-text-primary);
   margin-bottom: 24px;
 }
 
 .sr-hero-h1 span {
-  background: linear-gradient(135deg, var(--sr-copper-light) 0%, #fb923c 100%);
+  background: linear-gradient(135deg, var(--sr-copper-text) 0%, var(--sr-copper) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -1879,13 +2193,30 @@ const css = `
   margin-bottom: 40px;
 }
 
+.sr-trust-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sr-border-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sr-text-secondary);
+}
+
+.sr-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Quick Diagnostic Card inside Hero */
 .sr-hero-card {
   background: var(--sr-bg-glass);
   border: 1px solid var(--sr-border-copper);
   border-radius: 20px;
   padding: 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--sr-shadow-elevated);
   backdrop-filter: blur(16px);
   position: relative;
 }
@@ -1901,10 +2232,42 @@ const css = `
   border-radius: 20px 20px 0 0;
 }
 
+.sr-status-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--sr-emerald-soft);
+  color: var(--sr-emerald-text);
+  border: 1px solid var(--sr-emerald-border);
+}
+
+.sr-hero-metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.78rem;
+  margin-bottom: 24px;
+  color: var(--sr-text-secondary);
+}
+
+.sr-hero-metric-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sr-bg-surface-soft);
+  border: 1px solid var(--sr-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Section Header */
 .sr-section-block {
-  padding: 100px 0;
+  padding: 96px 0;
   position: relative;
+  background-color: var(--sr-bg-obsidian);
+  transition: background-color 0.25s ease;
 }
 
 .sr-section-block.slate-bg {
@@ -1914,20 +2277,20 @@ const css = `
 .sr-section-title-wrap {
   text-align: center;
   max-width: 760px;
-  margin: 0 auto 60px;
+  margin: 0 auto 56px;
 }
 
 .sr-section-heading {
   font-family: 'Cinzel', serif;
-  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
   font-weight: 800;
-  color: #ffffff;
+  color: var(--sr-text-primary);
   letter-spacing: -0.01em;
   margin-bottom: 16px;
 }
 
 .sr-section-subtitle {
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   color: var(--sr-text-secondary);
   line-height: 1.7;
 }
@@ -1937,14 +2300,15 @@ const css = `
   background: var(--sr-bg-elevated);
   border: 1px solid var(--sr-border-subtle);
   border-radius: 24px;
-  padding: 48px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  padding: 44px;
+  box-shadow: var(--sr-shadow-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .sr-anatomy-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 48px;
+  gap: 44px;
   align-items: center;
 }
 
@@ -1955,24 +2319,27 @@ const css = `
 }
 
 .sr-layer-item {
-  background: rgba(255, 255, 255, 0.03);
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background: var(--sr-bg-surface-soft);
   border: 1px solid var(--sr-border-subtle);
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 15px 18px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.22s ease;
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
 .sr-layer-item:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--sr-bg-surface-hover);
   border-color: var(--sr-border-copper);
 }
 
 .sr-layer-item.active {
-  background: rgba(224, 104, 36, 0.12);
+  background: var(--sr-copper-soft);
   border-color: var(--sr-copper);
   box-shadow: 0 0 20px var(--sr-copper-glow);
 }
@@ -1981,23 +2348,25 @@ const css = `
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #1e293b;
-  color: #ffffff;
+  background: var(--sr-layer-num-bg);
+  color: var(--sr-layer-num-text);
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8125rem;
+  flex-shrink: 0;
 }
 
 .sr-layer-item.active .sr-layer-number {
   background: var(--sr-copper);
+  color: #ffffff;
 }
 
 .sr-layer-content h4 {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--sr-text-primary);
   margin: 0 0 2px 0;
 }
 
@@ -2008,33 +2377,35 @@ const css = `
 }
 
 .sr-layer-display {
-  background: #090f18;
+  background: var(--sr-bg-inset);
   border: 1px solid var(--sr-border-copper);
   border-radius: 20px;
   padding: 36px;
   position: relative;
   overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .sr-layer-display-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(224, 104, 36, 0.15);
-  color: var(--sr-copper-light);
+  background: var(--sr-copper-soft);
+  border: 1px solid var(--sr-border-copper);
+  color: var(--sr-copper-text);
   font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: 6px;
   margin-bottom: 16px;
 }
 
 .sr-layer-display h3 {
   font-family: 'Cinzel', serif;
-  font-size: 1.75rem;
-  color: #ffffff;
+  font-size: 1.7rem;
+  color: var(--sr-text-primary);
   margin-bottom: 14px;
 }
 
@@ -2045,6 +2416,11 @@ const css = `
   margin-bottom: 24px;
 }
 
+.sr-layer-specs-wrap {
+  padding-top: 16px;
+  border-top: 1px solid var(--sr-border-subtle);
+}
+
 /* 2. Interactive Before / After Comparison Slider */
 .sr-comparison-container {
   max-width: 960px;
@@ -2053,7 +2429,7 @@ const css = `
   overflow: hidden;
   position: relative;
   user-select: none;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--sr-shadow-elevated);
   border: 1px solid var(--sr-border-subtle);
   height: 480px;
 }
@@ -2098,13 +2474,13 @@ const css = `
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .sr-comp-tag {
   position: absolute;
   top: 20px;
-  background: rgba(4, 7, 12, 0.85);
+  background: rgba(4, 7, 12, 0.86);
   backdrop-filter: blur(8px);
   color: #ffffff;
   padding: 6px 14px;
@@ -2118,19 +2494,105 @@ const css = `
 .sr-comp-tag.before { left: 20px; border-left: 3px solid #ef4444; }
 .sr-comp-tag.after { right: 20px; border-right: 3px solid var(--sr-emerald); }
 
-/* 3. Interactive Color & Material Customizer */
+/* 3. Interactive Storm & Hail Threat Meter */
+.sr-threat-box {
+  background: var(--sr-bg-card);
+  border: 1px solid var(--sr-border-subtle);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--sr-shadow-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.sr-threat-scale {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0 0 28px;
+}
+
+.sr-threat-card {
+  font-family: inherit;
+  background: var(--sr-bg-elevated);
+  border: 1.5px solid var(--sr-border-subtle);
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.sr-threat-card:hover {
+  border-color: var(--sr-border-copper);
+}
+
+.sr-threat-card.active {
+  border-color: var(--sr-copper);
+  background: var(--sr-copper-soft);
+  box-shadow: 0 0 22px var(--sr-copper-glow);
+}
+
+.sr-threat-wind-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--sr-bg-surface-soft);
+  border: 1px solid var(--sr-border-subtle);
+  color: var(--sr-copper-text);
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.sr-hail-output {
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: var(--sr-bg-inset);
+  border: 1px solid var(--sr-border-subtle);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+/* 4. Interactive Color & Material Customizer */
+.sr-color-panel {
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--sr-bg-card);
+  border: 1px solid var(--sr-border-subtle);
+  box-shadow: var(--sr-shadow-card);
+}
+
+.sr-color-preview-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--sr-border-strong);
+  flex-shrink: 0;
+}
+
+.sr-color-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  font-size: 0.78rem;
+  padding-top: 16px;
+  border-top: 1px solid var(--sr-border-subtle);
+  margin-bottom: 24px;
+}
+
 .sr-color-selector-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 12px;
-  margin-top: 20px;
 }
 
 .sr-color-swatch-btn {
   background: var(--sr-bg-elevated);
-  border: 1px solid var(--sr-border-subtle);
+  border: 1.5px solid var(--sr-border-subtle);
   border-radius: 12px;
-  padding: 14px;
+  padding: 14px 10px;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
@@ -2140,58 +2602,115 @@ const css = `
 }
 
 .sr-color-swatch-btn:hover {
-  border-color: var(--sr-copper);
+  border-color: var(--sr-border-copper);
 }
 
 .sr-color-swatch-btn.active {
   border-color: var(--sr-copper);
-  background: rgba(224, 104, 36, 0.12);
-  box-shadow: 0 0 0 2px var(--sr-copper);
+  background: var(--sr-copper-soft);
+  box-shadow: 0 0 0 1px var(--sr-copper);
 }
 
 .sr-swatch-circle {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid var(--sr-border-strong);
 }
 
-/* 4. Interactive Storm & Hail Threat Meter */
-.sr-threat-box {
-  background: var(--sr-bg-card);
+.sr-color-photo-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sr-shadow-elevated);
   border: 1px solid var(--sr-border-subtle);
-  border-radius: 24px;
-  padding: 40px;
 }
 
-.sr-threat-scale {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin: 28px 0;
+.sr-color-photo-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(7, 11, 18, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
-.sr-threat-card {
+.sr-caption-accent {
+  color: var(--sr-copper-light);
+}
+
+/* 5. Estimator Reimagined */
+.sr-estimator-dark {
   background: var(--sr-bg-elevated);
-  border: 1px solid var(--sr-border-subtle);
-  border-radius: 14px;
-  padding: 20px;
+  border: 1px solid var(--sr-border-copper);
+  border-radius: 24px;
+  padding: 44px;
+  box-shadow: var(--sr-shadow-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.sr-est-option-btn {
+  padding: 16px;
+  border-radius: 12px;
+  text-align: left;
+  border: 1.5px solid var(--sr-border-subtle);
+  background: var(--sr-bg-card);
   cursor: pointer;
   transition: all 0.2s ease;
-  text-align: center;
 }
 
-.sr-threat-card.active {
+.sr-est-option-btn:hover {
+  border-color: var(--sr-border-copper);
+}
+
+.sr-est-option-btn.active {
+  background: var(--sr-copper-soft);
   border-color: var(--sr-copper);
-  background: rgba(224, 104, 36, 0.1);
-  box-shadow: 0 0 24px var(--sr-copper-glow);
+  box-shadow: 0 6px 20px var(--sr-copper-glow);
 }
 
-/* Services Grid (Obsidian Glass) */
+.sr-range-slider {
+  width: 100%;
+  height: 8px;
+  background: var(--sr-slider-track);
+  border-radius: 9999px;
+  cursor: pointer;
+  accent-color: var(--sr-copper);
+}
+
+.sr-est-result-card {
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--sr-bg-inset);
+  border: 1px solid var(--sr-border-copper);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sr-est-result-list {
+  list-style: none;
+  padding: 16px 0;
+  margin: 0 0 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--sr-text-secondary);
+  border-top: 1px solid var(--sr-border-subtle);
+  border-bottom: 1px solid var(--sr-border-subtle);
+}
+
+/* Services Grid */
 .sr-services-obsidian-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 28px;
 }
 
 .sr-service-obsidian-card {
@@ -2201,13 +2720,14 @@ const css = `
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--sr-shadow-card);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .sr-service-obsidian-card:hover {
   transform: translateY(-6px);
   border-color: var(--sr-border-copper);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--sr-shadow-elevated);
 }
 
 .sr-service-img-frame {
@@ -2228,7 +2748,7 @@ const css = `
 }
 
 .sr-service-card-body {
-  padding: 28px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -2236,28 +2756,34 @@ const css = `
 
 .sr-service-card-body h3 {
   font-family: 'Cinzel', serif;
-  font-size: 1.3rem;
-  color: #ffffff;
+  font-size: 1.28rem;
+  color: var(--sr-text-primary);
   margin: 12px 0 8px;
 }
 
 .sr-service-card-body p {
   color: var(--sr-text-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 0.9125rem;
+  line-height: 1.62;
   margin-bottom: 20px;
 }
 
-/* Estimator Reimagined */
-.sr-estimator-dark {
-  background: var(--sr-bg-elevated);
-  border: 1px solid var(--sr-border-copper);
-  border-radius: 24px;
-  padding: 48px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+.sr-service-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--sr-copper-text);
+  transition: gap 0.2s ease;
 }
 
-/* Process Timeline (Angled Nordic) */
+.sr-service-link:hover {
+  gap: 10px;
+}
+
+/* Process Timeline */
 .sr-timeline-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -2268,8 +2794,9 @@ const css = `
   background: var(--sr-bg-card);
   border: 1px solid var(--sr-border-subtle);
   border-radius: 16px;
-  padding: 28px 22px;
-  transition: all 0.2s ease;
+  padding: 26px 20px;
+  box-shadow: var(--sr-shadow-card);
+  transition: all 0.22s ease;
   position: relative;
 }
 
@@ -2294,15 +2821,15 @@ const css = `
 
 .sr-timeline-card h4 {
   font-family: 'Cinzel', serif;
-  font-size: 1.125rem;
-  color: #ffffff;
+  font-size: 1.1rem;
+  color: var(--sr-text-primary);
   margin-bottom: 8px;
 }
 
 .sr-timeline-card p {
   font-size: 0.8125rem;
   color: var(--sr-text-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* Form Container */
@@ -2310,26 +2837,93 @@ const css = `
   background: var(--sr-bg-elevated);
   border: 1px solid var(--sr-border-subtle);
   border-radius: 24px;
-  padding: 48px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  padding: 46px;
+  box-shadow: var(--sr-shadow-card);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.sr-form-hotline-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sr-bg-inset);
+  border: 1px solid var(--sr-border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.sr-form-hotline-box:hover {
+  border-color: var(--sr-border-copper);
+}
+
+.sr-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sr-text-muted);
+  margin-bottom: 6px;
 }
 
 .sr-input-dark {
   width: 100%;
-  background: rgba(8, 12, 20, 0.8);
+  background: var(--sr-input-bg);
   border: 1px solid var(--sr-border-subtle);
   border-radius: 8px;
-  padding: 14px 16px;
-  color: #ffffff;
+  padding: 13px 16px;
+  color: var(--sr-text-primary);
   font-family: inherit;
   font-size: 0.9375rem;
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sr-input-dark::placeholder {
+  color: var(--sr-text-muted);
+  opacity: 0.8;
 }
 
 .sr-input-dark:focus {
   border-color: var(--sr-copper);
   box-shadow: 0 0 0 3px var(--sr-copper-glow);
+}
+
+.sr-upload-dropzone {
+  display: block;
+  border: 1.5px dashed var(--sr-border-strong);
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+  background: var(--sr-bg-inset);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.sr-upload-dropzone:hover {
+  border-color: var(--sr-copper);
+  background: var(--sr-copper-soft);
+}
+
+.sr-success-panel {
+  background: var(--sr-success-bg);
+  border: 1px solid var(--sr-emerald-border);
+  border-radius: 18px;
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.sr-success-icon-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--sr-emerald-soft);
+  color: var(--sr-emerald-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
 }
 
 /* FAQ Accordion */
@@ -2339,6 +2933,7 @@ const css = `
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 14px;
+  box-shadow: var(--sr-shadow-card);
   transition: all 0.2s ease;
 }
 
@@ -2354,8 +2949,8 @@ const css = `
   align-items: center;
   background: none;
   border: none;
-  color: #ffffff;
-  font-size: 1.0625rem;
+  color: var(--sr-text-primary);
+  font-size: 1.04rem;
   font-weight: 700;
   cursor: pointer;
   text-align: left;
@@ -2365,6 +2960,7 @@ const css = `
 .sr-faq-btn-dark svg {
   color: var(--sr-copper);
   transition: transform 0.3s ease;
+  flex-shrink: 0;
 }
 
 .sr-faq-dark-item.active .sr-faq-btn-dark svg {
@@ -2378,12 +2974,198 @@ const css = `
   line-height: 1.7;
 }
 
-/* Responsive Breakpoints */
+/* Footer */
+.sr-footer {
+  background: var(--sr-bg-deep);
+  border-top: 1px solid var(--sr-border-subtle);
+  padding: 68px 0 96px;
+  color: var(--sr-text-secondary);
+  font-size: 0.875rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.sr-footer-heading {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sr-text-primary);
+  margin: 0 0 16px;
+}
+
+.sr-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.78rem;
+  color: var(--sr-text-secondary);
+}
+
+.sr-footer-links a:hover {
+  color: var(--sr-copper-text);
+}
+
+.sr-footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid var(--sr-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.78rem;
+  color: var(--sr-text-muted);
+}
+
+.sr-footer-bottom a:hover {
+  color: var(--sr-text-primary);
+}
+
+/* =====================================================================
+   THEME SELECTOR & ACCENT PRESET INTEGRATION
+   ===================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sr-site {
+  --sr-copper: var(--theme-accent-primary, #e06824);
+  --sr-copper-light: var(--theme-accent-secondary, var(--theme-accent-primary, #f78d48));
+  --sr-copper-text: var(--theme-accent-primary, #f78d48);
+  --sr-copper-dark: var(--theme-accent-primary-hover, #b84e12);
+  --sr-copper-soft: var(--theme-accent-primary-light, rgba(224, 104, 36, 0.14));
+  --sr-copper-glow: var(--theme-accent-glow, rgba(224, 104, 36, 0.28));
+  --sr-border-copper: color-mix(in srgb, var(--theme-accent-primary, #e06824) 42%, transparent);
+}
+
+/* =====================================================================
+   LIGHT MOOD (CLEAN ALPINE LIGHT PALETTE)
+   ===================================================================== */
+html.light .sr-site,
+body.light .sr-site,
+[data-theme-mood="light"] .sr-site,
+:root[data-theme-mood="light"] .sr-site {
+  --sr-bg-obsidian: var(--theme-bg-base, #f4f7fb);
+  --sr-bg-deep: var(--theme-bg-card, #e9eff7);
+  --sr-bg-slate: var(--theme-bg-card, #ebf1f8);
+  --sr-bg-elevated: var(--theme-bg-surface, #ffffff);
+  --sr-bg-card: var(--theme-bg-surface, #ffffff);
+  --sr-bg-inset: var(--theme-bg-base, #f4f7fb);
+  --sr-bg-glass: rgba(255, 255, 255, 0.94);
+  --sr-bg-surface-soft: #f1f5f9;
+  --sr-bg-surface-hover: #e2e8f0;
+  --sr-header-bg: color-mix(in srgb, var(--theme-bg-surface, #ffffff) 92%, transparent);
+  --sr-header-bg-scrolled: var(--theme-bg-surface, #ffffff);
+  --sr-hero-bg: radial-gradient(circle at 80% 20%, #dbeafe 0%, var(--theme-bg-base, #f4f7fb) 70%);
+  --sr-grid-line: rgba(15, 23, 42, 0.045);
+  --sr-input-bg: #ffffff;
+  --sr-slider-track: #cbd5e1;
+
+  --sr-copper-text: #c2410c;
+  --sr-copper-soft: rgba(224, 104, 36, 0.1);
+  --sr-border-copper: rgba(224, 104, 36, 0.35);
+
+  --sr-gold: #d97706;
+  --sr-emerald-text: #047857;
+  --sr-emerald-soft: rgba(16, 185, 129, 0.14);
+  --sr-emerald-border: rgba(5, 150, 105, 0.35);
+  --sr-success-bg: #ecfdf5;
+  --sr-risk-low: #b45309;
+  --sr-risk-moderate: #c2410c;
+  --sr-risk-severe: #dc2626;
+  --sr-risk-critical: #b91c1c;
+
+  --sr-border-subtle: var(--theme-border, rgba(15, 23, 42, 0.1));
+  --sr-border-strong: rgba(15, 23, 42, 0.2);
+  --sr-shadow-card: 0 10px 32px rgba(15, 23, 42, 0.07);
+  --sr-shadow-elevated: 0 20px 50px rgba(15, 23, 42, 0.12);
+
+  --sr-text-primary: var(--theme-text-primary, #0f172a);
+  --sr-text-secondary: var(--theme-text-secondary, #334155);
+  --sr-text-muted: var(--theme-text-muted, #64748b);
+  --sr-logo-icon-bg: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  --sr-layer-num-bg: #e2e8f0;
+  --sr-layer-num-text: #0f172a;
+  --sr-ghost-bg: #ffffff;
+  --sr-ghost-hover: #f1f5f9;
+
+  color-scheme: light;
+}
+
+html.light .sr-site .sr-hero-bg-photo,
+:root[data-theme-mood="light"] .sr-site .sr-hero-bg-photo {
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  filter: contrast(1.05) brightness(1.05);
+}
+
+/* Preserve preset accent color in light mode */
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-mood="light"] .sr-site,
+html.light[data-theme-preset]:not([data-theme-preset="original"]) .sr-site {
+  --sr-copper-text: var(--theme-accent-primary, #c2410c);
+  --sr-copper-soft: var(--theme-accent-primary-light, rgba(224, 104, 36, 0.1));
+  --sr-border-copper: color-mix(in srgb, var(--theme-accent-primary, #e06824) 38%, transparent);
+}
+
+/* =====================================================================
+   DARK MOOD (OBSIDIAN SLATE & IMMERSIVE DARK PRESET HARMONIZATION)
+   ===================================================================== */
+html.dark .sr-site,
+body.dark .sr-site,
+[data-theme-mood="dark"] .sr-site,
+:root[data-theme-mood="dark"] .sr-site {
+  --sr-bg-obsidian: var(--theme-bg-base, #080c14);
+  --sr-bg-deep: var(--theme-bg-base, #05080f);
+  --sr-bg-slate: var(--theme-bg-surface, #0e1622);
+  --sr-bg-elevated: var(--theme-bg-card, #141f2e);
+  --sr-bg-card: var(--theme-bg-card, #121c2b);
+  --sr-bg-inset: var(--theme-bg-base, #090f18);
+  --sr-bg-glass: color-mix(in srgb, var(--theme-bg-surface, #0e1622) 88%, transparent);
+  --sr-bg-surface-soft: rgba(255, 255, 255, 0.045);
+  --sr-bg-surface-hover: var(--theme-bg-card-hover, rgba(255, 255, 255, 0.09));
+  --sr-header-bg: color-mix(in srgb, var(--theme-bg-base, #080c14) 90%, transparent);
+  --sr-header-bg-scrolled: color-mix(in srgb, var(--theme-bg-base, #080c14) 97%, transparent);
+  --sr-hero-bg: radial-gradient(circle at 80% 20%, var(--theme-bg-card, #172438) 0%, var(--theme-bg-base, #080c14) 72%);
+  --sr-input-bg: var(--theme-bg-base, #080c14);
+  --sr-slider-track: rgba(255, 255, 255, 0.14);
+
+  --sr-text-primary: var(--theme-text-primary, #f8fafc);
+  --sr-text-secondary: var(--theme-text-secondary, #cbd5e1);
+  --sr-text-muted: var(--theme-text-muted, #94a3b8);
+  --sr-border-subtle: var(--theme-border, rgba(255, 255, 255, 0.09));
+  --sr-border-strong: rgba(255, 255, 255, 0.18);
+  --sr-logo-icon-bg: var(--theme-bg-card, #141f2e);
+
+  color-scheme: dark;
+}
+
+/* =====================================================================
+   CUSTOM BACKGROUND MODE (Handles both Dark and Light custom hexes)
+   ===================================================================== */
+[data-theme-bg-mode="custom"] .sr-site {
+  --sr-bg-obsidian: var(--theme-bg-base);
+  --sr-bg-deep: var(--theme-bg-card);
+  --sr-bg-slate: var(--theme-bg-card);
+  --sr-bg-elevated: var(--theme-bg-surface);
+  --sr-bg-card: var(--theme-bg-surface);
+  --sr-bg-inset: var(--theme-bg-base);
+  --sr-bg-glass: color-mix(in srgb, var(--theme-bg-surface) 92%, transparent);
+  --sr-header-bg: color-mix(in srgb, var(--theme-bg-surface) 92%, transparent);
+  --sr-header-bg-scrolled: var(--theme-bg-surface);
+  --sr-hero-bg: var(--theme-bg-base);
+  --sr-input-bg: var(--theme-bg-base);
+  --sr-text-primary: var(--theme-text-primary);
+  --sr-text-secondary: var(--theme-text-secondary);
+  --sr-text-muted: var(--theme-text-muted);
+  --sr-border-subtle: var(--theme-border);
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================================== */
 @media (max-width: 1280px) {
   .sr-nav-links {
-    gap: 18px;
+    gap: 16px;
   }
-
   .sr-nav-links a {
     font-size: 0.8125rem;
   }
@@ -2391,13 +3173,14 @@ const css = `
 
 @media (max-width: 1100px) {
   .sr-nav-links {
-    gap: 14px;
+    gap: 12px;
   }
 }
 
 @media (max-width: 1024px) {
   .sr-hero-content-wrap,
-  .sr-anatomy-grid {
+  .sr-anatomy-grid,
+  .sr-hail-output {
     grid-template-columns: 1fr;
   }
   .sr-services-obsidian-grid,
@@ -2410,18 +3193,13 @@ const css = `
 }
 
 @media (max-width: 920px) {
-  .sr-nav-links {
-    display: none;
-  }
-
-  .sr-hamburger {
-    display: flex;
-  }
-
+  .sr-nav-links,
   .sr-nav-cta {
     display: none;
   }
-
+  .sr-hamburger {
+    display: flex;
+  }
   .sr-nav-container {
     height: 68px;
   }
@@ -2430,12 +3208,14 @@ const css = `
 @media (max-width: 768px) {
   .sr-services-obsidian-grid,
   .sr-timeline-grid,
-  .sr-threat-scale {
+  .sr-threat-scale,
+  .sr-trust-matrix {
     grid-template-columns: 1fr;
   }
   .sr-anatomy-box,
   .sr-estimator-dark,
-  .sr-dark-form-card {
+  .sr-dark-form-card,
+  .sr-threat-box {
     padding: 24px;
   }
   .sr-comparison-container {
@@ -2447,556 +3227,18 @@ const css = `
   .sr-section-block {
     padding: 64px 0;
   }
-
   .sr-hero-content-wrap {
-    padding: 60px 0;
+    padding: 56px 0;
   }
-
   .sr-hero-h1 {
     font-size: clamp(2rem, 8vw, 2.75rem);
   }
-
   .sr-hero-actions-row {
     flex-direction: column;
   }
-
   .sr-hero-actions-row .sr-btn {
     width: 100%;
     justify-content: center;
   }
 }
-
-/* =====================================================================
-   THEME SELECTOR & PRESET INTEGRATION
-   ===================================================================== */
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site {
-  --sr-copper: var(--theme-accent-primary, #e06824) !important;
-  --sr-copper-light: var(--theme-accent-primary-hover, #f78d48) !important;
-  --sr-copper-dark: var(--theme-accent-primary, #b84e12) !important;
-  --sr-copper-glow: var(--theme-accent-glow, rgba(224, 104, 36, 0.28)) !important;
-  --sr-border-copper: var(--theme-accent-primary, rgba(224, 104, 36, 0.35)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-btn-copper,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-btn-copper {
-  background: var(--theme-accent-primary) !important;
-  color: var(--theme-accent-contrast, #ffffff) !important;
-  box-shadow: 0 4px 20px var(--theme-accent-glow, rgba(224, 104, 36, 0.28)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-btn-copper:hover,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-btn-copper:hover {
-  background: var(--theme-accent-primary-hover, var(--theme-accent-primary)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-brand-text span,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-brand-text span {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-eyebrow-badge,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-eyebrow-badge {
-  border-color: var(--theme-accent-primary) !important;
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-hero-h1 span,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-hero-h1 span {
-  background: linear-gradient(135deg, var(--theme-accent-primary-hover, var(--theme-accent-primary)) 0%, var(--theme-accent-primary) 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-pulse-dot:not(.green),
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-pulse-dot:not(.green) {
-  background: var(--theme-accent-primary) !important;
-  box-shadow: 0 0 12px var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-dispatch-tag,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-dispatch-tag {
-  border-color: var(--theme-accent-primary) !important;
-  color: var(--theme-accent-primary-hover, var(--theme-accent-primary)) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-nav-links a.active::after,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-nav-links a.active::after {
-  background: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-layer-item.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-layer-item.active {
-  border-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-layer-item.active .sr-layer-number,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-layer-item.active .sr-layer-number {
-  background: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-comp-handle,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-comp-handle {
-  background: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-color-swatch-btn.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-color-swatch-btn.active,
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-threat-card.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-threat-card.active,
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-faq-dark-item.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-faq-dark-item.active {
-  border-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-mobile-nav-link.active,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-mobile-nav-link.active {
-  color: var(--theme-accent-primary) !important;
-  border-left-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site .sr-step-hex,
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site .sr-step-hex {
-  background: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site [class*="text-orange-"],
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site [class*="text-amber-"],
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site [class*="text-orange-"],
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site [class*="text-amber-"] {
-  color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site [class*="bg-orange-"],
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site [class*="bg-orange-"] {
-  background-color: var(--theme-accent-primary) !important;
-}
-
-[data-theme-preset]:not([data-theme-preset="original"]) .sr-site [class*="border-orange-"],
-[data-theme-active="true"]:not([data-theme-preset="original"]) .sr-site [class*="border-orange-"] {
-  border-color: var(--theme-accent-primary) !important;
-}
-
-/* =====================================================================
-   LIGHT MOOD (CLEAN ALPINE LIGHT PALETTE)
-   ===================================================================== */
-html.light .sr-site,
-body.light .sr-site,
-[data-theme-mood="light"] .sr-site,
-:root[data-theme-mood="light"] .sr-site,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site,
-:root.light .sr-site {
-  --sr-bg-obsidian: var(--theme-bg-base, #f4f7fb);
-  --sr-bg-slate: var(--theme-bg-surface, #e9eff7);
-  --sr-bg-elevated: var(--theme-bg-card, #ffffff);
-  --sr-bg-card: var(--theme-bg-card, #ffffff);
-  --sr-bg-glass: rgba(255, 255, 255, 0.94);
-  --sr-border-subtle: var(--theme-border, rgba(15, 23, 42, 0.1));
-  --sr-text-primary: var(--theme-text-primary, #0f172a);
-  --sr-text-secondary: var(--theme-text-muted, #475569);
-  --sr-text-muted: #64748b;
-  background-color: var(--sr-bg-obsidian);
-  color: var(--sr-text-primary);
-}
-
-/* Light mood header & floating nav */
-html.light .sr-header-nav,
-[data-theme-mood="light"] .sr-header-nav,
-:root[data-theme-mood="light"] .sr-header-nav,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-header-nav {
-  background: rgba(244, 247, 251, 0.94);
-  border-bottom-color: var(--sr-border-subtle);
-}
-
-html.light .sr-header-nav.scrolled,
-[data-theme-mood="light"] .sr-header-nav.scrolled,
-:root[data-theme-mood="light"] .sr-header-nav.scrolled,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-header-nav.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-}
-
-html.light .sr-brand-text h2,
-[data-theme-mood="light"] .sr-brand-text h2,
-:root[data-theme-mood="light"] .sr-brand-text h2,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-brand-text h2 {
-  color: #0f172a;
-}
-
-html.light .sr-nav-links a,
-[data-theme-mood="light"] .sr-nav-links a,
-:root[data-theme-mood="light"] .sr-nav-links a,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-nav-links a {
-  color: #475569;
-}
-
-html.light .sr-nav-links a:hover,
-html.light .sr-nav-links a.active,
-[data-theme-mood="light"] .sr-nav-links a:hover,
-[data-theme-mood="light"] .sr-nav-links a.active,
-:root[data-theme-mood="light"] .sr-nav-links a:hover,
-:root[data-theme-mood="light"] .sr-nav-links a.active,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-nav-links a:hover,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-nav-links a.active {
-  color: #0f172a;
-}
-
-html.light .sr-hamburger,
-[data-theme-mood="light"] .sr-hamburger,
-:root[data-theme-mood="light"] .sr-hamburger,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hamburger {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.15);
-  color: #0f172a;
-}
-
-/* Light mood hero section */
-html.light .sr-hero-split,
-[data-theme-mood="light"] .sr-hero-split,
-:root[data-theme-mood="light"] .sr-hero-split,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hero-split {
-  background: radial-gradient(circle at 80% 20%, #dbeafe 0%, #f4f7fb 70%);
-}
-
-html.light .sr-hero-h1,
-[data-theme-mood="light"] .sr-hero-h1,
-:root[data-theme-mood="light"] .sr-hero-h1,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hero-h1 {
-  color: #0f172a;
-}
-
-html.light .sr-hero-lead,
-[data-theme-mood="light"] .sr-hero-lead,
-:root[data-theme-mood="light"] .sr-hero-lead,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hero-lead {
-  color: #475569;
-}
-
-html.light .sr-hero-card,
-[data-theme-mood="light"] .sr-hero-card,
-:root[data-theme-mood="light"] .sr-hero-card,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hero-card {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(224, 104, 36, 0.3);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
-  color: #0f172a;
-}
-
-html.light .sr-hero-card h3,
-[data-theme-mood="light"] .sr-hero-card h3,
-:root[data-theme-mood="light"] .sr-hero-card h3,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hero-card h3 {
-  color: #0f172a !important;
-}
-
-html.light .sr-hero-card p,
-[data-theme-mood="light"] .sr-hero-card p,
-:root[data-theme-mood="light"] .sr-hero-card p,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-hero-card p {
-  color: #475569 !important;
-}
-
-html.light .sr-btn-ghost,
-[data-theme-mood="light"] .sr-btn-ghost,
-:root[data-theme-mood="light"] .sr-btn-ghost,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-btn-ghost {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.15);
-  color: #0f172a;
-}
-
-html.light .sr-btn-ghost:hover,
-[data-theme-mood="light"] .sr-btn-ghost:hover,
-:root[data-theme-mood="light"] .sr-btn-ghost:hover,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-btn-ghost:hover {
-  background: #f1f5f9;
-  color: #0f172a;
-}
-
-/* Light mood section headings */
-html.light .sr-section-heading,
-[data-theme-mood="light"] .sr-section-heading,
-:root[data-theme-mood="light"] .sr-section-heading,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-section-heading {
-  color: #0f172a;
-}
-
-html.light .sr-section-subtitle,
-[data-theme-mood="light"] .sr-section-subtitle,
-:root[data-theme-mood="light"] .sr-section-subtitle,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-section-subtitle {
-  color: #475569;
-}
-
-/* Light mood cards & interactive modules */
-html.light .sr-anatomy-box,
-html.light .sr-threat-box,
-html.light .sr-service-obsidian-card,
-html.light .sr-estimator-dark,
-html.light .sr-timeline-card,
-html.light .sr-dark-form-card,
-html.light .sr-faq-dark-item,
-[data-theme-mood="light"] .sr-anatomy-box,
-[data-theme-mood="light"] .sr-threat-box,
-[data-theme-mood="light"] .sr-service-obsidian-card,
-[data-theme-mood="light"] .sr-estimator-dark,
-[data-theme-mood="light"] .sr-timeline-card,
-[data-theme-mood="light"] .sr-dark-form-card,
-[data-theme-mood="light"] .sr-faq-dark-item,
-:root[data-theme-mood="light"] .sr-anatomy-box,
-:root[data-theme-mood="light"] .sr-threat-box,
-:root[data-theme-mood="light"] .sr-service-obsidian-card,
-:root[data-theme-mood="light"] .sr-estimator-dark,
-:root[data-theme-mood="light"] .sr-timeline-card,
-:root[data-theme-mood="light"] .sr-dark-form-card,
-:root[data-theme-mood="light"] .sr-faq-dark-item,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-anatomy-box,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-threat-box,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-service-obsidian-card,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-estimator-dark,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-timeline-card,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-dark-form-card,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-faq-dark-item {
-  background: #ffffff;
-  border-color: var(--sr-border-subtle);
-  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
-}
-
-html.light .sr-layer-item,
-[data-theme-mood="light"] .sr-layer-item,
-:root[data-theme-mood="light"] .sr-layer-item,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-layer-item {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-html.light .sr-layer-item:hover,
-[data-theme-mood="light"] .sr-layer-item:hover,
-:root[data-theme-mood="light"] .sr-layer-item:hover,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-layer-item:hover {
-  background: #ffffff;
-}
-
-html.light .sr-layer-content h4,
-[data-theme-mood="light"] .sr-layer-content h4,
-:root[data-theme-mood="light"] .sr-layer-content h4,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-layer-content h4 {
-  color: #0f172a;
-}
-
-html.light .sr-layer-display,
-[data-theme-mood="light"] .sr-layer-display,
-:root[data-theme-mood="light"] .sr-layer-display,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-layer-display {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.12);
-}
-
-html.light .sr-layer-display h3,
-[data-theme-mood="light"] .sr-layer-display h3,
-:root[data-theme-mood="light"] .sr-layer-display h3,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-layer-display h3 {
-  color: #0f172a;
-}
-
-html.light .sr-layer-display p,
-[data-theme-mood="light"] .sr-layer-display p,
-:root[data-theme-mood="light"] .sr-layer-display p,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-layer-display p {
-  color: #475569;
-}
-
-html.light .sr-color-swatch-btn,
-html.light .sr-threat-card,
-[data-theme-mood="light"] .sr-color-swatch-btn,
-[data-theme-mood="light"] .sr-threat-card,
-:root[data-theme-mood="light"] .sr-color-swatch-btn,
-:root[data-theme-mood="light"] .sr-threat-card,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-color-swatch-btn,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-threat-card {
-  background: #f8fafc;
-  border-color: rgba(15, 23, 42, 0.1);
-  color: #0f172a;
-}
-
-html.light .sr-threat-card .text-white,
-[data-theme-mood="light"] .sr-threat-card .text-white,
-:root[data-theme-mood="light"] .sr-threat-card .text-white,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-threat-card .text-white {
-  color: #0f172a !important;
-}
-
-html.light .sr-service-card-body h3,
-[data-theme-mood="light"] .sr-service-card-body h3,
-:root[data-theme-mood="light"] .sr-service-card-body h3,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-service-card-body h3 {
-  color: #0f172a;
-}
-
-html.light .sr-service-card-body p,
-[data-theme-mood="light"] .sr-service-card-body p,
-:root[data-theme-mood="light"] .sr-service-card-body p,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-service-card-body p {
-  color: #475569;
-}
-
-html.light .sr-timeline-card h4,
-[data-theme-mood="light"] .sr-timeline-card h4,
-:root[data-theme-mood="light"] .sr-timeline-card h4,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-timeline-card h4 {
-  color: #0f172a;
-}
-
-html.light .sr-timeline-card p,
-[data-theme-mood="light"] .sr-timeline-card p,
-:root[data-theme-mood="light"] .sr-timeline-card p,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-timeline-card p {
-  color: #475569;
-}
-
-html.light .sr-input-dark,
-[data-theme-mood="light"] .sr-input-dark,
-:root[data-theme-mood="light"] .sr-input-dark,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-input-dark {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.15);
-  color: #0f172a;
-}
-
-html.light .sr-faq-btn-dark,
-[data-theme-mood="light"] .sr-faq-btn-dark,
-:root[data-theme-mood="light"] .sr-faq-btn-dark,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-faq-btn-dark {
-  color: #0f172a;
-}
-
-html.light .sr-faq-body-dark,
-[data-theme-mood="light"] .sr-faq-body-dark,
-:root[data-theme-mood="light"] .sr-faq-body-dark,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-faq-body-dark {
-  color: #475569;
-}
-
-html.light .sr-dark-form-card .text-white,
-[data-theme-mood="light"] .sr-dark-form-card .text-white,
-:root[data-theme-mood="light"] .sr-dark-form-card .text-white,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-dark-form-card .text-white {
-  color: #0f172a !important;
-}
-
-html.light .sr-site [class*="bg-slate-900"],
-html.light .sr-site [class*="bg-[#090f18]"],
-[data-theme-mood="light"] .sr-site [class*="bg-slate-900"],
-[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"],
-:root[data-theme-mood="light"] .sr-site [class*="bg-slate-900"],
-:root[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"],
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-slate-900"],
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] {
-  background-color: #f8fafc !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
-}
-
-html.light .sr-site [class*="bg-slate-900"] .text-white,
-html.light .sr-site [class*="bg-[#090f18]"] .text-white,
-[data-theme-mood="light"] .sr-site [class*="bg-slate-900"] .text-white,
-[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-white,
-:root[data-theme-mood="light"] .sr-site [class*="bg-slate-900"] .text-white,
-:root[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-white,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-slate-900"] .text-white,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-white {
-  color: #0f172a !important;
-}
-
-html.light .sr-site [class*="bg-slate-900"] .text-slate-300,
-html.light .sr-site [class*="bg-[#090f18]"] .text-slate-300,
-html.light .sr-site [class*="bg-[#090f18]"] .text-slate-400,
-[data-theme-mood="light"] .sr-site [class*="bg-slate-900"] .text-slate-300,
-[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-slate-300,
-[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-slate-400,
-:root[data-theme-mood="light"] .sr-site [class*="bg-slate-900"] .text-slate-300,
-:root[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-slate-300,
-:root[data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-slate-400,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-slate-900"] .text-slate-300,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-slate-300,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site [class*="bg-[#090f18]"] .text-slate-400 {
-  color: #475569 !important;
-}
-
-html.light .sr-site .text-slate-300,
-[data-theme-mood="light"] .sr-site .text-slate-300,
-:root[data-theme-mood="light"] .sr-site .text-slate-300,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-site .text-slate-300 {
-  color: #475569 !important;
-}
-
-/* Light mood mobile drawer */
-html.light .sr-mobile-drawer,
-[data-theme-mood="light"] .sr-mobile-drawer,
-:root[data-theme-mood="light"] .sr-mobile-drawer,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-mobile-drawer {
-  background: #ffffff;
-  border-left-color: rgba(15, 23, 42, 0.1);
-  color: #0f172a;
-}
-
-html.light .sr-mobile-drawer-header,
-[data-theme-mood="light"] .sr-mobile-drawer-header,
-:root[data-theme-mood="light"] .sr-mobile-drawer-header,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-mobile-drawer-header {
-  border-bottom-color: rgba(15, 23, 42, 0.08);
-}
-
-html.light .sr-mobile-drawer-header .sr-brand-text h2,
-[data-theme-mood="light"] .sr-mobile-drawer-header .sr-brand-text h2,
-:root[data-theme-mood="light"] .sr-mobile-drawer-header .sr-brand-text h2,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-mobile-drawer-header .sr-brand-text h2 {
-  color: #0f172a;
-}
-
-html.light .sr-drawer-close,
-[data-theme-mood="light"] .sr-drawer-close,
-:root[data-theme-mood="light"] .sr-drawer-close,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-drawer-close {
-  background: #f1f5f9;
-  color: #0f172a;
-  border-color: rgba(15, 23, 42, 0.1);
-}
-
-html.light .sr-mobile-nav-link,
-[data-theme-mood="light"] .sr-mobile-nav-link,
-:root[data-theme-mood="light"] .sr-mobile-nav-link,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-mobile-nav-link {
-  color: #475569;
-  border-bottom-color: rgba(15, 23, 42, 0.06);
-}
-
-html.light .sr-mobile-nav-link:hover,
-[data-theme-mood="light"] .sr-mobile-nav-link:hover,
-:root[data-theme-mood="light"] .sr-mobile-nav-link:hover,
-:root[data-theme-active="true"][data-theme-mood="light"] .sr-mobile-nav-link:hover {
-  color: #0f172a;
-  background: #f8fafc;
-}
-
-/* =====================================================================
-   DARK MOOD (DEFAULT & ACTIVE OBSIDIAN PALETTE)
-   ===================================================================== */
-html.dark .sr-site,
-body.dark .sr-site,
-[data-theme-mood="dark"] .sr-site,
-:root[data-theme-mood="dark"] .sr-site,
-:root[data-theme-active="true"][data-theme-mood="dark"] .sr-site,
-:root.dark .sr-site {
-  --sr-bg-obsidian: var(--theme-bg-base, #080c14);
-  --sr-bg-slate: var(--theme-bg-surface, #0e1622);
-  --sr-bg-elevated: var(--theme-bg-card, #141f2e);
-  --sr-bg-card: rgba(20, 31, 46, 0.7);
-  --sr-bg-glass: rgba(14, 22, 34, 0.82);
-  --sr-text-primary: var(--theme-text-primary, #f8fafc);
-  --sr-text-secondary: var(--theme-text-muted, #94a3b8);
-  --sr-border-subtle: var(--theme-border, rgba(255, 255, 255, 0.08));
-  background-color: var(--sr-bg-obsidian);
-  color: var(--sr-text-primary);
-}
 `;
-

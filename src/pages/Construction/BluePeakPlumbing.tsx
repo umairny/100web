@@ -18,20 +18,26 @@ import {
   Calendar,
   Sparkles,
   Building,
-  Check,
 } from "lucide-react";
 
 import { imageUrl } from "../../assets/images";
 
-const fallbackBluepeak = imageUrl("Construction/bluepeak.webp") || "/images/Construction/bluepeak.webp";
+const fallbackBluepeak =
+  imageUrl("Construction/bluepeak.webp") || "/images/Construction/bluepeak.webp";
 
 // WebP Image Imports via imageUrl helper with fallback
-const heroImg = imageUrl("Construction/bluepeak/hero.webp") || fallbackBluepeak;
-const emergencyImg = imageUrl("Construction/bluepeak/emergency.webp") || fallbackBluepeak;
-const repipeImg = imageUrl("Construction/bluepeak/repipe.webp") || fallbackBluepeak;
-const commercialImg = imageUrl("Construction/bluepeak/commercial.webp") || fallbackBluepeak;
-const waterheaterImg = imageUrl("Construction/bluepeak/waterheater.webp") || fallbackBluepeak;
-const drainImg = imageUrl("Construction/bluepeak/drain.webp") || fallbackBluepeak;
+const heroImg =
+  imageUrl("Construction/bluepeak/hero.webp") || fallbackBluepeak;
+const emergencyImg =
+  imageUrl("Construction/bluepeak/emergency.webp") || fallbackBluepeak;
+const repipeImg =
+  imageUrl("Construction/bluepeak/repipe.webp") || fallbackBluepeak;
+const commercialImg =
+  imageUrl("Construction/bluepeak/commercial.webp") || fallbackBluepeak;
+const waterheaterImg =
+  imageUrl("Construction/bluepeak/waterheater.webp") || fallbackBluepeak;
+const drainImg =
+  imageUrl("Construction/bluepeak/drain.webp") || fallbackBluepeak;
 
 const navItems = [
   { id: "bp-services", label: "Core Services" },
@@ -88,10 +94,30 @@ const coreServices = [
 ];
 
 const emergencyIssues = [
-  { id: "burst", title: "Burst Pipe / Major Leak", eta: "15 - 25 Mins", code: "PRIORITY-1 RED" },
-  { id: "heater", title: "Water Heater Breakdown", eta: "30 - 45 Mins", code: "PRIORITY-2 AMBER" },
-  { id: "sewer", title: "Main Sewer Line Backup", eta: "20 - 35 Mins", code: "PRIORITY-1 RED" },
-  { id: "gas", title: "Gas Smell / Line Leak", eta: "IMMEDIATE (15 Mins)", code: "HAZMAT HAZARD" },
+  {
+    id: "burst",
+    title: "Burst Pipe / Major Leak",
+    eta: "15 - 25 Mins",
+    code: "PRIORITY-1 RED",
+  },
+  {
+    id: "heater",
+    title: "Water Heater Breakdown",
+    eta: "30 - 45 Mins",
+    code: "PRIORITY-2 AMBER",
+  },
+  {
+    id: "sewer",
+    title: "Main Sewer Line Backup",
+    eta: "20 - 35 Mins",
+    code: "PRIORITY-1 RED",
+  },
+  {
+    id: "gas",
+    title: "Gas Smell / Line Leak",
+    eta: "IMMEDIATE (15 Mins)",
+    code: "HAZMAT HAZARD",
+  },
 ];
 
 const recentProjects = [
@@ -99,7 +125,8 @@ const recentProjects = [
     id: "repipe-project",
     title: "Whole-Home PEX-a Repipe Upgrade",
     location: "Oakridge Estate · 3,400 Sq Ft",
-    scope: "Complete lead & galvanized pipe replacement with zero drywall destruction.",
+    scope:
+      "Complete lead & galvanized pipe replacement with zero drywall destruction.",
     duration: "2-Day Turnaround",
     tag: "25-YR WARRANTY",
     img: repipeImg,
@@ -108,7 +135,8 @@ const recentProjects = [
     id: "commercial-project",
     title: "Metropolitan Commercial Boiler Overhaul",
     location: "West Point Corporate Center · 18 Floors",
-    scope: "Dual industrial gas boilers and master backflow certification with zero downtime.",
+    scope:
+      "Dual industrial gas boilers and master backflow certification with zero downtime.",
     duration: "Weekend Completion",
     tag: "COMMERCIAL SLA",
     img: commercialImg,
@@ -126,7 +154,8 @@ const recentProjects = [
     id: "heater-project",
     title: "Cascade Hybrid Tankless Water System",
     location: "Riverside Athletic Club",
-    scope: "Triple Navien NPE-240A2 condensing setup for continuous commercial peak draw.",
+    scope:
+      "Triple Navien NPE-240A2 condensing setup for continuous commercial peak draw.",
     duration: "48-Hour Deployment",
     tag: "ENERGY STAR 98%",
     img: waterheaterImg,
@@ -134,10 +163,26 @@ const recentProjects = [
 ];
 
 const serviceZones = [
-  { zone: "Downtown & Financial Center", eta: "15 Mins", trucks: "4 Units On Duty" },
-  { zone: "Northside & Metropolitan Suburbs", eta: "20 Mins", trucks: "6 Units On Duty" },
-  { zone: "Eastside Commercial District", eta: "25 Mins", trucks: "3 Units On Duty" },
-  { zone: "Westside Waterfront & Marina", eta: "20 Mins", trucks: "5 Units On Duty" },
+  {
+    zone: "Downtown & Financial Center",
+    eta: "15 Mins",
+    trucks: "4 Units On Duty",
+  },
+  {
+    zone: "Northside & Metropolitan Suburbs",
+    eta: "20 Mins",
+    trucks: "6 Units On Duty",
+  },
+  {
+    zone: "Eastside Commercial District",
+    eta: "25 Mins",
+    trucks: "3 Units On Duty",
+  },
+  {
+    zone: "Westside Waterfront & Marina",
+    eta: "20 Mins",
+    trucks: "5 Units On Duty",
+  },
 ];
 
 export function BluePeakPlumbing() {
@@ -152,7 +197,7 @@ export function BluePeakPlumbing() {
 
   // Hydro Estimator State
   const [serviceType, setServiceType] = useState("repipe");
-  const [propertySize, setPropertySize] = useState("medium"); // small, medium, large
+  const [propertySize, setPropertySize] = useState("medium");
   const [isEmergency, setIsEmergency] = useState(false);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
 
@@ -162,14 +207,15 @@ export function BluePeakPlumbing() {
 
       const scrollPos = window.scrollY + 160;
 
-      // Top area
       if (window.scrollY < 200) {
         setActiveNav(navItems[0].id);
         return;
       }
 
-      // Check bottom of page to highlight last item
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 70) {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 70
+      ) {
         setActiveNav(navItems[navItems.length - 1].id);
         return;
       }
@@ -188,14 +234,35 @@ export function BluePeakPlumbing() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock body scroll & ESC close for mobile drawer
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   const scrollTo = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     setActiveNav(id);
     setMenuOpen(false);
+    if (id === "bp-top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       const topOffset = element.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top: topOffset, behavior: "smooth" });
+      window.scrollTo({ top: Math.max(0, topOffset), behavior: "smooth" });
     }
   };
 
@@ -221,19 +288,22 @@ export function BluePeakPlumbing() {
     <div className="bp-site" id="bp-top">
       <style>{css}</style>
 
-      {/* Simple Classic Header */}
+      {/* 1. Classic Sticky Header */}
       <header className={`bp-header ${scrolled ? "scrolled" : ""}`}>
         <div className="bp-wrap bp-header-inner">
-          <a href="#bp-top" className="bp-brand-link" onClick={(e) => scrollTo(e, "bp-top")}>
+          <a
+            href="#bp-top"
+            className="bp-brand-link"
+            onClick={(e) => scrollTo(e, "bp-top")}
+          >
             <div className="bp-brand-icon-box">
-              <Wrench className="w-5 h-5 text-white" />
+              <Wrench className="w-5 h-5" />
             </div>
             <span className="bp-brand-title">
               BluePeak <span>Plumbing</span>
             </span>
           </a>
 
-          {/* Desktop Nav Links with Active Class */}
           <nav className="bp-nav-links" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activeNav === item.id;
@@ -262,69 +332,79 @@ export function BluePeakPlumbing() {
               className="bp-menu-toggle"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {menuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
       {/* Mobile Drawer Menu Portal */}
-      {menuOpen && typeof document !== "undefined" && createPortal(
-        <div className="bp-drawer-root">
-          <div
-            className="bp-drawer-backdrop"
-            onClick={() => setMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="bp-drawer-menu" role="dialog" aria-modal="true" aria-label="Plumbing Navigation Menu">
-            <div className="bp-drawer-header">
-              <div className="flex items-center gap-2">
-                <div className="bp-brand-icon-box !w-8 !h-8">
-                  <Wrench className="w-4 h-4 text-white" />
+      {menuOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="bp-drawer-root">
+            <div
+              className="bp-drawer-backdrop"
+              onClick={() => setMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              className="bp-drawer-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Plumbing Navigation Menu"
+            >
+              <div className="bp-drawer-header">
+                <div className="flex items-center gap-2">
+                  <div className="bp-brand-icon-box bp-brand-icon-sm">
+                    <Wrench className="w-4 h-4" />
+                  </div>
+                  <span className="bp-drawer-title">BluePeak</span>
                 </div>
-                <span className="bp-drawer-title font-extrabold text-slate-900 text-lg">BluePeak</span>
+                <button
+                  type="button"
+                  className="bp-drawer-close"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                className="bp-drawer-close p-2 text-slate-600 hover:text-slate-900"
-                onClick={() => setMenuOpen(false)}
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
 
-            <div className="bp-drawer-body">
-              {navItems.map((item) => {
-                const isActive = activeNav === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className={`bp-drawer-link ${isActive ? "active" : ""}`}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={(e) => scrollTo(e, item.id)}
-                  >
-                    <span>{item.label}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 bp-drawer-arrow" />
-                  </a>
-                );
-              })}
-            </div>
+              <div className="bp-drawer-body">
+                {navItems.map((item) => {
+                  const isActive = activeNav === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={`bp-drawer-link ${isActive ? "active" : ""}`}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={(e) => scrollTo(e, item.id)}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="w-4 h-4 bp-drawer-arrow" />
+                    </a>
+                  );
+                })}
+              </div>
 
-            <div className="bp-drawer-footer">
-              <a
-                href="tel:8005552583"
-                className="bp-drawer-cta w-full bg-blue-600 text-white font-bold py-3 text-center rounded-lg flex items-center justify-center gap-2"
-              >
-                <Phone className="w-4 h-4" />
-                Call (800) 555-BLUE
-              </a>
+              <div className="bp-drawer-footer">
+                <a href="tel:8005552583" className="bp-drawer-cta">
+                  <Phone className="w-4 h-4" />
+                  Call (800) 555-BLUE
+                </a>
+              </div>
             </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* 3. Hero Section */}
       <section className="bp-hero-section">
@@ -333,19 +413,22 @@ export function BluePeakPlumbing() {
             <div>
               <div className="bp-hero-badge">
                 <ShieldCheck className="w-4 h-4" />
-                24/7 EMERGENCY PLUMBING & MECHANICAL EXPERTS
+                24/7 EMERGENCY PLUMBING &amp; MECHANICAL EXPERTS
               </div>
               <h1 className="bp-hero-title">
                 Peak Performance. <span>Reliable Flow.</span> Zero Leaks.
               </h1>
               <p className="bp-hero-p">
-                From emergency burst pipe containment and hydro-jetting to whole-building repiping and tankless water heating systems—trusted by over 14,000 residential & commercial properties.
+                From emergency burst pipe containment and hydro-jetting to
+                whole-building repiping and tankless water heating
+                systems—trusted by over 14,000 residential &amp; commercial
+                properties.
               </p>
 
               <div className="bp-hero-cta-row">
                 <a
                   href="#bp-dispatch"
-                  className="bp-btn-primary bg-[#0052cc] hover:bg-[#0041a3] text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2"
+                  className="bp-btn-primary"
                   onClick={(e) => scrollTo(e, "bp-dispatch")}
                 >
                   <ShieldAlert className="w-5 h-5" />
@@ -354,10 +437,10 @@ export function BluePeakPlumbing() {
 
                 <a
                   href="#bp-estimator"
-                  className="bp-btn-secondary bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 font-bold text-base px-6 py-4 rounded-xl transition-colors flex items-center gap-2"
+                  className="bp-btn-secondary"
                   onClick={(e) => scrollTo(e, "bp-estimator")}
                 >
-                  <Calculator className="w-5 h-5 text-blue-600 bp-calc-icon" />
+                  <Calculator className="w-5 h-5 bp-calc-icon" />
                   Calculate Instant Cost
                 </a>
               </div>
@@ -366,12 +449,16 @@ export function BluePeakPlumbing() {
             <div className="bp-hero-frame">
               <img src={heroImg} alt="BluePeak Plumbing Master Technician" />
               <div className="bp-hero-overlay-badge">
-                <div className="bg-blue-600 p-3 rounded-xl text-white bp-hero-clock-box">
+                <div className="bp-hero-clock-box">
                   <Clock className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-white margin-0">Average Response Time: 22 Mins</h4>
-                  <p className="text-xs text-slate-300 margin-0">GPS-Tracked Mobile Fleet Active Nearby</p>
+                  <h4 className="bp-hero-overlay-title">
+                    Average Response Time: 22 Mins
+                  </h4>
+                  <p className="bp-hero-overlay-sub">
+                    GPS-Tracked Mobile Fleet Active Nearby
+                  </p>
                 </div>
               </div>
             </div>
@@ -384,7 +471,7 @@ export function BluePeakPlumbing() {
         <div className="bp-wrap">
           <div className="bp-stats-grid">
             <div className="bp-stat-card">
-              <CheckCircle2 className="w-8 h-8 text-[#0099ff] bp-stat-icon" />
+              <CheckCircle2 className="w-8 h-8 bp-stat-icon" />
               <div>
                 <h3>14,200+</h3>
                 <p>Jobs Completed</p>
@@ -392,7 +479,7 @@ export function BluePeakPlumbing() {
             </div>
 
             <div className="bp-stat-card">
-              <Clock className="w-8 h-8 text-[#0099ff] bp-stat-icon" />
+              <Clock className="w-8 h-8 bp-stat-icon" />
               <div>
                 <h3>30 Mins</h3>
                 <p>Emergency SLA</p>
@@ -400,7 +487,7 @@ export function BluePeakPlumbing() {
             </div>
 
             <div className="bp-stat-card">
-              <Award className="w-8 h-8 text-[#0099ff] bp-stat-icon" />
+              <Award className="w-8 h-8 bp-stat-icon" />
               <div>
                 <h3>25-Year</h3>
                 <p>Repipe Warranty</p>
@@ -408,7 +495,7 @@ export function BluePeakPlumbing() {
             </div>
 
             <div className="bp-stat-card">
-              <Sparkles className="w-8 h-8 text-[#0099ff] bp-stat-icon" />
+              <Sparkles className="w-8 h-8 bp-stat-icon" />
               <div>
                 <h3>4.9 / 5.0</h3>
                 <p>Google Verified Rating</p>
@@ -419,12 +506,12 @@ export function BluePeakPlumbing() {
       </section>
 
       {/* 5. Core Services Section */}
-      <section id="bp-services" className="bp-section bg-white">
+      <section id="bp-services" className="bp-section bp-section-surface">
         <div className="bp-wrap">
           <div className="bp-section-head">
             <span className="bp-eyebrow">
               <Wrench className="w-3.5 h-3.5" />
-              COMPLETE HYDRO & MECHANICAL CAPABILITIES
+              COMPLETE HYDRO &amp; MECHANICAL CAPABILITIES
             </span>
             <h2 className="bp-section-title">Master Plumbing Solutions</h2>
           </div>
@@ -434,16 +521,14 @@ export function BluePeakPlumbing() {
               <div key={service.id} className="bp-service-card">
                 <div className="bp-service-img-wrap">
                   <img src={service.img} alt={service.title} />
-                  <span className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-md text-[#0099ff] border border-blue-500/30 text-xs font-mono font-bold px-3 py-1 rounded-full bp-service-badge">
-                    {service.badge}
-                  </span>
+                  <span className="bp-service-badge">{service.badge}</span>
                 </div>
                 <div className="bp-service-body">
                   <h3>{service.title}</h3>
                   <p>{service.desc}</p>
                   <a
                     href="#bp-estimator"
-                    className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800 bp-service-link"
+                    className="bp-service-link"
                     onClick={(e) => scrollTo(e, "bp-estimator")}
                   >
                     Request Service <ArrowRight className="w-4 h-4" />
@@ -456,23 +541,24 @@ export function BluePeakPlumbing() {
       </section>
 
       {/* 6. 24/7 Emergency Dispatcher Widget */}
-      <section id="bp-dispatch" className="bp-section">
+      <section id="bp-dispatch" className="bp-section bp-section-alt">
         <div className="bp-wrap">
           <div className="bp-dispatcher-card">
             <div className="bp-dispatcher-grid">
               <div>
                 <span className="bp-eyebrow">
-                  <ShieldAlert className="w-4 h-4 text-red-600" />
+                  <ShieldAlert className="w-4 h-4 bp-danger-icon" />
                   EMERGENCY DISPATCH DESK
                 </span>
-                <h2 className="bp-dispatcher-title text-3xl font-extrabold text-slate-900 mb-4">
+                <h2 className="bp-dispatcher-title">
                   Select Emergency Type for Instant Technician ETA
                 </h2>
-                <p className="bp-dispatcher-desc text-slate-600 text-sm mb-6">
-                  Our mobile hydro response vans are equipped with thermal cameras, hydro-jetters, and pipe crimping systems.
+                <p className="bp-dispatcher-desc">
+                  Our mobile hydro response vans are equipped with thermal
+                  cameras, hydro-jetters, and pipe crimping systems.
                 </p>
 
-                <div className="space-y-3 mb-6">
+                <div className="bp-issue-list">
                   {emergencyIssues.map((issue) => {
                     const isSelected = selectedIssue.id === issue.id;
                     return (
@@ -483,40 +569,44 @@ export function BluePeakPlumbing() {
                         onClick={() => setSelectedIssue(issue)}
                       >
                         <div className="flex items-center gap-3">
-                          <Droplet className={`w-5 h-5 ${isSelected ? "text-blue-600 bp-issue-icon-active" : "text-slate-400"}`} />
-                          <span className="font-bold text-slate-900 text-sm bp-issue-title">{issue.title}</span>
+                          <Droplet
+                            className={`w-5 h-5 ${
+                              isSelected
+                                ? "bp-issue-icon-active"
+                                : "bp-issue-icon"
+                            }`}
+                          />
+                          <span className="bp-issue-title">{issue.title}</span>
                         </div>
-                        <span className="text-xs font-mono font-bold text-red-600 bg-red-50 border border-red-200 px-2.5 py-1 rounded bp-issue-badge">
-                          {issue.code}
-                        </span>
+                        <span className="bp-issue-badge">{issue.code}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="bp-telemetry-box bg-slate-950 p-8 rounded-2xl border border-slate-800 text-white">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
-                  <span className="text-xs font-mono text-slate-400">DISPATCH TELEMETRY</span>
-                  <span className="flex items-center gap-2 text-xs font-mono text-green-400">
-                    <span className="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+              <div className="bp-telemetry-box">
+                <div className="bp-telemetry-head">
+                  <span className="bp-telemetry-label">DISPATCH TELEMETRY</span>
+                  <span className="bp-telemetry-ready">
+                    <span className="bp-ready-dot" />
                     FLEET READY
                   </span>
                 </div>
 
                 <div className="mb-6">
-                  <span className="text-xs text-slate-400 uppercase font-mono">Selected Emergency</span>
-                  <h3 className="text-xl font-bold text-white mt-1">{selectedIssue.title}</h3>
+                  <span className="bp-telemetry-label">Selected Emergency</span>
+                  <h3 className="bp-telemetry-title">{selectedIssue.title}</h3>
                 </div>
 
-                <div className="bp-telemetry-eta-box grid grid-cols-2 gap-4 p-4 bg-slate-900 rounded-xl mb-6 border border-slate-800">
+                <div className="bp-telemetry-eta-box">
                   <div>
-                    <span className="text-xs text-slate-400 font-mono">ESTIMATED ETA</span>
-                    <p className="bp-eta-value text-lg font-bold text-[#0099ff]">{selectedIssue.eta}</p>
+                    <span className="bp-telemetry-label">ESTIMATED ETA</span>
+                    <p className="bp-eta-value">{selectedIssue.eta}</p>
                   </div>
                   <div>
-                    <span className="text-xs text-slate-400 font-mono">CALLOUT FEE</span>
-                    <p className="text-lg font-bold text-green-400">$0 (Waived)</p>
+                    <span className="bp-telemetry-label">CALLOUT FEE</span>
+                    <p className="bp-callout-value">$0 (Waived)</p>
                   </div>
                 </div>
 
@@ -534,21 +624,18 @@ export function BluePeakPlumbing() {
                       placeholder="Enter Phone Number for Instant Callback"
                       value={dispatchPhone}
                       onChange={(e) => setDispatchPhone(e.target.value)}
-                      className="bp-input !bg-slate-900 !text-white !border-slate-800 focus:!border-blue-500"
+                      className="bp-input bp-telemetry-input"
                     />
-                    <button
-                      type="submit"
-                      className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-colors flex items-center justify-center gap-2 text-sm"
-                    >
+                    <button type="submit" className="bp-emergency-submit">
                       <Phone className="w-4 h-4" />
-                      REQUEST IMMEDIATE CALL & DISPATCH
+                      REQUEST IMMEDIATE CALL &amp; DISPATCH
                     </button>
                   </form>
                 ) : (
-                  <div className="bg-emerald-950/80 border border-emerald-500/40 p-4 rounded-xl text-center">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
-                    <h4 className="font-bold text-white text-base">Dispatch Signal Sent!</h4>
-                    <p className="text-xs text-emerald-200 mt-1">
+                  <div className="bp-success-box" role="status">
+                    <CheckCircle2 className="w-8 h-8 bp-success-icon mx-auto mb-2" />
+                    <h4 className="bp-success-title">Dispatch Signal Sent!</h4>
+                    <p className="bp-success-desc">
                       Technician calling {dispatchPhone} within 60 seconds.
                     </p>
                   </div>
@@ -560,7 +647,7 @@ export function BluePeakPlumbing() {
       </section>
 
       {/* 7. Instant Hydro Quote Estimator */}
-      <section id="bp-estimator" className="bp-section bg-white">
+      <section id="bp-estimator" className="bp-section bp-section-surface">
         <div className="bp-wrap">
           <div className="bp-section-head">
             <span className="bp-eyebrow">
@@ -570,73 +657,94 @@ export function BluePeakPlumbing() {
             <h2 className="bp-section-title">Instant Hydro Service Estimator</h2>
           </div>
 
-          <div className="bp-estimator-card max-w-4xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 shadow-sm">
+          <div className="bp-estimator-card">
             <div className="grid md:grid-cols-2 gap-8 mb-8">
               <div>
-                <label className="bp-field-label block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                <label htmlFor="bp-service-select" className="bp-field-label">
                   Select Plumbing Service
                 </label>
                 <select
+                  id="bp-service-select"
                   value={serviceType}
                   onChange={(e) => setServiceType(e.target.value)}
                   className="bp-input"
                 >
                   <option value="repipe">Whole-Home PEX / Copper Repipe</option>
-                  <option value="heater">Tankless Water Heater Installation</option>
+                  <option value="heater">
+                    Tankless Water Heater Installation
+                  </option>
                   <option value="drain">Hydro-Jetting Drain Cleaning</option>
-                  <option value="commercial">Commercial Facility Maintenance</option>
+                  <option value="commercial">
+                    Commercial Facility Maintenance
+                  </option>
                 </select>
               </div>
 
               <div>
-                <label className="bp-field-label block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                <label htmlFor="bp-size-select" className="bp-field-label">
                   Property Size / Scope
                 </label>
                 <select
+                  id="bp-size-select"
                   value={propertySize}
                   onChange={(e) => setPropertySize(e.target.value)}
                   className="bp-input"
                 >
-                  <option value="small">Small (1-2 Bathrooms / Under 1,500 sq ft)</option>
-                  <option value="medium">Medium (3-4 Bathrooms / 1,500 - 3,000 sq ft)</option>
-                  <option value="large">Large (5+ Bathrooms / Commercial Facility)</option>
+                  <option value="small">
+                    Small (1-2 Bathrooms / Under 1,500 sq ft)
+                  </option>
+                  <option value="medium">
+                    Medium (3-4 Bathrooms / 1,500 - 3,000 sq ft)
+                  </option>
+                  <option value="large">
+                    Large (5+ Bathrooms / Commercial Facility)
+                  </option>
                 </select>
               </div>
             </div>
 
-            <div className="bp-checkbox-card flex items-center gap-3 mb-8 p-4 bg-white rounded-xl border border-slate-200">
+            <label
+              htmlFor="bp-emergency-check"
+              className="bp-checkbox-card"
+            >
               <input
                 type="checkbox"
                 id="bp-emergency-check"
                 checked={isEmergency}
                 onChange={(e) => setIsEmergency(e.target.checked)}
-                className="w-5 h-5 text-blue-600 rounded"
+                className="bp-checkbox-input"
               />
-              <label htmlFor="bp-emergency-check" className="bp-checkbox-label text-sm font-semibold text-slate-800 cursor-pointer">
-                Requires 24/7 Priority Emergency Same-Day Service (+$150 Priority Fee)
-              </label>
-            </div>
+              <span className="bp-checkbox-label">
+                Requires 24/7 Priority Emergency Same-Day Service (+$150
+                Priority Fee)
+              </span>
+            </label>
 
-            <div className="bp-estimator-total-box bg-slate-900 text-white p-8 rounded-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="bp-estimator-total-box">
               <div>
-                <span className="text-xs font-mono text-slate-400 uppercase">Estimated All-Inclusive Investment</span>
-                <div className="bp-price-value text-4xl font-extrabold text-[#0099ff] mt-1">
+                <span className="bp-telemetry-label">
+                  Estimated All-Inclusive Investment
+                </span>
+                <div className="bp-price-value">
                   ${estimatedCost.toLocaleString()}
                 </div>
-                <p className="text-xs text-slate-400 mt-1">Includes parts, master labor, pressure testing & 25-yr warranty</p>
+                <p className="bp-estimator-note">
+                  Includes parts, master labor, pressure testing &amp; 25-yr
+                  warranty
+                </p>
               </div>
 
               {!quoteSubmitted ? (
                 <button
                   type="button"
-                  className="bp-schedule-btn bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-md flex items-center gap-2"
+                  className="bp-schedule-btn"
                   onClick={() => setQuoteSubmitted(true)}
                 >
                   <Calendar className="w-5 h-5" />
-                  Lock In Estimate & Schedule
+                  Lock In Estimate &amp; Schedule
                 </button>
               ) : (
-                <div className="bg-emerald-900/60 border border-emerald-500/40 p-3 px-6 rounded-xl text-center text-emerald-300 font-bold text-sm">
+                <div className="bp-locked-pill" role="status">
                   ✓ Estimate Locked! Dispatch calling to confirm slot.
                 </div>
               )}
@@ -646,16 +754,17 @@ export function BluePeakPlumbing() {
       </section>
 
       {/* 8. Recent Projects / Field Performance */}
-      <section id="bp-projects" className="bp-section bg-slate-50">
+      <section id="bp-projects" className="bp-section bp-section-alt">
         <div className="bp-wrap">
           <div className="bp-section-head">
             <span className="bp-eyebrow">
               <Building className="w-3.5 h-3.5" />
-              VERIFIED RESIDENTIAL & COMMERCIAL WORK
+              VERIFIED RESIDENTIAL &amp; COMMERCIAL WORK
             </span>
             <h2 className="bp-section-title">Recent Project Proof</h2>
-            <p className="bp-section-sub mt-3 max-w-xl mx-auto text-sm text-slate-600">
-              Real installations completed with zero collateral damage, backed by official city inspection sign-offs.
+            <p className="bp-section-sub">
+              Real installations completed with zero collateral damage, backed
+              by official city inspection sign-offs.
             </p>
           </div>
 
@@ -667,20 +776,18 @@ export function BluePeakPlumbing() {
                   <span className="bp-project-badge">{project.tag}</span>
                 </div>
                 <div className="bp-project-body">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-mono font-bold text-blue-600 bp-project-location">
-                      📍 {project.location}
+                  <div className="bp-project-meta-row">
+                    <span className="bp-project-location">
+                      <MapPin className="w-3.5 h-3.5" />
+                      {project.location}
                     </span>
-                    <span className="text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded">
-                      ⏱ {project.duration}
+                    <span className="bp-project-duration">
+                      <Clock className="w-3 h-3" />
+                      {project.duration}
                     </span>
                   </div>
-                  <h3 className="bp-project-title text-xl font-bold text-slate-900 mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="bp-project-desc text-sm text-slate-600">
-                    {project.scope}
-                  </p>
+                  <h3 className="bp-project-title">{project.title}</h3>
+                  <p className="bp-project-desc">{project.scope}</p>
                 </div>
               </div>
             ))}
@@ -689,12 +796,12 @@ export function BluePeakPlumbing() {
       </section>
 
       {/* 9. Service Zones & Coverage Matrix */}
-      <section id="bp-coverage" className="bp-section bg-navy">
+      <section id="bp-coverage" className="bp-section bp-section-contrast">
         <div className="bp-wrap">
           <div className="bp-section-head">
             <span className="bp-eyebrow">
               <MapPin className="w-3.5 h-3.5" />
-              REGIONAL COVERAGE & RESPONSE TIMES
+              REGIONAL COVERAGE &amp; RESPONSE TIMES
             </span>
             <h2 className="bp-section-title">Active Service Zones</h2>
           </div>
@@ -702,10 +809,10 @@ export function BluePeakPlumbing() {
           <div className="bp-zones-grid">
             {serviceZones.map((z, idx) => (
               <div key={idx} className="bp-zone-box">
-                <MapPin className="w-8 h-8 text-[#0099ff] mx-auto mb-3 bp-zone-icon" />
-                <h4 className="font-bold text-lg text-white mb-2">{z.zone}</h4>
-                <p className="text-xs font-mono text-green-400 font-bold mb-1">ETA: {z.eta}</p>
-                <p className="text-xs text-slate-400">{z.trucks}</p>
+                <MapPin className="w-8 h-8 bp-zone-icon mx-auto mb-3" />
+                <h4 className="bp-zone-title">{z.zone}</h4>
+                <p className="bp-zone-eta">ETA: {z.eta}</p>
+                <p className="bp-zone-trucks">{z.trucks}</p>
               </div>
             ))}
           </div>
@@ -713,38 +820,43 @@ export function BluePeakPlumbing() {
       </section>
 
       {/* 10. Warranty & Guarantees */}
-      <section id="bp-warranty" className="bp-section bg-white">
+      <section id="bp-warranty" className="bp-section bp-section-surface">
         <div className="bp-wrap">
           <div className="bp-section-head">
             <span className="bp-eyebrow">
               <ShieldCheck className="w-3.5 h-3.5" />
               PEAK PERFORMANCE GUARANTEE
             </span>
-            <h2 className="bp-section-title">Why Property Owners Choose BluePeak</h2>
+            <h2 className="bp-section-title">
+              Why Property Owners Choose BluePeak
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bp-warranty-card p-8 bg-slate-50 border border-slate-200 rounded-2xl">
-              <ShieldCheck className="w-10 h-10 text-blue-600 mb-4 bp-warranty-icon" />
-              <h3 className="font-extrabold text-xl text-slate-900 mb-2 bp-warranty-title">100% Upfront Pricing</h3>
-              <p className="text-slate-600 text-sm bp-warranty-p">
-                No hidden fees or surprise hourly markups. You know the exact flat-rate cost before any work begins.
+            <div className="bp-warranty-card">
+              <ShieldCheck className="w-10 h-10 mb-4 bp-warranty-icon" />
+              <h3 className="bp-warranty-title">100% Upfront Pricing</h3>
+              <p className="bp-warranty-p">
+                No hidden fees or surprise hourly markups. You know the exact
+                flat-rate cost before any work begins.
               </p>
             </div>
 
-            <div className="bp-warranty-card p-8 bg-slate-50 border border-slate-200 rounded-2xl">
-              <Award className="w-10 h-10 text-blue-600 mb-4 bp-warranty-icon" />
-              <h3 className="font-extrabold text-xl text-slate-900 mb-2 bp-warranty-title">Licensed Master Plumbers</h3>
-              <p className="text-slate-600 text-sm bp-warranty-p">
-                Every technician is background-checked, drug-tested, and certified for residential & commercial mechanical work.
+            <div className="bp-warranty-card">
+              <Award className="w-10 h-10 mb-4 bp-warranty-icon" />
+              <h3 className="bp-warranty-title">Licensed Master Plumbers</h3>
+              <p className="bp-warranty-p">
+                Every technician is background-checked, drug-tested, and
+                certified for residential &amp; commercial mechanical work.
               </p>
             </div>
 
-            <div className="bp-warranty-card p-8 bg-slate-50 border border-slate-200 rounded-2xl">
-              <Zap className="w-10 h-10 text-blue-600 mb-4 bp-warranty-icon" />
-              <h3 className="font-extrabold text-xl text-slate-900 mb-2 bp-warranty-title">25-Year Warranty</h3>
-              <p className="text-slate-600 text-sm bp-warranty-p">
-                Our repiping and major installations are backed by a written 25-year transferrable labor & materials guarantee.
+            <div className="bp-warranty-card">
+              <Zap className="w-10 h-10 mb-4 bp-warranty-icon" />
+              <h3 className="bp-warranty-title">25-Year Warranty</h3>
+              <p className="bp-warranty-p">
+                Our repiping and major installations are backed by a written
+                25-year transferrable labor &amp; materials guarantee.
               </p>
             </div>
           </div>
@@ -757,53 +869,127 @@ export function BluePeakPlumbing() {
           <div className="bp-footer-grid">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="bp-brand-icon-box !w-8 !h-8">
-                  <Wrench className="w-4 h-4 text-white" />
+                <div className="bp-brand-icon-box bp-brand-icon-sm">
+                  <Wrench className="w-4 h-4" />
                 </div>
-                <span className="font-extrabold text-white text-xl">BluePeak Plumbing</span>
+                <span className="bp-footer-brand">BluePeak Plumbing</span>
               </div>
-              <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                Peak performance, reliable flow, and 24/7 rapid emergency hydro dispatch for residential & commercial properties across the region.
+              <p className="bp-footer-about">
+                Peak performance, reliable flow, and 24/7 rapid emergency hydro
+                dispatch for residential &amp; commercial properties across the
+                region.
               </p>
-              <p className="text-xs font-mono text-slate-400">Master Plumber Lic #BP-94021-S</p>
+              <p className="bp-footer-license">
+                Master Plumber Lic #BP-94021-S
+              </p>
             </div>
 
             <div>
               <h4>Core Services</h4>
               <ul className="bp-footer-links">
-                <li><a href="#bp-services" onClick={(e) => scrollTo(e, "bp-services")}>Emergency Repairs</a></li>
-                <li><a href="#bp-services" onClick={(e) => scrollTo(e, "bp-services")}>Whole-Home Repiping</a></li>
-                <li><a href="#bp-services" onClick={(e) => scrollTo(e, "bp-services")}>Tankless Water Heaters</a></li>
-                <li><a href="#bp-services" onClick={(e) => scrollTo(e, "bp-services")}>Commercial Plumbing</a></li>
-                <li><a href="#bp-services" onClick={(e) => scrollTo(e, "bp-services")}>Hydro-Jetting & CCTV</a></li>
+                <li>
+                  <a
+                    href="#bp-services"
+                    onClick={(e) => scrollTo(e, "bp-services")}
+                  >
+                    Emergency Repairs
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-services"
+                    onClick={(e) => scrollTo(e, "bp-services")}
+                  >
+                    Whole-Home Repiping
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-services"
+                    onClick={(e) => scrollTo(e, "bp-services")}
+                  >
+                    Tankless Water Heaters
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-services"
+                    onClick={(e) => scrollTo(e, "bp-services")}
+                  >
+                    Commercial Plumbing
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-services"
+                    onClick={(e) => scrollTo(e, "bp-services")}
+                  >
+                    Hydro-Jetting &amp; CCTV
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div>
               <h4>Quick Links</h4>
               <ul className="bp-footer-links">
-                <li><a href="#bp-dispatch" onClick={(e) => scrollTo(e, "bp-dispatch")}>Emergency Desk</a></li>
-                <li><a href="#bp-estimator" onClick={(e) => scrollTo(e, "bp-estimator")}>Instant Estimator</a></li>
-                <li><a href="#bp-projects" onClick={(e) => scrollTo(e, "bp-projects")}>Recent Work</a></li>
-                <li><a href="#bp-coverage" onClick={(e) => scrollTo(e, "bp-coverage")}>Service Zones</a></li>
-                <li><a href="#bp-warranty" onClick={(e) => scrollTo(e, "bp-warranty")}>Our Guarantee</a></li>
+                <li>
+                  <a
+                    href="#bp-dispatch"
+                    onClick={(e) => scrollTo(e, "bp-dispatch")}
+                  >
+                    Emergency Desk
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-estimator"
+                    onClick={(e) => scrollTo(e, "bp-estimator")}
+                  >
+                    Instant Estimator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-projects"
+                    onClick={(e) => scrollTo(e, "bp-projects")}
+                  >
+                    Recent Work
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-coverage"
+                    onClick={(e) => scrollTo(e, "bp-coverage")}
+                  >
+                    Service Zones
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#bp-warranty"
+                    onClick={(e) => scrollTo(e, "bp-warranty")}
+                  >
+                    Our Guarantee
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div>
               <h4>Emergency Hotline</h4>
-              <p className="text-sm text-slate-300 mb-3">Available 24 Hours a Day, 7 Days a Week</p>
-              <a
-                href="tel:8005552583"
-                className="bp-hotline-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition-colors"
-              >
+              <p className="bp-footer-hotline-copy">
+                Available 24 Hours a Day, 7 Days a Week
+              </p>
+              <a href="tel:8005552583" className="bp-hotline-btn">
                 <Phone className="w-4 h-4" /> (800) 555-BLUE
               </a>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-slate-800 text-center text-xs text-slate-400">
-            © {new Date().getFullYear()} BluePeak Plumbing Inc. All rights reserved. Registered Master Plumbers.
+          <div className="bp-footer-bottom">
+            © {new Date().getFullYear()} BluePeak Plumbing Inc. All rights
+            reserved. Registered Master Plumbers.
           </div>
         </div>
       </footer>
@@ -811,68 +997,86 @@ export function BluePeakPlumbing() {
   );
 }
 
-const css = `
+const css = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
   /* ==========================================================================
-     BLUEPEAK PLUMBING - THEME ENGINE & DYNAMIC ADAPTIVE COLOR SYSTEM
+     BLUEPEAK PLUMBING - SEMANTIC LIGHT, DARK, PRESET & CUSTOM THEME ENGINE
      ========================================================================== */
-  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+  .bp-site,
+  .bp-drawer-menu {
+    /* Brand Accent Tokens */
+    --bp-accent:          #0052cc;
+    --bp-accent-hover:    #0041a3;
+    --bp-accent-text:     #0052cc;
+    --bp-accent-bright:   #0099ff;
+    --bp-accent-contrast: #ffffff;
+    --bp-accent-soft:     rgba(0, 82, 204, 0.1);
+    --bp-accent-border:   rgba(0, 82, 204, 0.28);
+    --bp-accent-glow:     rgba(0, 153, 255, 0.28);
+
+    /* Semantic Status Tokens */
+    --bp-danger-bg:       #fef2f2;
+    --bp-danger-border:   #fecaca;
+    --bp-danger-text:     #dc2626;
+    --bp-success-bg:      rgba(16, 185, 129, 0.14);
+    --bp-success-border:  rgba(16, 185, 129, 0.42);
+    --bp-success-text:    #34d399;
+
+    /* Author Original Light Canvas & Surfaces */
+    --bp-bg-page:         #f8fafc;
+    --bp-bg-surface:      #ffffff;
+    --bp-bg-alt:          #f1f5f9;
+    --bp-bg-card:         #ffffff;
+    --bp-bg-card-muted:   #f8fafc;
+    --bp-border:          #e2e8f0;
+    --bp-border-strong:   #cbd5e1;
+
+    /* Typography */
+    --bp-text-primary:    #0f172a;
+    --bp-text-secondary:  #334155;
+    --bp-text-muted:      #475569;
+
+    /* Header & Hero */
+    --bp-header-bg:       rgba(255, 255, 255, 0.94);
+    --bp-header-border:   #e2e8f0;
+    --bp-hero-bg:         linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+
+    /* Author Original High-Contrast Navy Panels (Stats, Telemetry, Zones, Footer) */
+    --bp-panel-bg:        #0a1424;
+    --bp-panel-card:      #12213a;
+    --bp-panel-input:     #0f1b30;
+    --bp-panel-border:    rgba(255, 255, 255, 0.12);
+    --bp-panel-heading:   #ffffff;
+    --bp-panel-text:      #cbd5e1;
+    --bp-panel-muted:     #94a3b8;
+    --bp-panel-accent:    #38bdf8;
+    --bp-panel-pass:      #4ade80;
+
+    /* Drawer Tokens */
+    --bp-drawer-bg:       #ffffff;
+    --bp-drawer-footer:   #f8fafc;
+    --bp-drawer-text:     #0f172a;
+    --bp-drawer-muted:    #475569;
+    --bp-drawer-border:   #e2e8f0;
+  }
 
   .bp-site {
-    /* Brand Accent Colors (Theme Selector Compatible) */
-    --bp-blue-primary: var(--theme-accent-primary, #0052cc);
-    --bp-blue-hover:   var(--theme-accent-primary-hover, #0041a3);
-    --bp-cyan-bright:  var(--theme-accent-secondary, #0099ff);
-    --bp-cyan-glow:    var(--theme-accent-glow, rgba(0, 153, 255, 0.35));
-
-    /* Surface & Background System (Light Mood Defaults) */
-    --bp-light-bg:     var(--theme-bg-base, #f8fafc);
-    --bp-surface:      var(--theme-bg-surface, #ffffff);
-    --bp-light-card:   var(--theme-bg-card, #ffffff);
-    --bp-card-muted:   var(--theme-bg-card-hover, #f1f5f9);
-    --bp-light-border: var(--theme-border, #e2e8f0);
-    --bp-border-subtle: #cbd5e1;
-
-    /* Typography Hierarchy */
-    --bp-text-dark:    var(--theme-text-primary, #0f172a);
-    --bp-text-muted:   var(--theme-text-muted, #475569);
-    --bp-text-dim:     var(--theme-text-secondary, #64748b);
-    --bp-text-light:   #f8fafc;
-    --bp-text-light-muted: #94a3b8;
-
-    /* Navy High-Contrast Contrast Sections */
-    --bp-navy-dark:    #0a1424;
-    --bp-navy-card:    #12213a;
-    --bp-navy-border:  rgba(255, 255, 255, 0.1);
-
-    /* Glassmorphism Header */
-    --bp-header-bg:    rgba(255, 255, 255, 0.94);
-    --bp-header-border: #e2e8f0;
-    --bp-hero-bg:      linear-gradient(180deg, #ffffff 0%, var(--bp-light-bg) 100%);
-    --bp-section-alt-bg: #f8fafc;
-
-    background-color: var(--bp-light-bg);
-    color: var(--bp-text-dark);
+    background-color: var(--bp-bg-page);
+    color: var(--bp-text-primary);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     line-height: 1.6;
     overflow-x: clip;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  .bp-site * {
+  .bp-site *,
+  .bp-drawer-menu * {
     box-sizing: border-box;
   }
 
   .bp-site a {
     text-decoration: none;
     color: inherit;
-  }
-
-  .bp-font-display {
-    font-family: 'Outfit', sans-serif;
-  }
-
-  .bp-font-mono {
-    font-family: 'JetBrains Mono', monospace;
   }
 
   .bp-wrap {
@@ -887,7 +1091,7 @@ const css = `
   }
 
   /* ==========================================================================
-     HEADER & NAV BAR WITH PROMINENT ACTIVE CLASS
+     HEADER & NAVIGATION
      ========================================================================== */
   .bp-header {
     position: sticky;
@@ -906,7 +1110,7 @@ const css = `
   }
 
   .bp-header-inner {
-    height: 60px;
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -917,52 +1121,52 @@ const css = `
     display: flex;
     align-items: center;
     gap: 10px;
-    text-decoration: none;
     flex-shrink: 0;
   }
 
   .bp-brand-icon-box {
     width: 34px;
     height: 34px;
-    background: var(--bp-blue-primary);
-    color: #ffffff;
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 2px 8px var(--bp-cyan-glow);
-    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 2px 8px var(--bp-accent-glow);
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .bp-brand-icon-sm {
+    width: 32px;
+    height: 32px;
   }
 
   .bp-brand-title {
     font-family: 'Outfit', sans-serif;
     font-size: 1.25rem;
     font-weight: 800;
-    color: var(--bp-text-dark);
+    color: var(--bp-text-primary);
     letter-spacing: -0.01em;
   }
 
   .bp-brand-title span {
-    color: var(--bp-blue-primary);
-    font-weight: 500;
-    transition: color 0.25s ease;
+    color: var(--bp-accent-text);
+    font-weight: 600;
   }
 
-  /* Navigation Links Container */
   .bp-nav-links {
     display: flex;
     align-items: center;
     gap: 6px;
   }
 
-  /* Nav Item & Active Class Indicator */
   .bp-nav-item {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--bp-text-muted);
-    text-decoration: none;
     padding: 7px 14px;
     border-radius: 9999px;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -970,19 +1174,19 @@ const css = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
   }
 
   .bp-nav-item:hover {
-    color: var(--bp-blue-primary);
-    background: color-mix(in srgb, var(--bp-blue-primary) 8%, transparent);
+    color: var(--bp-accent-text);
+    background: var(--bp-accent-soft);
   }
 
-  /* ACTIVE CLASS: Clear, high-contrast, modern active state pill */
   .bp-nav-item.active {
-    color: var(--bp-blue-primary) !important;
-    background: color-mix(in srgb, var(--bp-blue-primary) 12%, transparent) !important;
+    color: var(--bp-accent-text);
+    background: var(--bp-accent-soft);
     font-weight: 700;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-blue-primary) 28%, transparent);
+    box-shadow: inset 0 0 0 1px var(--bp-accent-border);
   }
 
   .bp-nav-item.active::after {
@@ -994,8 +1198,7 @@ const css = `
     width: 14px;
     height: 2.5px;
     border-radius: 9999px;
-    background-color: var(--bp-blue-primary);
-    transition: width 0.2s ease, background-color 0.2s ease;
+    background-color: var(--bp-accent-text);
   }
 
   .bp-header-actions {
@@ -1010,22 +1213,20 @@ const css = `
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
     border-radius: 8px;
     font-size: 0.8125rem;
     height: 38px;
     padding: 0 16px;
-    background: var(--bp-blue-primary);
-    color: #ffffff;
-    text-decoration: none;
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
     white-space: nowrap;
-    box-shadow: 0 2px 8px var(--bp-cyan-glow);
-    transition: background 0.15s ease, transform 0.15s ease;
+    box-shadow: 0 2px 8px var(--bp-accent-glow);
+    transition: background-color 0.18s ease, transform 0.18s ease;
   }
 
   .bp-cta-btn:hover {
-    background: var(--bp-blue-hover);
+    background: var(--bp-accent-hover);
     transform: translateY(-1px);
   }
 
@@ -1033,62 +1234,57 @@ const css = `
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 8px;
-    border: 1px solid var(--bp-light-border);
-    background: var(--bp-light-card);
-    color: var(--bp-text-dark);
+    border: 1px solid var(--bp-border);
+    background: var(--bp-bg-card);
+    color: var(--bp-text-primary);
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .bp-menu-toggle:hover {
-    border-color: var(--bp-blue-primary);
-    color: var(--bp-blue-primary);
+    border-color: var(--bp-accent-text);
+    color: var(--bp-accent-text);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1080px) {
     .bp-nav-links {
-      display: flex !important;
+      display: flex;
     }
     .bp-menu-toggle {
-      display: none !important;
+      display: none;
     }
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1079px) {
     .bp-nav-links {
-      display: none !important;
+      display: none;
     }
     .bp-menu-toggle {
-      display: flex !important;
+      display: flex;
     }
   }
 
   @media (max-width: 520px) {
     .bp-cta-btn {
-      display: none !important;
+      display: none;
     }
   }
 
   /* ==========================================================================
-     MOBILE PORTAL DRAWER MENU WITH ACTIVE STATE
+     MOBILE PORTAL DRAWER
      ========================================================================== */
   .bp-drawer-root {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
     z-index: 99999;
-    pointer-events: auto;
   }
 
   .bp-drawer-backdrop {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
     background: rgba(10, 20, 36, 0.72);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -1102,31 +1298,56 @@ const css = `
     right: 0;
     bottom: 0;
     width: min(340px, 86vw);
-    height: 100%;
     height: 100dvh;
-    background: var(--bp-surface);
-    color: var(--bp-text-dark);
+    background: var(--bp-drawer-bg);
+    color: var(--bp-drawer-text);
+    border-left: 1px solid var(--bp-drawer-border);
     z-index: 100001;
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   .bp-drawer-header {
-    padding: 20px;
+    padding: 18px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--bp-light-border);
+    border-bottom: 1px solid var(--bp-drawer-border);
+  }
+
+  .bp-drawer-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--bp-drawer-text);
+  }
+
+  .bp-drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--bp-drawer-border);
+    background: transparent;
+    color: var(--bp-drawer-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .bp-drawer-close:hover {
+    color: var(--bp-drawer-text);
+    border-color: var(--bp-accent-border);
   }
 
   .bp-drawer-body {
-    padding: 20px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     flex-grow: 1;
   }
 
@@ -1136,55 +1357,67 @@ const css = `
     justify-content: space-between;
     padding: 12px 16px;
     border-radius: 10px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
-    color: var(--bp-text-dark);
-    transition: all 0.2s ease;
+    color: var(--bp-drawer-text);
     text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .bp-drawer-arrow {
+    color: var(--bp-drawer-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
   }
 
   .bp-drawer-link:hover {
-    background: color-mix(in srgb, var(--bp-blue-primary) 8%, transparent);
-    color: var(--bp-blue-primary);
+    background: var(--bp-accent-soft);
+    color: var(--bp-accent-text);
   }
 
-  /* DRAWER ACTIVE STATE */
   .bp-drawer-link.active {
-    background: color-mix(in srgb, var(--bp-blue-primary) 14%, transparent) !important;
-    color: var(--bp-blue-primary) !important;
-    font-weight: 700 !important;
-    border-left: 4px solid var(--bp-blue-primary) !important;
+    background: var(--bp-accent-soft);
+    color: var(--bp-accent-text);
+    font-weight: 700;
+    border-left: 4px solid var(--bp-accent-text);
     padding-left: 14px;
   }
 
   .bp-drawer-link.active .bp-drawer-arrow {
-    color: var(--bp-blue-primary) !important;
+    color: var(--bp-accent-text);
     transform: translateX(3px);
   }
 
   .bp-drawer-footer {
-    padding: 20px;
-    border-top: 1px solid var(--bp-light-border);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    background: var(--bp-card-muted);
+    padding: 18px 20px;
+    border-top: 1px solid var(--bp-drawer-border);
+    background: var(--bp-drawer-footer);
   }
 
   .bp-drawer-cta {
-    background-color: var(--bp-blue-primary);
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
     transition: background-color 0.2s ease;
   }
+
   .bp-drawer-cta:hover {
-    background-color: var(--bp-blue-hover);
+    background: var(--bp-accent-hover);
   }
 
   /* ==========================================================================
-     PAGE SECTIONS & COMPONENTS
+     HERO SECTION
      ========================================================================== */
   .bp-hero-section {
-    padding: 72px 0 96px;
+    padding: 72px 0 92px;
     background: var(--bp-hero-bg);
     position: relative;
     transition: background 0.25s ease;
@@ -1201,9 +1434,9 @@ const css = `
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: color-mix(in srgb, var(--bp-blue-primary) 10%, transparent);
-    border: 1px solid color-mix(in srgb, var(--bp-blue-primary) 28%, transparent);
-    color: var(--bp-blue-primary);
+    background: var(--bp-accent-soft);
+    border: 1px solid var(--bp-accent-border);
+    color: var(--bp-accent-text);
     padding: 6px 14px;
     border-radius: 9999px;
     font-family: 'JetBrains Mono', monospace;
@@ -1214,69 +1447,141 @@ const css = `
 
   .bp-hero-title {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.8rem, 5.2vw, 4.2rem);
+    font-size: clamp(2.7rem, 5vw, 4.1rem);
     font-weight: 900;
     line-height: 1.05;
-    color: var(--bp-text-dark);
+    color: var(--bp-text-primary);
     letter-spacing: -0.02em;
-    margin-bottom: 24px;
+    margin: 0 0 22px;
   }
 
   .bp-hero-title span {
-    color: var(--bp-blue-primary);
-    transition: color 0.25s ease;
+    color: var(--bp-accent-text);
   }
 
   .bp-hero-p {
-    font-size: 1.125rem;
+    font-size: 1.1rem;
     color: var(--bp-text-muted);
     line-height: 1.7;
-    margin-bottom: 36px;
+    margin: 0 0 34px;
   }
 
   .bp-hero-cta-row {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
+  }
+
+  .bp-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
+    font-weight: 700;
+    font-size: 0.96rem;
+    padding: 15px 28px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px var(--bp-accent-glow);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bp-btn-primary:hover {
+    background: var(--bp-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .bp-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--bp-bg-card);
+    color: var(--bp-text-primary);
+    border: 1px solid var(--bp-border-strong);
+    font-weight: 700;
+    font-size: 0.96rem;
+    padding: 15px 24px;
+    border-radius: 12px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .bp-btn-secondary:hover {
+    background: var(--bp-bg-card-muted);
+    border-color: var(--bp-accent-border);
+  }
+
+  .bp-calc-icon {
+    color: var(--bp-accent-text);
   }
 
   .bp-hero-frame {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 25px 60px rgba(10, 20, 36, 0.15);
+    box-shadow: 0 25px 60px rgba(10, 20, 36, 0.16);
+    border: 1px solid var(--bp-border);
   }
 
   .bp-hero-frame img {
     width: 100%;
-    height: 480px;
+    height: 470px;
     object-fit: cover;
+    display: block;
   }
 
   .bp-hero-overlay-badge {
     position: absolute;
-    bottom: 24px;
-    left: 24px;
-    right: 24px;
-    background: rgba(10, 20, 36, 0.88);
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(10, 20, 36, 0.9);
     backdrop-filter: blur(12px);
     color: #ffffff;
-    padding: 20px;
+    padding: 18px 20px;
     border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     display: flex;
     align-items: center;
     gap: 16px;
   }
 
-  /* Stats HUD */
-  .bp-stats-bar {
-    background: var(--bp-navy-dark);
+  .bp-hero-clock-box {
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bp-hero-overlay-title {
+    font-weight: 700;
+    font-size: 0.98rem;
     color: #ffffff;
+    margin: 0;
+  }
+
+  .bp-hero-overlay-sub {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    margin: 2px 0 0;
+  }
+
+  /* ==========================================================================
+     STATS HUD
+     ========================================================================== */
+  .bp-stats-bar {
+    background: var(--bp-panel-bg);
+    color: var(--bp-panel-heading);
     padding: 32px 0;
-    border-top: 1px solid var(--bp-navy-border);
-    border-bottom: 1px solid var(--bp-navy-border);
+    border-top: 1px solid var(--bp-panel-border);
+    border-bottom: 1px solid var(--bp-panel-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   .bp-stats-grid {
@@ -1290,51 +1595,60 @@ const css = `
     align-items: center;
     gap: 16px;
     padding: 0 16px;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid var(--bp-panel-border);
   }
 
   .bp-stat-card:last-child {
     border-right: none;
   }
 
+  .bp-stat-icon {
+    color: var(--bp-panel-accent);
+    flex-shrink: 0;
+  }
+
   .bp-stat-card h3 {
     font-family: 'Outfit', sans-serif;
     font-size: 2rem;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--bp-panel-heading);
     margin: 0;
     line-height: 1;
   }
 
   .bp-stat-card p {
     font-size: 0.8125rem;
-    color: var(--bp-text-light-muted);
+    color: var(--bp-panel-muted);
     margin: 4px 0 0;
   }
 
-  /* Section Headings */
+  /* ==========================================================================
+     COMMON SECTIONS
+     ========================================================================== */
   .bp-section {
-    padding: 96px 0;
+    padding: 92px 0;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  .bp-section.bg-white {
-    background: var(--bp-surface);
+  .bp-section-surface {
+    background: var(--bp-bg-surface);
   }
 
-  .bp-section.bg-slate-50 {
-    background: var(--bp-section-alt-bg);
+  .bp-section-alt {
+    background: var(--bp-bg-alt);
   }
 
-  .bp-section.bg-navy {
-    background: var(--bp-navy-dark);
-    color: #ffffff;
+  .bp-section-contrast {
+    background: var(--bp-panel-bg);
+    color: var(--bp-panel-heading);
+    border-top: 1px solid var(--bp-panel-border);
+    border-bottom: 1px solid var(--bp-panel-border);
   }
 
   .bp-section-head {
     text-align: center;
     max-width: 720px;
-    margin: 0 auto 56px;
+    margin: 0 auto 52px;
   }
 
   .bp-eyebrow {
@@ -1344,31 +1658,40 @@ const css = `
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--bp-blue-primary);
+    color: var(--bp-accent-text);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-bottom: 12px;
-    transition: color 0.25s ease;
   }
 
-  .bp-section.bg-navy .bp-eyebrow {
-    color: var(--bp-cyan-bright);
+  .bp-section-contrast .bp-eyebrow {
+    color: var(--bp-panel-accent);
   }
 
   .bp-section-title {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-size: clamp(2.1rem, 3.8vw, 3.1rem);
     font-weight: 800;
-    color: var(--bp-text-dark);
+    color: var(--bp-text-primary);
     line-height: 1.1;
     letter-spacing: -0.01em;
+    margin: 0;
   }
 
-  .bp-section.bg-navy .bp-section-title {
-    color: #ffffff;
+  .bp-section-contrast .bp-section-title {
+    color: var(--bp-panel-heading);
   }
 
-  /* Core Services Grid */
+  .bp-section-sub {
+    margin: 12px auto 0;
+    max-width: 560px;
+    font-size: 0.9rem;
+    color: var(--bp-text-muted);
+  }
+
+  /* ==========================================================================
+     CORE SERVICES GRID
+     ========================================================================== */
   .bp-services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1376,20 +1699,20 @@ const css = `
   }
 
   .bp-service-card {
-    background: var(--bp-light-card);
+    background: var(--bp-bg-card);
     border-radius: 16px;
-    border: 1px solid var(--bp-light-border);
+    border: 1px solid var(--bp-border);
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
   }
 
   .bp-service-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--bp-blue-primary);
-    box-shadow: 0 20px 40px var(--bp-cyan-glow);
+    transform: translateY(-5px);
+    border-color: var(--bp-accent-text);
+    box-shadow: 0 20px 40px var(--bp-accent-glow);
   }
 
   .bp-service-img-wrap {
@@ -1406,7 +1729,22 @@ const css = `
   }
 
   .bp-service-card:hover .bp-service-img-wrap img {
-    transform: scale(1.08);
+    transform: scale(1.07);
+  }
+
+  .bp-service-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(10, 20, 36, 0.86);
+    backdrop-filter: blur(8px);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 9999px;
   }
 
   .bp-service-body {
@@ -1418,9 +1756,9 @@ const css = `
 
   .bp-service-body h3 {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.3rem;
+    font-size: 1.28rem;
     font-weight: 800;
-    color: var(--bp-text-dark);
+    color: var(--bp-text-primary);
     margin: 0 0 10px;
   }
 
@@ -1428,14 +1766,31 @@ const css = `
     font-size: 0.9rem;
     color: var(--bp-text-muted);
     line-height: 1.6;
-    margin-bottom: 20px;
+    margin: 0 0 20px;
   }
 
-  /* Interactive Dispatcher Widget */
+  .bp-service-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--bp-accent-text);
+    transition: opacity 0.18s ease;
+  }
+
+  .bp-service-link:hover {
+    opacity: 0.82;
+  }
+
+  /* ==========================================================================
+     EMERGENCY DISPATCHER WIDGET
+     ========================================================================== */
   .bp-dispatcher-card {
-    background: var(--bp-light-card);
+    background: var(--bp-bg-card);
     border-radius: 20px;
-    border: 1px solid var(--bp-light-border);
+    border: 1px solid var(--bp-border);
     box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
     padding: 44px;
     transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -1444,38 +1799,364 @@ const css = `
   .bp-dispatcher-grid {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
+    gap: 44px;
     align-items: center;
+  }
+
+  .bp-danger-icon {
+    color: var(--bp-danger-text);
+  }
+
+  .bp-dispatcher-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.7rem, 2.8vw, 2.1rem);
+    font-weight: 800;
+    color: var(--bp-text-primary);
+    line-height: 1.18;
+    margin: 0 0 12px;
+  }
+
+  .bp-dispatcher-desc {
+    color: var(--bp-text-muted);
+    font-size: 0.9rem;
+    margin: 0 0 24px;
+  }
+
+  .bp-issue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .bp-issue-btn {
     width: 100%;
-    background: var(--bp-card-muted);
-    border: 1px solid var(--bp-light-border);
+    background: var(--bp-bg-card-muted);
+    border: 1px solid var(--bp-border);
     border-radius: 12px;
-    padding: 16px;
+    padding: 15px 16px;
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: left;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
   }
 
   .bp-issue-btn:hover {
-    border-color: var(--bp-blue-primary);
+    border-color: var(--bp-accent-text);
   }
 
   .bp-issue-btn.active {
-    border-color: var(--bp-blue-primary);
-    background: color-mix(in srgb, var(--bp-blue-primary) 10%, transparent);
-    box-shadow: 0 0 0 2px var(--bp-blue-primary);
+    border-color: var(--bp-accent-text);
+    background: var(--bp-accent-soft);
+    box-shadow: 0 0 0 2px var(--bp-accent-border);
   }
 
-  /* Recent Projects Showcase */
+  .bp-issue-icon {
+    color: var(--bp-text-muted);
+    flex-shrink: 0;
+  }
+
+  .bp-issue-icon-active {
+    color: var(--bp-accent-text);
+    flex-shrink: 0;
+  }
+
+  .bp-issue-title {
+    font-weight: 700;
+    color: var(--bp-text-primary);
+    font-size: 0.9rem;
+  }
+
+  .bp-issue-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--bp-danger-text);
+    background: var(--bp-danger-bg);
+    border: 1px solid var(--bp-danger-border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* Telemetry Panel */
+  .bp-telemetry-box {
+    background: var(--bp-panel-bg);
+    color: var(--bp-panel-heading);
+    border: 1px solid var(--bp-panel-border);
+    border-radius: 18px;
+    padding: 32px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .bp-telemetry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--bp-panel-border);
+  }
+
+  .bp-telemetry-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bp-panel-muted);
+  }
+
+  .bp-telemetry-ready {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--bp-panel-pass);
+  }
+
+  .bp-ready-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bp-panel-pass);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--bp-panel-pass) 25%, transparent);
+  }
+
+  .bp-telemetry-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--bp-panel-heading);
+    margin: 4px 0 0;
+  }
+
+  .bp-telemetry-eta-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bp-panel-card);
+    border: 1px solid var(--bp-panel-border);
+    margin-bottom: 22px;
+  }
+
+  .bp-eta-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--bp-panel-accent);
+    margin: 4px 0 0;
+  }
+
+  .bp-callout-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--bp-panel-pass);
+    margin: 4px 0 0;
+  }
+
+  .bp-telemetry-input {
+    background: var(--bp-panel-input);
+    color: var(--bp-panel-heading);
+    border-color: var(--bp-panel-border);
+  }
+
+  .bp-telemetry-input::placeholder {
+    color: var(--bp-panel-muted);
+  }
+
+  .bp-emergency-submit {
+    width: 100%;
+    background: #dc2626;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .bp-emergency-submit:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+  }
+
+  .bp-success-box {
+    background: var(--bp-success-bg);
+    border: 1px solid var(--bp-success-border);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .bp-success-icon {
+    color: var(--bp-panel-pass);
+  }
+
+  .bp-success-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--bp-panel-heading);
+    margin: 0;
+  }
+
+  .bp-success-desc {
+    font-size: 0.8rem;
+    color: var(--bp-panel-text);
+    margin: 4px 0 0;
+  }
+
+  /* ==========================================================================
+     INSTANT HYDRO ESTIMATOR
+     ========================================================================== */
+  .bp-estimator-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bp-bg-card-muted);
+    border: 1px solid var(--bp-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.04);
+  }
+
+  .bp-field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bp-text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .bp-input {
+    width: 100%;
+    background: var(--bp-bg-card);
+    border: 1px solid var(--bp-border-strong);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 0.9375rem;
+    font-family: inherit;
+    color: var(--bp-text-primary);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .bp-input:focus {
+    border-color: var(--bp-accent-text);
+    box-shadow: 0 0 0 3px var(--bp-accent-soft);
+  }
+
+  .bp-checkbox-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding: 16px;
+    background: var(--bp-bg-card);
+    border: 1px solid var(--bp-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  .bp-checkbox-card:hover {
+    border-color: var(--bp-accent-border);
+  }
+
+  .bp-checkbox-input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--bp-accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .bp-checkbox-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--bp-text-primary);
+  }
+
+  .bp-estimator-total-box {
+    background: var(--bp-panel-bg);
+    color: var(--bp-panel-heading);
+    border: 1px solid var(--bp-panel-border);
+    padding: 30px;
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .bp-price-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--bp-panel-accent);
+    line-height: 1.05;
+    margin-top: 6px;
+  }
+
+  .bp-estimator-note {
+    font-size: 0.78rem;
+    color: var(--bp-panel-muted);
+    margin: 6px 0 0;
+  }
+
+  .bp-schedule-btn {
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
+    font-weight: 700;
+    padding: 15px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    box-shadow: 0 8px 20px var(--bp-accent-glow);
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .bp-schedule-btn:hover {
+    background: var(--bp-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .bp-locked-pill {
+    background: var(--bp-success-bg);
+    border: 1px solid var(--bp-success-border);
+    color: var(--bp-panel-pass);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  /* ==========================================================================
+     RECENT PROJECTS
+     ========================================================================== */
   .bp-project-card {
-    background: var(--bp-light-card);
-    border: 1px solid var(--bp-light-border);
+    background: var(--bp-bg-card);
+    border: 1px solid var(--bp-border);
     border-radius: 18px;
     overflow: hidden;
     transition: all 0.25s ease;
@@ -1486,8 +2167,8 @@ const css = `
 
   .bp-project-card:hover {
     transform: translateY(-4px);
-    border-color: var(--bp-blue-primary);
-    box-shadow: 0 20px 40px var(--bp-cyan-glow);
+    border-color: var(--bp-accent-text);
+    box-shadow: 0 20px 40px var(--bp-accent-glow);
   }
 
   .bp-project-img-box {
@@ -1511,14 +2192,14 @@ const css = `
     position: absolute;
     top: 14px;
     right: 14px;
-    background: rgba(10, 20, 36, 0.85);
-    color: var(--bp-cyan-bright);
-    border: 1px solid rgba(0, 153, 255, 0.35);
+    background: rgba(10, 20, 36, 0.86);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
     backdrop-filter: blur(8px);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 9999px;
   }
 
@@ -1529,7 +2210,56 @@ const css = `
     flex-grow: 1;
   }
 
-  /* Service Zones Grid */
+  .bp-project-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .bp-project-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--bp-accent-text);
+  }
+
+  .bp-project-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--bp-bg-alt);
+    border: 1px solid var(--bp-border);
+    color: var(--bp-text-secondary);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  .bp-project-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--bp-text-primary);
+    margin: 0 0 8px;
+  }
+
+  .bp-project-desc {
+    font-size: 0.88rem;
+    color: var(--bp-text-muted);
+    margin: 0;
+  }
+
+  /* ==========================================================================
+     SERVICE ZONES & WARRANTY
+     ========================================================================== */
   .bp-zones-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1537,60 +2267,121 @@ const css = `
   }
 
   .bp-zone-box {
-    background: var(--bp-navy-card);
-    border: 1px solid var(--bp-navy-border);
+    background: var(--bp-panel-card);
+    border: 1px solid var(--bp-panel-border);
     border-radius: 14px;
-    padding: 24px;
+    padding: 26px 22px;
     text-align: center;
     transition: all 0.25s ease;
   }
 
   .bp-zone-box:hover {
-    border-color: var(--bp-cyan-bright);
+    border-color: var(--bp-panel-accent);
     transform: translateY(-4px);
   }
 
-  /* Form Controls */
-  .bp-input {
-    width: 100%;
-    background: var(--bp-light-card);
-    border: 1px solid var(--bp-light-border);
-    border-radius: 8px;
-    padding: 14px 16px;
-    font-size: 0.9375rem;
-    font-family: inherit;
-    color: var(--bp-text-dark);
-    outline: none;
-    transition: all 0.2s ease;
+  .bp-zone-icon {
+    color: var(--bp-panel-accent);
   }
 
-  .bp-input:focus {
-    border-color: var(--bp-blue-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bp-blue-primary) 20%, transparent);
+  .bp-zone-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.08rem;
+    color: var(--bp-panel-heading);
+    margin: 0 0 8px;
   }
 
-  /* Footer */
+  .bp-zone-eta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--bp-panel-pass);
+    margin: 0 0 4px;
+  }
+
+  .bp-zone-trucks {
+    font-size: 0.78rem;
+    color: var(--bp-panel-muted);
+    margin: 0;
+  }
+
+  .bp-warranty-card {
+    padding: 32px;
+    background: var(--bp-bg-card-muted);
+    border: 1px solid var(--bp-border);
+    border-radius: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bp-warranty-card:hover {
+    border-color: var(--bp-accent-border);
+    transform: translateY(-3px);
+  }
+
+  .bp-warranty-icon {
+    color: var(--bp-accent-text);
+  }
+
+  .bp-warranty-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--bp-text-primary);
+    margin: 0 0 8px;
+  }
+
+  .bp-warranty-p {
+    font-size: 0.9rem;
+    color: var(--bp-text-muted);
+    margin: 0;
+  }
+
+  /* ==========================================================================
+     FOOTER
+     ========================================================================== */
   .bp-footer {
-    background: var(--bp-navy-dark);
-    color: var(--bp-text-light-muted);
-    border-top: 1px solid var(--bp-navy-border);
-    padding: 80px 0 36px;
+    background: var(--bp-panel-bg);
+    color: var(--bp-panel-muted);
+    border-top: 1px solid var(--bp-panel-border);
+    padding: 76px 0 96px;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   .bp-footer-grid {
     display: grid;
     grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr;
-    gap: 48px;
-    margin-bottom: 64px;
+    gap: 44px;
+    margin-bottom: 52px;
   }
 
-  .bp-footer-col h4,
+  .bp-footer-brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--bp-panel-heading);
+  }
+
+  .bp-footer-about {
+    font-size: 0.875rem;
+    color: var(--bp-panel-muted);
+    line-height: 1.65;
+    margin: 0 0 14px;
+  }
+
+  .bp-footer-license {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--bp-panel-muted);
+    margin: 0;
+  }
+
   .bp-footer-grid h4 {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 800;
-    color: #ffffff;
-    margin-bottom: 20px;
+    color: var(--bp-panel-heading);
+    margin: 0 0 18px;
   }
 
   .bp-footer-links {
@@ -1599,333 +2390,208 @@ const css = `
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     font-size: 0.875rem;
   }
 
+  .bp-footer-links a {
+    color: var(--bp-panel-muted);
+    transition: color 0.18s ease;
+  }
+
   .bp-footer-links a:hover {
-    color: var(--bp-cyan-bright);
+    color: var(--bp-panel-accent);
+  }
+
+  .bp-footer-hotline-copy {
+    font-size: 0.875rem;
+    color: var(--bp-panel-text);
+    margin: 0 0 14px;
+  }
+
+  .bp-hotline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bp-accent);
+    color: var(--bp-accent-contrast);
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .bp-hotline-btn:hover {
+    background: var(--bp-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .bp-footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid var(--bp-panel-border);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--bp-panel-muted);
   }
 
   /* ==========================================================================
-     THEME SELECTOR & PRESET DYNAMIC RE-COLORING
+     THEME PRESET ACCENT OVERRIDES
      ========================================================================== */
-  [data-theme-preset]:not([data-theme-preset="original"]) .bp-site,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site,
-  [data-theme-preset]:not([data-theme-preset="original"]) .bp-drawer-menu,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-drawer-menu {
-    --bp-blue-primary: var(--theme-accent-primary, #0052cc) !important;
-    --bp-blue-hover:   var(--theme-accent-primary-hover, #0041a3) !important;
-    --bp-cyan-bright:  var(--theme-accent-secondary, #0099ff) !important;
-    --bp-cyan-glow:    var(--theme-accent-glow, rgba(0, 153, 255, 0.35)) !important;
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .bp-site,
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .bp-drawer-menu {
+    --bp-accent:          var(--theme-accent-primary, #0052cc);
+    --bp-accent-hover:    var(--theme-accent-primary-hover, #0041a3);
+    --bp-accent-text:     var(--theme-accent-primary, #0052cc);
+    --bp-accent-bright:   var(--theme-accent-secondary, var(--theme-accent-primary, #0099ff));
+    --bp-accent-contrast: var(--theme-accent-contrast, #ffffff);
+    --bp-accent-soft:     var(--theme-accent-primary-light, rgba(0, 82, 204, 0.12));
+    --bp-accent-border:   color-mix(in srgb, var(--theme-accent-primary, #0052cc) 36%, transparent);
+    --bp-accent-glow:     var(--theme-accent-glow, rgba(0, 153, 255, 0.28));
+    --bp-panel-accent:    var(--theme-accent-secondary, var(--theme-accent-primary, #38bdf8));
   }
 
-  /* Dynamic Preset Buttons, Badges & Accents */
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-btn-primary,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site [class*="bg-[#0052cc]"],
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site button.bg-blue-600,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site a.bg-blue-600,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-hero-clock-box,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-schedule-btn,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-hotline-btn,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-cta-btn,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-drawer-menu .bp-drawer-cta {
-    background-color: var(--bp-blue-primary) !important;
-    color: #ffffff !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-btn-primary:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site [class*="hover:bg-[#0041a3]"]:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site button.hover\\:bg-blue-700:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site a.hover\\:bg-blue-700:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-schedule-btn:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-hotline-btn:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-cta-btn:hover {
-    background-color: var(--bp-blue-hover) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-stat-icon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-service-badge,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-price-value,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-eta-value,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-zone-icon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-project-badge,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site [class*="text-[#0099ff]"] {
-    color: var(--bp-cyan-bright) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-calc-icon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-service-link,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-issue-icon-active,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-warranty-icon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-project-location,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site [class*="text-blue-600"] {
-    color: var(--bp-blue-primary) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-issue-btn.active {
-    border-color: var(--bp-blue-primary) !important;
-    box-shadow: 0 0 0 2px var(--bp-blue-primary) !important;
-  }
-
-  /* Active Nav Item under theme presets */
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-nav-item.active {
-    color: var(--bp-blue-primary) !important;
-    background: color-mix(in srgb, var(--bp-blue-primary) 14%, transparent) !important;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-blue-primary) 35%, transparent) !important;
-  }
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .bp-site .bp-nav-item.active::after {
-    background-color: var(--bp-blue-primary) !important;
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .bp-site .bp-service-badge,
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .bp-site .bp-project-badge {
+    color: var(--bp-accent-bright);
+    border-color: var(--bp-accent-border);
   }
 
   /* ==========================================================================
-     DARK MOOD SYSTEM OVERRIDES (SEAMLESS DARK MODE)
-     ========================================================================== */
-  html.dark .bp-site,
-  body.dark .bp-site,
-  :root.dark .bp-site,
-  [data-theme-mood="dark"] .bp-site,
-  :root[data-theme-mood="dark"] .bp-site,
-  :root[data-theme-active="true"][data-theme-mood="dark"] .bp-site {
-    --bp-light-bg:     var(--theme-bg-base, #070d18);
-    --bp-surface:      var(--theme-bg-surface, #0c1626);
-    --bp-light-card:   var(--theme-bg-card, #101e34);
-    --bp-card-muted:   var(--theme-bg-card-hover, #162844);
-    --bp-section-alt-bg: #091322;
-    --bp-light-border: var(--theme-border, rgba(255, 255, 255, 0.12));
-    --bp-border-subtle: rgba(255, 255, 255, 0.18);
-
-    --bp-text-dark:    var(--theme-text-primary, #f8fafc);
-    --bp-text-muted:   var(--theme-text-muted, #cbd5e1);
-    --bp-text-dim:     var(--theme-text-secondary, #94a3b8);
-
-    --bp-header-bg:    rgba(10, 20, 36, 0.94);
-    --bp-header-border: rgba(255, 255, 255, 0.1);
-    --bp-hero-bg:      linear-gradient(180deg, #0b1526 0%, var(--bp-light-bg) 100%);
-
-    --bp-navy-dark:    #060c16;
-    --bp-navy-card:    #0d192c;
-    --bp-navy-border:  rgba(255, 255, 255, 0.12);
-  }
-
-  /* Active Nav Item in Dark Mood */
-  html.dark .bp-site .bp-nav-item.active,
-  [data-theme-mood="dark"] .bp-site .bp-nav-item.active {
-    color: var(--bp-cyan-bright) !important;
-    background: color-mix(in srgb, var(--bp-cyan-bright) 16%, transparent) !important;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bp-cyan-bright) 35%, transparent) !important;
-  }
-  html.dark .bp-site .bp-nav-item.active::after,
-  [data-theme-mood="dark"] .bp-site .bp-nav-item.active::after {
-    background-color: var(--bp-cyan-bright) !important;
-  }
-
-  /* Dark Mood Component Adaptations */
-  html.dark .bp-site .bp-hero-section,
-  [data-theme-mood="dark"] .bp-site .bp-hero-section {
-    background: var(--bp-hero-bg);
-  }
-
-  html.dark .bp-site .bp-section.bg-white,
-  [data-theme-mood="dark"] .bp-site .bp-section.bg-white {
-    background: var(--bp-surface) !important;
-  }
-
-  html.dark .bp-site .bp-section.bg-slate-50,
-  [data-theme-mood="dark"] .bp-site .bp-section.bg-slate-50 {
-    background: var(--bp-section-alt-bg) !important;
-  }
-
-  html.dark .bp-site .bp-service-card,
-  [data-theme-mood="dark"] .bp-site .bp-service-card,
-  html.dark .bp-site .bp-dispatcher-card,
-  [data-theme-mood="dark"] .bp-site .bp-dispatcher-card,
-  html.dark .bp-site .bp-estimator-card,
-  [data-theme-mood="dark"] .bp-site .bp-estimator-card,
-  html.dark .bp-site .bp-project-card,
-  [data-theme-mood="dark"] .bp-site .bp-project-card,
-  html.dark .bp-site .bp-warranty-card,
-  [data-theme-mood="dark"] .bp-site .bp-warranty-card {
-    background-color: var(--bp-light-card) !important;
-    border-color: var(--bp-light-border) !important;
-  }
-
-  html.dark .bp-site .bp-btn-secondary,
-  [data-theme-mood="dark"] .bp-site .bp-btn-secondary {
-    background-color: var(--bp-card-muted) !important;
-    color: var(--bp-text-dark) !important;
-    border-color: var(--bp-light-border) !important;
-  }
-
-  html.dark .bp-site .bp-btn-secondary:hover,
-  [data-theme-mood="dark"] .bp-site .bp-btn-secondary:hover {
-    background-color: var(--bp-surface) !important;
-  }
-
-  html.dark .bp-site .bp-checkbox-card,
-  [data-theme-mood="dark"] .bp-site .bp-checkbox-card {
-    background-color: var(--bp-card-muted) !important;
-    border-color: var(--bp-light-border) !important;
-  }
-
-  html.dark .bp-site .bp-checkbox-label,
-  [data-theme-mood="dark"] .bp-site .bp-checkbox-label,
-  html.dark .bp-site .bp-field-label,
-  [data-theme-mood="dark"] .bp-site .bp-field-label,
-  html.dark .bp-site .bp-issue-title,
-  [data-theme-mood="dark"] .bp-site .bp-issue-title,
-  html.dark .bp-site .bp-dispatcher-title,
-  [data-theme-mood="dark"] .bp-site .bp-dispatcher-title,
-  html.dark .bp-site .bp-project-title,
-  [data-theme-mood="dark"] .bp-site .bp-project-title,
-  html.dark .bp-site .bp-warranty-title,
-  [data-theme-mood="dark"] .bp-site .bp-warranty-title {
-    color: var(--bp-text-dark) !important;
-  }
-
-  html.dark .bp-site .bp-dispatcher-desc,
-  [data-theme-mood="dark"] .bp-site .bp-dispatcher-desc,
-  html.dark .bp-site .bp-project-desc,
-  [data-theme-mood="dark"] .bp-site .bp-project-desc,
-  html.dark .bp-site .bp-warranty-p,
-  [data-theme-mood="dark"] .bp-site .bp-warranty-p {
-    color: var(--bp-text-muted) !important;
-  }
-
-  html.dark .bp-site .bp-input,
-  [data-theme-mood="dark"] .bp-site .bp-input {
-    background-color: var(--bp-card-muted) !important;
-    border-color: var(--bp-light-border) !important;
-    color: var(--bp-text-dark) !important;
-  }
-
-  html.dark .bp-site .bp-input option,
-  [data-theme-mood="dark"] .bp-site .bp-input option {
-    background-color: var(--bp-navy-card) !important;
-    color: #ffffff !important;
-  }
-
-  html.dark .bp-site .bp-menu-toggle,
-  [data-theme-mood="dark"] .bp-site .bp-menu-toggle {
-    background: var(--bp-light-card) !important;
-    border-color: var(--bp-light-border) !important;
-    color: var(--bp-text-dark) !important;
-  }
-
-  /* Universal Dark Mode Slate Text Adjustments */
-  html.dark .bp-site [class*="text-slate-900"],
-  [data-theme-mood="dark"] .bp-site [class*="text-slate-900"],
-  html.dark .bp-site [class*="text-slate-800"],
-  [data-theme-mood="dark"] .bp-site [class*="text-slate-800"] {
-    color: var(--bp-text-dark) !important;
-  }
-
-  html.dark .bp-site [class*="text-slate-700"],
-  [data-theme-mood="dark"] .bp-site [class*="text-slate-700"],
-  html.dark .bp-site [class*="text-slate-600"],
-  [data-theme-mood="dark"] .bp-site [class*="text-slate-600"] {
-    color: var(--bp-text-muted) !important;
-  }
-
-  html.dark .bp-site [class*="border-slate-200"],
-  [data-theme-mood="dark"] .bp-site [class*="border-slate-200"] {
-    border-color: var(--bp-light-border) !important;
-  }
-
-  /* Dark Mood Mobile Drawer */
-  html.dark .bp-drawer-menu,
-  [data-theme-mood="dark"] .bp-drawer-menu,
-  :root.dark .bp-drawer-menu {
-    background-color: var(--theme-bg-surface, #0c1626) !important;
-    color: var(--theme-text-primary, #f8fafc) !important;
-  }
-
-  html.dark .bp-drawer-header,
-  [data-theme-mood="dark"] .bp-drawer-header {
-    border-color: var(--theme-border, rgba(255, 255, 255, 0.12)) !important;
-  }
-
-  html.dark .bp-drawer-title,
-  [data-theme-mood="dark"] .bp-drawer-title {
-    color: var(--theme-text-primary, #f8fafc) !important;
-  }
-
-  html.dark .bp-drawer-close,
-  [data-theme-mood="dark"] .bp-drawer-close {
-    color: var(--theme-text-muted, #94a3b8) !important;
-  }
-
-  html.dark .bp-drawer-link,
-  [data-theme-mood="dark"] .bp-drawer-link {
-    color: var(--theme-text-primary, #f8fafc) !important;
-  }
-
-  html.dark .bp-drawer-link:hover,
-  [data-theme-mood="dark"] .bp-drawer-link:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: var(--bp-cyan-bright) !important;
-  }
-
-  html.dark .bp-drawer-link.active,
-  [data-theme-mood="dark"] .bp-drawer-link.active {
-    background: color-mix(in srgb, var(--bp-cyan-bright) 18%, transparent) !important;
-    color: var(--bp-cyan-bright) !important;
-    border-left-color: var(--bp-cyan-bright) !important;
-  }
-
-  html.dark .bp-drawer-footer,
-  [data-theme-mood="dark"] .bp-drawer-footer {
-    background-color: var(--theme-bg-base, #070d18) !important;
-    border-color: var(--theme-border, rgba(255, 255, 255, 0.12)) !important;
-  }
-
-  /* ==========================================================================
-     LIGHT MOOD OVERRIDES
+     LIGHT MOOD OVERRIDES (CLEAN AIRY LIGHT ACROSS ALL SECTIONS & PANELS)
      ========================================================================== */
   html.light .bp-site,
-  body.light .bp-site,
-  :root.light .bp-site,
-  [data-theme-mood="light"] .bp-site,
   :root[data-theme-mood="light"] .bp-site,
-  :root[data-theme-active="true"][data-theme-mood="light"] .bp-site {
-    --bp-light-bg:     var(--theme-bg-base, #f8fafc);
-    --bp-surface:      var(--theme-bg-surface, #ffffff);
-    --bp-light-card:   var(--theme-bg-card, #ffffff);
-    --bp-card-muted:   var(--theme-bg-card-hover, #f1f5f9);
-    --bp-section-alt-bg: #f8fafc;
-    --bp-light-border: var(--theme-border, #e2e8f0);
+  html.light .bp-drawer-menu,
+  :root[data-theme-mood="light"] .bp-drawer-menu {
+    --bp-bg-page:         var(--theme-bg-base, #f8fafc);
+    --bp-bg-surface:      var(--theme-bg-surface, #ffffff);
+    --bp-bg-alt:          var(--theme-bg-card, #f1f5f9);
+    --bp-bg-card:         var(--theme-bg-surface, #ffffff);
+    --bp-bg-card-muted:   var(--theme-bg-card, #f8fafc);
+    --bp-border:          var(--theme-border, #e2e8f0);
+    --bp-border-strong:   #cbd5e1;
 
-    --bp-text-dark:    var(--theme-text-primary, #0f172a);
-    --bp-text-muted:   var(--theme-text-muted, #475569);
-    --bp-text-dim:     var(--theme-text-secondary, #64748b);
+    --bp-text-primary:    var(--theme-text-primary, #0f172a);
+    --bp-text-secondary:  var(--theme-text-secondary, #334155);
+    --bp-text-muted:      var(--theme-text-muted, #475569);
 
-    --bp-header-bg:    rgba(255, 255, 255, 0.94);
-    --bp-header-border: #e2e8f0;
-    --bp-hero-bg:      linear-gradient(180deg, #ffffff 0%, var(--bp-light-bg) 100%);
+    --bp-header-bg:       color-mix(in srgb, var(--theme-bg-surface, #ffffff) 94%, transparent);
+    --bp-header-border:   var(--theme-border, #e2e8f0);
+    --bp-hero-bg:         linear-gradient(180deg, var(--theme-bg-surface, #ffffff) 0%, var(--theme-bg-base, #f1f5f9) 100%);
+
+    /* Light-Harmonized Panels (Stats, Telemetry, Estimator Total, Service Zones, Footer) */
+    --bp-panel-bg:        var(--theme-bg-card, #eef4fb);
+    --bp-panel-card:      var(--theme-bg-surface, #ffffff);
+    --bp-panel-input:     var(--theme-bg-surface, #ffffff);
+    --bp-panel-border:    var(--theme-border, #cbd5e1);
+    --bp-panel-heading:   var(--theme-text-primary, #0f172a);
+    --bp-panel-text:      var(--theme-text-secondary, #334155);
+    --bp-panel-muted:     var(--theme-text-muted, #475569);
+    --bp-panel-accent:    var(--bp-accent-text);
+    --bp-panel-pass:      #047857;
+
+    --bp-success-bg:      rgba(4, 120, 87, 0.1);
+    --bp-success-border:  rgba(4, 120, 87, 0.35);
+
+    --bp-drawer-bg:       var(--theme-bg-surface, #ffffff);
+    --bp-drawer-footer:   var(--theme-bg-card, #f1f5f9);
+    --bp-drawer-text:     var(--theme-text-primary, #0f172a);
+    --bp-drawer-muted:    var(--theme-text-muted, #475569);
+    --bp-drawer-border:   var(--theme-border, #e2e8f0);
+
+    color-scheme: light;
+  }
+
+  /* ==========================================================================
+     DARK MOOD OVERRIDES (HIGH-CONTRAST DEEP HYDRO DARK)
+     ========================================================================== */
+  html.dark .bp-site,
+  :root[data-theme-mood="dark"] .bp-site,
+  html.dark .bp-drawer-menu,
+  :root[data-theme-mood="dark"] .bp-drawer-menu {
+    --bp-accent-text:     #38bdf8;
+    --bp-accent-soft:     rgba(56, 189, 248, 0.14);
+    --bp-accent-border:   rgba(56, 189, 248, 0.34);
+
+    --bp-danger-bg:       rgba(239, 68, 68, 0.14);
+    --bp-danger-border:   rgba(248, 113, 113, 0.36);
+    --bp-danger-text:     #fca5a5;
+
+    --bp-bg-page:         var(--theme-bg-base, #070d18);
+    --bp-bg-surface:      var(--theme-bg-surface, #0c1626);
+    --bp-bg-alt:          var(--theme-bg-base, #091221);
+    --bp-bg-card:         var(--theme-bg-card, #112038);
+    --bp-bg-card-muted:   var(--theme-bg-card-hover, #162947);
+    --bp-border:          var(--theme-border, rgba(255, 255, 255, 0.12));
+    --bp-border-strong:   rgba(255, 255, 255, 0.22);
+
+    --bp-text-primary:    var(--theme-text-primary, #f8fafc);
+    --bp-text-secondary:  var(--theme-text-secondary, #cbd5e1);
+    --bp-text-muted:      var(--theme-text-muted, #94a3b8);
+
+    --bp-header-bg:       color-mix(in srgb, var(--theme-bg-surface, #0c1626) 92%, transparent);
+    --bp-header-border:   var(--theme-border, rgba(255, 255, 255, 0.1));
+    --bp-hero-bg:         linear-gradient(180deg, var(--theme-bg-surface, #0c1626) 0%, var(--theme-bg-base, #070d18) 100%);
+
+    --bp-panel-bg:        var(--theme-bg-base, #050a13);
+    --bp-panel-card:      var(--theme-bg-surface, #0e1a2e);
+    --bp-panel-input:     var(--theme-bg-surface, #0c1626);
+    --bp-panel-border:    var(--theme-border, rgba(255, 255, 255, 0.12));
+    --bp-panel-heading:   var(--theme-text-primary, #f8fafc);
+    --bp-panel-text:      var(--theme-text-secondary, #cbd5e1);
+    --bp-panel-muted:     var(--theme-text-muted, #94a3b8);
+    --bp-panel-accent:    #38bdf8;
+    --bp-panel-pass:      #4ade80;
+
+    --bp-drawer-bg:       var(--theme-bg-surface, #0c1626);
+    --bp-drawer-footer:   var(--theme-bg-base, #070d18);
+    --bp-drawer-text:     var(--theme-text-primary, #f8fafc);
+    --bp-drawer-muted:    var(--theme-text-muted, #94a3b8);
+    --bp-drawer-border:   var(--theme-border, rgba(255, 255, 255, 0.12));
+
+    color-scheme: dark;
+  }
+
+  /* Preserve bright high-contrast preset accent text in Dark Mood */
+  html.dark[data-theme-preset]:not([data-theme-preset="original"]) .bp-site,
+  :root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .bp-site,
+  html.dark[data-theme-preset]:not([data-theme-preset="original"]) .bp-drawer-menu,
+  :root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .bp-drawer-menu {
+    --bp-accent-text:   var(--theme-accent-secondary, var(--theme-accent-primary, #38bdf8));
+    --bp-panel-accent:  var(--theme-accent-secondary, var(--theme-accent-primary, #38bdf8));
   }
 
   /* ==========================================================================
      CUSTOM BACKGROUND MODE
      ========================================================================== */
-  [data-theme-bg-mode="custom"] .bp-site {
-    background-color: var(--theme-bg-base) !important;
-  }
-
-  [data-theme-bg-mode="custom"] .bp-site .bp-hero-section {
-    background: linear-gradient(180deg, var(--theme-bg-surface, var(--theme-bg-base)) 0%, var(--theme-bg-base) 100%) !important;
-  }
-
-  [data-theme-bg-mode="custom"] .bp-site .bp-section.bg-white,
-  [data-theme-bg-mode="custom"] .bp-site .bp-section.bg-slate-50 {
-    background-color: var(--theme-bg-surface, var(--theme-bg-base)) !important;
-  }
-
-  [data-theme-bg-mode="custom"] .bp-site .bp-service-card,
-  [data-theme-bg-mode="custom"] .bp-site .bp-dispatcher-card,
-  [data-theme-bg-mode="custom"] .bp-site .bp-estimator-card,
-  [data-theme-bg-mode="custom"] .bp-site .bp-project-card,
-  [data-theme-bg-mode="custom"] .bp-site .bp-warranty-card {
-    background-color: var(--theme-bg-card, var(--theme-bg-base)) !important;
+  [data-theme-bg-mode="custom"] .bp-site,
+  [data-theme-bg-mode="custom"] .bp-drawer-menu {
+    --bp-bg-page:         var(--theme-bg-base);
+    --bp-bg-surface:      var(--theme-bg-surface);
+    --bp-bg-alt:          var(--theme-bg-card);
+    --bp-bg-card:         var(--theme-bg-surface);
+    --bp-bg-card-muted:   var(--theme-bg-card);
+    --bp-border:          var(--theme-border);
+    --bp-border-strong:   var(--theme-border);
+    --bp-text-primary:    var(--theme-text-primary);
+    --bp-text-secondary:  var(--theme-text-secondary);
+    --bp-text-muted:      var(--theme-text-muted);
+    --bp-header-bg:       color-mix(in srgb, var(--theme-bg-surface) 92%, transparent);
+    --bp-header-border:   var(--theme-border);
+    --bp-hero-bg:         linear-gradient(180deg, var(--theme-bg-surface) 0%, var(--theme-bg-base) 100%);
+    --bp-panel-bg:        var(--theme-bg-card);
+    --bp-panel-card:      var(--theme-bg-surface);
+    --bp-panel-input:     var(--theme-bg-surface);
+    --bp-panel-border:    var(--theme-border);
+    --bp-panel-heading:   var(--theme-text-primary);
+    --bp-panel-text:      var(--theme-text-secondary);
+    --bp-panel-muted:     var(--theme-text-muted);
+    --bp-drawer-bg:       var(--theme-bg-surface);
+    --bp-drawer-footer:   var(--theme-bg-card);
+    --bp-drawer-text:     var(--theme-text-primary);
+    --bp-drawer-muted:    var(--theme-text-muted);
+    --bp-drawer-border:   var(--theme-border);
   }
 
   /* ==========================================================================
@@ -1949,6 +2615,9 @@ const css = `
     .bp-stats-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+    .bp-stat-card:nth-child(2n) {
+      border-right: none;
+    }
   }
 
   @media (max-width: 640px) {
@@ -1958,8 +2627,21 @@ const css = `
     .bp-footer-grid {
       grid-template-columns: 1fr;
     }
-    .bp-dispatcher-card {
+    .bp-stat-card {
+      border-right: none;
+      border-bottom: 1px solid var(--bp-panel-border);
+      padding: 12px 0;
+    }
+    .bp-stat-card:last-child {
+      border-bottom: none;
+    }
+    .bp-dispatcher-card,
+    .bp-estimator-card,
+    .bp-telemetry-box {
       padding: 24px;
+    }
+    .bp-telemetry-eta-box {
+      grid-template-columns: 1fr;
     }
   }
 `;

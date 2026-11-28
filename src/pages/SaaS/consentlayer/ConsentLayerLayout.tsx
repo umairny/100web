@@ -16,7 +16,114 @@ export function ConsentLayerLayout({ children }: ConsentLayerLayoutProps) {
   const basePath = isShortPath ? '/consentlayer' : '/saas/consentlayer-privacy'
 
   return (
-    <div className="min-h-screen bg-[#FDFEFE] text-[#0F172A] font-sans antialiased selection:bg-[#10B981] selection:text-white">
+    <div className="consentlayer-theme min-h-screen bg-[#FDFEFE] text-[#0F172A] font-sans antialiased selection:bg-[#10B981] selection:text-white">
+      <style>{`
+        .consentlayer-theme {
+          --cl-bg: #fdfefe;
+          --cl-surface: #ffffff;
+          --cl-surface-alt: #f4f9f7;
+          --cl-border: rgba(15, 23, 42, 0.1);
+          --cl-text: #0f172a;
+          --cl-text-secondary: #334155;
+          --cl-text-muted: #64748b;
+          --cl-accent: #10b981;
+          --cl-accent-secondary: #0284c7;
+          --cl-hero-grad-from: #047857;
+          --cl-hero-grad-via: #059669;
+          --cl-hero-grad-to: #0284c7;
+
+          color-scheme: light;
+          background-color: var(--cl-bg);
+          color: var(--cl-text);
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        :root[data-theme-preset]:not([data-theme-preset="original"]) .consentlayer-theme {
+          --cl-accent: var(--theme-accent-primary, #10b981);
+          --cl-accent-secondary: var(--theme-accent-secondary, #0284c7);
+          --cl-hero-grad-from: var(--theme-accent-primary, #047857);
+          --cl-hero-grad-via: var(--theme-accent-secondary, #059669);
+          --cl-hero-grad-to: var(--theme-accent-primary-hover, #0284c7);
+        }
+
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme {
+          --cl-bg: #061015;
+          --cl-surface: #0b1921;
+          --cl-surface-alt: #10232e;
+          --cl-border: rgba(148, 163, 184, 0.16);
+          --cl-text: #f8fafc;
+          --cl-text-secondary: #cbd5e1;
+          --cl-text-muted: #94a3b8;
+          --cl-accent: #34d399;
+          --cl-accent-secondary: #38bdf8;
+          --cl-hero-grad-from: #34d399;
+          --cl-hero-grad-via: #2dd4bf;
+          --cl-hero-grad-to: #38bdf8;
+
+          color-scheme: dark;
+          background-color: var(--cl-bg) !important;
+          color: var(--cl-text) !important;
+        }
+
+        :root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .consentlayer-theme {
+          --cl-hero-grad-from: var(--theme-accent-primary, #34d399);
+          --cl-hero-grad-via: var(--theme-accent-secondary, #2dd4bf);
+          --cl-hero-grad-to: var(--theme-accent-primary-hover, #38bdf8);
+        }
+
+        /* Hero Heading & Gradient Colors (Light & Dark) */
+        .consentlayer-theme .cl-hero-heading {
+          color: var(--cl-text) !important;
+        }
+        .consentlayer-theme .cl-hero-gradient {
+          background-image: linear-gradient(
+            90deg,
+            var(--cl-hero-grad-from) 0%,
+            var(--cl-hero-grad-via) 50%,
+            var(--cl-hero-grad-to) 100%
+          );
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+
+        /* Adaptive Hero Section & Dark Mode Cascade */
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .cl-hero-section {
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--cl-accent) 13%, var(--cl-bg)) 0%,
+            color-mix(in srgb, var(--cl-accent-secondary) 8%, var(--cl-bg)) 55%,
+            var(--cl-bg) 100%
+          ) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .bg-white,
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .bg-white\\/95 {
+          background-color: var(--cl-surface) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .bg-\\[\\#FDFEFE\\],
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .bg-\\[\\#F8FAFC\\],
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .bg-slate-50 {
+          background-color: var(--cl-surface-alt) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-\\[\\#0F172A\\],
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-slate-900,
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-slate-800 {
+          color: var(--cl-text) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-slate-700,
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-slate-600 {
+          color: var(--cl-text-secondary) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-slate-500,
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .text-slate-400 {
+          color: var(--cl-text-muted) !important;
+        }
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .border-slate-100,
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .border-slate-200,
+        :is(html.dark, [data-theme-mood="dark"]) .consentlayer-theme .border-slate-300 {
+          border-color: var(--cl-border) !important;
+        }
+      `}</style>
       {/* Top Main Navbar */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">

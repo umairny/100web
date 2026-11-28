@@ -109,7 +109,7 @@ export function SupportDockIntegrations() {
   return (
     <SupportDockLayout>
       {/* Header */}
-      <section className="bg-[#E8FBF4] py-16 md:py-24 text-center border-b border-emerald-100">
+      <section className="sd-page-header py-16 md:py-24 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-black uppercase tracking-widest text-[#10B981]">
             Seamless Integrations
@@ -171,6 +171,22 @@ export function SupportDockIntegrations() {
           </div>
 
           {/* Cards */}
+          {filtered.length === 0 ? (
+            <div className="max-w-md mx-auto text-center py-12 px-6 rounded-2xl border border-slate-200 bg-slate-50">
+              <p className="text-sm font-bold text-slate-900">No integrations match &quot;{searchQuery}&quot;</p>
+              <p className="text-xs text-slate-500 mt-1">Try clearing your filter or searching for Zendesk, Shopify, or Slack.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('')
+                  setActiveCategory('all')
+                }}
+                className="mt-4 px-4 py-2 rounded-full bg-[#10B981] text-white text-xs font-bold cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filtered.map((tool) => {
               const connected = !!connectedTools[tool.id]
@@ -212,6 +228,7 @@ export function SupportDockIntegrations() {
               )
             })}
           </div>
+          )}
         </div>
       </section>
     </SupportDockLayout>

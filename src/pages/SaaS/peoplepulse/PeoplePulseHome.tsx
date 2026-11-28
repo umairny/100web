@@ -30,16 +30,16 @@ export function PeoplePulseHome() {
       {/* ============================================================ */}
       {/* FRAME 1: HERO SECTION                                        */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-28 bg-gradient-to-b from-[#EEF2FF]/60 via-[#F5F3FF]/40 to-white">
+      <section className="pp-hero-section relative overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-28 bg-gradient-to-b from-[#EEF2FF]/60 via-[#F5F3FF]/40 to-white">
         {/* Subtle Pastel Ambient Background Glows */}
         <div className="absolute -top-10 left-1/4 w-96 h-96 bg-[#93C5FD]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-40 right-1/4 w-96 h-96 bg-[#C4B5FD]/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           {/* Main Hero Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0F172A] tracking-tight leading-[1.15] max-w-4xl mx-auto">
+          <h1 className="pp-hero-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] max-w-4xl mx-auto">
             Streamline HR.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#0D9488] to-[#14B8A6]">
+            <span className="pp-hero-gradient">
               Elevate Employee Experience.
             </span>
           </h1>

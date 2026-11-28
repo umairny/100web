@@ -5,9 +5,9 @@ export function SecureLayerLogo({ className = 'w-8 h-8' }: { className?: string 
     <svg className={className} viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="slLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#38BDF8" />
-          <stop offset="50%" stop-color="#0284C7" />
-          <stop offset="100%" stop-color="#1E3A8A" />
+          <stop offset="0%" stopColor="var(--sl-accent-light, #38BDF8)" />
+          <stop offset="50%" stopColor="var(--sl-accent, #0284C7)" />
+          <stop offset="100%" stopColor="var(--sl-accent-hover, #1E3A8A)" />
         </linearGradient>
       </defs>
       {/* Outer layered shield */}
@@ -23,12 +23,12 @@ export function SecureLayerLogo({ className = 'w-8 h-8' }: { className?: string 
       {/* Emerald checkmark */}
       <path
         d="M 13 18 L 16.5 21.5 L 23 15"
-        stroke="#10B981"
+        stroke="var(--sl-success, #10B981)"
         strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="28" cy="8" r="2.5" fill="#38BDF8" />
+      <circle cx="28" cy="8" r="2.5" fill="var(--sl-accent-light, #38BDF8)" />
     </svg>
   )
 }

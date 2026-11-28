@@ -914,8 +914,8 @@ export function GlowCartBeauty() {
                   >
                     <Heart
                       size={16}
-                      fill={wishlist[prod.id] ? "#181a1b" : "none"}
-                      color={wishlist[prod.id] ? "#181a1b" : "#78716c"}
+                      fill={wishlist[prod.id] ? "var(--gc-heart-active, #181a1b)" : "none"}
+                      color={wishlist[prod.id] ? "var(--gc-heart-active, #181a1b)" : "var(--gc-text-muted, #78716c)"}
                     />
                   </button>
                 </div>
@@ -1690,8 +1690,8 @@ export function GlowCartBeauty() {
                   >
                     <Heart
                       size={18}
-                      fill={wishlist[selectedProduct.id] ? "#181a1b" : "none"}
-                      color={wishlist[selectedProduct.id] ? "#181a1b" : "#78716c"}
+                      fill={wishlist[selectedProduct.id] ? "var(--gc-heart-active, #181a1b)" : "none"}
+                      color={wishlist[selectedProduct.id] ? "var(--gc-heart-active, #181a1b)" : "var(--gc-text-muted, #78716c)"}
                     />
                   </button>
                 </div>
@@ -1868,17 +1868,14 @@ const pageStyles = `
    Warm nude, champagne gold, porcelain ivory, soft blush & crisp editorial black
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+.gc-site,
+.gc-site *,
+.gc-site *::before,
+.gc-site *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-:root {
+.gc-site {
   --gc-black: #181a1b;
   --gc-black-hover: #292d30;
   --gc-nude-bg: #fbf8f5;
@@ -1888,8 +1885,12 @@ html {
   --gc-border: #e8ded2;
   --gc-border-light: rgba(232, 222, 210, 0.6);
   --gc-gold: #c9925a;
+  --gc-gold-ink: #9c6831;
   --gc-gold-light: #f7ede2;
   --gc-rose: #d9486c;
+  --gc-green: #16a34a;
+  --gc-heart-active: #181a1b;
+  --gc-btn-contrast: #ffffff;
   --gc-text-main: #1c1917;
   --gc-text-muted: #6b635b;
   --gc-radius-pill: 9999px;
@@ -1901,11 +1902,9 @@ html {
   --gc-shadow-lg: 0 16px 40px rgba(24, 26, 27, 0.12);
   --gc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --gc-font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-}
-
-.gc-site {
   background-color: var(--gc-nude-bg);
   color: var(--gc-text-main);
+  color-scheme: light;
   font-family: var(--gc-font-sans);
   min-height: 100vh;
   width: 100%;
@@ -1923,18 +1922,18 @@ html {
   box-sizing: border-box;
 }
 
-.text-gold { color: var(--gc-gold) !important; }
-.text-green { color: #16a34a !important; }
-.text-muted { color: var(--gc-text-muted) !important; }
-.mt-1 { margin-top: 4px !important; }
-.mt-2 { margin-top: 8px !important; }
-.mt-3 { margin-top: 14px !important; }
-.mt-4 { margin-top: 20px !important; }
-.mr-1 { margin-right: 6px !important; }
-.mr-2 { margin-right: 10px !important; }
-.inline { display: inline !important; }
-.full-w { width: 100% !important; }
-.text-center { text-align: center; }
+.gc-site .text-gold { color: var(--gc-gold) !important; }
+.gc-site .text-green { color: var(--gc-green, #16a34a) !important; }
+.gc-site .text-muted { color: var(--gc-text-muted) !important; }
+.gc-site .mt-1 { margin-top: 4px !important; }
+.gc-site .mt-2 { margin-top: 8px !important; }
+.gc-site .mt-3 { margin-top: 14px !important; }
+.gc-site .mt-4 { margin-top: 20px !important; }
+.gc-site .mr-1 { margin-right: 6px !important; }
+.gc-site .mr-2 { margin-right: 10px !important; }
+.gc-site .inline { display: inline !important; }
+.gc-site .full-w { width: 100% !important; }
+.gc-site .text-center { text-align: center; }
 
 /* ==========================================================================
    TOAST NOTIFICATION
@@ -4295,5 +4294,403 @@ html {
   .gc-news-form {
     flex-direction: column;
   }
+}
+
+/* ==========================================================================
+   FLOATING TOOLBAR CLEARANCE
+   ========================================================================== */
+.gc-site .gc-subfooter {
+  padding-bottom: 92px;
+}
+
+.gc-site .gc-toast {
+  bottom: 84px;
+}
+
+@media (max-width: 768px) {
+  .gc-site .gc-subfooter {
+    padding-bottom: 112px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MOOD POLISH & EXPLICIT DAYLIGHT TOKENS
+   ========================================================================== */
+:root[data-theme-mood="light"] .gc-site,
+:root[data-theme-mood="light"] .demo-canvas .gc-site,
+html.light .gc-site,
+html.light .demo-canvas .gc-site {
+  --gc-black: #181a1b;
+  --gc-black-hover: #292d30;
+  --gc-nude-bg: var(--theme-bg-base, #fbf8f5);
+  --gc-nude-card: var(--theme-bg-surface, #f5eee6);
+  --gc-nude-dark: #e8dccf;
+  --gc-card-bg: var(--theme-bg-card, #ffffff);
+  --gc-border: var(--theme-border, #e5dad0);
+  --gc-border-light: rgba(229, 218, 208, 0.65);
+  --gc-gold: #c9925a;
+  --gc-gold-ink: #9c6831;
+  --gc-gold-light: #f7ede2;
+  --gc-rose: #d9486c;
+  --gc-green: #15803d;
+  --gc-heart-active: #181a1b;
+  --gc-btn-contrast: #ffffff;
+  --gc-text-main: var(--theme-text-primary, #1c1917);
+  --gc-text-muted: var(--theme-text-secondary, #59514a);
+  color-scheme: light;
+  background-color: var(--gc-nude-bg);
+  color: var(--gc-text-main);
+}
+
+:root[data-theme-mood="light"] .gc-site .gc-header,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-header,
+html.light .gc-site .gc-header {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+:root[data-theme-mood="light"] .gc-site .gc-eyebrow,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-eyebrow,
+:root[data-theme-mood="light"] .gc-site .gc-prod-cat,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-prod-cat,
+:root[data-theme-mood="light"] .gc-site .gc-promo-eyebrow,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-promo-eyebrow,
+:root[data-theme-mood="light"] .gc-site .gc-bundle-item-price,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-bundle-item-price,
+:root[data-theme-mood="light"] .gc-site .gc-ugc-product,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-ugc-product,
+:root[data-theme-mood="light"] .gc-site .gc-footer-handle,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-footer-handle,
+:root[data-theme-mood="light"] .gc-site .gc-pill,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-pill,
+html.light .gc-site .gc-eyebrow,
+html.light .gc-site .gc-prod-cat,
+html.light .gc-site .gc-promo-eyebrow,
+html.light .gc-site .gc-bundle-item-price,
+html.light .gc-site .gc-ugc-product,
+html.light .gc-site .gc-footer-handle,
+html.light .gc-site .gc-pill {
+  color: var(--gc-gold-ink);
+}
+
+:root[data-theme-mood="light"] .gc-site .gc-search-input-wrap input,
+:root[data-theme-mood="light"] .demo-canvas .gc-site .gc-search-input-wrap input,
+html.light .gc-site .gc-search-input-wrap input {
+  background: transparent;
+  color: var(--gc-text-main);
+}
+
+/* ==========================================================================
+   DARK MOOD SUPPORT (VELVET ESPRESSO & LUMINOUS CHAMPAGNE GOLD)
+   ========================================================================== */
+:root[data-theme-mood="dark"] .gc-site,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site,
+html.dark .gc-site,
+html.dark .demo-canvas .gc-site {
+  --gc-black: var(--theme-text-primary, #faf5f2);
+  --gc-black-hover: #f0e3d8;
+  --gc-nude-bg: var(--theme-bg-base, #110d0d);
+  --gc-nude-card: var(--theme-bg-card, #1b1515);
+  --gc-nude-dark: #282020;
+  --gc-card-bg: var(--theme-bg-surface, #171212);
+  --gc-border: var(--theme-border, rgba(255, 255, 255, 0.12));
+  --gc-border-light: rgba(255, 255, 255, 0.08);
+  --gc-gold: #e0a96e;
+  --gc-gold-ink: #e0a96e;
+  --gc-gold-light: rgba(224, 169, 110, 0.15);
+  --gc-rose: #fb7185;
+  --gc-green: #4ade80;
+  --gc-heart-active: var(--gc-gold);
+  --gc-btn-contrast: #140f0f;
+  --gc-text-main: var(--theme-text-primary, #faf5f2);
+  --gc-text-muted: var(--theme-text-secondary, #cbbdb5);
+  --gc-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --gc-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.44);
+  --gc-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+  background-color: var(--gc-nude-bg);
+  color: var(--gc-text-main);
+}
+
+/* Dark Announcement Bar, Header & Subnav */
+:root[data-theme-mood="dark"] .gc-site .gc-announcement-bar,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-announcement-bar,
+html.dark .gc-site .gc-announcement-bar {
+  background: #0a0707;
+  color: #f7ede2;
+  border-bottom-color: var(--gc-border-light);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-announcement-pill:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-announcement-pill:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-carousel-arrow:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-carousel-arrow:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-outline-white:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-outline-white:hover,
+html.dark .gc-site .gc-announcement-pill:hover,
+html.dark .gc-site .gc-carousel-arrow:hover,
+html.dark .gc-site .gc-btn-outline-white:hover {
+  background: #ffffff;
+  color: #110d0d;
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-header,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-header,
+html.dark .gc-site .gc-header {
+  background: color-mix(in srgb, var(--gc-card-bg) 94%, transparent);
+  border-bottom-color: var(--gc-border);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-subnav,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-subnav,
+:root[data-theme-mood="dark"] .gc-site .gc-cart-foot,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-cart-foot,
+:root[data-theme-mood="dark"] .gc-site .gc-prod-img-box,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-prod-img-box,
+html.dark .gc-site .gc-subnav,
+html.dark .gc-site .gc-cart-foot,
+html.dark .gc-site .gc-prod-img-box {
+  background: var(--gc-nude-card);
+  border-color: var(--gc-border-light);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-hero-carousel-section,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-hero-carousel-section,
+html.dark .gc-site .gc-hero-carousel-section {
+  background: #0b0808;
+}
+
+/* Primary Buttons, Badges & Active Controls in Dark Mood */
+:root[data-theme-mood="dark"] .gc-site .gc-btn-black,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-black,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-quick-add,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-quick-add,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-black-sm,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-black-sm,
+:root[data-theme-mood="dark"] .gc-site .gc-news-form button,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-news-form button,
+:root[data-theme-mood="dark"] .gc-site .gc-badge,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-badge,
+:root[data-theme-mood="dark"] .gc-site .gc-bottom-badge,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-bottom-badge,
+:root[data-theme-mood="dark"] .gc-site .gc-bottom-highlight,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-bottom-highlight,
+:root[data-theme-mood="dark"] .gc-site .gc-tray-tag.active,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-tray-tag.active,
+:root[data-theme-mood="dark"] .gc-site .gc-filter-tab.active,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-filter-tab.active,
+html.dark .gc-site .gc-btn-black,
+html.dark .gc-site .gc-btn-quick-add,
+html.dark .gc-site .gc-btn-black-sm,
+html.dark .gc-site .gc-news-form button,
+html.dark .gc-site .gc-badge,
+html.dark .gc-site .gc-bottom-badge,
+html.dark .gc-site .gc-bottom-highlight,
+html.dark .gc-site .gc-tray-tag.active,
+html.dark .gc-site .gc-filter-tab.active {
+  background: var(--gc-gold);
+  border-color: var(--gc-gold);
+  color: var(--gc-btn-contrast, #140f0f) !important;
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-btn-black:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-black:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-quick-add:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-quick-add:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-black-sm:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-black-sm:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-news-form button:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-news-form button:hover,
+html.dark .gc-site .gc-btn-black:hover,
+html.dark .gc-site .gc-btn-quick-add:hover,
+html.dark .gc-site .gc-btn-black-sm:hover,
+html.dark .gc-site .gc-news-form button:hover {
+  background: #faf5f2;
+  border-color: #faf5f2;
+  color: #140f0f;
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-header-shades-btn:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-header-shades-btn:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-outline-dark:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-outline-dark:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-btn-ugc-shop:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-btn-ugc-shop:hover,
+:root[data-theme-mood="dark"] .gc-site .gc-modal-close:hover,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-modal-close:hover,
+html.dark .gc-site .gc-header-shades-btn:hover,
+html.dark .gc-site .gc-btn-outline-dark:hover,
+html.dark .gc-site .gc-btn-ugc-shop:hover,
+html.dark .gc-site .gc-modal-close:hover {
+  background: var(--gc-gold);
+  border-color: var(--gc-gold);
+  color: var(--gc-btn-contrast, #140f0f);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-prod-badge,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-prod-badge,
+html.dark .gc-site .gc-prod-badge {
+  background: rgba(17, 13, 13, 0.88);
+  color: #faf5f2;
+  border: 1px solid color-mix(in srgb, var(--gc-gold) 45%, transparent);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-wish-btn,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-wish-btn,
+html.dark .gc-site .gc-wish-btn {
+  background: rgba(23, 18, 18, 0.88);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-tray-tag.inactive,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-tray-tag.inactive,
+html.dark .gc-site .gc-tray-tag.inactive {
+  background: rgba(255, 255, 255, 0.06);
+  color: #9e918a;
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-sum-row.highlight,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-sum-row.highlight,
+html.dark .gc-site .gc-sum-row.highlight {
+  color: #4ade80;
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-modal-discount-pill,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-modal-discount-pill,
+html.dark .gc-site .gc-modal-discount-pill {
+  background: rgba(74, 222, 128, 0.16) !important;
+  color: #86efac !important;
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-bundle-item.active,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-bundle-item.active,
+:root[data-theme-mood="dark"] .gc-site .gc-swatch-card.active,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-swatch-card.active,
+html.dark .gc-site .gc-bundle-item.active,
+html.dark .gc-site .gc-swatch-card.active {
+  border-color: var(--gc-gold);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-bundle-item input[type="checkbox"],
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-bundle-item input[type="checkbox"],
+html.dark .gc-site .gc-bundle-item input[type="checkbox"] {
+  accent-color: var(--gc-gold);
+}
+
+/* Dark Modals, Drawers, Search Input Reset & Toast */
+:root[data-theme-mood="dark"] .gc-site .gc-search-input-wrap input,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-search-input-wrap input,
+html.dark .gc-site .gc-search-input-wrap input {
+  background: transparent !important;
+  border: none !important;
+  color: var(--gc-text-main);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-modal-card,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-modal-card,
+:root[data-theme-mood="dark"] .gc-site .gc-cart-drawer,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-cart-drawer,
+:root[data-theme-mood="dark"] .gc-site .gc-mobile-drawer,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-mobile-drawer,
+html.dark .gc-site .gc-modal-card,
+html.dark .gc-site .gc-cart-drawer,
+html.dark .gc-site .gc-mobile-drawer {
+  background: var(--gc-card-bg);
+  border: 1px solid var(--gc-border);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-cart-qty-row button,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-cart-qty-row button,
+:root[data-theme-mood="dark"] .gc-site .gc-filter-tab,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-filter-tab,
+:root[data-theme-mood="dark"] .gc-site .gc-swatch-card strong,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-swatch-card strong,
+html.dark .gc-site .gc-cart-qty-row button,
+html.dark .gc-site .gc-filter-tab,
+html.dark .gc-site .gc-swatch-card strong {
+  color: var(--gc-text-main);
+}
+
+:root[data-theme-mood="dark"] .gc-site .gc-toast,
+:root[data-theme-mood="dark"] .demo-canvas .gc-site .gc-toast,
+html.dark .gc-site .gc-toast {
+  background: var(--gc-nude-card);
+  color: var(--gc-text-main);
+  border-color: var(--gc-border);
+}
+
+/* ==========================================================================
+   THEME SELECTOR (PRESETS, QUICK BRAND COLORS & CUSTOM ACCENTS)
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .gc-site {
+  --gc-gold: var(--theme-accent-primary, #c9925a);
+  --gc-gold-ink: var(--theme-accent-primary, #9c6831);
+  --gc-gold-light: color-mix(in srgb, var(--theme-accent-primary, #c9925a) 13%, transparent);
+  --gc-rose: var(--theme-accent-secondary, #d9486c);
+  --gc-heart-active: var(--theme-accent-primary, #c9925a);
+  --gc-btn-contrast: var(--theme-accent-contrast, #ffffff);
+}
+
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .gc-site,
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .gc-site {
+  --gc-gold: var(--theme-accent-primary-light, var(--theme-accent-primary, #e0a96e));
+  --gc-gold-ink: var(--theme-accent-primary-light, var(--theme-accent-primary, #e0a96e));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-black,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-quick-add,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-black-sm,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-news-form button,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-badge,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-bottom-badge,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-bottom-highlight,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-tray-tag.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-filter-tab.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-cart-progress-fill {
+  background: var(--theme-accent-gradient, var(--theme-accent-primary));
+  border-color: var(--theme-accent-primary);
+  color: var(--gc-btn-contrast, #ffffff) !important;
+  box-shadow: 0 4px 16px var(--theme-accent-glow, rgba(201, 146, 90, 0.28));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-black:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-quick-add:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-black-sm:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-news-form button:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-header-shades-btn:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-outline-dark:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-btn-ugc-shop:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-modal-close:hover {
+  background: var(--theme-accent-primary-hover, var(--theme-accent-primary));
+  border-color: var(--theme-accent-primary);
+  color: var(--gc-btn-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-bundle-item.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-swatch-card.active {
+  border-color: var(--theme-accent-primary);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .gc-site .gc-bundle-item input[type="checkbox"] {
+  accent-color: var(--theme-accent-primary);
+}
+
+/* ==========================================================================
+   CUSTOM / IMMERSIVE BACKGROUND SUPPORT
+   ========================================================================== */
+:root[data-theme-bg-mode="custom"] .gc-site,
+:root[data-theme-bg-mode="custom"] .demo-canvas .gc-site,
+:root[data-theme-bg-immersive="true"] .gc-site,
+:root[data-theme-bg-immersive="true"] .demo-canvas .gc-site {
+  --gc-nude-bg: var(--theme-bg-base, var(--gc-nude-bg));
+  --gc-nude-card: var(--theme-bg-surface, var(--gc-nude-card));
+  --gc-card-bg: var(--theme-bg-card, var(--gc-card-bg));
+  --gc-border: var(--theme-border, var(--gc-border));
+  background-color: var(--gc-nude-bg);
+}
+
+:root[data-theme-bg-mode="custom"] .gc-site .gc-subnav,
+:root[data-theme-bg-immersive="true"] .gc-site .gc-subnav {
+  background: var(--gc-nude-card);
 }
 `;

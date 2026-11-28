@@ -340,11 +340,12 @@ export function AtlasCollegeCounseling() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Handle body scroll lock, Escape key, and resize on mobile menu
+  // Handle body scroll lock, Escape key, and resize on mobile menu & modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
+      if (e.key === "Escape") {
+        if (mobileMenuOpen) setMobileMenuOpen(false);
+        if (isBookingOpen) setIsBookingOpen(false);
       }
     };
 
@@ -354,7 +355,7 @@ export function AtlasCollegeCounseling() {
       }
     };
 
-    if (mobileMenuOpen) {
+    if (mobileMenuOpen || isBookingOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -368,7 +369,7 @@ export function AtlasCollegeCounseling() {
       window.removeEventListener("resize", handleResize);
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, isBookingOpen]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -860,8 +861,8 @@ export function AtlasCollegeCounseling() {
         <div className="atlas-container">
           <div className="section-header text-center light-text">
             <div className="atlas-pill-tag gold-pill">Interactive Strategy Workspace</div>
-            <h2 className="section-title text-white">College List Builder &amp; Target Evaluator</h2>
-            <p className="section-subtitle text-light-muted">
+            <h2 className="section-title panel-title">College List Builder &amp; Target Evaluator</h2>
+            <p className="section-subtitle panel-subtitle">
               Simulate your college list balancing. Calculate your reach, match, and safety profile with our interactive dashboard.
             </p>
           </div>
@@ -1374,57 +1375,62 @@ export function AtlasCollegeCounseling() {
   );
 }
 
-const pageStyles = `
-/* ATLAS COLLEGE COUNSELING - ULTRA PREMIUM STYLING */
+const pageStyles = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-*,
-*::before,
-*::after {
+/* ATLAS COLLEGE COUNSELING - SCOPED THEME & DESIGN SYSTEM */
+
+.atlas-app,
+.atlas-app *,
+.atlas-app *::before,
+.atlas-app *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-}
-
-img,
-video,
-iframe {
+.atlas-app img,
+.atlas-app video,
+.atlas-app iframe {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-:root {
+.atlas-app {
   --atlas-navy: #0b1e36;
   --atlas-navy-deep: #061324;
   --atlas-navy-light: #142a48;
   --atlas-gold: #c5a059;
   --atlas-gold-hover: #d4af37;
+  --atlas-gold-text: #8a6624;
   --atlas-gold-light: #f9f5eb;
-  --atlas-sage: #3a7d44;
+  --atlas-gold-contrast: #ffffff;
+  --atlas-sage: #2f7039;
   --atlas-sage-light: #eaf4eb;
   --atlas-cream: #fafaf7;
+  --atlas-soft-bg: #f4f2ec;
   --atlas-card-bg: #ffffff;
+  --atlas-card-subtle: #f1f5f9;
   --atlas-border: #e2e8f0;
   --atlas-border-gold: #e5d3ab;
+  --atlas-heading: #0b1e36;
   --atlas-text-main: #0f172a;
   --atlas-text-muted: #475569;
-  --atlas-text-light: #94a3b8;
+  --atlas-text-light: #64748b;
+  --atlas-panel-bg: #0b1e36;
+  --atlas-panel-deep: #061324;
+  --atlas-panel-card: #0f2744;
+  --atlas-panel-surface: rgba(255, 255, 255, 0.05);
+  --atlas-panel-input: rgba(11, 30, 54, 0.85);
+  --atlas-panel-border: rgba(255, 255, 255, 0.14);
+  --atlas-panel-heading: #ffffff;
+  --atlas-panel-text: #cbd5e1;
+  --atlas-panel-muted: #94a3b8;
   --atlas-shadow-sm: 0 4px 12px rgba(11, 30, 54, 0.04);
   --atlas-shadow-md: 0 8px 24px rgba(11, 30, 54, 0.08);
   --atlas-shadow-lg: 0 16px 40px rgba(11, 30, 54, 0.12);
   --atlas-radius: 12px;
-  --atlas-font-serif: "Georgia", "Playfair Display", serif;
-  --atlas-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
+  --atlas-font-serif: "Playfair Display", Georgia, serif;
+  --atlas-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-.atlas-app {
   background-color: var(--atlas-cream);
   color: var(--atlas-text-main);
   font-family: var(--atlas-font-sans);
@@ -1435,6 +1441,7 @@ iframe {
   position: relative;
   padding-top: 116px;
   outline: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .atlas-container {
@@ -3883,5 +3890,605 @@ iframe {
     bottom: 12px;
     right: 12px;
   }
+}
+
+/* ==========================================================================
+   SEMANTIC PANEL TEXT & FLOATING TOOLBAR CLEARANCE
+   ========================================================================== */
+.atlas-app .panel-title {
+  color: var(--atlas-panel-heading);
+}
+
+.atlas-app .panel-subtitle {
+  color: var(--atlas-panel-text);
+}
+
+.atlas-app .footer-bottom {
+  padding: 24px 0 92px;
+}
+
+.atlas-app .atlas-btn-gold {
+  color: var(--atlas-gold-contrast);
+}
+
+/* ==========================================================================
+   THEME PRESET ACCENT OVERRIDES
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .atlas-app {
+  --atlas-gold:          var(--theme-accent-primary, #c5a059);
+  --atlas-gold-hover:    var(--theme-accent-primary-hover, #d4af37);
+  --atlas-gold-text:     var(--theme-accent-primary, #8a6624);
+  --atlas-gold-light:    var(--theme-accent-primary-light, rgba(197, 160, 89, 0.14));
+  --atlas-border-gold:   color-mix(in srgb, var(--theme-accent-primary, #c5a059) 38%, transparent);
+  --atlas-gold-contrast: var(--theme-accent-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .atlas-app .atlas-btn-gold {
+  background: var(--atlas-gold);
+  color: var(--atlas-gold-contrast);
+  box-shadow: 0 4px 16px var(--theme-accent-glow, rgba(197, 160, 89, 0.3));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .atlas-app .atlas-btn-gold:hover {
+  background: var(--atlas-gold-hover);
+}
+
+/* ==========================================================================
+   LIGHT MOOD OVERRIDES (AIRY IVORY & ALABASTER ACROSS ALL CHROME & PANELS)
+   ========================================================================== */
+html.light .atlas-app,
+:root[data-theme-mood="light"] .atlas-app,
+html.light .demo-canvas .atlas-app,
+:root[data-theme-mood="light"] .demo-canvas .atlas-app {
+  --atlas-cream:         var(--theme-bg-base, #faf9f5);
+  --atlas-soft-bg:       var(--theme-bg-card, #f2efe7);
+  --atlas-card-bg:       var(--theme-bg-surface, #ffffff);
+  --atlas-card-subtle:   var(--theme-bg-card, #f1f5f9);
+  --atlas-border:        var(--theme-border, #e2e0d8);
+  --atlas-heading:       var(--theme-text-primary, #0b1e36);
+  --atlas-text-main:     var(--theme-text-primary, #0f172a);
+  --atlas-text-muted:    var(--theme-text-muted, #475569);
+  --atlas-text-light:    var(--theme-text-secondary, #64748b);
+  --atlas-panel-bg:      var(--theme-bg-card, #f2efe7);
+  --atlas-panel-deep:    var(--theme-bg-card, #ede9de);
+  --atlas-panel-card:    var(--theme-bg-surface, #ffffff);
+  --atlas-panel-surface: var(--theme-bg-base, #f8f6f0);
+  --atlas-panel-input:   var(--theme-bg-surface, #ffffff);
+  --atlas-panel-border:  var(--theme-border, #dcd7ca);
+  --atlas-panel-heading: var(--theme-text-primary, #0b1e36);
+  --atlas-panel-text:    var(--theme-text-secondary, #334155);
+  --atlas-panel-muted:   var(--theme-text-muted, #576574);
+  --atlas-gold-text:     #85611d;
+  color-scheme: light;
+}
+
+/* Light Mood Header, Top Bar & Mobile Drawer */
+html.light .atlas-app .atlas-top-bar,
+:root[data-theme-mood="light"] .atlas-app .atlas-top-bar {
+  background: var(--atlas-panel-deep);
+  color: var(--atlas-text-main);
+  border-bottom-color: var(--atlas-panel-border);
+}
+
+html.light .atlas-app .atlas-top-bar-text,
+:root[data-theme-mood="light"] .atlas-app .atlas-top-bar-text {
+  color: var(--atlas-text-muted);
+}
+
+html.light .atlas-app .atlas-top-bar-text strong,
+:root[data-theme-mood="light"] .atlas-app .atlas-top-bar-text strong {
+  color: var(--atlas-heading);
+}
+
+html.light .atlas-app .atlas-top-bar-btn,
+:root[data-theme-mood="light"] .atlas-app .atlas-top-bar-btn {
+  color: var(--atlas-gold-text);
+}
+
+html.light .atlas-app .atlas-header,
+:root[data-theme-mood="light"] .atlas-app .atlas-header {
+  background: color-mix(in srgb, var(--theme-bg-surface, #ffffff) 94%, transparent);
+  border-bottom-color: var(--atlas-border);
+  box-shadow: 0 4px 18px rgba(11, 30, 54, 0.06);
+}
+
+html.light .atlas-app .atlas-header-wrapper.scrolled .atlas-header,
+:root[data-theme-mood="light"] .atlas-app .atlas-header-wrapper.scrolled .atlas-header {
+  background: var(--theme-bg-surface, #ffffff);
+  box-shadow: 0 8px 24px rgba(11, 30, 54, 0.08);
+  border-bottom-color: var(--atlas-border-gold);
+}
+
+html.light .atlas-app .atlas-brand-title,
+:root[data-theme-mood="light"] .atlas-app .atlas-brand-title,
+html.light .atlas-app .atlas-brand-title-mini,
+:root[data-theme-mood="light"] .atlas-app .atlas-brand-title-mini {
+  color: var(--atlas-heading);
+}
+
+html.light .atlas-app .atlas-brand-sub,
+:root[data-theme-mood="light"] .atlas-app .atlas-brand-sub,
+html.light .atlas-app .atlas-brand-sub-mini,
+:root[data-theme-mood="light"] .atlas-app .atlas-brand-sub-mini,
+html.light .atlas-app .atlas-brand-badge,
+:root[data-theme-mood="light"] .atlas-app .atlas-brand-badge,
+html.light .atlas-app .atlas-brand-badge-mini,
+:root[data-theme-mood="light"] .atlas-app .atlas-brand-badge-mini {
+  color: var(--atlas-gold-text);
+}
+
+html.light .atlas-app .atlas-nav-link,
+:root[data-theme-mood="light"] .atlas-app .atlas-nav-link {
+  color: var(--atlas-text-muted);
+}
+
+html.light .atlas-app .atlas-nav-link:hover,
+:root[data-theme-mood="light"] .atlas-app .atlas-nav-link:hover,
+html.light .atlas-app .atlas-nav-link.active,
+:root[data-theme-mood="light"] .atlas-app .atlas-nav-link.active {
+  color: var(--atlas-gold-text);
+}
+
+html.light .atlas-app .atlas-mobile-toggle,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-toggle {
+  background: var(--atlas-card-subtle);
+  border-color: var(--atlas-border);
+  color: var(--atlas-heading);
+}
+
+html.light .atlas-app .atlas-mobile-toggle svg,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-toggle svg {
+  stroke: var(--atlas-heading);
+  color: var(--atlas-heading);
+}
+
+html.light .atlas-app .atlas-mobile-drawer,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-drawer {
+  background: var(--atlas-card-bg);
+  border-left-color: var(--atlas-border);
+  box-shadow: -10px 0 36px rgba(11, 30, 54, 0.14);
+}
+
+html.light .atlas-app .atlas-mobile-drawer-header,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-drawer-header,
+html.light .atlas-app .atlas-mobile-drawer-footer,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-drawer-footer {
+  border-color: var(--atlas-border);
+  background: var(--atlas-panel-surface);
+}
+
+html.light .atlas-app .atlas-mobile-close-btn,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-close-btn {
+  background: var(--atlas-card-bg);
+  border-color: var(--atlas-border);
+  color: var(--atlas-heading);
+}
+
+html.light .atlas-app .atlas-mobile-link,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-link {
+  color: var(--atlas-text-main);
+}
+
+html.light .atlas-app .atlas-mobile-link:hover,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-link:hover,
+html.light .atlas-app .atlas-mobile-link.active,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-link.active {
+  color: var(--atlas-gold-text);
+  background: var(--atlas-gold-light);
+}
+
+html.light .atlas-app .atlas-mobile-contact-card,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-contact-card {
+  background: var(--atlas-card-bg);
+  border-color: var(--atlas-border);
+}
+
+html.light .atlas-app .atlas-mobile-contact-badge,
+:root[data-theme-mood="light"] .atlas-app .atlas-mobile-contact-badge {
+  color: var(--atlas-gold-text);
+}
+
+/* Light Mood Stats Bar, Strategy Workspace & Footer */
+html.light .atlas-app .atlas-stats-section,
+:root[data-theme-mood="light"] .atlas-app .atlas-stats-section {
+  background: var(--atlas-panel-bg);
+  color: var(--atlas-panel-heading);
+  border-top-color: var(--atlas-gold);
+  border-bottom: 1px solid var(--atlas-panel-border);
+}
+
+html.light .atlas-app .stat-card,
+:root[data-theme-mood="light"] .atlas-app .stat-card {
+  border-color: var(--atlas-panel-border);
+}
+
+html.light .atlas-app .stat-icon,
+:root[data-theme-mood="light"] .atlas-app .stat-icon {
+  color: var(--atlas-gold-text);
+}
+
+html.light .atlas-app .stat-num,
+:root[data-theme-mood="light"] .atlas-app .stat-num {
+  color: var(--atlas-panel-heading);
+}
+
+html.light .atlas-app .stat-label,
+:root[data-theme-mood="light"] .atlas-app .stat-label {
+  color: var(--atlas-panel-muted);
+}
+
+html.light .atlas-app .dark-bg,
+:root[data-theme-mood="light"] .atlas-app .dark-bg {
+  background: var(--atlas-panel-bg);
+  color: var(--atlas-panel-heading);
+}
+
+html.light .atlas-app .gold-pill,
+:root[data-theme-mood="light"] .atlas-app .gold-pill {
+  background: var(--atlas-gold-light);
+  color: var(--atlas-gold-text);
+  border-color: var(--atlas-border-gold);
+}
+
+html.light .atlas-app .strategy-tool-card,
+:root[data-theme-mood="light"] .atlas-app .strategy-tool-card {
+  background: var(--atlas-panel-card);
+  border-color: var(--atlas-border-gold);
+  box-shadow: 0 18px 44px rgba(11, 30, 54, 0.08);
+}
+
+html.light .atlas-app .tool-panel,
+:root[data-theme-mood="light"] .atlas-app .tool-panel {
+  background: var(--atlas-panel-surface);
+  border-color: var(--atlas-panel-border);
+}
+
+html.light .atlas-app .tool-panel-title h3,
+:root[data-theme-mood="light"] .atlas-app .tool-panel-title h3,
+html.light .atlas-app .db-card-main,
+:root[data-theme-mood="light"] .atlas-app .db-card-main,
+html.light .atlas-app .college-list-row,
+:root[data-theme-mood="light"] .atlas-app .college-list-row {
+  color: var(--atlas-panel-heading);
+}
+
+html.light .atlas-app .tool-input,
+:root[data-theme-mood="light"] .atlas-app .tool-input,
+html.light .atlas-app .tool-select,
+:root[data-theme-mood="light"] .atlas-app .tool-select,
+html.light .atlas-app .search-box input,
+:root[data-theme-mood="light"] .atlas-app .search-box input,
+html.light .atlas-app .filter-select-box select,
+:root[data-theme-mood="light"] .atlas-app .filter-select-box select,
+html.light .atlas-app .newsletter-form input,
+:root[data-theme-mood="light"] .atlas-app .newsletter-form input {
+  background: var(--atlas-panel-input);
+  border-color: var(--atlas-panel-border);
+  color: var(--atlas-panel-heading);
+}
+
+html.light .atlas-app .college-list-row,
+:root[data-theme-mood="light"] .atlas-app .college-list-row,
+html.light .atlas-app .db-college-card,
+:root[data-theme-mood="light"] .atlas-app .db-college-card {
+  background: var(--atlas-panel-card);
+  border: 1px solid var(--atlas-panel-border);
+}
+
+html.light .atlas-app .db-college-tag,
+:root[data-theme-mood="light"] .atlas-app .db-college-tag,
+html.light .atlas-app .summary-stat strong,
+:root[data-theme-mood="light"] .atlas-app .summary-stat strong,
+html.light .atlas-app .quick-add-btn,
+:root[data-theme-mood="light"] .atlas-app .quick-add-btn {
+  color: var(--atlas-gold-text);
+}
+
+html.light .atlas-app .db-card-stats,
+:root[data-theme-mood="light"] .atlas-app .db-card-stats,
+html.light .atlas-app .summary-stat span,
+:root[data-theme-mood="light"] .atlas-app .summary-stat span,
+html.light .atlas-app .empty-list-msg,
+:root[data-theme-mood="light"] .atlas-app .empty-list-msg {
+  color: var(--atlas-panel-muted);
+}
+
+html.light .atlas-app .tool-summary-footer,
+:root[data-theme-mood="light"] .atlas-app .tool-summary-footer {
+  border-top-color: var(--atlas-panel-border);
+}
+
+html.light .atlas-app .quick-add-btn:hover,
+:root[data-theme-mood="light"] .atlas-app .quick-add-btn:hover {
+  background: var(--atlas-gold);
+  color: var(--atlas-gold-contrast);
+}
+
+html.light .atlas-app .atlas-footer,
+:root[data-theme-mood="light"] .atlas-app .atlas-footer {
+  background: var(--atlas-panel-deep);
+  color: var(--atlas-panel-text);
+  border-top: 1px solid var(--atlas-panel-border);
+}
+
+html.light .atlas-app .atlas-footer .atlas-brand-title,
+:root[data-theme-mood="light"] .atlas-app .atlas-footer .atlas-brand-title,
+html.light .atlas-app .footer-links-col h4,
+:root[data-theme-mood="light"] .atlas-app .footer-links-col h4,
+html.light .atlas-app .footer-newsletter-col h4,
+:root[data-theme-mood="light"] .atlas-app .footer-newsletter-col h4 {
+  color: var(--atlas-panel-heading);
+}
+
+html.light .atlas-app .footer-tagline,
+:root[data-theme-mood="light"] .atlas-app .footer-tagline,
+html.light .atlas-app .footer-contact-info,
+:root[data-theme-mood="light"] .atlas-app .footer-contact-info,
+html.light .atlas-app .footer-links-col a,
+:root[data-theme-mood="light"] .atlas-app .footer-links-col a,
+html.light .atlas-app .footer-newsletter-col p,
+:root[data-theme-mood="light"] .atlas-app .footer-newsletter-col p,
+html.light .atlas-app .footer-bottom,
+:root[data-theme-mood="light"] .atlas-app .footer-bottom,
+html.light .atlas-app .bottom-links a,
+:root[data-theme-mood="light"] .atlas-app .bottom-links a {
+  color: var(--atlas-panel-muted);
+}
+
+html.light .atlas-app .footer-bottom,
+:root[data-theme-mood="light"] .atlas-app .footer-bottom {
+  border-top-color: var(--atlas-panel-border);
+}
+
+/* ==========================================================================
+   DARK MOOD OVERRIDES (MIDNIGHT COLLEGIATE NAVY & BRUSHED GOLD)
+   ========================================================================== */
+html.dark .atlas-app,
+:root[data-theme-mood="dark"] .atlas-app,
+html.dark .demo-canvas .atlas-app,
+:root[data-theme-mood="dark"] .demo-canvas .atlas-app {
+  --atlas-cream:         var(--theme-bg-base, #070d17);
+  --atlas-soft-bg:       var(--theme-bg-surface, #0c1422);
+  --atlas-card-bg:       var(--theme-bg-card, #111c2e);
+  --atlas-card-subtle:   var(--theme-bg-card-hover, #182740);
+  --atlas-border:        var(--theme-border, rgba(255, 255, 255, 0.12));
+  --atlas-border-gold:   rgba(222, 185, 100, 0.34);
+
+  --atlas-heading:       var(--theme-text-primary, #f4f7fb);
+  --atlas-text-main:     var(--theme-text-primary, #f1f5f9);
+  --atlas-text-muted:    var(--theme-text-secondary, #b8c6d9);
+  --atlas-text-light:    var(--theme-text-muted, #8fa1ba);
+
+  --atlas-gold:          #deb964;
+  --atlas-gold-hover:    #eccb79;
+  --atlas-gold-text:     #e6c473;
+  --atlas-gold-light:    rgba(222, 185, 100, 0.14);
+  --atlas-gold-contrast: #091322;
+  --atlas-sage:          #58b96a;
+  --atlas-sage-light:    rgba(88, 185, 106, 0.16);
+
+  --atlas-panel-bg:      var(--theme-bg-surface, #0a1220);
+  --atlas-panel-deep:    var(--theme-bg-base, #050a12);
+  --atlas-panel-card:    var(--theme-bg-card, #101b2d);
+  --atlas-panel-surface: rgba(255, 255, 255, 0.04);
+  --atlas-panel-input:   var(--theme-bg-surface, #0b1423);
+  --atlas-panel-border:  var(--theme-border, rgba(255, 255, 255, 0.13));
+  --atlas-panel-heading: var(--theme-text-primary, #f4f7fb);
+  --atlas-panel-text:    var(--theme-text-secondary, #cbd5e1);
+  --atlas-panel-muted:   var(--theme-text-muted, #94a3b8);
+
+  --atlas-shadow-sm:     0 4px 14px rgba(0, 0, 0, 0.28);
+  --atlas-shadow-md:     0 10px 28px rgba(0, 0, 0, 0.36);
+  --atlas-shadow-lg:     0 18px 44px rgba(0, 0, 0, 0.45);
+
+  background-color: var(--atlas-cream);
+  color: var(--atlas-text-main);
+  color-scheme: dark;
+}
+
+/* Re-apply preset accent in Dark Mood */
+html.dark[data-theme-preset]:not([data-theme-preset="original"]) .atlas-app,
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .atlas-app {
+  --atlas-gold:          var(--theme-accent-primary, #deb964);
+  --atlas-gold-hover:    var(--theme-accent-primary-hover, #eccb79);
+  --atlas-gold-text:     var(--theme-accent-secondary, var(--theme-accent-primary, #e6c473));
+  --atlas-gold-light:    var(--theme-accent-primary-light, rgba(222, 185, 100, 0.16));
+  --atlas-border-gold:   color-mix(in srgb, var(--theme-accent-primary, #deb964) 40%, transparent);
+  --atlas-gold-contrast: var(--theme-accent-contrast, #091322);
+}
+
+html.dark .atlas-app .atlas-hero-section,
+:root[data-theme-mood="dark"] .atlas-app .atlas-hero-section {
+  background: linear-gradient(180deg, var(--atlas-soft-bg) 0%, var(--atlas-cream) 100%);
+}
+
+html.dark .atlas-app .soft-bg,
+:root[data-theme-mood="dark"] .atlas-app .soft-bg {
+  background: var(--atlas-soft-bg);
+}
+
+html.dark .atlas-app .atlas-stats-section,
+:root[data-theme-mood="dark"] .atlas-app .atlas-stats-section,
+html.dark .atlas-app .dark-bg,
+:root[data-theme-mood="dark"] .atlas-app .dark-bg {
+  background: var(--atlas-panel-bg);
+}
+
+html.dark .atlas-app .strategy-tool-card,
+:root[data-theme-mood="dark"] .atlas-app .strategy-tool-card {
+  background: var(--atlas-panel-card);
+  border-color: var(--atlas-border-gold);
+}
+
+html.dark .atlas-app .atlas-footer,
+:root[data-theme-mood="dark"] .atlas-app .atlas-footer {
+  background: var(--atlas-panel-deep);
+}
+
+/* Fix EVERY heading & title that previously relied on dark --atlas-navy */
+html.dark .atlas-app :is(
+  .hero-headline,
+  .section-title,
+  .service-title,
+  .program-icon-title h3,
+  .counselor-name,
+  .step-title,
+  .roadmap-detail-card h3,
+  .outcome-val,
+  .testimonial-text,
+  .faq-question,
+  .floating-card-header strong,
+  .msg-header strong,
+  .feature-pill,
+  .modal-header h2,
+  .form-group label,
+  .modal-success-state h3
+),
+:root[data-theme-mood="dark"] .atlas-app :is(
+  .hero-headline,
+  .section-title,
+  .service-title,
+  .program-icon-title h3,
+  .counselor-name,
+  .step-title,
+  .roadmap-detail-card h3,
+  .outcome-val,
+  .testimonial-text,
+  .faq-question,
+  .floating-card-header strong,
+  .msg-header strong,
+  .feature-pill,
+  .modal-header h2,
+  .form-group label,
+  .modal-success-state h3
+) {
+  color: var(--atlas-heading);
+}
+
+html.dark .atlas-app :is(.atlas-pill-tag, .program-grade-pill, .step-highlight),
+:root[data-theme-mood="dark"] .atlas-app :is(.atlas-pill-tag, .program-grade-pill, .step-highlight) {
+  color: var(--atlas-gold-text);
+}
+
+html.dark .atlas-app :is(.atlas-btn-primary, .filter-btn.active, .step-btn.primary),
+:root[data-theme-mood="dark"] .atlas-app :is(.atlas-btn-primary, .filter-btn.active, .step-btn.primary) {
+  background: var(--atlas-gold);
+  color: var(--atlas-gold-contrast);
+  border-color: var(--atlas-gold);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .atlas-app :is(.atlas-btn-primary, .step-btn.primary):hover,
+:root[data-theme-mood="dark"] .atlas-app :is(.atlas-btn-primary, .step-btn.primary):hover {
+  background: var(--atlas-gold-hover);
+}
+
+html.dark .atlas-app :is(.atlas-btn-secondary, .program-btn, .counselor-book-btn),
+:root[data-theme-mood="dark"] .atlas-app :is(.atlas-btn-secondary, .program-btn, .counselor-book-btn) {
+  background: var(--atlas-card-subtle);
+  color: var(--atlas-heading);
+  border-color: var(--atlas-border);
+}
+
+html.dark .atlas-app :is(.atlas-btn-secondary, .program-btn, .counselor-book-btn):hover,
+:root[data-theme-mood="dark"] .atlas-app :is(.atlas-btn-secondary, .program-btn, .counselor-book-btn):hover {
+  background: var(--atlas-gold);
+  color: var(--atlas-gold-contrast);
+  border-color: var(--atlas-gold);
+}
+
+html.dark .atlas-app .hero-image-card,
+:root[data-theme-mood="dark"] .atlas-app .hero-image-card {
+  border-color: var(--atlas-border-gold);
+}
+
+html.dark .atlas-app .counselor-image-wrapper,
+:root[data-theme-mood="dark"] .atlas-app .counselor-image-wrapper {
+  background: var(--atlas-card-subtle);
+}
+
+html.dark .atlas-app .counselor-tag,
+:root[data-theme-mood="dark"] .atlas-app .counselor-tag,
+html.dark .atlas-app .modal-close-btn,
+:root[data-theme-mood="dark"] .atlas-app .modal-close-btn {
+  background: var(--atlas-card-subtle);
+  color: var(--atlas-heading);
+  border: 1px solid var(--atlas-border);
+}
+
+html.dark .atlas-app .progress-bar-wrap,
+:root[data-theme-mood="dark"] .atlas-app .progress-bar-wrap {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .atlas-app .growth-bar,
+:root[data-theme-mood="dark"] .atlas-app .growth-bar {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html.dark .atlas-app .growth-bar.b3,
+:root[data-theme-mood="dark"] .atlas-app .growth-bar.b3 {
+  background: var(--atlas-sage);
+}
+
+/* Dark-Adapted Reach / Match / Likely Badges */
+html.dark .atlas-app .tag-reach,
+:root[data-theme-mood="dark"] .atlas-app .tag-reach {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+html.dark .atlas-app .tag-match,
+:root[data-theme-mood="dark"] .atlas-app .tag-match {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+html.dark .atlas-app .tag-likely,
+:root[data-theme-mood="dark"] .atlas-app .tag-likely {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+html.dark .atlas-app .modal-card,
+:root[data-theme-mood="dark"] .atlas-app .modal-card {
+  border: 1px solid var(--atlas-border);
+}
+
+html.dark .atlas-app .mini-college-item,
+:root[data-theme-mood="dark"] .atlas-app .mini-college-item {
+  color: var(--atlas-text-main);
+}
+
+/* ==========================================================================
+   CUSTOM BACKGROUND MODE
+   ========================================================================== */
+[data-theme-bg-mode="custom"] .atlas-app {
+  --atlas-cream:         var(--theme-bg-base);
+  --atlas-soft-bg:       var(--theme-bg-card);
+  --atlas-card-bg:       var(--theme-bg-surface);
+  --atlas-card-subtle:   var(--theme-bg-card);
+  --atlas-border:        var(--theme-border);
+  --atlas-heading:       var(--theme-text-primary);
+  --atlas-text-main:     var(--theme-text-primary);
+  --atlas-text-muted:    var(--theme-text-secondary);
+  --atlas-text-light:    var(--theme-text-muted);
+  --atlas-panel-bg:      var(--theme-bg-card);
+  --atlas-panel-deep:    var(--theme-bg-card);
+  --atlas-panel-card:    var(--theme-bg-surface);
+  --atlas-panel-surface: var(--theme-bg-card);
+  --atlas-panel-input:   var(--theme-bg-surface);
+  --atlas-panel-border:  var(--theme-border);
+  --atlas-panel-heading: var(--theme-text-primary);
+  --atlas-panel-text:    var(--theme-text-secondary);
+  --atlas-panel-muted:   var(--theme-text-muted);
+}
+
+[data-theme-bg-mode="custom"] .atlas-app .atlas-hero-section {
+  background: linear-gradient(180deg, var(--theme-bg-surface) 0%, var(--theme-bg-base) 100%);
+}
+
+[data-theme-bg-mode="custom"] .atlas-app .soft-bg {
+  background: var(--theme-bg-card);
 }
 `;

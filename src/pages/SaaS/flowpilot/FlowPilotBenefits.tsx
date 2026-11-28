@@ -21,7 +21,7 @@ export function FlowPilotBenefits() {
   return (
     <FlowPilotLayout>
       {/* Page Header */}
-      <section className="bg-gradient-to-b from-[#F0FDF9] to-white py-16 md:py-24 border-b border-sky-100 text-center">
+      <section className="fp-page-header py-16 md:py-24 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             The Business Impact

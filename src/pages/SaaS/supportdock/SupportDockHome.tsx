@@ -10,6 +10,28 @@ export function SupportDockHome() {
   const [trialName, setTrialName] = useState('')
   const [trialEmail, setTrialEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [activeTestimonial, setActiveTestimonial] = useState(0)
+
+  const testimonials = [
+    {
+      quote: '"SupportDock AI transformed our operations! Cut resolution time by 50%."',
+      name: 'Maya Lin',
+      role: 'VP of Customer Operations · Solstice Commerce',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=140&q=80',
+    },
+    {
+      quote: '"68% of tier-1 Shopify and Zendesk tickets now resolve autonomously in under a second."',
+      name: 'Daniel Park',
+      role: 'Head of Support · Meridian Cloud',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=140&q=80',
+    },
+    {
+      quote: '"Smart handoffs give our senior specialists full context so customers never repeat themselves."',
+      name: 'Claire Bennett',
+      role: 'Director of CX · Northstar Pay',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=140&q=80',
+    },
+  ]
 
   const handleTrialSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -65,9 +87,9 @@ export function SupportDockHome() {
       {/* ========================================================= */}
       {/* 1. HERO SECTION                                           */}
       {/* ========================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#E8FBF4] via-[#F3FCF8] to-white pt-12 pb-20 md:pt-20 md:pb-28">
+      <section className="sd-hero-bg relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
         {/* Ambient background soft wave */}
-        <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute inset-0 pointer-events-none opacity-35">
           <svg className="w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none">
             <path
               d="M0 350 C 350 420, 750 250, 1100 320 C 1280 360, 1380 300, 1440 320 V 600 H 0 Z"
@@ -75,8 +97,8 @@ export function SupportDockHome() {
             />
             <defs>
               <linearGradient id="supportHeroWave" x1="0" y1="0" x2="1440" y2="600" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#D1FAE5" stopOpacity="0.4" />
-                <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.1" />
+                <stop stopColor="var(--sd-accent-light, #D1FAE5)" stopOpacity="0.28" />
+                <stop offset="1" stopColor="var(--sd-bg, #FFFFFF)" stopOpacity="0.05" />
               </linearGradient>
             </defs>
           </svg>
@@ -94,8 +116,8 @@ export function SupportDockHome() {
             SupportDock AI solves issues faster, reduces costs, and delivers exceptional service 24/7.
           </p>
 
-          {/* Primary CTA Button */}
-          <div className="mt-8">
+          {/* Primary CTA Buttons */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
               to={`${basePath}/trial`}
               id="hero-start-trial-btn"
@@ -103,10 +125,16 @@ export function SupportDockHome() {
             >
               Start Your Free 14-Day Trial
             </Link>
+            <Link
+              to={`${basePath}/features`}
+              className="inline-flex items-center justify-center px-7 py-4 rounded-full text-sm font-bold text-slate-700 bg-white border border-slate-200 hover:border-[#10B981] transition"
+            >
+              Try AI Ticket Simulator →
+            </Link>
           </div>
 
           {/* Robot & Multi-Channel Hero Graphic */}
-          <div className="mt-12 max-w-3xl mx-auto">
+          <div className="mt-12 max-w-3xl mx-auto sd-illustration-frame">
             <img
               src="/images/saas/supportdock/supportdock-robot-hero.svg"
               alt="SupportDock AI Robot ingesting multi-channel queries and delighting customers"
@@ -178,7 +206,7 @@ export function SupportDockHome() {
 
             {/* Right Comparison Illustration (Slow Manual vs Fast Automated) */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-lg">
+              <div className="w-full max-w-lg sd-illustration-frame">
                 <img
                   src="/images/saas/supportdock/supportdock-process-comparison.svg"
                   alt="Comparison: Slow manual paper process vs. Fast automated AI resolution"
@@ -342,23 +370,38 @@ export function SupportDockHome() {
             <span className="font-black text-xl text-slate-800">Anthropic</span>
           </div>
 
-          {/* Customer Testimonial Card matching screenshot */}
-          <div className="mt-12 max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex items-center gap-5 text-left">
-            <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=140&q=80"
-              alt="Jame Name"
-              className="w-14 h-14 rounded-full object-cover border-2 border-emerald-200 shrink-0"
-            />
-            <div>
-              <div className="flex text-amber-400 text-xs mb-1">
-                ★★★★★
+          {/* Customer Testimonial Card with Switcher */}
+          <div className="mt-12 max-w-xl mx-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-sm text-left">
+            <div className="flex items-center gap-5">
+              <img
+                src={testimonials[activeTestimonial].avatar}
+                alt={testimonials[activeTestimonial].name}
+                className="w-14 h-14 rounded-full object-cover border-2 border-emerald-200 shrink-0"
+              />
+              <div>
+                <div className="flex text-amber-400 text-xs mb-1">
+                  ★★★★★
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed">
+                  {testimonials[activeTestimonial].quote}
+                </p>
+                <p className="text-[11px] text-slate-500 mt-1">
+                  {testimonials[activeTestimonial].name} · {testimonials[activeTestimonial].role}
+                </p>
               </div>
-              <p className="text-xs font-bold text-slate-800">
-                "SupportDock AI transformed our operations! Cut resolution time by 50%."
-              </p>
-              <p className="text-[11px] text-slate-500 mt-1">
-                Jame Name · VP of Customer Operations
-              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-2">
+              {testimonials.map((t, i) => (
+                <button
+                  key={t.name}
+                  type="button"
+                  onClick={() => setActiveTestimonial(i)}
+                  aria-label={`View testimonial from ${t.name}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    activeTestimonial === i ? 'w-7 bg-[#10B981]' : 'w-2 bg-slate-200 hover:bg-slate-300'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -404,10 +447,14 @@ export function SupportDockHome() {
 
                   <form onSubmit={handleTrialSubmit} className="space-y-3">
                     <div>
+                      <label htmlFor="sd-home-name" className="block text-[11px] font-bold text-slate-600 mb-1">
+                        Your Name
+                      </label>
                       <input
+                        id="sd-home-name"
                         type="text"
                         required
-                        placeholder="Name"
+                        placeholder="Alex Rivera"
                         value={trialName}
                         onChange={(e) => setTrialName(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#10B981] focus:outline-none bg-white"
@@ -415,10 +462,14 @@ export function SupportDockHome() {
                     </div>
 
                     <div>
+                      <label htmlFor="sd-home-email" className="block text-[11px] font-bold text-slate-600 mb-1">
+                        Work Email
+                      </label>
                       <input
+                        id="sd-home-email"
                         type="email"
                         required
-                        placeholder="Work Email"
+                        placeholder="alex@company.com"
                         value={trialEmail}
                         onChange={(e) => setTrialEmail(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:border-[#10B981] focus:outline-none bg-white"
@@ -428,7 +479,7 @@ export function SupportDockHome() {
                     <button
                       type="submit"
                       id="home-create-account-btn"
-                      className="w-full py-3 rounded-xl bg-[#061E2D] hover:bg-[#0F2942] text-white font-black text-xs uppercase tracking-wider transition shadow-md"
+                      className="w-full py-3 rounded-xl bg-[#061E2D] hover:bg-[#0F2942] text-white font-black text-xs uppercase tracking-wider transition shadow-md cursor-pointer"
                     >
                       Create My Free Account
                     </button>

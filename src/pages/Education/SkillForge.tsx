@@ -1276,7 +1276,7 @@ export function SkillForge() {
               <p className="sf-section-desc" style={{ fontSize: "14px", marginBottom: "12px" }}>
                 Speak directly with an admissions advisor regarding course prerequisites and tuition plans.
               </p>
-              <div style={{ color: "#ffffff", fontWeight: 700, fontSize: "15px", marginBottom: "8px" }}>
+              <div style={{ color: "var(--sf-text-main)", fontWeight: 700, fontSize: "15px", marginBottom: "8px" }}>
                 ☎ (800) 555-FORGE
               </div>
               <div style={{ color: "var(--sf-flame)", fontSize: "13px" }}>
@@ -1533,30 +1533,21 @@ const pageStyles = `
    Ultra-Modern Tech & Design Learning Platform
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+.sf-app,
+.sf-app *,
+.sf-app *::before,
+.sf-app *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--sf-bg);
-}
-
-img,
-video {
+.sf-app img,
+.sf-app video {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-:root {
+.sf-app {
   /* Color Palette - Cyber Industrial Theme */
   --sf-bg: #070b14;
   --sf-bg-surface: #0d1424;
@@ -1568,6 +1559,7 @@ video {
   --sf-flame-hover: #ff6a42;
   --sf-flame-glow: rgba(255, 77, 46, 0.35);
   --sf-flame-gradient: linear-gradient(135deg, #ff4d2e 0%, #ff7849 100%);
+  --sf-btn-contrast: #ffffff;
 
   --sf-violet: #8b5cf6;
   --sf-violet-hover: #a78bfa;
@@ -1598,12 +1590,11 @@ video {
 
   --sf-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --sf-font-mono: "JetBrains Mono", "Fira Code", monospace;
-}
 
-.sf-app {
   background-color: var(--sf-bg);
   color: var(--sf-text-main);
   font-family: var(--sf-font);
+  color-scheme: dark;
   min-height: 100vh;
   width: 100%;
   overflow-x: clip;
@@ -1611,6 +1602,15 @@ video {
   outline: none;
   font-size: 16px;
   line-height: 1.6;
+}
+
+.sf-app .text-emerald {
+  color: var(--sf-emerald);
+}
+
+.sf-form-group select option {
+  background: var(--sf-bg-surface);
+  color: var(--sf-text-main);
 }
 
 .sf-wrap {
@@ -3090,5 +3090,540 @@ video {
   .sf-hero-buttons .sf-btn-glass {
     width: 100%;
   }
+}
+
+/* ==========================================================================
+   FLOATING SHOWCASE TOOLBAR CLEARANCE
+   ========================================================================== */
+.sf-footer {
+  padding: 60px 0 92px;
+}
+
+/* ==========================================================================
+   DARK MOOD SUPPORT (REFINED SURFACE HARMONY & NATIVE CONTROLS)
+   ========================================================================== */
+:root[data-theme-mood="dark"] .sf-app,
+:root[data-theme-mood="dark"] .demo-canvas .sf-app,
+html.dark .sf-app,
+html.dark .demo-canvas .sf-app {
+  --sf-bg: var(--theme-bg-base, #070b14);
+  --sf-bg-surface: var(--theme-bg-surface, #0d1424);
+  --sf-bg-card: var(--theme-bg-card, #121c32);
+  --sf-bg-card-hover: var(--theme-bg-card-hover, #182544);
+  --sf-bg-glass: color-mix(in srgb, var(--theme-bg-card, #121c32) 78%, transparent);
+  --sf-border: var(--theme-border, rgba(255, 255, 255, 0.1));
+  --sf-text-main: var(--theme-text-primary, #f8fafc);
+  --sf-text-muted: var(--theme-text-secondary, #94a3b8);
+  --sf-text-light: var(--theme-text-muted, #94a3b8);
+  background-color: var(--sf-bg);
+  color: var(--sf-text-main);
+  color-scheme: dark;
+}
+
+:root[data-theme-mood="dark"] .sf-app .sf-header,
+html.dark .sf-app .sf-header {
+  background: color-mix(in srgb, var(--sf-bg) 90%, transparent);
+}
+
+:root[data-theme-mood="dark"] .sf-app .sf-header.scrolled,
+html.dark .sf-app .sf-header.scrolled {
+  background: color-mix(in srgb, var(--sf-bg) 97%, transparent);
+}
+
+:root[data-theme-mood="dark"] .sf-app .sf-section.darker-bg,
+html.dark .sf-app .sf-section.darker-bg {
+  background-color: color-mix(in srgb, var(--sf-bg) 82%, #000000 18%);
+}
+
+:root[data-theme-mood="dark"] .sf-app .sf-roi-section,
+html.dark .sf-app .sf-roi-section {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--sf-bg) 84%, #000000 16%) 0%,
+    var(--sf-bg-surface) 100%
+  );
+}
+
+:root[data-theme-mood="dark"] .sf-app .sf-roi-results-card,
+html.dark .sf-app .sf-roi-results-card {
+  background: color-mix(in srgb, var(--sf-bg) 88%, var(--sf-bg-surface));
+}
+
+:root[data-theme-mood="dark"] .sf-app .sf-footer,
+html.dark .sf-app .sf-footer {
+  background: color-mix(in srgb, var(--sf-bg) 78%, #000000 22%);
+}
+
+/* ==========================================================================
+   LIGHT MOOD SUPPORT (CRISP STUDIO DAYLIGHT OVERHAUL)
+   ========================================================================== */
+:root[data-theme-mood="light"] .sf-app,
+:root[data-theme-mood="light"] .demo-canvas .sf-app,
+html.light .sf-app,
+html.light .demo-canvas .sf-app {
+  --sf-bg: var(--theme-bg-base, #f8fafc);
+  --sf-bg-surface: var(--theme-bg-surface, #ffffff);
+  --sf-bg-card: var(--theme-bg-card, #f1f5f9);
+  --sf-bg-card-hover: var(--theme-bg-card-hover, #e2e8f0);
+  --sf-bg-glass: rgba(255, 255, 255, 0.92);
+
+  --sf-flame: #e03c1f;
+  --sf-flame-hover: #c83217;
+  --sf-flame-glow: rgba(224, 60, 31, 0.24);
+  --sf-emerald: #047857;
+  --sf-violet: #6d28d9;
+  --sf-cyan: #0e7490;
+
+  --sf-text-main: var(--theme-text-primary, #0f172a);
+  --sf-text-muted: var(--theme-text-secondary, #475569);
+  --sf-text-light: var(--theme-text-muted, #64748b);
+  --sf-border: var(--theme-border, #e2e8f0);
+  --sf-border-hover: rgba(224, 60, 31, 0.38);
+  --sf-border-glow: 0 12px 30px rgba(224, 60, 31, 0.12);
+
+  background-color: var(--sf-bg);
+  color: var(--sf-text-main);
+  color-scheme: light;
+}
+
+/* Light Mood: Sticky Header & Mobile Drawer */
+:root[data-theme-mood="light"] .sf-app .sf-header,
+html.light .sf-app .sf-header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-header.scrolled,
+html.light .sf-app .sf-header.scrolled {
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-brand-title,
+html.light .sf-app .sf-brand-title,
+:root[data-theme-mood="light"] .sf-app .sf-nav-link:hover,
+html.light .sf-app .sf-nav-link:hover,
+:root[data-theme-mood="light"] .sf-app .sf-nav-link.active,
+html.light .sf-app .sf-nav-link.active {
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-btn-glass,
+html.light .sf-app .sf-btn-glass {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-btn-glass:hover,
+html.light .sf-app .sf-btn-glass:hover {
+  background: #fff5f2;
+  border-color: var(--sf-flame);
+  color: var(--sf-flame);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-mobile-toggle,
+html.light .sf-app .sf-mobile-toggle,
+:root[data-theme-mood="light"] .sf-app .sf-drawer-close,
+html.light .sf-app .sf-drawer-close,
+:root[data-theme-mood="light"] .sf-app .sf-modal-close-btn,
+html.light .sf-app .sf-modal-close-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-mobile-overlay,
+html.light .sf-app .sf-mobile-overlay,
+:root[data-theme-mood="light"] .sf-app .sf-modal-backdrop,
+html.light .sf-app .sf-modal-backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-mobile-drawer,
+html.light .sf-app .sf-mobile-drawer {
+  background: #ffffff;
+  border-left-color: #e2e8f0;
+  box-shadow: -10px 0 36px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-drawer-link,
+html.light .sf-app .sf-drawer-link {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-drawer-link:hover,
+html.light .sf-app .sf-drawer-link:hover {
+  background: rgba(224, 60, 31, 0.08);
+  border-color: var(--sf-flame);
+  color: var(--sf-flame);
+}
+
+/* Light Mood: Hero Section, Track Tabs & Visual Canvas */
+:root[data-theme-mood="light"] .sf-app .sf-hero-section,
+html.light .sf-app .sf-hero-section {
+  background: radial-gradient(circle at 80% 18%, rgba(224, 60, 31, 0.08) 0%, transparent 48%),
+              radial-gradient(circle at 18% 82%, rgba(109, 40, 217, 0.07) 0%, transparent 48%),
+              linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-bottom-color: #e2e8f0;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-hero-grid-pattern,
+html.light .sf-app .sf-hero-grid-pattern {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  opacity: 0.7;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-track-tab-btn,
+html.light .sf-app .sf-track-tab-btn {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-track-tab-btn:hover,
+html.light .sf-app .sf-track-tab-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-track-tab-btn.active,
+html.light .sf-app .sf-track-tab-btn.active {
+  background: rgba(224, 60, 31, 0.1);
+  border-color: var(--sf-flame);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(224, 60, 31, 0.14);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-eyebrow,
+html.light .sf-app .sf-eyebrow,
+:root[data-theme-mood="light"] .sf-app .sf-badge-pill,
+html.light .sf-app .sf-badge-pill {
+  background: rgba(224, 60, 31, 0.08);
+  border-color: rgba(224, 60, 31, 0.25);
+  color: var(--sf-flame);
+}
+
+/* Light Mood: Headings, Titles, Prices, FAQs & Cards */
+:root[data-theme-mood="light"] .sf-app .sf-hero-title,
+html.light .sf-app .sf-hero-title,
+:root[data-theme-mood="light"] .sf-app .sf-slide-stat-item strong,
+html.light .sf-app .sf-slide-stat-item strong,
+:root[data-theme-mood="light"] .sf-app .sf-float-topic,
+html.light .sf-app .sf-float-topic,
+:root[data-theme-mood="light"] .sf-app .sf-section-title,
+html.light .sf-app .sf-section-title,
+:root[data-theme-mood="light"] .sf-app .sf-program-title,
+html.light .sf-app .sf-program-title,
+:root[data-theme-mood="light"] .sf-app .sf-roi-controls h3,
+html.light .sf-app .sf-roi-controls h3,
+:root[data-theme-mood="light"] .sf-app .sf-slider-val,
+html.light .sf-app .sf-slider-val,
+:root[data-theme-mood="light"] .sf-app .sf-roi-subitem strong,
+html.light .sf-app .sf-roi-subitem strong,
+:root[data-theme-mood="light"] .sf-app .sf-phase-title,
+html.light .sf-app .sf-phase-title,
+:root[data-theme-mood="light"] .sf-app .sf-inst-name,
+html.light .sf-app .sf-inst-name,
+:root[data-theme-mood="light"] .sf-app .sf-alumni-meta strong,
+html.light .sf-app .sf-alumni-meta strong,
+:root[data-theme-mood="light"] .sf-app .sf-price-val,
+html.light .sf-app .sf-price-val,
+:root[data-theme-mood="light"] .sf-app .sf-faq-question-btn,
+html.light .sf-app .sf-faq-question-btn,
+:root[data-theme-mood="light"] .sf-app .sf-footer-col h4,
+html.light .sf-app .sf-footer-col h4,
+:root[data-theme-mood="light"] .sf-app .sf-modal-card h2,
+html.light .sf-app .sf-modal-card h2 {
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-canvas-card,
+html.light .sf-app .sf-canvas-card {
+  border-color: #cbd5e1;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-canvas-overlay,
+html.light .sf-app .sf-canvas-overlay {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.02) 0%, rgba(15, 23, 42, 0.36) 100%);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-canvas-float-bottom,
+html.light .sf-app .sf-canvas-float-bottom {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14) !important;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-badge-streaming,
+html.light .sf-app .sf-badge-streaming {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-carousel-arrow-btn,
+html.light .sf-app .sf-carousel-arrow-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-carousel-arrow-btn:hover,
+html.light .sf-app .sf-carousel-arrow-btn:hover {
+  background: var(--sf-flame);
+  border-color: var(--sf-flame);
+  color: var(--sf-btn-contrast, #ffffff);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-carousel-progress-track,
+html.light .sf-app .sf-carousel-progress-track,
+:root[data-theme-mood="light"] .sf-app .sf-range-slider,
+html.light .sf-app .sf-range-slider {
+  background: #e2e8f0;
+}
+
+/* Light Mood: Alternating Band & ROI Calculator */
+:root[data-theme-mood="light"] .sf-app .sf-section.darker-bg,
+html.light .sf-app .sf-section.darker-bg {
+  background: #f1f5f9 !important;
+  border-top-color: #e2e8f0 !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-roi-section,
+html.light .sf-app .sf-roi-section {
+  background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+  border-top-color: #e2e8f0;
+  border-bottom-color: #e2e8f0;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-roi-box,
+html.light .sf-app .sf-roi-box {
+  background: #ffffff;
+  border-color: rgba(224, 60, 31, 0.28);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-roi-track-pill,
+html.light .sf-app .sf-roi-track-pill {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-roi-track-pill.active,
+html.light .sf-app .sf-roi-track-pill.active {
+  background: rgba(224, 60, 31, 0.1);
+  border-color: var(--sf-flame);
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-roi-results-card,
+html.light .sf-app .sf-roi-results-card {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+:root[data-theme-mood="light"] .demo-canvas .sf-app .sf-roi-metric-main h4,
+:root[data-theme-mood="light"] .sf-app .sf-roi-metric-main h4,
+html.light .demo-canvas .sf-app .sf-roi-metric-main h4,
+html.light .sf-app .sf-roi-metric-main h4,
+:root[data-theme-mood="light"] .demo-canvas .sf-app .text-emerald,
+:root[data-theme-mood="light"] .sf-app .text-emerald,
+html.light .demo-canvas .sf-app .text-emerald,
+html.light .sf-app .text-emerald {
+  color: #047857;
+}
+
+/* Light Mood: Filters, Program Cards, Roadmap, Instructors, Outcomes, Pricing, FAQ */
+:root[data-theme-mood="light"] .sf-app .sf-filter-btn,
+html.light .sf-app .sf-filter-btn {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-filter-btn:hover,
+html.light .sf-app .sf-filter-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-program-card,
+html.light .sf-app .sf-program-card,
+:root[data-theme-mood="light"] .sf-app .sf-phase-card,
+html.light .sf-app .sf-phase-card,
+:root[data-theme-mood="light"] .sf-app .sf-instructor-card,
+html.light .sf-app .sf-instructor-card,
+:root[data-theme-mood="light"] .sf-app .sf-outcome-card,
+html.light .sf-app .sf-outcome-card,
+:root[data-theme-mood="light"] .sf-app .sf-pricing-card,
+html.light .sf-app .sf-pricing-card,
+:root[data-theme-mood="light"] .sf-app .sf-faq-item,
+html.light .sf-app .sf-faq-item {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-program-card:hover,
+html.light .sf-app .sf-program-card:hover,
+:root[data-theme-mood="light"] .sf-app .sf-instructor-card:hover,
+html.light .sf-app .sf-instructor-card:hover {
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-program-tag,
+html.light .sf-app .sf-program-tag,
+:root[data-theme-mood="light"] .sf-app .sf-inst-skill-pill,
+html.light .sf-app .sf-inst-skill-pill {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-program-cta-btn,
+html.light .sf-app .sf-program-cta-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-program-cta-btn:hover,
+html.light .sf-app .sf-program-cta-btn:hover {
+  background: var(--sf-flame);
+  border-color: var(--sf-flame);
+  color: var(--sf-btn-contrast, #ffffff);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-phase-output,
+html.light .sf-app .sf-phase-output {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-alumni-quote,
+html.light .sf-app .sf-alumni-quote {
+  color: #334155;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-outcome-badge,
+html.light .sf-app .sf-outcome-badge {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-pricing-card.featured,
+html.light .sf-app .sf-pricing-card.featured {
+  box-shadow: 0 18px 42px rgba(224, 60, 31, 0.14);
+}
+
+/* Light Mood: Footer & Modals */
+:root[data-theme-mood="light"] .sf-app .sf-footer,
+html.light .sf-app .sf-footer {
+  background: #f1f5f9 !important;
+  border-top-color: #e2e8f0 !important;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-footer-bottom,
+html.light .sf-app .sf-footer-bottom {
+  border-top-color: #e2e8f0;
+  color: #64748b;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-modal-card,
+html.light .sf-app .sf-modal-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-form-group label,
+html.light .sf-app .sf-form-group label {
+  color: #1e293b;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-form-group input,
+html.light .sf-app .sf-form-group input,
+:root[data-theme-mood="light"] .sf-app .sf-form-group select,
+html.light .sf-app .sf-form-group select {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .sf-app .sf-form-group select option,
+html.light .sf-app .sf-form-group select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   THEME SELECTOR & CUSTOM BACKGROUND SUPPORT
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .sf-app {
+  --sf-flame: var(--theme-accent-primary, #ff4d2e);
+  --sf-flame-hover: var(--theme-accent-primary-hover, #ff6a42);
+  --sf-flame-glow: var(--theme-accent-glow, rgba(255, 77, 46, 0.35));
+  --sf-flame-gradient: var(--theme-accent-gradient, linear-gradient(135deg, var(--theme-accent-primary), var(--theme-accent-secondary)));
+  --sf-violet: var(--theme-accent-secondary, #8b5cf6);
+  --sf-cyan: var(--theme-accent-secondary, #06b6d4);
+  --sf-btn-contrast: var(--theme-accent-contrast, #ffffff);
+  --sf-border-hover: color-mix(in srgb, var(--theme-accent-primary, #ff4d2e) 42%, transparent);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-btn-flame,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-filter-btn.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-pricing-badge-popular,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-logo-icon {
+  background: var(--theme-accent-gradient, var(--theme-accent-primary));
+  color: var(--theme-accent-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-track-tab-btn.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-roi-track-pill.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-eyebrow,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-badge-pill {
+  background: var(--theme-accent-primary-light, rgba(255, 77, 46, 0.14));
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 42%, transparent);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .sf-app .sf-roi-box {
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 36%, transparent);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-mood="dark"] .sf-app,
+:root[data-theme-preset]:not([data-theme-preset="original"]).dark .sf-app {
+  --sf-flame: color-mix(in srgb, var(--theme-accent-primary, #ff4d2e) 82%, #ffffff);
+}
+
+/* Custom Background & Immersive Light Surface Harmony */
+:root[data-theme-bg-mode="custom"] .sf-app,
+:root[data-theme-bg-mode="custom"] .demo-canvas .sf-app,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .sf-app,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .demo-canvas .sf-app {
+  --sf-bg: var(--theme-bg-base);
+  --sf-bg-surface: var(--theme-bg-surface);
+  --sf-bg-card: var(--theme-bg-card);
+  --sf-border: var(--theme-border);
+  background-color: var(--theme-bg-base);
+  color: var(--theme-text-primary);
+}
+
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .sf-app .sf-hero-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .sf-app .sf-roi-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .sf-app .sf-section.darker-bg,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .sf-app .sf-footer,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .sf-app .sf-hero-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .sf-app .sf-roi-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .sf-app .sf-section.darker-bg,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .sf-app .sf-footer {
+  background: var(--theme-bg-base) !important;
 }
 `;

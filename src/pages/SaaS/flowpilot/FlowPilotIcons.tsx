@@ -17,19 +17,19 @@ export function FlowPilotLogo({ className = 'w-7 h-7', showText = true, textClas
           />
           <defs>
             <linearGradient id="flowGrad1" x1="6" y1="3" x2="32" y2="26" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#2DD4BF" />
-              <stop offset="1" stopColor="#0D9488" />
+              <stop stopColor="var(--fp-accent-light, #2DD4BF)" />
+              <stop offset="1" stopColor="var(--fp-accent, #0D9488)" />
             </linearGradient>
             <linearGradient id="flowGrad2" x1="10" y1="11" x2="34" y2="31" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#38BDF8" />
-              <stop offset="1" stopColor="#0284C7" />
+              <stop stopColor="var(--fp-accent-secondary, #38BDF8)" />
+              <stop offset="1" stopColor="var(--fp-accent, #0284C7)" />
             </linearGradient>
           </defs>
         </svg>
       </div>
       {showText && (
-        <span className={`font-black tracking-tight text-slate-900 ${textClass}`}>
-          Flow<span className="text-[#0D9488]">Pilot</span>
+        <span className={`font-black tracking-tight text-[var(--fp-text,#0F172A)] ${textClass}`}>
+          Flow<span className="text-[var(--fp-accent,#0D9488)]">Pilot</span>
         </span>
       )}
     </div>

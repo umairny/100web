@@ -28,7 +28,7 @@ export function ConsentLayerHome() {
       {/* ============================================================ */}
       {/* FRAME 1: HERO SECTION                                        */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-28 bg-gradient-to-b from-[#F0FDF4]/70 via-[#F0F9FF]/50 to-white">
+      <section className="cl-hero-section relative overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-28 bg-gradient-to-b from-[#F0FDF4]/70 via-[#F0F9FF]/50 to-white">
         {/* Ambient Pastel Glow Circles */}
         <div className="absolute -top-10 left-1/3 w-96 h-96 bg-[#86EFAC]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-40 right-1/4 w-96 h-96 bg-[#BAE6FD]/20 rounded-full blur-3xl pointer-events-none" />
@@ -37,9 +37,9 @@ export function ConsentLayerHome() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content (5 cols) */}
             <div className="lg:col-span-6 space-y-6">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0F172A] tracking-tight leading-[1.15]">
+              <h1 className="cl-hero-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
                 Simplify Consent,{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#059669] via-[#10B981] to-[#0284C7]">
+                <span className="cl-hero-gradient">
                   Elevate Privacy,
                 </span>{' '}
                 Build Trust.

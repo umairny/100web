@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   ArrowRight,
   Award,
   Building2,
   Calculator,
+  Calendar,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -12,60 +13,84 @@ import {
   FileText,
   HardHat,
   Home,
+  Layers,
   Mail,
   MapPin,
   Menu,
   Phone,
+  Ruler,
   ShieldCheck,
+  Sparkles,
   Star,
+  Sun,
+  UploadCloud,
   Users,
   X,
-  UploadCloud,
-  Layers,
-  Ruler,
 } from "lucide-react";
 import { imageUrl } from "../../assets/images";
 
 // Asset Image Resolvers
-const heroImg = imageUrl("Construction/forgepoint/hero.webp") || "/images/Construction/forgepoint/hero.webp";
-const customBuildImg = imageUrl("Construction/forgepoint/custombuild.webp") || "/images/Construction/forgepoint/custombuild.webp";
-const renovationImg = imageUrl("Construction/forgepoint/homerenovations.webp") || "/images/Construction/forgepoint/homerenovations.webp";
-const commercialImg = imageUrl("Construction/forgepoint/commercial.webp") || "/images/Construction/forgepoint/commercial.webp";
-const projectDocImg = imageUrl("Construction/forgepoint/project.webp") || "/images/Construction/forgepoint/project.webp";
-const estimatesImg = imageUrl("Construction/forgepoint/estimates.webp") || "/images/Construction/forgepoint/estimates.webp";
-const image01Img = imageUrl("Construction/forgepoint/image01.webp") || "/images/Construction/forgepoint/image01.webp";
-const image02Img = imageUrl("Construction/forgepoint/image02.webp") || "/images/Construction/forgepoint/image02.webp";
-const image03Img = imageUrl("Construction/forgepoint/image03.webp") || "/images/Construction/forgepoint/image03.webp";
-const image04Img = imageUrl("Construction/forgepoint/image04.webp") || "/images/Construction/forgepoint/image04.webp";
+const heroImg =
+  imageUrl("Construction/forgepoint/hero.webp") ||
+  "/images/Construction/forgepoint/hero.webp";
+const customBuildImg =
+  imageUrl("Construction/forgepoint/custombuild.webp") ||
+  "/images/Construction/forgepoint/custombuild.webp";
+const renovationImg =
+  imageUrl("Construction/forgepoint/homerenovations.webp") ||
+  "/images/Construction/forgepoint/homerenovations.webp";
+const commercialImg =
+  imageUrl("Construction/forgepoint/commercial.webp") ||
+  "/images/Construction/forgepoint/commercial.webp";
+const projectDocImg =
+  imageUrl("Construction/forgepoint/project.webp") ||
+  "/images/Construction/forgepoint/project.webp";
+const estimatesImg =
+  imageUrl("Construction/forgepoint/estimates.webp") ||
+  "/images/Construction/forgepoint/estimates.webp";
+const image01Img =
+  imageUrl("Construction/forgepoint/image01.webp") ||
+  "/images/Construction/forgepoint/image01.webp";
+const image02Img =
+  imageUrl("Construction/forgepoint/image02.webp") ||
+  "/images/Construction/forgepoint/image02.webp";
+const image03Img =
+  imageUrl("Construction/forgepoint/image03.webp") ||
+  "/images/Construction/forgepoint/image03.webp";
+const image04Img =
+  imageUrl("Construction/forgepoint/image04.webp") ||
+  "/images/Construction/forgepoint/image04.webp";
 
-// Navigation links
+// Navigation links (strictly aligned with DOM section order for accurate scroll-spy)
 const navItems = [
   { label: "Services", id: "fp-services" },
   { label: "Cost Estimator", id: "fp-estimator" },
   { label: "Projects", id: "fp-projects" },
   { label: "Our Process", id: "fp-process" },
-  { label: "Documentation", id: "fp-documentation" },
+  { label: "Owner Portal", id: "fp-documentation" },
   { label: "Reviews", id: "fp-reviews" },
   { label: "FAQs", id: "fp-faq" },
 ];
 
-// Services data
+// Balanced 6-service catalog (3x2 desktop, 2x3 tablet, 1x6 mobile)
 const servicesData = [
   {
     title: "Ground-Up Custom Builds",
-    text: "Bespoke Texas Hill Country and modern architectural residences built with structural precision.",
+    scopeValue: "Ground-Up Custom Home",
+    text: "Bespoke Texas Hill Country and modern architectural residences engineered with structural precision.",
     image: customBuildImg,
     icon: Home,
     badge: "New Construction",
     features: [
       "Architectural limestone & timber framing",
       "Expansive floor-to-ceiling glass engineering",
-      "Energy-efficient envelope & spray foam insulation",
+      "High-performance envelope & spray foam insulation",
       "Dedicated full-time on-site superintendent",
     ],
   },
   {
     title: "Whole-Home Renovations",
+    scopeValue: "Whole-Home Renovation",
     text: "Masterful kitchen transformations, primary suite additions, and complete architectural remodels.",
     image: renovationImg,
     icon: HardHat,
@@ -79,6 +104,7 @@ const servicesData = [
   },
   {
     title: "Commercial & Tenant Spaces",
+    scopeValue: "Commercial & Tenant Buildout",
     text: "Functional, inspiring commercial headquarters, boutique retail buildouts, and medical offices.",
     image: commercialImg,
     icon: Building2,
@@ -91,8 +117,23 @@ const servicesData = [
     ],
   },
   {
+    title: "Outdoor Living & Casitas",
+    scopeValue: "Guest Casita / Outdoor Living",
+    text: "Resort-caliber Hill Country pavilions, detached guest casitas, summer kitchens, and negative-edge pools.",
+    image: image01Img,
+    icon: Sun,
+    badge: "Outdoor Architecture",
+    features: [
+      "Cantilevered cedar & blackened steel pavilions",
+      "Turnkey detached guest houses & studios",
+      "Built-in outdoor kitchens & limestone fireplaces",
+      "Integrated landscape & drainage engineering",
+    ],
+  },
+  {
     title: "Digital Project Documentation",
-    text: "Centralized client dashboard with daily progress logs, high-res photos, and live Gantt schedules.",
+    scopeValue: "Ground-Up Custom Home",
+    text: "Centralized client dashboard with daily progress logs, 4K site photography, and live Gantt schedules.",
     image: projectDocImg,
     icon: FileText,
     badge: "Transparency",
@@ -100,11 +141,12 @@ const servicesData = [
       "Daily digital jobsite logs & 3D BIM models",
       "Real-time budget tracking & change orders",
       "Direct communication with build leads",
-      "Cloud-accessible warranty archive",
+      "Cloud-accessible 10-year warranty archive",
     ],
   },
   {
     title: "Transparent Pre-Con Estimates",
+    scopeValue: "Ground-Up Custom Home",
     text: "Detailed line-item budgeting with fixed allowances so you never encounter hidden surprises.",
     image: estimatesImg,
     icon: Calculator,
@@ -118,110 +160,216 @@ const servicesData = [
   },
 ];
 
-// Projects data
-const projectsData = [
+interface ProjectItem {
+  type: string;
+  category: "custom" | "renovation" | "commercial";
+  scopeValue: string;
+  title: string;
+  place: string;
+  image: string;
+  specs: string[];
+  desc: string;
+  timeline: string;
+  sqft: string;
+  highlights: string[];
+}
+
+// Projects data (6 balanced items -> 3x2 grid on All, 2-col centered on filtered)
+const projectsData: ProjectItem[] = [
   {
     type: "CUSTOM HOME",
     category: "custom",
+    scopeValue: "Ground-Up Custom Home",
     title: "The Overlook Modern Farmhouse",
     place: "Austin, TX (West Lake Hills)",
     image: image01Img,
     specs: ["5,800 Sq Ft", "Limestone & Timber", "12-Month Build"],
-    desc: "A stunning modern Hill Country estate featuring standing seam metal rooflines, native Texas limestone, and an infinity-edge negative basin pool.",
+    timeline: "12 Months • Completed On Schedule",
+    sqft: "5,800 Sq Ft",
+    desc: "A modern Hill Country estate featuring standing seam metal rooflines, native Texas limestone, and an infinity-edge negative basin pool.",
+    highlights: [
+      "Hand-selected Lueders limestone masonry & Douglas fir beams",
+      "Pocketing 24-foot thermally broken steel sliding glass doors",
+      "Integrated rainwater harvesting & 16kW solar microgrid",
+    ],
   },
   {
     type: "RENOVATION",
     category: "renovation",
+    scopeValue: "Whole-Home Renovation",
     title: "Barton Creek Estate Transformation",
     place: "West Lake Hills, TX",
     image: image02Img,
     specs: ["4,200 Sq Ft", "Chef's Kitchen", "6-Month Delivery"],
+    timeline: "6 Months • Zero Change-Order Overruns",
+    sqft: "4,200 Sq Ft",
     desc: "Complete interior overhaul featuring custom rift-sawn white oak millwork, Calacatta marble waterfall surfaces, and open-concept vaulted ceilings.",
+    highlights: [
+      "Load-bearing steel beam retrofit opening the entire main living wing",
+      "Custom rift-sawn white oak cabinetry with concealed scullery",
+      "Whole-home Lutron lighting & architectural HVAC zoning",
+    ],
   },
   {
     type: "COMMERCIAL",
     category: "commercial",
+    scopeValue: "Commercial & Tenant Buildout",
     title: "Nexus Global Corporate Buildout",
     place: "Round Rock, TX",
     image: image03Img,
-    specs: ["18,000 Sq Ft", "Acoustic Slats", "Strict 8-Wk Cutover"],
+    specs: ["18,000 Sq Ft", "Acoustic Slats", "8-Wk Cutover"],
+    timeline: "14 Weeks • Strict 8-Week Cutover",
+    sqft: "18,000 Sq Ft",
     desc: "Bespoke commercial headquarters buildout with collaborative glass meeting suites, underfloor power distribution, and architectural timber features.",
+    highlights: [
+      "Acoustic white-oak baffle ceilings rated NRC 0.85 across open studios",
+      "Double-glazed executive boardrooms with seamless AV integration",
+      "Zero-downtime phased occupancy handoff with city CO ahead of date",
+    ],
   },
   {
     type: "COMMERCIAL",
     category: "commercial",
+    scopeValue: "Commercial & Tenant Buildout",
     title: "Atelier Boutique Showroom",
     place: "Austin, TX (South Congress)",
     image: image04Img,
     specs: ["3,500 Sq Ft", "Custom Brass", "Retail Fitout"],
+    timeline: "10 Weeks • Turnkey Retail Delivery",
+    sqft: "3,500 Sq Ft",
     desc: "Luxury retail showroom featuring blackened steel framed storefronts, polished terrazzo flooring, and integrated ambient cove lighting.",
+    highlights: [
+      "Hand-poured Venetian terrazzo floor with brass divider inlays",
+      "Custom blackened-steel display armatures & museum-grade track lighting",
+      "Expedited City of Austin historic-district commercial permitting",
+    ],
   },
   {
     type: "CUSTOM HOME",
     category: "custom",
+    scopeValue: "Ground-Up Custom Home",
     title: "Hill Country Pavilion House",
     place: "Dripping Springs, TX",
     image: heroImg,
     specs: ["7,200 Sq Ft", "Architectural Glass", "Solar Integrated"],
+    timeline: "14 Months • 10-Yr Structural Warranty",
+    sqft: "7,200 Sq Ft",
     desc: "Expansive contemporary residence blending into the rugged landscape with deep cantilevered cedar overhangs and structural steel moment frames.",
+    highlights: [
+      "18-foot cantilevered steel roof decks framing panoramic canyon views",
+      "Detached 950 sq ft guest casita & resort pool house",
+      "Pier-and-beam engineered foundation tailored to limestone karst terrain",
+    ],
   },
   {
     type: "RENOVATION",
     category: "renovation",
+    scopeValue: "Kitchen & Living Remodel",
     title: "Rollingwood Modern Kitchen & Living",
     place: "Rollingwood, TX",
     image: renovationImg,
     specs: ["3,100 Sq Ft", "Sub-Zero Suite", "Zero Punch-List"],
+    timeline: "5 Months • Zero Punch-List Final Walk",
+    sqft: "3,100 Sq Ft",
     desc: "Chef-grade luxury kitchen renovation with hidden walk-in scullery pantry, integrated Sub-Zero refrigeration, and bespoke brass accents.",
+    highlights: [
+      "Book-matched Taj Mahal quartzite slabs across dual chef islands",
+      "Hidden walk-in prep scullery with wine column & espresso station",
+      "Wide-plank European white oak flooring seamlessly laced throughout",
+    ],
   },
 ];
 
 // Estimator Scopes
 const estimatorProjectTypes = [
-  { id: "custom_home", label: "Ground-Up Custom Home", baseSqFt: 420 },
-  { id: "whole_renovation", label: "Whole-Home Renovation", baseSqFt: 240 },
-  { id: "kitchen_living", label: "Kitchen & Living Remodel", baseSqFt: 180 },
-  { id: "commercial_build", label: "Commercial Office Buildout", baseSqFt: 210 },
+  {
+    id: "custom_home",
+    label: "Ground-Up Custom Home",
+    scopeValue: "Ground-Up Custom Home",
+    baseSqFt: 420,
+    timeline: "11–15 Months",
+  },
+  {
+    id: "whole_renovation",
+    label: "Whole-Home Renovation",
+    scopeValue: "Whole-Home Renovation",
+    baseSqFt: 240,
+    timeline: "6–9 Months",
+  },
+  {
+    id: "kitchen_living",
+    label: "Kitchen & Living Remodel",
+    scopeValue: "Kitchen & Living Remodel",
+    baseSqFt: 185,
+    timeline: "4–6 Months",
+  },
+  {
+    id: "commercial_build",
+    label: "Commercial Buildout",
+    scopeValue: "Commercial & Tenant Buildout",
+    baseSqFt: 210,
+    timeline: "3–6 Months",
+  },
 ];
 
 const squareFootTiers = [
   { id: "2500", label: "2,500 Sq Ft", value: 2500 },
   { id: "4000", label: "4,000 Sq Ft", value: 4000 },
   { id: "6000", label: "6,000 Sq Ft", value: 6000 },
-  { id: "8500", label: "8,500+ Sq Ft", value: 8500 },
+  { id: "8500", label: "8,500 Sq Ft", value: 8500 },
 ];
 
 const finishTiers = [
-  { id: "standard", label: "Premium Architectural", multiplier: 1.0 },
-  { id: "luxury", label: "High-End Bespoke Luxury", multiplier: 1.25 },
-  { id: "ultra", label: "Ultra-Luxury Showcase", multiplier: 1.5 },
+  {
+    id: "standard",
+    label: "Architectural Select",
+    sub: "Curated custom specs",
+    multiplier: 1.0,
+  },
+  {
+    id: "luxury",
+    label: "Bespoke Luxury",
+    sub: "Custom millwork & stone",
+    multiplier: 1.25,
+  },
+  {
+    id: "ultra",
+    label: "Showcase Estate",
+    sub: "Architectural glass & steel",
+    multiplier: 1.5,
+  },
 ];
 
 // 5-Step Process
 const processSteps = [
   {
     title: "Discovery & Site Walk",
-    text: "We evaluate your homesite, topography, tree surveys, and lifestyle vision to establish feasibility.",
+    duration: "Weeks 1–2",
+    text: "We evaluate your homesite, topography, tree surveys, and architectural vision to establish clear feasibility.",
     icon: Users,
   },
   {
     title: "Line-Item Estimation",
+    duration: "Weeks 3–5",
     text: "You receive an honest, transparent estimate with trade contractor bids and zero hidden contingencies.",
     icon: Calculator,
   },
   {
     title: "Pre-Con & Permitting",
-    text: "We finalize architectural selections, engineering approvals, and municipal city permits.",
+    duration: "Weeks 6–12",
+    text: "We finalize architectural selections, structural engineering approvals, and municipal city permits.",
     icon: ClipboardList,
   },
   {
     title: "Precision Construction",
-    text: "Our dedicated on-site superintendent oversees daily execution with continuous photo updates.",
+    duration: "Active Build",
+    text: "Your dedicated full-time superintendent oversees daily execution with continuous 4K portal photo updates.",
     icon: HardHat,
   },
   {
-    title: "Walkthrough & 10-Yr Warranty",
-    text: "We conduct a zero-punch-list final inspection and hand over your comprehensive home warranty.",
+    title: "Walkthrough & Warranty",
+    duration: "10-Yr Coverage",
+    text: "We complete a zero-punch-list final inspection and hand over your digital home manual & 10-year warranty.",
     icon: CheckCircle2,
   },
 ];
@@ -233,6 +381,7 @@ const testimonials = [
       "ForgePoint Builders delivered our dream Hill Country home with exceptional craftsmanship and complete communication. Their daily digital portal kept us informed every single morning.",
     name: "Emily & David Richardson",
     place: "West Lake Hills, TX",
+    project: "Custom Residence • 5,800 Sq Ft",
     initials: "ER",
   },
   {
@@ -240,6 +389,7 @@ const testimonials = [
       "Our 18,000 SF corporate office buildout was completed exactly on schedule. The line-item documentation and transparent change-order process was the best I've experienced in commercial building.",
     name: "Michael Torres",
     place: "Director of Real Estate, Nexus Global",
+    project: "Commercial HQ • 18,000 Sq Ft",
     initials: "MT",
   },
   {
@@ -247,6 +397,7 @@ const testimonials = [
       "From architectural limestone sourcing to the custom white oak cabinetry, the attention to detail was unmatched. We couldn't be happier with our whole-home renovation.",
     name: "Sarah & Robert Lewis",
     place: "Barton Creek, Austin",
+    project: "Estate Renovation • 4,200 Sq Ft",
     initials: "SL",
   },
 ];
@@ -255,7 +406,7 @@ const testimonials = [
 const faqs = [
   {
     q: "What is the typical timeline for a ground-up custom home build in Central Texas?",
-    a: "A custom luxury home typically takes between 10 to 14 months from foundation pour to completion, depending on square footage, architectural complexity, and site topography. Pre-construction planning and permitting usually takes 8-12 weeks.",
+    a: "A custom luxury home typically takes between 10 to 14 months from foundation pour to completion, depending on square footage, architectural complexity, and site topography. Pre-construction planning and permitting usually takes 8–12 weeks.",
   },
   {
     q: "How does ForgePoint ensure estimates stay on budget?",
@@ -263,43 +414,35 @@ const faqs = [
   },
   {
     q: "Can you build on our existing lot or assist with land feasibility?",
-    a: "Yes! We frequently conduct complimentary site walks before land purchase to inspect tree ordinances, septic/utility availability, slope grading, and building setback envelopes in Austin, West Lake, Dripping Springs, and Travis/Hays counties.",
+    a: "Yes. We frequently conduct complimentary site walks before land purchase to inspect tree ordinances, septic and utility availability, slope grading, and building setback envelopes in Austin, West Lake, Dripping Springs, and Travis/Hays counties.",
   },
   {
     q: "What warranty coverage does ForgePoint provide?",
-    a: "Every ForgePoint home is backed by a 1-year comprehensive cosmetic craftsmanship warranty, a 2-year mechanical/electrical/plumbing distribution warranty, and a 10-year major structural warranty.",
+    a: "Every ForgePoint home is backed by a 1-year comprehensive cosmetic craftsmanship warranty, a 2-year mechanical, electrical, and plumbing distribution warranty, and a 10-year major structural warranty.",
   },
 ];
+
+function formatCompactDollars(amount: number): string {
+  if (amount >= 1_000_000) {
+    return `$${(amount / 1_000_000).toFixed(2)}M`;
+  }
+  return `$${Math.round(amount / 1000)}K`;
+}
 
 export function ForgePointBuilders() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("fp-services");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Lock body scroll while mobile menu is open
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
-  // Close menu on ESC key
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   // Estimator state
   const [selectedProjectType, setSelectedProjectType] = useState("custom_home");
-  const [selectedSqFt, setSelectedSqFt] = useState("4000");
+  const [sqFtValue, setSqFtValue] = useState<number>(4000);
   const [selectedFinish, setSelectedFinish] = useState("luxury");
+  const [scopeAppliedBanner, setScopeAppliedBanner] = useState(false);
 
-  // Project Filter state
-  const [activeTab, setActiveTab] = useState("all");
+  // Project Filter & Case Study Modal state
+  const [activeTab, setActiveTab] = useState<"all" | "custom" | "renovation" | "commercial">("all");
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   // FAQ state
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -310,27 +453,57 @@ export function ForgePointBuilders() {
   const [formPhone, setFormPhone] = useState("");
   const [formProjectType, setFormProjectType] = useState("Ground-Up Custom Home");
   const [formNotes, setFormNotes] = useState("");
+  const [attachedFile, setAttachedFile] = useState<{ name: string; size: string } | null>(null);
+  const [isDragActive, setIsDragActive] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Lock body scroll while mobile menu or project modal is open
+  useEffect(() => {
+    if (menuOpen || selectedProject) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, selectedProject]);
+
+  // Close drawer / modal on ESC key
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // Scroll spy for sticky nav
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 36);
 
-      if (window.scrollY < 200) {
+      if (window.scrollY < 260) {
         setActiveSection(navItems[0].id);
         return;
       }
 
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 70) {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80
+      ) {
         setActiveSection(navItems[navItems.length - 1].id);
         return;
       }
 
-      const offset = window.scrollY + 160;
+      const threshold = 160;
       for (let i = navItems.length - 1; i >= 0; i--) {
         const el = document.getElementById(navItems[i].id);
-        if (el && el.offsetTop <= offset) {
+        if (el && el.getBoundingClientRect().top <= threshold) {
           setActiveSection(navItems[i].id);
           break;
         }
@@ -347,70 +520,117 @@ export function ForgePointBuilders() {
     setMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -80;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      const yOffset = -84;
+      const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
 
   // Estimator calculation
   const calculatedEstimate = useMemo(() => {
-    const p = estimatorProjectTypes.find((item) => item.id === selectedProjectType) || estimatorProjectTypes[0];
-    const sq = squareFootTiers.find((item) => item.id === selectedSqFt) || squareFootTiers[1];
-    const f = finishTiers.find((item) => item.id === selectedFinish) || finishTiers[1];
+    const p =
+      estimatorProjectTypes.find((item) => item.id === selectedProjectType) ||
+      estimatorProjectTypes[0];
+    const f =
+      finishTiers.find((item) => item.id === selectedFinish) || finishTiers[1];
 
-    const baseCost = sq.value * p.baseSqFt * f.multiplier;
-    const min = Math.round((baseCost * 0.95) / 10000) * 10000;
+    const perSqFt = Math.round(p.baseSqFt * f.multiplier);
+    const baseCost = sqFtValue * perSqFt;
+    const min = Math.round((baseCost * 0.94) / 10000) * 10000;
     const max = Math.round((baseCost * 1.08) / 10000) * 10000;
 
     return {
       type: p.label,
-      sqFt: sq.label,
+      scopeValue: p.scopeValue,
+      timeline: p.timeline,
+      sqFtFormatted: `${sqFtValue.toLocaleString()} Sq Ft`,
       finish: f.label,
-      min: min.toLocaleString(),
-      max: max.toLocaleString(),
+      perSqFt,
+      minCompact: formatCompactDollars(min),
+      maxCompact: formatCompactDollars(max),
+      minFull: min.toLocaleString(),
+      maxFull: max.toLocaleString(),
     };
-  }, [selectedProjectType, selectedSqFt, selectedFinish]);
+  }, [selectedProjectType, sqFtValue, selectedFinish]);
 
   const applyEstimateToForm = () => {
-    setFormProjectType(calculatedEstimate.type);
+    setFormProjectType(calculatedEstimate.scopeValue);
     setFormNotes(
-      `Pre-selected Scope: ${calculatedEstimate.type} (${calculatedEstimate.sqFt}, ${calculatedEstimate.finish}) | Ballpark: $${calculatedEstimate.min} - $${calculatedEstimate.max}`
+      `Estimated Scope: ${calculatedEstimate.type} (${calculatedEstimate.sqFtFormatted}, ${calculatedEstimate.finish}) | Ballpark: $${calculatedEstimate.minFull} – $${calculatedEstimate.maxFull} (~$${calculatedEstimate.perSqFt}/SF)`
     );
+    setFormSubmitted(false);
+    setScopeAppliedBanner(true);
     const contactEl = document.getElementById("fp-contact");
     if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
+      const y = contactEl.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
+
+  const applyProjectToForm = (project: ProjectItem) => {
+    setSelectedProject(null);
+    setFormProjectType(project.scopeValue);
+    setFormNotes(
+      `Interested in a build similar to "${project.title}" (${project.sqft}, ${project.place}).`
+    );
+    setFormSubmitted(false);
+    setScopeAppliedBanner(true);
+    const contactEl = document.getElementById("fp-contact");
+    if (contactEl) {
+      const y = contactEl.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
+
+  const projectCounts = useMemo(
+    () => ({
+      all: projectsData.length,
+      custom: projectsData.filter((p) => p.category === "custom").length,
+      renovation: projectsData.filter((p) => p.category === "renovation").length,
+      commercial: projectsData.filter((p) => p.category === "commercial").length,
+    }),
+    []
+  );
 
   const filteredProjects = useMemo(() => {
     if (activeTab === "all") return projectsData;
     return projectsData.filter((p) => p.category === activeTab);
   }, [activeTab]);
 
+  const handleFileSelection = (file: File | undefined) => {
+    if (!file) return;
+    const mb = file.size / (1024 * 1024);
+    const sizeLabel =
+      mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+    setAttachedFile({ name: file.name, size: sizeLabel });
+  };
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormSubmitted(true);
+    setScopeAppliedBanner(false);
   };
 
   return (
     <div className="fp-site" id="fp-home">
       <style>{css}</style>
+
       {/* 1. Top Builder Status Bar */}
       <div className="fp-topbar">
         <div className="fp-wrap fp-topbar-content">
-          <div className="flex items-center gap-3">
+          <div className="fp-topbar-left">
             <span className="fp-topbar-pill">
-              <span className="fp-pulse-dot"></span>
-              Central Texas Builder License: TX-GC #884920
+              <span className="fp-pulse-dot" aria-hidden="true"></span>
+              Central Texas License: TX-GC #884920
             </span>
-            <span className="hidden md:inline text-xs">
-              Serving Austin, West Lake Hills, Rollingwood, Dripping Springs & Hill Country
+            <span className="fp-topbar-region">
+              Serving Austin, West Lake Hills, Rollingwood &amp; Dripping Springs
             </span>
           </div>
-          <div className="flex items-center gap-4 text-xs font-semibold">
-            <span className="hidden sm:inline">Austin On-Site Design Studio</span>
-            <a href="tel:5125550198" className="text-amber-500 hover:text-amber-400 font-bold">
+          <div className="fp-topbar-right">
+            <span className="fp-topbar-studio">Austin Design-Build Studio</span>
+            <a href="tel:5125550198" className="fp-topbar-phone">
+              <Phone className="w-3.5 h-3.5" />
               (512) 555-0198
             </a>
           </div>
@@ -420,10 +640,17 @@ export function ForgePointBuilders() {
       {/* 2. Main Navigation Header */}
       <header className={`fp-header${isScrolled ? " is-scrolled" : ""}`}>
         <div className="fp-wrap fp-nav">
-          <a href="#fp-home" className="fp-logo" onClick={(e) => scrollTo(e, "fp-home")}>
-            <div className="fp-logo-mark">F</div>
+          <a
+            href="#fp-home"
+            className="fp-logo"
+            onClick={(e) => scrollTo(e, "fp-home")}
+          >
+            <div className="fp-logo-mark" aria-hidden="true">
+              F
+            </div>
             <div className="fp-logo-text">
-              ForgePoint<br />
+              ForgePoint
+              <br />
               <span>Builders</span>
             </div>
           </a>
@@ -459,7 +686,7 @@ export function ForgePointBuilders() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -473,12 +700,19 @@ export function ForgePointBuilders() {
           aria-hidden="true"
         />
       )}
-      <div className={`fp-mobile-drawer${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
+      <aside
+        className={`fp-mobile-drawer${menuOpen ? " is-open" : ""}`}
+        aria-hidden={!menuOpen}
+        aria-label="Mobile navigation"
+      >
         <div className="fp-mobile-drawer-header">
           <div className="fp-logo">
-            <div className="fp-logo-mark">F</div>
+            <div className="fp-logo-mark" aria-hidden="true">
+              F
+            </div>
             <div className="fp-logo-text">
-              ForgePoint<br />
+              ForgePoint
+              <br />
               <span>Builders</span>
             </div>
           </div>
@@ -488,7 +722,7 @@ export function ForgePointBuilders() {
             onClick={() => setMenuOpen(false)}
             aria-label="Close menu"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         </div>
         <nav className="fp-mobile-nav">
@@ -499,7 +733,7 @@ export function ForgePointBuilders() {
               className={`fp-mobile-nav-link${activeSection === item.id ? " active" : ""}`}
               onClick={(e) => scrollTo(e, item.id)}
             >
-              {item.label}
+              <span>{item.label}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           ))}
@@ -507,8 +741,7 @@ export function ForgePointBuilders() {
         <div className="fp-mobile-drawer-footer">
           <a
             href="#fp-contact"
-            className="fp-btn fp-btn-primary"
-            style={{ width: "100%" }}
+            className="fp-btn fp-btn-primary fp-btn-full"
             onClick={(e) => scrollTo(e, "fp-contact")}
           >
             Request Consultation
@@ -521,7 +754,7 @@ export function ForgePointBuilders() {
             </a>
           </div>
         </div>
-      </div>
+      </aside>
 
       {/* 3. Hero Section */}
       <section className="fp-hero">
@@ -530,20 +763,24 @@ export function ForgePointBuilders() {
           alt="Architectural modern Texas custom luxury residence at twilight"
           className="fp-hero-bg-img"
         />
-        <div className="fp-hero-overlay"></div>
-        <div className="fp-wrap">
+        <div className="fp-hero-overlay" aria-hidden="true"></div>
+        <div className="fp-wrap fp-hero-grid">
           <div className="fp-hero-content">
             <div className="fp-hero-eyebrow">
               <ShieldCheck className="w-4 h-4" />
               Premier General Contractor • Central Texas
             </div>
             <h1 className="fp-hero-title">
-              Built right, <br />
-              documented clearly, <br />
+              Built right,
+              <br />
+              documented clearly,
+              <br />
               <span>finished with pride.</span>
             </h1>
             <p className="fp-hero-desc">
-              Custom luxury homes, whole-estate transformations, and commercial buildouts. Delivered with guaranteed line-item estimates, daily cloud photo logs, and uncompromising Texas craftsmanship.
+              Custom luxury homes, whole-estate transformations, and commercial
+              buildouts. Delivered with guaranteed line-item estimates, daily
+              cloud photo logs, and uncompromising Texas craftsmanship.
             </p>
             <div className="fp-hero-actions">
               <a
@@ -556,27 +793,50 @@ export function ForgePointBuilders() {
               </a>
               <a
                 href="#fp-projects"
-                className="fp-btn fp-btn-outline fp-btn-lg"
+                className="fp-btn fp-btn-hero-outline fp-btn-lg"
                 onClick={(e) => scrollTo(e, "fp-projects")}
               >
                 Explore Portfolio
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
-        </div>
 
-        {/* Floating Spec Badge */}
-        <div className="fp-hero-floating-spec">
-          <Award className="w-8 h-8 text-amber-500 shrink-0" />
-          <div>
-            <h4 className="text-sm font-bold text-white mb-0.5">100% On-Time Completion</h4>
-            <p className="text-xs text-slate-300">Austin Business Journal Top Custom Builders 2024</p>
+          {/* Anchored Architectural Credentials Card (never overlaps hero copy) */}
+          <div className="fp-hero-aside">
+            <div className="fp-hero-proof-card">
+              <div className="fp-hero-proof-top">
+                <div className="fp-hero-proof-icon">
+                  <Award className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="fp-hero-proof-title">100% On-Time Completion</div>
+                  <div className="fp-hero-proof-sub">
+                    Austin Business Journal Top Custom Builder
+                  </div>
+                </div>
+              </div>
+              <div className="fp-hero-proof-metrics">
+                <div>
+                  <strong>14 Active</strong>
+                  <span>Hill Country Sites</span>
+                </div>
+                <div>
+                  <strong>$0 Hidden</strong>
+                  <span>Allowance Overages</span>
+                </div>
+                <div>
+                  <strong>4K Daily</strong>
+                  <span>Owner Portal Logs</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 4. Stats Ribbon */}
-      <section className="fp-stats-ribbon">
+      <section className="fp-stats-ribbon" aria-label="Company track record">
         <div className="fp-wrap fp-stats-grid">
           <div className="fp-stat-cell">
             <div className="fp-stat-icon">
@@ -620,125 +880,8 @@ export function ForgePointBuilders() {
         </div>
       </section>
 
-      {/* 5. Interactive Pre-Con Budget Estimator */}
-      <section id="fp-estimator" className="fp-section">
-        <div className="fp-wrap">
-          <div className="fp-section-head">
-            <div className="fp-eyebrow-tag">
-              <Calculator className="w-4 h-4" />
-              Pre-Construction Calculator
-            </div>
-            <h2 className="fp-section-title">Interactive Project Budget Estimator</h2>
-            <p className="fp-section-desc">
-              Calculate realistic construction budget ranges based on Central Texas building indexes, square footage, and architectural finish tiers.
-            </p>
-          </div>
-
-          <div className="fp-estimator-card">
-            <div className="fp-estimator-layout">
-              <div className="fp-estimator-controls">
-                {/* 1. Project Type */}
-                <div>
-                  <div className="fp-control-label">1. Project Category</div>
-                  <div className="fp-chips-grid">
-                    {estimatorProjectTypes.map((type) => (
-                      <button
-                        key={type.id}
-                        type="button"
-                        className={`fp-chip-btn ${selectedProjectType === type.id ? "is-active" : ""}`}
-                        onClick={() => setSelectedProjectType(type.id)}
-                      >
-                        <span className="fp-chip-title">{type.label}</span>
-                        <span className="fp-chip-sub">From ${type.baseSqFt}/SF</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 2. Square Footage */}
-                <div>
-                  <div className="fp-control-label">2. Target Square Footage</div>
-                  <div className="fp-chips-grid">
-                    {squareFootTiers.map((sq) => (
-                      <button
-                        key={sq.id}
-                        type="button"
-                        className={`fp-chip-btn ${selectedSqFt === sq.id ? "is-active" : ""}`}
-                        onClick={() => setSelectedSqFt(sq.id)}
-                      >
-                        <span className="fp-chip-title">{sq.label}</span>
-                        <span className="fp-chip-sub">{sq.value.toLocaleString()} sq ft</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 3. Finish Level */}
-                <div>
-                  <div className="fp-control-label">3. Architectural Finish Tier</div>
-                  <div className="fp-chips-grid">
-                    {finishTiers.map((f) => (
-                      <button
-                        key={f.id}
-                        type="button"
-                        className={`fp-chip-btn ${selectedFinish === f.id ? "is-active" : ""}`}
-                        onClick={() => setSelectedFinish(f.id)}
-                      >
-                        <span className="fp-chip-title">{f.label}</span>
-                        <span className="fp-chip-sub">{f.multiplier === 1 ? "Standard Custom" : "Luxury Allowance"}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Estimate Calculation Display */}
-              <div className="fp-estimator-display">
-                <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
-                  Estimated Construction Range
-                </div>
-                <div className="fp-price-val">
-                  ${calculatedEstimate.min} - ${calculatedEstimate.max}
-                </div>
-                <p className="text-xs text-slate-300">
-                  {calculatedEstimate.type} • {calculatedEstimate.sqFt}
-                </p>
-
-                <ul className="fp-included-list">
-                  <li>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Dedicated Full-Time On-Site Superintendent</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Guaranteed Line-Item Trade Contractor Bidding</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Daily Cloud Progress Logs & Milestone Tracking</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>10-Year Major Structural Warranty Package</span>
-                  </li>
-                </ul>
-
-                <button
-                  type="button"
-                  className="fp-btn fp-btn-primary w-full"
-                  onClick={applyEstimateToForm}
-                >
-                  Apply Scope to Consultation
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Core Services Grid */}
-      <section id="fp-services" className="fp-section sand">
+      {/* 5. Core Services Grid (Balanced 6-card 3x2 layout) */}
+      <section id="fp-services" className="fp-section fp-section-alt">
         <div className="fp-wrap">
           <div className="fp-section-head">
             <div className="fp-eyebrow-tag">
@@ -747,20 +890,24 @@ export function ForgePointBuilders() {
             </div>
             <h2 className="fp-section-title">Built for How You Live and Work</h2>
             <p className="fp-section-desc">
-              Comprehensive residential and commercial construction capabilities backed by structured project management and transparent communication.
+              Comprehensive residential and commercial construction capabilities
+              backed by structured project management and transparent
+              communication.
             </p>
           </div>
 
           <div className="fp-services-grid">
             {servicesData.map((service, idx) => (
-              <div key={idx} className="fp-service-card">
+              <article key={idx} className="fp-service-card">
                 <div className="fp-service-img-wrap">
-                  <img src={service.image} alt={service.title} />
+                  <img src={service.image} alt={service.title} loading="lazy" />
                   <div className="fp-service-badge">{service.badge}</div>
                 </div>
                 <div className="fp-service-body">
-                  <div className="flex items-center gap-2 mb-3">
-                    <service.icon className="w-5 h-5 text-amber-600" />
+                  <div className="fp-service-title-row">
+                    <span className="fp-service-icon-pill" aria-hidden="true">
+                      <service.icon className="w-4 h-4" />
+                    </span>
                     <h3>{service.title}</h3>
                   </div>
                   <p>{service.text}</p>
@@ -774,79 +921,273 @@ export function ForgePointBuilders() {
                   </ul>
                   <a
                     href="#fp-contact"
-                    className="mt-auto text-sm font-bold text-amber-600 hover:text-amber-700 flex items-center gap-2"
+                    className="fp-service-cta"
                     onClick={(e) => {
                       scrollTo(e, "fp-contact");
-                      setFormProjectType(service.title);
+                      setFormProjectType(service.scopeValue);
                     }}
                   >
                     <span>Discuss This Scope</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. Filterable Projects Gallery */}
-      <section id="fp-projects" className="fp-section dark">
+      {/* 6. Interactive Pre-Con Budget Estimator */}
+      <section id="fp-estimator" className="fp-section">
+        <div className="fp-wrap">
+          <div className="fp-section-head">
+            <div className="fp-eyebrow-tag">
+              <Calculator className="w-4 h-4" />
+              Pre-Construction Calculator
+            </div>
+            <h2 className="fp-section-title">Interactive Project Budget Estimator</h2>
+            <p className="fp-section-desc">
+              Model realistic Central Texas construction ranges by project type,
+              exact target square footage, and architectural finish tier.
+            </p>
+          </div>
+
+          <div className="fp-estimator-card">
+            <div className="fp-estimator-layout">
+              <div className="fp-estimator-controls">
+                {/* 1. Project Type */}
+                <div>
+                  <div className="fp-control-label">1. Project Category</div>
+                  <div className="fp-chips-grid">
+                    {estimatorProjectTypes.map((type) => {
+                      const isActive = selectedProjectType === type.id;
+                      return (
+                        <button
+                          key={type.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          className={`fp-chip-btn${isActive ? " is-active" : ""}`}
+                          onClick={() => setSelectedProjectType(type.id)}
+                        >
+                          <div className="fp-chip-head">
+                            <span className="fp-chip-title">{type.label}</span>
+                            {isActive && <Check className="w-3.5 h-3.5 fp-chip-check" />}
+                          </div>
+                          <span className="fp-chip-sub">From ${type.baseSqFt}/SF</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 2. Square Footage (Presets + Interactive Slider) */}
+                <div>
+                  <div className="fp-control-label-row">
+                    <span className="fp-control-label">2. Target Square Footage</span>
+                    <span className="fp-sqft-readout">
+                      {sqFtValue.toLocaleString()} Sq Ft
+                    </span>
+                  </div>
+                  <div className="fp-slider-wrap">
+                    <input
+                      type="range"
+                      min={1500}
+                      max={10000}
+                      step={250}
+                      value={sqFtValue}
+                      onChange={(e) => setSqFtValue(Number(e.target.value))}
+                      aria-label="Target square footage"
+                      className="fp-range-slider"
+                    />
+                    <div className="fp-slider-scale">
+                      <span>1,500 SF</span>
+                      <span>5,000 SF</span>
+                      <span>10,000 SF</span>
+                    </div>
+                  </div>
+                  <div className="fp-chips-grid fp-chips-compact">
+                    {squareFootTiers.map((sq) => {
+                      const isActive = sqFtValue === sq.value;
+                      return (
+                        <button
+                          key={sq.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          className={`fp-chip-btn fp-chip-sm${isActive ? " is-active" : ""}`}
+                          onClick={() => setSqFtValue(sq.value)}
+                        >
+                          <span className="fp-chip-title">{sq.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 3. Finish Level */}
+                <div>
+                  <div className="fp-control-label">3. Architectural Finish Tier</div>
+                  <div className="fp-chips-grid fp-chips-3">
+                    {finishTiers.map((f) => {
+                      const isActive = selectedFinish === f.id;
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          className={`fp-chip-btn${isActive ? " is-active" : ""}`}
+                          onClick={() => setSelectedFinish(f.id)}
+                        >
+                          <div className="fp-chip-head">
+                            <span className="fp-chip-title">{f.label}</span>
+                            {isActive && <Check className="w-3.5 h-3.5 fp-chip-check" />}
+                          </div>
+                          <span className="fp-chip-sub">{f.sub}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Estimate Calculation Display */}
+              <div className="fp-estimator-display">
+                <div className="fp-est-kicker">Estimated Construction Range</div>
+                <div className="fp-price-val">
+                  {calculatedEstimate.minCompact} <span>–</span>{" "}
+                  {calculatedEstimate.maxCompact}
+                </div>
+                <div className="fp-price-exact">
+                  ${calculatedEstimate.minFull} – ${calculatedEstimate.maxFull}
+                </div>
+
+                <div className="fp-est-summary-pills">
+                  <div className="fp-est-pill">
+                    <span>Rate</span>
+                    <strong>~${calculatedEstimate.perSqFt}/SF</strong>
+                  </div>
+                  <div className="fp-est-pill">
+                    <span>Est. Schedule</span>
+                    <strong>{calculatedEstimate.timeline}</strong>
+                  </div>
+                </div>
+
+                <ul className="fp-included-list">
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Dedicated Full-Time On-Site Superintendent</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Guaranteed Line-Item Trade Contractor Bidding</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Daily Cloud Progress Logs &amp; Milestone Tracking</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>10-Year Major Structural Warranty Package</span>
+                  </li>
+                </ul>
+
+                <button
+                  type="button"
+                  className="fp-btn fp-btn-primary fp-btn-full"
+                  onClick={applyEstimateToForm}
+                >
+                  Apply Scope to Consultation
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <p className="fp-est-footnote">
+                  Ballpark index for Austin / Hill Country • Final fixed price confirmed after site walk
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Filterable Projects Gallery (with interactive Case Study Modal) */}
+      <section id="fp-projects" className="fp-section fp-section-showcase">
         <div className="fp-wrap">
           <div className="fp-section-head">
             <div className="fp-eyebrow-tag">
               <Ruler className="w-4 h-4" />
               Featured Installations
             </div>
-            <h2 className="fp-section-title text-white">Quality You Can See. Results That Last.</h2>
+            <h2 className="fp-section-title">
+              Quality You Can See. Results That Last.
+            </h2>
             <p className="fp-section-desc">
-              Explore our recent custom homes, whole-house architectural renovations, and commercial spaces across Austin and Central Texas.
+              Explore our completed custom homes, whole-house architectural
+              renovations, and commercial spaces across Austin and Central Texas.
+              Select any build to inspect specifications.
             </p>
           </div>
 
           {/* Filter Tabs */}
-          <div className="fp-projects-tabs">
-            {[
-              { id: "all", label: "All Projects" },
-              { id: "custom", label: "Custom Homes" },
-              { id: "renovation", label: "Renovations" },
-              { id: "commercial", label: "Commercial Spaces" },
-            ].map((tab) => (
+          <div className="fp-projects-tabs" role="tablist" aria-label="Filter projects">
+            {(
+              [
+                { id: "all", label: "All Projects", count: projectCounts.all },
+                { id: "custom", label: "Custom Homes", count: projectCounts.custom },
+                { id: "renovation", label: "Renovations", count: projectCounts.renovation },
+                { id: "commercial", label: "Commercial Spaces", count: projectCounts.commercial },
+              ] as const
+            ).map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                className={`fp-tab-btn ${activeTab === tab.id ? "is-active" : ""}`}
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                className={`fp-tab-btn${activeTab === tab.id ? " is-active" : ""}`}
                 onClick={() => setActiveTab(tab.id)}
               >
-                {tab.label}
+                <span>{tab.label}</span>
+                <span className="fp-tab-count">{tab.count}</span>
               </button>
             ))}
           </div>
 
-          {/* Projects Grid */}
-          <div className="fp-projects-grid">
+          {/* Projects Grid (3-col for All, balanced 2-col for filtered subsets) */}
+          <div
+            className={`fp-projects-grid${
+              filteredProjects.length <= 2 ? " is-two-col" : ""
+            }`}
+          >
             {filteredProjects.map((project, idx) => (
-              <div key={idx} className="fp-project-card">
-                <div className="fp-project-thumb">
-                  <img src={project.image} alt={project.title} />
-                  <div className="fp-project-type-tag">{project.type}</div>
-                </div>
-                <div className="fp-project-body">
-                  <div className="fp-project-loc">
-                    <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                    <span>{project.place}</span>
+              <article key={idx} className="fp-project-card">
+                <button
+                  type="button"
+                  className="fp-project-card-btn"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Inspect case study for ${project.title}`}
+                >
+                  <div className="fp-project-thumb">
+                    <img src={project.image} alt={project.title} loading="lazy" />
+                    <div className="fp-project-type-tag">{project.type}</div>
+                    <span className="fp-project-inspect-pill">
+                      Inspect Build
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
-                  <h3>{project.title}</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4">{project.desc}</p>
-                  <div className="fp-project-spec-chips">
-                    {project.specs.map((sp, sIdx) => (
-                      <span key={sIdx} className="fp-spec-badge">
-                        {sp}
-                      </span>
-                    ))}
+                  <div className="fp-project-body">
+                    <div className="fp-project-loc">
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>{project.place}</span>
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p className="fp-project-desc">{project.desc}</p>
+                    <div className="fp-project-spec-chips">
+                      {project.specs.map((sp, sIdx) => (
+                        <span key={sIdx} className="fp-spec-badge">
+                          {sp}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </div>
+                </button>
+              </article>
             ))}
           </div>
         </div>
@@ -862,40 +1203,52 @@ export function ForgePointBuilders() {
             </div>
             <h2 className="fp-section-title">A Clear Process. A Better Experience.</h2>
             <p className="fp-section-desc">
-              From our first site consultation to handing over your keys, our 5-step framework eliminates guesswork and ensures total visibility.
+              From our first site consultation to handing over your keys, our
+              5-step framework eliminates guesswork and ensures total visibility.
             </p>
           </div>
 
-          <div className="fp-process-grid">
-            {processSteps.map((step, idx) => (
-              <div key={idx} className="fp-process-card">
-                <div className="fp-step-num">{idx + 1}</div>
-                <div className="w-8 h-8 text-amber-600 mb-3">
-                  <step.icon className="w-7 h-7" />
+          <div className="fp-process-wrap">
+            <div className="fp-process-track" aria-hidden="true"></div>
+            <div className="fp-process-grid">
+              {processSteps.map((step, idx) => (
+                <div key={idx} className="fp-process-card">
+                  <div className="fp-process-top">
+                    <div className="fp-step-num">0{idx + 1}</div>
+                    <span className="fp-step-duration">{step.duration}</span>
+                  </div>
+                  <div className="fp-process-icon" aria-hidden="true">
+                    <step.icon className="w-6 h-6" />
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
                 </div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* 9. Digital Documentation & Client Portal Featurette */}
-      <section id="fp-documentation" className="fp-section sand">
+      <section id="fp-documentation" className="fp-section fp-section-alt">
         <div className="fp-wrap">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="fp-doc-grid">
             <div>
               <div className="fp-eyebrow-tag">
                 <FileText className="w-4 h-4" />
                 Client Dashboard Portal
               </div>
-              <h2 className="fp-section-title">Clarity in Every Detail. Confidence at Every Step.</h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
-                Building or remodeling your home shouldn't feel like a black box. Our cloud-based owner portal gives you 24/7 access to live jobsite photos, daily supervisor logs, budget accounting, and delivery schedules.
+              <h2 className="fp-section-title">
+                Clarity in Every Detail. Confidence at Every Step.
+              </h2>
+              <p className="fp-doc-lead">
+                Building or remodeling your home shouldn&apos;t feel like a black
+                box. Our cloud-based owner portal gives you 24/7 access to live
+                jobsite photos, daily supervisor logs, budget accounting, and
+                delivery schedules.
               </p>
 
-              <div className="space-y-4 text-sm font-medium text-slate-700">
+              <ul className="fp-doc-checklist">
                 {[
                   "Real-time daily site progress logs & 4K jobsite photos",
                   "Centralized architectural drawings, engineering permits & schedules",
@@ -903,20 +1256,24 @@ export function ForgePointBuilders() {
                   "Live budget tracking with zero hidden allowances",
                   "Direct messaging with your project manager and superintendent",
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <li key={i}>
+                    <CheckCircle2 className="w-5 h-5" />
                     <span>{text}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+            <div className="fp-doc-media">
               <img
                 src={projectDocImg}
                 alt="General Contractor Superintendent Reviewing 3D BIM Model On-Site"
-                className="w-full h-auto object-cover"
+                loading="lazy"
               />
+              <div className="fp-doc-badge-bar">
+                <span className="fp-pulse-dot" aria-hidden="true"></span>
+                <span>Live Owner Portal • Daily Logs, Gantt Milestones &amp; Cost Sync</span>
+              </div>
             </div>
           </div>
         </div>
@@ -930,100 +1287,138 @@ export function ForgePointBuilders() {
               <Star className="w-4 h-4" />
               Client Testimonials
             </div>
-            <h2 className="fp-section-title">Trusted by Homeowners & Businesses Alike</h2>
+            <h2 className="fp-section-title">
+              Trusted by Homeowners &amp; Businesses Alike
+            </h2>
             <p className="fp-section-desc">
-              Over 450 completed projects with a 99.4% client satisfaction rate across Central Texas.
+              Over 450 completed projects with a 99.4% client satisfaction rate
+              across Central Texas.
             </p>
           </div>
 
           <div className="fp-testimonials-grid">
             {testimonials.map((t, idx) => (
-              <div key={idx} className="fp-testimonial-card">
+              <article key={idx} className="fp-testimonial-card">
                 <div>
-                  <div className="fp-stars-row">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
+                  <div className="fp-testimonial-top">
+                    <div className="fp-stars-row" aria-label="5 out of 5 stars">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
+                    <span className="fp-verified-tag">{t.project}</span>
                   </div>
-                  <p className="fp-quote-copy">"{t.quote}"</p>
+                  <p className="fp-quote-copy">&ldquo;{t.quote}&rdquo;</p>
                 </div>
                 <div className="fp-author-row">
-                  <div className="fp-avatar">{t.initials}</div>
+                  <div className="fp-avatar" aria-hidden="true">
+                    {t.initials}
+                  </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">{t.name}</h4>
-                    <p className="text-xs text-slate-500">{t.place}</p>
+                    <h4 className="fp-author-name">{t.name}</h4>
+                    <p className="fp-author-place">{t.place}</p>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* 11. Consultation & Quote Request Wizard */}
-      <section id="fp-contact" className="fp-section sand">
+      <section id="fp-contact" className="fp-section fp-section-alt">
         <div className="fp-wrap">
           <div className="fp-form-wrapper">
             <div className="fp-form-grid">
-              <div>
+              <div className="fp-contact-info">
                 <div className="fp-eyebrow-tag">
                   <Mail className="w-4 h-4" />
                   Free Pre-Con Consultation
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
-                  Ready to Build <br />
-                  <span className="text-amber-600">Something Great?</span>
+                <h2 className="fp-contact-heading">
+                  Ready to Build
+                  <br />
+                  <span>Something Great?</span>
                 </h2>
-                <p className="text-slate-600 text-base leading-relaxed mb-6">
-                  Schedule a complimentary site walk and architectural discovery meeting with our principal builders. We’ll review your plans, budget, and lot feasibility.
+                <p className="fp-contact-lead">
+                  Schedule a complimentary site walk and architectural discovery
+                  meeting with our principal builders. We&apos;ll review your
+                  plans, budget, and lot feasibility.
                 </p>
 
-                <div className="space-y-4 text-sm text-slate-700 mb-8">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0" />
+                <ul className="fp-contact-perks">
+                  <li>
+                    <CheckCircle2 className="w-5 h-5" />
                     <span>Complimentary homesite feasibility evaluation</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0" />
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-5 h-5" />
                     <span>Itemized line-item budget review with zero surprises</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0" />
+                  </li>
+                  <li>
+                    <CheckCircle2 className="w-5 h-5" />
                     <span>Direct access to master builders and project managers</span>
-                  </div>
-                </div>
+                  </li>
+                </ul>
 
-                <div className="p-4 bg-white rounded-xl border border-slate-200 flex items-center gap-4">
-                  <Phone className="w-8 h-8 text-amber-600" />
+                <a href="tel:5125550198" className="fp-phone-callout">
+                  <span className="fp-phone-callout-icon" aria-hidden="true">
+                    <Phone className="w-5 h-5" />
+                  </span>
                   <div>
-                    <div className="text-xs text-slate-500">Direct Austin Office Line</div>
-                    <div className="text-base font-bold text-slate-900">(512) 555-0198</div>
+                    <div className="fp-phone-callout-label">
+                      Direct Austin Office Line
+                    </div>
+                    <div className="fp-phone-callout-num">(512) 555-0198</div>
                   </div>
-                </div>
+                </a>
               </div>
 
               {/* Form */}
               <div>
+                {scopeAppliedBanner && !formSubmitted && (
+                  <div className="fp-scope-banner" role="status">
+                    <Sparkles className="w-4 h-4" />
+                    <span>
+                      Your selected scope has been pre-filled below. Add your
+                      contact details to book your walkthrough.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setScopeAppliedBanner(false)}
+                      aria-label="Dismiss notice"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+
                 {formSubmitted ? (
-                  <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-8 text-center animate-in fade-in">
-                    <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="fp-success-box" role="status">
+                    <div className="fp-success-icon">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-2">Consultation Request Received!</h3>
-                    <p className="text-slate-600 text-sm mb-6">
-                      Thank you, <strong>{formName || "Client"}</strong>. One of our senior construction managers will contact you within <strong>24 hours</strong> to schedule your site discovery meeting.
+                    <h3>Consultation Request Received</h3>
+                    <p>
+                      Thank you, <strong>{formName || "Client"}</strong>. One of
+                      our senior construction managers will contact you within{" "}
+                      <strong>24 hours</strong> to schedule your site discovery
+                      meeting.
                     </p>
                     <button
                       type="button"
-                      className="fp-btn fp-btn-secondary-dark"
-                      onClick={() => setFormSubmitted(false)}
+                      className="fp-btn fp-btn-secondary"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setAttachedFile(null);
+                      }}
                     >
                       Send Another Inquiry
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="fp-form-row-2">
                       <div className="fp-field-group">
                         <label htmlFor="fp-name">Full Name *</label>
                         <input
@@ -1050,7 +1445,7 @@ export function ForgePointBuilders() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="fp-form-row-2">
                       <div className="fp-field-group">
                         <label htmlFor="fp-email">Email Address *</label>
                         <input
@@ -1071,17 +1466,29 @@ export function ForgePointBuilders() {
                           onChange={(e) => setFormProjectType(e.target.value)}
                           className="fp-select"
                         >
-                          <option value="Ground-Up Custom Home">Ground-Up Custom Home</option>
-                          <option value="Whole-Home Renovation">Whole-Home Renovation</option>
-                          <option value="Kitchen & Living Remodel">Kitchen & Living Remodel</option>
-                          <option value="Commercial & Tenant Buildout">Commercial & Tenant Buildout</option>
-                          <option value="Guest Casita / Outdoor Living">Guest Casita / Outdoor Living</option>
+                          <option value="Ground-Up Custom Home">
+                            Ground-Up Custom Home
+                          </option>
+                          <option value="Whole-Home Renovation">
+                            Whole-Home Renovation
+                          </option>
+                          <option value="Kitchen & Living Remodel">
+                            Kitchen &amp; Living Remodel
+                          </option>
+                          <option value="Commercial & Tenant Buildout">
+                            Commercial &amp; Tenant Buildout
+                          </option>
+                          <option value="Guest Casita / Outdoor Living">
+                            Guest Casita / Outdoor Living
+                          </option>
                         </select>
                       </div>
                     </div>
 
                     <div className="fp-field-group">
-                      <label htmlFor="fp-notes">Project Location, Lot Details & Vision</label>
+                      <label htmlFor="fp-notes">
+                        Project Location, Lot Details &amp; Vision
+                      </label>
                       <textarea
                         id="fp-notes"
                         rows={3}
@@ -1093,18 +1500,85 @@ export function ForgePointBuilders() {
                     </div>
 
                     <div className="fp-field-group">
-                      <label>Attach Blueprints or Site Surveys (Optional)</label>
-                      <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
-                        <UploadCloud className="w-8 h-8 text-amber-600 mx-auto mb-2" />
-                        <p className="text-sm text-slate-700 font-medium">
-                          Drag & drop architectural drawings or sketches, or <span className="text-amber-600 underline">browse</span>
-                        </p>
-                        <p className="text-xs text-slate-400 mt-1">Accepts PDF, DWG, JPG up to 25MB</p>
-                        <input type="file" className="hidden" />
+                      <label htmlFor="fp-blueprint-upload">
+                        Attach Blueprints or Site Surveys (Optional)
+                      </label>
+                      <div
+                        className={`fp-dropzone${isDragActive ? " is-dragging" : ""}${
+                          attachedFile ? " has-file" : ""
+                        }`}
+                        onClick={() => fileInputRef.current?.click()}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                          }
+                        }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDragActive(true);
+                        }}
+                        onDragLeave={() => setIsDragActive(false)}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          setIsDragActive(false);
+                          handleFileSelection(e.dataTransfer.files?.[0]);
+                        }}
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Upload architectural blueprints or site survey"
+                      >
+                        <input
+                          ref={fileInputRef}
+                          id="fp-blueprint-upload"
+                          type="file"
+                          accept=".pdf,.dwg,.jpg,.jpeg,.png"
+                          className="fp-sr-only"
+                          onChange={(e) => handleFileSelection(e.target.files?.[0])}
+                        />
+                        {attachedFile ? (
+                          <div className="fp-dropzone-file">
+                            <div className="fp-dropzone-file-meta">
+                              <FileText className="w-5 h-5" />
+                              <div>
+                                <strong>{attachedFile.name}</strong>
+                                <span>{attachedFile.size} • Ready to attach</span>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              className="fp-dropzone-remove"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAttachedFile(null);
+                                if (fileInputRef.current) {
+                                  fileInputRef.current.value = "";
+                                }
+                              }}
+                              aria-label="Remove attached file"
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <>
+                            <UploadCloud className="w-7 h-7 fp-dropzone-icon" />
+                            <p className="fp-dropzone-title">
+                              Drag &amp; drop architectural drawings, or{" "}
+                              <span>browse files</span>
+                            </p>
+                            <p className="fp-dropzone-hint">
+                              Accepts PDF, DWG, JPG, PNG up to 25MB
+                            </p>
+                          </>
+                        )}
                       </div>
                     </div>
 
-                    <button type="submit" className="fp-btn fp-btn-primary fp-btn-lg w-full mt-2">
+                    <button
+                      type="submit"
+                      className="fp-btn fp-btn-primary fp-btn-lg fp-btn-full"
+                    >
                       Schedule Discovery Consultation
                       <ArrowRight className="w-5 h-5" />
                     </button>
@@ -1126,7 +1600,8 @@ export function ForgePointBuilders() {
             </div>
             <h2 className="fp-section-title">Frequently Asked Questions</h2>
             <p className="fp-section-desc">
-              Clear, honest answers about building, budgeting, permitting, and timelines in Central Texas.
+              Clear, honest answers about building, budgeting, permitting, and
+              timelines in Central Texas.
             </p>
           </div>
 
@@ -1134,7 +1609,10 @@ export function ForgePointBuilders() {
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className={`fp-faq-card ${isOpen ? "is-open" : ""}`}>
+                <div
+                  key={idx}
+                  className={`fp-faq-card${isOpen ? " is-open" : ""}`}
+                >
                   <button
                     type="button"
                     className="fp-faq-btn"
@@ -1144,7 +1622,9 @@ export function ForgePointBuilders() {
                     <span>{faq.q}</span>
                     <ChevronDown className="w-5 h-5" />
                   </button>
-                  {isOpen && <div className="fp-faq-body">{faq.a}</div>}
+                  <div className="fp-faq-panel" aria-hidden={!isOpen}>
+                    <div className="fp-faq-body">{faq.a}</div>
+                  </div>
                 </div>
               );
             })}
@@ -1157,17 +1637,26 @@ export function ForgePointBuilders() {
         <div className="fp-wrap">
           <div className="fp-footer-grid">
             <div className="fp-footer-col">
-              <div className="fp-logo mb-4">
-                <div className="fp-logo-mark">F</div>
+              <a
+                href="#fp-home"
+                className="fp-logo fp-footer-logo"
+                onClick={(e) => scrollTo(e, "fp-home")}
+              >
+                <div className="fp-logo-mark" aria-hidden="true">
+                  F
+                </div>
                 <div className="fp-logo-text">
-                  ForgePoint<br />
+                  ForgePoint
+                  <br />
                   <span>Builders</span>
                 </div>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed mb-6 max-w-sm">
-                Premier general contracting and custom architectural building. Dedicated to structural integrity, transparent budgeting, and lasting craftsmanship across Central Texas.
+              </a>
+              <p className="fp-footer-about">
+                Premier general contracting and custom architectural building.
+                Dedicated to structural integrity, transparent budgeting, and
+                lasting craftsmanship across Central Texas.
               </p>
-              <div className="text-xs text-amber-500 font-bold">
+              <div className="fp-footer-license">
                 Texas General Contractor License #884920
               </div>
             </div>
@@ -1175,56 +1664,189 @@ export function ForgePointBuilders() {
             <div className="fp-footer-col">
               <h4>Build Capabilities</h4>
               <ul className="fp-footer-links">
-                <li><a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>Custom Luxury Homes</a></li>
-                <li><a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>Whole-Home Renovations</a></li>
-                <li><a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>Commercial Tenant Buildouts</a></li>
-                <li><a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>Architectural Kitchen Remodels</a></li>
-                <li><a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>Pre-Con Feasibility Walks</a></li>
+                <li>
+                  <a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>
+                    Custom Luxury Homes
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>
+                    Whole-Home Renovations
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>
+                    Commercial Tenant Buildouts
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-services" onClick={(e) => scrollTo(e, "fp-services")}>
+                    Outdoor Living &amp; Casitas
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-estimator" onClick={(e) => scrollTo(e, "fp-estimator")}>
+                    Pre-Con Feasibility Walks
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="fp-footer-col">
               <h4>Quick Navigation</h4>
               <ul className="fp-footer-links">
-                <li><a href="#fp-estimator" onClick={(e) => scrollTo(e, "fp-estimator")}>Budget Estimator</a></li>
-                <li><a href="#fp-projects" onClick={(e) => scrollTo(e, "fp-projects")}>Completed Work Gallery</a></li>
-                <li><a href="#fp-process" onClick={(e) => scrollTo(e, "fp-process")}>Our 5-Step Process</a></li>
-                <li><a href="#fp-documentation" onClick={(e) => scrollTo(e, "fp-documentation")}>Owner Portal</a></li>
-                <li><a href="#fp-faq" onClick={(e) => scrollTo(e, "fp-faq")}>Contractor FAQs</a></li>
+                <li>
+                  <a href="#fp-estimator" onClick={(e) => scrollTo(e, "fp-estimator")}>
+                    Budget Estimator
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-projects" onClick={(e) => scrollTo(e, "fp-projects")}>
+                    Completed Work Gallery
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-process" onClick={(e) => scrollTo(e, "fp-process")}>
+                    Our 5-Step Process
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#fp-documentation"
+                    onClick={(e) => scrollTo(e, "fp-documentation")}
+                  >
+                    Owner Portal
+                  </a>
+                </li>
+                <li>
+                  <a href="#fp-faq" onClick={(e) => scrollTo(e, "fp-faq")}>
+                    Contractor FAQs
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="fp-footer-col">
-              <h4>Studio & Contact</h4>
-              <div className="flex flex-col gap-3 text-sm text-slate-300">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-1" />
-                  <span>ForgePoint Design & Build Center<br />3200 West Lake Dr, Suite 400<br />Austin, TX 78746</span>
+              <h4>Studio &amp; Contact</h4>
+              <div className="fp-footer-contact-list">
+                <div className="fp-footer-contact-item">
+                  <MapPin className="w-4 h-4" />
+                  <span>
+                    ForgePoint Design &amp; Build Center
+                    <br />
+                    3200 West Lake Dr, Suite 400
+                    <br />
+                    Austin, TX 78746
+                  </span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>Austin Studio: <strong>(512) 555-0198</strong></span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-amber-500 shrink-0" />
+                <a href="tel:5125550198" className="fp-footer-contact-item">
+                  <Phone className="w-4 h-4" />
+                  <span>
+                    Austin Studio: <strong>(512) 555-0198</strong>
+                  </span>
+                </a>
+                <a
+                  href="mailto:inquiry@forgepointbuilders.com"
+                  className="fp-footer-contact-item"
+                >
+                  <Mail className="w-4 h-4" />
                   <span>inquiry@forgepointbuilders.com</span>
-                </div>
+                </a>
               </div>
             </div>
           </div>
 
           <div className="fp-footer-bottom">
             <div>
-              © {new Date().getFullYear()} ForgePoint Builders Corp. All rights reserved.
+              © {new Date().getFullYear()} ForgePoint Builders Corp. All rights
+              reserved.
             </div>
-            <div className="flex items-center gap-6 text-slate-400">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">Warranty Guidelines</a>
+            <div className="fp-footer-legal">
+              <a href="#fp-documentation" onClick={(e) => scrollTo(e, "fp-documentation")}>
+                Documentation Standards
+              </a>
+              <a href="#fp-faq" onClick={(e) => scrollTo(e, "fp-faq")}>
+                10-Yr Warranty Terms
+              </a>
+              <a href="#fp-contact" onClick={(e) => scrollTo(e, "fp-contact")}>
+                Schedule Site Walk
+              </a>
             </div>
           </div>
         </div>
       </footer>
+
+      {/* Project Case Study Modal */}
+      {selectedProject && (
+        <div
+          className="fp-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="fp-modal-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div className="fp-modal-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="fp-modal-close"
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="fp-modal-media">
+              <img src={selectedProject.image} alt={selectedProject.title} />
+              <span className="fp-project-type-tag">{selectedProject.type}</span>
+            </div>
+            <div className="fp-modal-body">
+              <div className="fp-modal-meta">
+                <span>
+                  <MapPin className="w-3.5 h-3.5" />
+                  {selectedProject.place}
+                </span>
+                <span>
+                  <Calendar className="w-3.5 h-3.5" />
+                  {selectedProject.timeline}
+                </span>
+              </div>
+              <h3 id="fp-modal-title">{selectedProject.title}</h3>
+              <p className="fp-modal-desc">{selectedProject.desc}</p>
+
+              <div className="fp-modal-highlights">
+                <div className="fp-modal-highlights-title">
+                  Architectural Scope &amp; Craftsmanship
+                </div>
+                <ul>
+                  {selectedProject.highlights.map((item, idx) => (
+                    <li key={idx}>
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="fp-modal-actions">
+                <button
+                  type="button"
+                  className="fp-btn fp-btn-primary"
+                  onClick={() => applyProjectToForm(selectedProject)}
+                >
+                  Request Similar Build
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  className="fp-btn fp-btn-secondary"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  Back to Gallery
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1232,27 +1854,86 @@ export function ForgePointBuilders() {
 export default ForgePointBuilders;
 
 const css = `
-  /* ForgePoint Builders - Premier Architectural General Contracting Design System & Theme Engine */
+  /* ==========================================================================
+     ForgePoint Builders — Architectural General Contracting Design System
+     Full Light, Dark, Original, Preset Accent & Custom Background Support
+     ========================================================================== */
 
   .fp-site {
-    --fp-navy-dark: #071320;
-    --fp-navy: #0c2031;
-    --fp-navy-surface: #112a40;
-    --fp-navy-elevated: #183753;
-    --fp-forge-orange: #ea580c;
-    --fp-forge-amber: #f97316;
-    --fp-forge-glow: rgba(234, 88, 12, 0.25);
-    --fp-limestone: #fbf9f5;
-    --fp-limestone-card: #f4efe6;
-    --fp-stone-border: rgba(0, 0, 0, 0.08);
-    --fp-dark-border: rgba(255, 255, 255, 0.1);
-    --fp-text-dark: #0f172a;
-    --fp-text-muted-dark: #475569;
-    --fp-text-light: #f8fafc;
-    --fp-text-muted-light: #94a3b8;
+    /* Core Brand Accents */
+    --fp-accent: #ea580c;
+    --fp-accent-hover: #c2410c;
+    --fp-accent-bright: #f97316;
+    --fp-accent-soft: rgba(234, 88, 12, 0.11);
+    --fp-accent-border: rgba(234, 88, 12, 0.35);
+    --fp-accent-glow: rgba(234, 88, 12, 0.28);
 
-    color: var(--fp-text-dark);
-    background-color: var(--fp-limestone);
+    /* Semantic Surface & Text Tokens (Author Original Default) */
+    --fp-bg-page: #fbf9f5;
+    --fp-bg-alt: #f3ede3;
+    --fp-bg-card: #ffffff;
+    --fp-bg-subtle: #f7f3ec;
+    --fp-bg-hover: #efe8dc;
+    --fp-text-primary: #0f172a;
+    --fp-text-secondary: #334155;
+    --fp-text-muted: #5b6779;
+    --fp-border: rgba(15, 23, 42, 0.1);
+    --fp-border-strong: rgba(15, 23, 42, 0.18);
+    --fp-shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.04);
+    --fp-shadow-md: 0 18px 44px rgba(15, 23, 42, 0.08);
+    --fp-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+
+    /* Architectural Chrome & Contrast Bands (Original uses deep navy) */
+    --fp-topbar-bg: #071320;
+    --fp-topbar-text: #cbd5e1;
+    --fp-topbar-border: rgba(255, 255, 255, 0.1);
+    --fp-topbar-pill-bg: rgba(255, 255, 255, 0.07);
+    --fp-topbar-pill-text: #f8fafc;
+
+    --fp-header-bg: rgba(12, 32, 49, 0.94);
+    --fp-header-text: #ffffff;
+    --fp-header-muted: #cbd5e1;
+    --fp-header-border: rgba(255, 255, 255, 0.1);
+
+    --fp-drawer-bg: #071320;
+    --fp-drawer-text: #f8fafc;
+    --fp-drawer-muted: #94a3b8;
+    --fp-drawer-border: rgba(255, 255, 255, 0.1);
+
+    /* Showcase Band (#fp-projects) */
+    --fp-showcase-bg: #071320;
+    --fp-showcase-card: #0f2438;
+    --fp-showcase-text: #f8fafc;
+    --fp-showcase-muted: #cbd5e1;
+    --fp-showcase-border: rgba(255, 255, 255, 0.11);
+    --fp-showcase-chip-bg: rgba(255, 255, 255, 0.08);
+
+    /* Estimator Readout Card */
+    --fp-readout-bg: #0c2031;
+    --fp-readout-surface: rgba(255, 255, 255, 0.07);
+    --fp-readout-text: #ffffff;
+    --fp-readout-muted: #cbd5e1;
+    --fp-readout-border: rgba(255, 255, 255, 0.12);
+
+    /* Footer */
+    --fp-footer-bg: #071320;
+    --fp-footer-text: #cbd5e1;
+    --fp-footer-heading: #ffffff;
+    --fp-footer-muted: #94a3b8;
+    --fp-footer-border: rgba(255, 255, 255, 0.1);
+
+    /* Step / Avatar contrast badge */
+    --fp-badge-dark-bg: #0c2031;
+    --fp-badge-dark-text: #ffffff;
+
+    /* Success semantic state */
+    --fp-success-bg: #ecfdf5;
+    --fp-success-border: #86efac;
+    --fp-success-icon-bg: #d1fae5;
+    --fp-success-icon-color: #059669;
+
+    color: var(--fp-text-primary);
+    background-color: var(--fp-bg-page);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: clip;
     line-height: 1.6;
@@ -1268,8 +1949,25 @@ const css = `
     color: inherit;
   }
 
+  .fp-site :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--fp-accent);
+    outline-offset: 2px;
+  }
+
+  .fp-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .fp-wrap {
-    width: min(1380px, calc(100% - 64px));
+    width: min(1320px, calc(100% - 64px));
     margin-inline: auto;
   }
 
@@ -1282,12 +1980,17 @@ const css = `
   /* Animations */
   @keyframes fpPulse {
     0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.08); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 0.65; }
   }
 
-  @keyframes fpFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+  @keyframes fpFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fpModalPop {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
   .fp-pulse-dot {
@@ -1295,19 +1998,22 @@ const css = `
     height: 8px;
     border-radius: 50%;
     background-color: #10b981;
-    box-shadow: 0 0 10px #10b981;
-    animation: fpPulse 2s infinite;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
+    animation: fpPulse 2.2s infinite;
     display: inline-block;
+    flex-shrink: 0;
   }
 
-  /* Top Builder Status Bar */
+  /* ==========================================================================
+     1. TOP BUILDER STATUS BAR
+     ========================================================================== */
   .fp-topbar {
-    background: var(--fp-navy-dark);
-    color: var(--fp-text-muted-light);
-    border-bottom: 1px solid var(--fp-dark-border);
+    background: var(--fp-topbar-bg);
+    color: var(--fp-topbar-text);
+    border-bottom: 1px solid var(--fp-topbar-border);
     font-size: 0.8125rem;
-    padding: 8px 0;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    padding: 9px 0;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   }
 
   .fp-topbar-content {
@@ -1318,76 +2024,113 @@ const css = `
     gap: 12px;
   }
 
+  .fp-topbar-left,
+  .fp-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
   .fp-topbar-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 3px 10px;
+    background: var(--fp-topbar-pill-bg);
+    border: 1px solid var(--fp-topbar-border);
+    padding: 3px 11px;
     border-radius: 9999px;
-    color: #ffffff;
+    color: var(--fp-topbar-pill-text);
     font-weight: 600;
     font-size: 0.75rem;
   }
 
-  /* Sticky Header & Nav */
+  .fp-topbar-region {
+    font-size: 0.75rem;
+    opacity: 0.85;
+  }
+
+  .fp-topbar-studio {
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .fp-topbar-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--fp-accent-bright);
+    transition: opacity 0.2s ease;
+  }
+
+  .fp-topbar-phone:hover {
+    opacity: 0.85;
+  }
+
+  /* ==========================================================================
+     2. STICKY HEADER & MOBILE DRAWER
+     ========================================================================== */
   .fp-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(12, 32, 49, 0.94);
+    background: var(--fp-header-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--fp-dark-border);
-    color: #ffffff;
-    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--fp-header-border);
+    color: var(--fp-header-text);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
   .fp-header.is-scrolled {
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
 
   .fp-nav {
-    height: 84px;
+    height: 78px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
 
   .fp-logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 12px;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--fp-header-text);
     letter-spacing: -0.02em;
+    flex-shrink: 0;
   }
 
   .fp-logo-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--fp-forge-orange) 0%, #c2410c 100%);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--fp-accent) 0%, var(--fp-accent-hover) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     color: #ffffff;
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 900;
-    box-shadow: 0 4px 14px var(--fp-forge-glow);
-    transition: background 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 14px var(--fp-accent-glow);
+    flex-shrink: 0;
   }
 
   .fp-logo-text {
-    line-height: 1.1;
+    line-height: 1.08;
   }
 
   .fp-logo-text span {
-    color: var(--fp-forge-amber);
-    font-weight: 400;
-    transition: color 0.25s ease;
+    color: var(--fp-accent-bright);
+    font-weight: 600;
+    font-size: 0.92rem;
   }
 
   .fp-nav-links {
@@ -1397,17 +2140,18 @@ const css = `
   }
 
   .fp-nav-links a {
-    color: var(--fp-text-muted-light);
-    font-size: 0.9375rem;
+    color: var(--fp-header-muted);
+    font-size: 0.875rem;
     font-weight: 600;
     transition: color 0.2s ease;
     position: relative;
     padding: 8px 0;
+    white-space: nowrap;
   }
 
   .fp-nav-links a:hover,
   .fp-nav-links a.active {
-    color: #ffffff;
+    color: var(--fp-header-text);
   }
 
   .fp-nav-links a.active::after {
@@ -1417,73 +2161,10 @@ const css = `
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--fp-forge-orange);
+    background: var(--fp-accent);
     border-radius: 2px;
   }
 
-  /* Buttons */
-  .fp-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-weight: 700;
-    border-radius: 8px;
-    font-size: 0.9375rem;
-    padding: 13px 26px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    white-space: nowrap;
-    line-height: 1;
-  }
-
-  .fp-btn-primary {
-    background: var(--fp-forge-orange);
-    color: #ffffff;
-    box-shadow: 0 4px 16px var(--fp-forge-glow);
-  }
-
-  .fp-btn-primary:hover {
-    background: #c2410c;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px var(--fp-forge-glow);
-  }
-
-  .fp-btn-outline {
-    background: transparent;
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-
-  .fp-btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: #ffffff;
-    transform: translateY(-2px);
-  }
-
-  .fp-btn-secondary-dark {
-    background: var(--fp-navy);
-    color: #ffffff;
-    border: 1px solid var(--fp-navy-surface);
-  }
-
-  .fp-btn-secondary-dark:hover {
-    background: var(--fp-navy-surface);
-    transform: translateY(-2px);
-  }
-
-  .fp-btn-sm {
-    padding: 9px 18px;
-    font-size: 0.8125rem;
-  }
-
-  .fp-btn-lg {
-    padding: 16px 34px;
-    font-size: 1.0625rem;
-  }
-
-  /* Nav actions container */
   .fp-nav-actions {
     display: flex;
     align-items: center;
@@ -1491,93 +2172,79 @@ const css = `
     flex-shrink: 0;
   }
 
-  /* Hamburger button */
   .fp-hamburger {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+    background: var(--fp-topbar-pill-bg);
+    border: 1px solid var(--fp-header-border);
+    color: var(--fp-header-text);
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background-color 0.2s ease;
   }
 
-  .fp-hamburger:hover {
-    background: rgba(255, 255, 255, 0.16);
-  }
-
-  /* Mobile overlay backdrop */
   .fp-mobile-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(2, 6, 23, 0.62);
     backdrop-filter: blur(4px);
     z-index: 98;
     animation: fpFadeIn 0.2s ease;
   }
 
-  @keyframes fpFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* Mobile slide-in drawer */
   .fp-mobile-drawer {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
     width: min(360px, 88vw);
-    background: var(--fp-navy-dark);
-    border-left: 1px solid var(--fp-dark-border);
+    background: var(--fp-drawer-bg);
+    color: var(--fp-drawer-text);
+    border-left: 1px solid var(--fp-drawer-border);
     z-index: 99;
     display: flex;
     flex-direction: column;
     transform: translateX(100%);
-    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
   }
 
   .fp-mobile-drawer.is-open {
     transform: translateX(0);
-    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
   }
 
   .fp-mobile-drawer-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--fp-dark-border);
-    flex-shrink: 0;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--fp-drawer-border);
+  }
+
+  .fp-mobile-drawer .fp-logo {
+    color: var(--fp-drawer-text);
   }
 
   .fp-drawer-close {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    background: transparent;
+    border: 1px solid var(--fp-drawer-border);
+    color: var(--fp-drawer-text);
     cursor: pointer;
-    transition: background 0.2s ease;
   }
 
-  .fp-drawer-close:hover {
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  /* Mobile nav links list */
   .fp-mobile-nav {
     flex: 1;
     overflow-y: auto;
-    padding: 16px 0;
+    padding: 12px 0;
     display: flex;
     flex-direction: column;
   }
@@ -1587,44 +2254,31 @@ const css = `
     align-items: center;
     justify-content: space-between;
     padding: 15px 24px;
-    font-size: 1rem;
+    font-size: 0.975rem;
     font-weight: 700;
-    color: var(--fp-text-muted-light);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.18s ease;
-  }
-
-  .fp-mobile-nav-link svg {
-    opacity: 0.3;
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    color: var(--fp-drawer-muted);
+    border-bottom: 1px solid var(--fp-drawer-border);
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   .fp-mobile-nav-link:hover,
   .fp-mobile-nav-link.active {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--fp-drawer-text);
+    background: var(--fp-accent-soft);
   }
 
   .fp-mobile-nav-link.active {
-    color: var(--fp-forge-amber);
-    border-left: 3px solid var(--fp-forge-orange);
+    color: var(--fp-accent-bright);
+    border-left: 3px solid var(--fp-accent);
     padding-left: 21px;
   }
 
-  .fp-mobile-nav-link:hover svg,
-  .fp-mobile-nav-link.active svg {
-    opacity: 1;
-    transform: translateX(3px);
-  }
-
-  /* Mobile drawer footer */
   .fp-mobile-drawer-footer {
-    padding: 24px;
-    border-top: 1px solid var(--fp-dark-border);
+    padding: 20px 22px;
+    border-top: 1px solid var(--fp-drawer-border);
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    flex-shrink: 0;
+    gap: 14px;
   }
 
   .fp-mobile-contact-info {
@@ -1638,23 +2292,90 @@ const css = `
     gap: 8px;
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--fp-forge-amber);
-    transition: color 0.2s ease;
+    color: var(--fp-accent-bright);
   }
 
-  .fp-mobile-phone:hover {
-    color: var(--fp-forge-orange);
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
+  .fp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-weight: 700;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    padding: 13px 24px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+    line-height: 1.1;
   }
 
-  /* Hero Section */
+  .fp-btn-full {
+    width: 100%;
+  }
+
+  .fp-btn-primary {
+    background: var(--fp-accent);
+    color: #ffffff;
+    box-shadow: 0 6px 20px var(--fp-accent-glow);
+  }
+
+  .fp-btn-primary:hover {
+    background: var(--fp-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px var(--fp-accent-glow);
+  }
+
+  .fp-btn-hero-outline {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .fp-btn-hero-outline:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .fp-btn-secondary {
+    background: var(--fp-bg-subtle);
+    color: var(--fp-text-primary);
+    border: 1px solid var(--fp-border-strong);
+  }
+
+  .fp-btn-secondary:hover {
+    background: var(--fp-bg-hover);
+    transform: translateY(-1px);
+  }
+
+  .fp-btn-sm {
+    padding: 10px 18px;
+    font-size: 0.8125rem;
+  }
+
+  .fp-btn-lg {
+    padding: 15px 30px;
+    font-size: 1rem;
+  }
+
+  /* ==========================================================================
+     3. HERO SECTION
+     ========================================================================== */
   .fp-hero {
     position: relative;
-    min-height: 640px;
+    min-height: 620px;
     display: flex;
     align-items: center;
     color: #ffffff;
     overflow: hidden;
-    background: var(--fp-navy-dark);
+    background: #071320;
+    padding: 76px 0;
   }
 
   .fp-hero-bg-img {
@@ -1663,93 +2384,169 @@ const css = `
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.03);
-    transition: transform 10s ease-out;
+    transform: scale(1.02);
   }
 
   .fp-hero-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-      90deg,
+      95deg,
       rgba(7, 19, 32, 0.94) 0%,
-      rgba(7, 19, 32, 0.82) 42%,
-      rgba(7, 19, 32, 0.35) 80%,
-      rgba(7, 19, 32, 0.15) 100%
+      rgba(7, 19, 32, 0.82) 48%,
+      rgba(7, 19, 32, 0.45) 82%,
+      rgba(7, 19, 32, 0.3) 100%
     );
   }
 
-  .fp-hero-content {
+  .fp-hero-grid {
     position: relative;
     z-index: 2;
-    max-width: 720px;
-    padding: 80px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: 40px;
+    align-items: end;
+  }
+
+  .fp-hero-content {
+    max-width: 680px;
   }
 
   .fp-hero-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(234, 88, 12, 0.15);
-    border: 1px solid rgba(234, 88, 12, 0.35);
-    color: var(--fp-forge-amber);
-    font-size: 0.8125rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    padding: 6px 14px;
+    padding: 7px 14px;
     border-radius: 9999px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+  }
+
+  .fp-hero-eyebrow svg {
+    color: var(--fp-accent-bright);
   }
 
   .fp-hero-title {
-    font-size: clamp(2.6rem, 4.5vw, 4.25rem);
+    font-size: clamp(2.5rem, 4.4vw, 4.1rem);
     font-weight: 900;
-    line-height: 1.08;
+    line-height: 1.07;
     letter-spacing: -0.035em;
-    margin-bottom: 24px;
+    margin: 0 0 22px;
+    color: #ffffff;
   }
 
   .fp-hero-title span {
-    color: var(--fp-forge-amber);
+    color: var(--fp-accent-bright);
   }
 
   .fp-hero-desc {
-    font-size: 1.125rem;
-    color: var(--fp-text-muted-light);
-    line-height: 1.7;
-    margin-bottom: 36px;
+    font-size: 1.075rem;
+    color: #e2e8f0;
+    line-height: 1.72;
+    margin: 0 0 34px;
+    max-width: 600px;
   }
 
   .fp-hero-actions {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
   }
 
-  .fp-hero-floating-spec {
-    position: absolute;
-    bottom: 40px;
-    right: 60px;
-    background: rgba(7, 19, 32, 0.88);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 16px;
-    padding: 20px 24px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  .fp-hero-aside {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .fp-hero-proof-card {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(7, 19, 32, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .fp-hero-proof-top {
     display: flex;
     align-items: center;
-    gap: 16px;
-    z-index: 3;
-    animation: fpFloat 6s ease-in-out infinite;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 16px;
   }
 
-  /* Stats Ribbon */
+  .fp-hero-proof-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--fp-accent-soft);
+    border: 1px solid var(--fp-accent-border);
+    color: var(--fp-accent-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .fp-hero-proof-title {
+    font-size: 0.9375rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .fp-hero-proof-sub {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  .fp-hero-proof-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .fp-hero-proof-metrics > div {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .fp-hero-proof-metrics strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .fp-hero-proof-metrics span {
+    display: block;
+    font-size: 0.6875rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  /* ==========================================================================
+     4. STATS RIBBON
+     ========================================================================== */
   .fp-stats-ribbon {
-    background: #ffffff;
-    border-bottom: 1px solid var(--fp-stone-border);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    background: var(--fp-bg-card);
+    border-bottom: 1px solid var(--fp-border);
+    box-shadow: var(--fp-shadow-sm);
     transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
@@ -1759,11 +2556,11 @@ const css = `
   }
 
   .fp-stat-cell {
-    padding: 32px 28px;
+    padding: 28px 24px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    border-right: 1px solid var(--fp-stone-border);
+    gap: 16px;
+    border-right: 1px solid var(--fp-border);
   }
 
   .fp-stat-cell:last-child {
@@ -1771,11 +2568,11 @@ const css = `
   }
 
   .fp-stat-icon {
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     border-radius: 12px;
-    background: rgba(234, 88, 12, 0.1);
-    color: var(--fp-forge-orange);
+    background: var(--fp-accent-soft);
+    color: var(--fp-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1783,231 +2580,120 @@ const css = `
   }
 
   .fp-stat-info h3 {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
     font-weight: 900;
-    color: var(--fp-navy);
+    color: var(--fp-text-primary);
     line-height: 1;
-    margin-bottom: 4px;
-    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
   }
 
   .fp-stat-info p {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--fp-text-muted-dark);
+    color: var(--fp-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     margin: 0;
   }
 
-  /* Section Common */
+  /* ==========================================================================
+     SECTION LAYOUT COMMON
+     ========================================================================== */
   .fp-section {
-    padding: 96px 0;
-    transition: background-color 0.25s ease;
+    padding: 92px 0;
+    background: var(--fp-bg-page);
+    color: var(--fp-text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  .fp-section.dark {
-    background: var(--fp-navy-dark);
-    color: #ffffff;
+  .fp-section-alt {
+    background: var(--fp-bg-alt);
   }
 
-  .fp-section.sand {
-    background: var(--fp-limestone-card);
+  .fp-section-showcase {
+    background: var(--fp-showcase-bg);
+    color: var(--fp-showcase-text);
   }
 
   .fp-section-head {
     text-align: center;
-    max-width: 700px;
-    margin: 0 auto 60px;
+    max-width: 680px;
+    margin: 0 auto 54px;
   }
 
   .fp-eyebrow-tag {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     font-weight: 800;
-    color: var(--fp-forge-orange);
+    color: var(--fp-accent);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin-bottom: 14px;
-  }
-
-  .fp-section-title {
-    font-size: clamp(2rem, 3.2vw, 2.75rem);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-
-  .fp-section-desc {
-    font-size: 1.0625rem;
-    color: var(--fp-text-muted-dark);
-    line-height: 1.7;
-  }
-
-  .fp-section.dark .fp-section-desc {
-    color: var(--fp-text-muted-light);
-  }
-
-  /* Estimator Interactive Tool */
-  .fp-estimator-card {
-    background: #ffffff;
-    border-radius: 24px;
-    border: 1px solid var(--fp-stone-border);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
-    padding: 44px;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
-  }
-
-  .fp-estimator-layout {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .fp-estimator-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .fp-control-label {
-    font-size: 0.875rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--fp-navy);
     margin-bottom: 12px;
   }
 
-  .fp-chips-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
+  .fp-section-showcase .fp-eyebrow-tag {
+    color: var(--fp-accent-bright);
   }
 
-  .fp-chip-btn {
-    background: var(--fp-limestone);
-    border: 1px solid var(--fp-stone-border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .fp-chip-btn:hover {
-    border-color: var(--fp-forge-orange);
-    background: #ffffff;
-  }
-
-  .fp-chip-btn.is-active {
-    background: rgba(234, 88, 12, 0.08);
-    border-color: var(--fp-forge-orange);
-    box-shadow: 0 0 0 2px var(--fp-forge-orange);
-  }
-
-  .fp-chip-title {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--fp-navy);
-  }
-
-  .fp-chip-sub {
-    font-size: 0.75rem;
-    color: var(--fp-text-muted-dark);
-  }
-
-  .fp-estimator-display {
-    background: var(--fp-navy);
-    color: #ffffff;
-    border-radius: 20px;
-    padding: 36px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .fp-estimator-display::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--fp-forge-orange), #fbbf24);
-  }
-
-  .fp-price-val {
-    font-size: 2.5rem;
+  .fp-section-title {
+    font-size: clamp(1.9rem, 3.1vw, 2.65rem);
     font-weight: 900;
-    color: #ffffff;
-    margin: 16px 0 8px;
     letter-spacing: -0.03em;
+    line-height: 1.14;
+    margin: 0 0 14px;
+    color: var(--fp-text-primary);
   }
 
-  .fp-price-val span {
-    color: var(--fp-forge-amber);
+  .fp-section-showcase .fp-section-title {
+    color: var(--fp-showcase-text);
   }
 
-  .fp-included-list {
-    text-align: left;
-    margin: 24px 0 28px;
-    padding: 16px 0;
-    border-top: 1px solid var(--fp-dark-border);
-    border-bottom: 1px solid var(--fp-dark-border);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 0.875rem;
-    color: var(--fp-text-muted-light);
+  .fp-section-desc {
+    font-size: 1.025rem;
+    color: var(--fp-text-muted);
+    line-height: 1.7;
+    margin: 0;
   }
 
-  .fp-included-list li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .fp-section-showcase .fp-section-desc {
+    color: var(--fp-showcase-muted);
   }
 
-  .fp-included-list li svg {
-    color: var(--fp-forge-amber);
-    flex-shrink: 0;
-  }
-
-  /* Services Grid */
+  /* ==========================================================================
+     5. SERVICES GRID (6-card 3x2 balanced grid)
+     ========================================================================== */
   .fp-services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
 
   .fp-service-card {
-    background: #ffffff;
+    background: var(--fp-bg-card);
     border-radius: 18px;
-    border: 1px solid var(--fp-stone-border);
+    border: 1px solid var(--fp-border);
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    box-shadow: var(--fp-shadow-sm);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
   }
 
   .fp-service-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(234, 88, 12, 0.4);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    transform: translateY(-5px);
+    border-color: var(--fp-accent-border);
+    box-shadow: var(--fp-shadow-md);
   }
 
   .fp-service-img-wrap {
     position: relative;
-    height: 230px;
+    height: 215px;
     overflow: hidden;
+    background: var(--fp-bg-subtle);
   }
 
   .fp-service-img-wrap img {
@@ -2018,125 +2704,467 @@ const css = `
   }
 
   .fp-service-card:hover .fp-service-img-wrap img {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 
   .fp-service-badge {
     position: absolute;
-    top: 16px;
-    left: 16px;
-    background: rgba(7, 19, 32, 0.85);
+    top: 14px;
+    left: 14px;
+    background: rgba(7, 19, 32, 0.86);
     backdrop-filter: blur(8px);
     color: #ffffff;
-    padding: 4px 12px;
-    border-radius: 6px;
-    font-size: 0.75rem;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.72rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
   .fp-service-body {
-    padding: 28px;
+    padding: 24px 26px 26px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
-  .fp-service-body h3 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--fp-navy);
+  .fp-service-title-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
     margin-bottom: 12px;
   }
 
+  .fp-service-icon-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--fp-accent-soft);
+    color: var(--fp-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .fp-service-body h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--fp-text-primary);
+    margin: 0;
+    line-height: 1.25;
+  }
+
   .fp-service-body p {
-    color: var(--fp-text-muted-dark);
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    color: var(--fp-text-muted);
+    font-size: 0.9125rem;
+    line-height: 1.62;
+    margin: 0 0 18px;
   }
 
   .fp-service-bullets {
     list-style: none;
     padding: 0;
-    margin: 0 0 24px 0;
+    margin: 0 0 22px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 0.875rem;
-    color: var(--fp-text-muted-dark);
+    gap: 9px;
+    font-size: 0.85rem;
+    color: var(--fp-text-secondary);
   }
 
   .fp-service-bullets li {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
   }
 
   .fp-service-bullets li svg {
-    color: var(--fp-forge-orange);
+    color: var(--fp-accent);
     width: 16px;
     height: 16px;
     flex-shrink: 0;
+    margin-top: 3px;
   }
 
-  /* Projects Filterable Showcase */
+  .fp-service-cta {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--fp-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: var(--fp-accent);
+    transition: gap 0.2s ease, color 0.2s ease;
+  }
+
+  .fp-service-cta:hover {
+    color: var(--fp-accent-hover);
+    gap: 11px;
+  }
+
+  /* ==========================================================================
+     6. INTERACTIVE PRE-CON COST ESTIMATOR
+     ========================================================================== */
+  .fp-estimator-card {
+    background: var(--fp-bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--fp-border);
+    box-shadow: var(--fp-shadow-md);
+    padding: 40px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .fp-estimator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(300px, 0.78fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .fp-estimator-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    justify-content: center;
+  }
+
+  .fp-control-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .fp-control-label-row .fp-control-label {
+    margin-bottom: 0;
+  }
+
+  .fp-control-label {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fp-text-primary);
+    margin-bottom: 12px;
+  }
+
+  .fp-sqft-readout {
+    font-size: 0.9375rem;
+    font-weight: 800;
+    color: var(--fp-accent);
+    background: var(--fp-accent-soft);
+    border: 1px solid var(--fp-accent-border);
+    padding: 3px 11px;
+    border-radius: 9999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fp-slider-wrap {
+    margin-bottom: 14px;
+  }
+
+  .fp-range-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--fp-bg-hover);
+    accent-color: var(--fp-accent);
+    cursor: pointer;
+  }
+
+  .fp-slider-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--fp-text-muted);
+    margin-top: 6px;
+  }
+
+  .fp-chips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+
+  .fp-chips-compact {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .fp-chips-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fp-chip-btn {
+    background: var(--fp-bg-subtle);
+    border: 1.5px solid var(--fp-border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fp-chip-sm {
+    padding: 10px 12px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fp-chip-btn:hover {
+    border-color: var(--fp-accent-border);
+    background: var(--fp-bg-hover);
+  }
+
+  .fp-chip-btn.is-active {
+    background: var(--fp-accent-soft);
+    border-color: var(--fp-accent);
+    box-shadow: 0 0 0 1px var(--fp-accent);
+  }
+
+  .fp-chip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .fp-chip-check {
+    color: var(--fp-accent);
+    flex-shrink: 0;
+  }
+
+  .fp-chip-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--fp-text-primary);
+    line-height: 1.25;
+  }
+
+  .fp-chip-sub {
+    font-size: 0.75rem;
+    color: var(--fp-text-muted);
+  }
+
+  .fp-estimator-display {
+    background: var(--fp-readout-bg);
+    color: var(--fp-readout-text);
+    border: 1px solid var(--fp-readout-border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .fp-estimator-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--fp-accent), var(--fp-accent-bright));
+  }
+
+  .fp-est-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fp-accent-bright);
+  }
+
+  .fp-price-val {
+    font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+    font-weight: 900;
+    color: var(--fp-readout-text);
+    margin: 12px 0 4px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fp-price-val span {
+    color: var(--fp-accent-bright);
+  }
+
+  .fp-price-exact {
+    font-size: 0.8125rem;
+    color: var(--fp-readout-muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 18px;
+  }
+
+  .fp-est-summary-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .fp-est-pill {
+    background: var(--fp-readout-surface);
+    border: 1px solid var(--fp-readout-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .fp-est-pill span {
+    display: block;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fp-readout-muted);
+  }
+
+  .fp-est-pill strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--fp-readout-text);
+    margin-top: 2px;
+  }
+
+  .fp-included-list {
+    list-style: none;
+    text-align: left;
+    margin: 0 0 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--fp-readout-border);
+    border-bottom: 1px solid var(--fp-readout-border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.84rem;
+    color: var(--fp-readout-muted);
+  }
+
+  .fp-included-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .fp-included-list li svg {
+    color: var(--fp-accent-bright);
+    flex-shrink: 0;
+  }
+
+  .fp-est-footnote {
+    font-size: 0.72rem;
+    color: var(--fp-readout-muted);
+    margin: 12px 0 0;
+    opacity: 0.85;
+  }
+
+  /* ==========================================================================
+     7. FILTERABLE PROJECTS GALLERY
+     ========================================================================== */
   .fp-projects-tabs {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 48px;
+    margin-bottom: 42px;
   }
 
   .fp-tab-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--fp-dark-border);
-    color: var(--fp-text-muted-light);
-    padding: 10px 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fp-showcase-chip-bg);
+    border: 1px solid var(--fp-showcase-border);
+    color: var(--fp-showcase-muted);
+    padding: 9px 18px;
     border-radius: 9999px;
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .fp-tab-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.15);
+    color: var(--fp-showcase-text);
+    border-color: var(--fp-accent-border);
   }
 
   .fp-tab-btn.is-active {
-    background: var(--fp-forge-orange);
-    border-color: var(--fp-forge-orange);
+    background: var(--fp-accent);
+    border-color: var(--fp-accent);
     color: #ffffff;
-    box-shadow: 0 4px 14px var(--fp-forge-glow);
+    box-shadow: 0 6px 18px var(--fp-accent-glow);
+  }
+
+  .fp-tab-count {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background: rgba(128, 128, 128, 0.22);
+  }
+
+  .fp-tab-btn.is-active .fp-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
   }
 
   .fp-projects-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+
+  .fp-projects-grid.is-two-col {
+    grid-template-columns: repeat(2, minmax(0, 480px));
+    justify-content: center;
   }
 
   .fp-project-card {
-    background: var(--fp-navy-surface);
-    border: 1px solid var(--fp-dark-border);
+    background: var(--fp-showcase-card);
+    border: 1px solid var(--fp-showcase-border);
     border-radius: 18px;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
-    transition: all 0.3s ease;
+    transition: transform 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
   }
 
   .fp-project-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--fp-forge-orange);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+    border-color: var(--fp-accent);
+    box-shadow: var(--fp-shadow-lg);
+  }
+
+  .fp-project-card-btn {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
   }
 
   .fp-project-thumb {
     position: relative;
-    height: 220px;
+    height: 235px;
+    width: 100%;
     overflow: hidden;
   }
 
@@ -2157,35 +3185,74 @@ const css = `
     left: 14px;
     background: rgba(7, 19, 32, 0.88);
     backdrop-filter: blur(8px);
-    color: var(--fp-forge-amber);
-    padding: 4px 10px;
+    color: var(--fp-accent-bright);
+    padding: 5px 10px;
     border-radius: 6px;
     font-size: 0.6875rem;
     font-weight: 800;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
+  .fp-project-inspect-pill {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(7, 19, 32, 0.85);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 5px 11px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.92;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .fp-project-card:hover .fp-project-inspect-pill {
+    background: var(--fp-accent);
+    border-color: var(--fp-accent);
+    transform: translateX(2px);
+  }
+
   .fp-project-body {
-    padding: 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
-  .fp-project-body h3 {
-    font-size: 1.125rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin-bottom: 6px;
-  }
-
   .fp-project-loc {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     font-size: 0.8125rem;
-    color: var(--fp-text-muted-light);
-    margin-bottom: 14px;
+    color: var(--fp-showcase-muted);
+    margin-bottom: 8px;
+  }
+
+  .fp-project-loc svg {
+    color: var(--fp-accent-bright);
+    flex-shrink: 0;
+  }
+
+  .fp-project-body h3 {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--fp-showcase-text);
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+
+  .fp-project-desc {
+    font-size: 0.865rem;
+    color: var(--fp-showcase-muted);
+    line-height: 1.6;
+    margin: 0 0 18px;
   }
 
   .fp-project-spec-chips {
@@ -2194,99 +3261,243 @@ const css = `
     flex-wrap: wrap;
     margin-top: auto;
     padding-top: 14px;
-    border-top: 1px solid var(--fp-dark-border);
+    border-top: 1px solid var(--fp-showcase-border);
   }
 
   .fp-spec-badge {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.6875rem;
+    background: var(--fp-showcase-chip-bg);
+    border: 1px solid var(--fp-showcase-border);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.7rem;
     font-weight: 700;
-    color: var(--fp-text-muted-light);
+    color: var(--fp-showcase-muted);
   }
 
-  /* Process Timeline */
+  /* ==========================================================================
+     8. 5-STEP PROCESS ROADMAP
+     ========================================================================== */
+  .fp-process-wrap {
+    position: relative;
+  }
+
+  .fp-process-track {
+    position: absolute;
+    top: 44px;
+    left: 60px;
+    right: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--fp-accent-border), var(--fp-border-strong), var(--fp-accent-border));
+    z-index: 0;
+  }
+
   .fp-process-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 20px;
   }
 
   .fp-process-card {
-    background: #ffffff;
-    border: 1px solid var(--fp-stone-border);
+    background: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
     border-radius: 16px;
-    padding: 28px 22px;
-    position: relative;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    padding: 24px 20px;
+    box-shadow: var(--fp-shadow-sm);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
   }
 
   .fp-process-card:hover {
     transform: translateY(-4px);
-    border-color: var(--fp-forge-orange);
+    border-color: var(--fp-accent);
+    box-shadow: var(--fp-shadow-md);
+  }
+
+  .fp-process-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
   }
 
   .fp-step-num {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--fp-navy);
-    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--fp-badge-dark-bg);
+    color: var(--fp-badge-dark-text);
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.875rem;
-    margin-bottom: 18px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+  }
+
+  .fp-step-duration {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--fp-text-muted);
+    background: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    padding: 3px 8px;
+    border-radius: 9999px;
+  }
+
+  .fp-process-icon {
+    color: var(--fp-accent);
+    margin-bottom: 12px;
   }
 
   .fp-process-card h3 {
-    font-size: 1.125rem;
+    font-size: 1.05rem;
     font-weight: 800;
-    color: var(--fp-navy);
-    margin-bottom: 8px;
+    color: var(--fp-text-primary);
+    margin: 0 0 8px;
+    line-height: 1.3;
   }
 
   .fp-process-card p {
-    font-size: 0.8125rem;
-    color: var(--fp-text-muted-dark);
-    line-height: 1.5;
+    font-size: 0.835rem;
+    color: var(--fp-text-muted);
+    line-height: 1.58;
+    margin: 0;
   }
 
-  /* Testimonials */
+  /* ==========================================================================
+     9. DIGITAL DOCUMENTATION / OWNER PORTAL
+     ========================================================================== */
+  .fp-doc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .fp-doc-lead {
+    font-size: 1.025rem;
+    color: var(--fp-text-muted);
+    line-height: 1.75;
+    margin: 0 0 28px;
+  }
+
+  .fp-doc-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fp-doc-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--fp-text-secondary);
+  }
+
+  .fp-doc-checklist li svg {
+    color: var(--fp-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .fp-doc-media {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--fp-border);
+    box-shadow: var(--fp-shadow-lg);
+    background: var(--fp-bg-card);
+  }
+
+  .fp-doc-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .fp-doc-badge-bar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(7, 19, 32, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #f8fafc;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     10. TESTIMONIALS
+     ========================================================================== */
   .fp-testimonials-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    gap: 28px;
   }
 
   .fp-testimonial-card {
-    background: #ffffff;
-    border: 1px solid var(--fp-stone-border);
+    background: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
     border-radius: 20px;
-    padding: 32px;
+    padding: 30px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    box-shadow: var(--fp-shadow-sm);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .fp-testimonial-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--fp-accent-border);
+  }
+
+  .fp-testimonial-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
   }
 
   .fp-stars-row {
     display: flex;
-    gap: 4px;
-    color: #f59e0b;
-    margin-bottom: 16px;
+    gap: 3px;
+    color: var(--fp-accent-bright);
+  }
+
+  .fp-verified-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--fp-text-muted);
+    background: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    padding: 3px 9px;
+    border-radius: 9999px;
   }
 
   .fp-quote-copy {
-    font-size: 0.9375rem;
-    color: var(--fp-text-dark);
-    line-height: 1.7;
+    font-size: 0.95rem;
+    color: var(--fp-text-primary);
+    line-height: 1.72;
     font-style: italic;
-    margin-bottom: 24px;
+    margin: 0 0 24px;
   }
 
   .fp-author-row {
@@ -2294,35 +3505,172 @@ const css = `
     align-items: center;
     gap: 14px;
     padding-top: 16px;
-    border-top: 1px solid var(--fp-stone-border);
+    border-top: 1px solid var(--fp-border);
   }
 
   .fp-avatar {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--fp-navy);
-    color: var(--fp-forge-amber);
+    background: var(--fp-accent-soft);
+    border: 1.5px solid var(--fp-accent-border);
+    color: var(--fp-accent);
     font-weight: 800;
+    font-size: 0.875rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
-  /* Estimate Form Wizard */
+  .fp-author-name {
+    font-size: 0.9125rem;
+    font-weight: 800;
+    color: var(--fp-text-primary);
+    margin: 0;
+  }
+
+  .fp-author-place {
+    font-size: 0.78rem;
+    color: var(--fp-text-muted);
+    margin: 2px 0 0;
+  }
+
+  /* ==========================================================================
+     11. CONSULTATION & QUOTE REQUEST FORM
+     ========================================================================== */
   .fp-form-wrapper {
-    background: #ffffff;
-    border: 1px solid var(--fp-stone-border);
+    background: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
     border-radius: 24px;
-    padding: 48px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    padding: 46px;
+    box-shadow: var(--fp-shadow-md);
     transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   .fp-form-grid {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 56px;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 52px;
+    align-items: start;
+  }
+
+  .fp-contact-heading {
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 900;
+    color: var(--fp-text-primary);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+
+  .fp-contact-heading span {
+    color: var(--fp-accent);
+  }
+
+  .fp-contact-lead {
+    font-size: 0.975rem;
+    color: var(--fp-text-muted);
+    line-height: 1.7;
+    margin: 0 0 24px;
+  }
+
+  .fp-contact-perks {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fp-contact-perks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fp-text-secondary);
+  }
+
+  .fp-contact-perks li svg {
+    color: var(--fp-accent);
+    flex-shrink: 0;
+  }
+
+  .fp-phone-callout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .fp-phone-callout:hover {
+    border-color: var(--fp-accent-border);
+    background: var(--fp-bg-hover);
+  }
+
+  .fp-phone-callout-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--fp-accent-soft);
+    color: var(--fp-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .fp-phone-callout-label {
+    font-size: 0.75rem;
+    color: var(--fp-text-muted);
+    font-weight: 600;
+  }
+
+  .fp-phone-callout-num {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--fp-text-primary);
+  }
+
+  .fp-scope-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--fp-accent-soft);
+    border: 1px solid var(--fp-accent-border);
+    color: var(--fp-text-primary);
+    font-size: 0.825rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .fp-scope-banner svg {
+    color: var(--fp-accent);
+    flex-shrink: 0;
+  }
+
+  .fp-scope-banner button {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--fp-text-muted);
+    cursor: pointer;
+    padding: 2px;
+    display: inline-flex;
+  }
+
+  .fp-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
   }
 
   .fp-field-group {
@@ -2333,53 +3681,206 @@ const css = `
   }
 
   .fp-field-group label {
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--fp-navy);
+    letter-spacing: 0.045em;
+    color: var(--fp-text-secondary);
   }
 
   .fp-input,
   .fp-select,
   .fp-textarea {
-    background: var(--fp-limestone);
-    border: 1px solid var(--fp-stone-border);
-    border-radius: 8px;
-    padding: 12px 16px;
+    width: 100%;
+    background: var(--fp-bg-subtle);
+    border: 1.5px solid var(--fp-border);
+    border-radius: 10px;
+    padding: 12px 15px;
     font-size: 0.9375rem;
     font-family: inherit;
+    color: var(--fp-text-primary);
     outline: none;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .fp-input::placeholder,
+  .fp-textarea::placeholder {
+    color: var(--fp-text-muted);
+    opacity: 0.8;
   }
 
   .fp-input:focus,
   .fp-select:focus,
   .fp-textarea:focus {
-    border-color: var(--fp-forge-orange);
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    border-color: var(--fp-accent);
+    background: var(--fp-bg-card);
+    box-shadow: 0 0 0 3px var(--fp-accent-soft);
   }
 
-  /* FAQ Accordion */
+  .fp-select option {
+    background: var(--fp-bg-card);
+    color: var(--fp-text-primary);
+  }
+
+  /* Functional Dropzone */
+  .fp-dropzone {
+    border: 2px dashed var(--fp-border-strong);
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    background: var(--fp-bg-subtle);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .fp-dropzone:hover,
+  .fp-dropzone.is-dragging {
+    border-color: var(--fp-accent);
+    background: var(--fp-accent-soft);
+  }
+
+  .fp-dropzone.has-file {
+    border-style: solid;
+    border-color: var(--fp-accent-border);
+    text-align: left;
+    padding: 14px 16px;
+  }
+
+  .fp-dropzone-icon {
+    color: var(--fp-accent);
+    margin: 0 auto 8px;
+    display: block;
+  }
+
+  .fp-dropzone-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fp-text-secondary);
+    margin: 0;
+  }
+
+  .fp-dropzone-title span {
+    color: var(--fp-accent);
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .fp-dropzone-hint {
+    font-size: 0.75rem;
+    color: var(--fp-text-muted);
+    margin: 4px 0 0;
+  }
+
+  .fp-dropzone-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .fp-dropzone-file-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .fp-dropzone-file-meta svg {
+    color: var(--fp-accent);
+    flex-shrink: 0;
+  }
+
+  .fp-dropzone-file-meta strong {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--fp-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fp-dropzone-file-meta span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--fp-text-muted);
+  }
+
+  .fp-dropzone-remove {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--fp-border);
+    background: var(--fp-bg-card);
+    color: var(--fp-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .fp-dropzone-remove:hover {
+    color: var(--fp-text-primary);
+    border-color: var(--fp-accent-border);
+  }
+
+  .fp-success-box {
+    background: var(--fp-success-bg);
+    border: 1px solid var(--fp-success-border);
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: center;
+    animation: fpFadeIn 0.25s ease;
+  }
+
+  .fp-success-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--fp-success-icon-bg);
+    color: var(--fp-success-icon-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .fp-success-box h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--fp-text-primary);
+    margin: 0 0 10px;
+  }
+
+  .fp-success-box p {
+    font-size: 0.925rem;
+    color: var(--fp-text-secondary);
+    margin: 0 0 24px;
+    line-height: 1.65;
+  }
+
+  /* ==========================================================================
+     12. FAQ ACCORDION
+     ========================================================================== */
   .fp-faq-list {
     max-width: 840px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .fp-faq-card {
-    background: #ffffff;
-    border: 1px solid var(--fp-stone-border);
+    background: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
     border-radius: 14px;
     overflow: hidden;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.25s ease, box-shadow 0.2s ease;
   }
 
   .fp-faq-card.is-open {
-    border-color: var(--fp-forge-orange);
+    border-color: var(--fp-accent);
+    box-shadow: var(--fp-shadow-sm);
   }
 
   .fp-faq-btn {
@@ -2388,19 +3889,19 @@ const css = `
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: none;
+    background: transparent;
     border: none;
-    font-size: 1.0625rem;
+    font-size: 1.02rem;
     font-weight: 800;
-    color: var(--fp-navy);
+    color: var(--fp-text-primary);
     cursor: pointer;
     text-align: left;
     gap: 16px;
   }
 
   .fp-faq-btn svg {
-    color: var(--fp-forge-orange);
-    transition: transform 0.3s ease;
+    color: var(--fp-accent);
+    transition: transform 0.28s ease;
     flex-shrink: 0;
   }
 
@@ -2408,36 +3909,77 @@ const css = `
     transform: rotate(180deg);
   }
 
-  .fp-faq-body {
-    padding: 0 24px 24px;
-    color: var(--fp-text-muted-dark);
-    font-size: 0.9375rem;
-    line-height: 1.7;
+  .fp-faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s ease;
   }
 
-  /* Footer */
+  .fp-faq-card.is-open .fp-faq-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .fp-faq-body {
+    overflow: hidden;
+    padding: 0 24px;
+    color: var(--fp-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.72;
+  }
+
+  .fp-faq-card.is-open .fp-faq-body {
+    padding-bottom: 22px;
+  }
+
+  /* ==========================================================================
+     13. FOOTER (extra bottom clearance for floating ShowcaseToolbar)
+     ========================================================================== */
   .fp-footer {
-    background: var(--fp-navy-dark);
-    color: var(--fp-text-muted-light);
-    border-top: 1px solid var(--fp-dark-border);
-    padding: 80px 0 36px;
-    transition: background-color 0.25s ease;
+    background: var(--fp-footer-bg);
+    color: var(--fp-footer-text);
+    border-top: 1px solid var(--fp-footer-border);
+    padding: 76px 0 98px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .fp-footer-logo {
+    color: var(--fp-footer-heading);
+    margin-bottom: 16px;
   }
 
   .fp-footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr;
-    gap: 48px;
-    margin-bottom: 64px;
+    grid-template-columns: 1.35fr 0.9fr 0.9fr 1.25fr;
+    gap: 44px;
+    margin-bottom: 52px;
+  }
+
+  .fp-footer-about {
+    font-size: 0.885rem;
+    color: var(--fp-footer-muted);
+    line-height: 1.68;
+    margin: 0 0 18px;
+    max-width: 340px;
+  }
+
+  .fp-footer-license {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--fp-accent-bright);
+    background: var(--fp-accent-soft);
+    border: 1px solid var(--fp-accent-border);
+    padding: 5px 11px;
+    border-radius: 8px;
   }
 
   .fp-footer-col h4 {
-    font-size: 0.9375rem;
+    font-size: 0.84rem;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--fp-footer-heading);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 20px;
+    letter-spacing: 0.08em;
+    margin: 0 0 18px;
   }
 
   .fp-footer-links {
@@ -2446,333 +3988,534 @@ const css = `
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     font-size: 0.875rem;
+    color: var(--fp-footer-muted);
   }
 
   .fp-footer-links a:hover {
-    color: var(--fp-forge-amber);
+    color: var(--fp-accent-bright);
+  }
+
+  .fp-footer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.875rem;
+    color: var(--fp-footer-text);
+  }
+
+  .fp-footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: color 0.2s ease;
+  }
+
+  .fp-footer-contact-item svg {
+    color: var(--fp-accent-bright);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  a.fp-footer-contact-item:hover {
+    color: var(--fp-accent-bright);
   }
 
   .fp-footer-bottom {
-    padding-top: 32px;
-    border-top: 1px solid var(--fp-dark-border);
+    padding-top: 28px;
+    border-top: 1px solid var(--fp-footer-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
     font-size: 0.8125rem;
+    color: var(--fp-footer-muted);
+  }
+
+  .fp-footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .fp-footer-legal a:hover {
+    color: var(--fp-footer-heading);
   }
 
   /* ==========================================================================
-     THEME SELECTOR PRESET OVERRIDES
+     PROJECT CASE STUDY MODAL
      ========================================================================== */
-  :root[data-theme-active="true"] .fp-site,
-  :root[data-theme-preset]:not([data-theme-preset="original"]) .fp-site {
-    --fp-forge-orange: var(--theme-accent-primary, #ea580c);
-    --fp-forge-amber:  var(--theme-accent-primary-hover, #f97316);
-    --fp-forge-glow:   var(--theme-accent-glow, rgba(234, 88, 12, 0.25));
+  .fp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fpFadeIn 0.2s ease;
+  }
+
+  .fp-modal-card {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--fp-bg-card);
+    color: var(--fp-text-primary);
+    border: 1px solid var(--fp-border-strong);
+    border-radius: 22px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+    animation: fpModalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fp-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(7, 19, 32, 0.78);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .fp-modal-close:hover {
+    background: var(--fp-accent);
+  }
+
+  .fp-modal-media {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+  }
+
+  .fp-modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fp-modal-body {
+    padding: 28px 30px 30px;
+  }
+
+  .fp-modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--fp-text-muted);
+    margin-bottom: 10px;
+  }
+
+  .fp-modal-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .fp-modal-meta svg {
+    color: var(--fp-accent);
+  }
+
+  .fp-modal-body h3 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--fp-text-primary);
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .fp-modal-desc {
+    font-size: 0.95rem;
+    color: var(--fp-text-secondary);
+    line-height: 1.68;
+    margin: 0 0 22px;
+  }
+
+  .fp-modal-highlights {
+    background: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+
+  .fp-modal-highlights-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--fp-text-primary);
+    margin-bottom: 12px;
+  }
+
+  .fp-modal-highlights ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.885rem;
+    color: var(--fp-text-secondary);
+  }
+
+  .fp-modal-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .fp-modal-highlights li svg {
+    color: var(--fp-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .fp-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   /* ==========================================================================
-     DARK MOOD SPECIFICS
+     THEME SELECTOR ACCENT PRESET OVERRIDES
+     ========================================================================== */
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .fp-site {
+    --fp-accent: var(--theme-accent-primary, #ea580c);
+    --fp-accent-hover: var(--theme-accent-primary-hover, #c2410c);
+    --fp-accent-bright: var(--theme-accent-secondary, var(--theme-accent-primary, #f97316));
+    --fp-accent-soft: var(--theme-accent-primary-light, rgba(234, 88, 12, 0.12));
+    --fp-accent-border: color-mix(in srgb, var(--theme-accent-primary, #ea580c) 42%, transparent);
+    --fp-accent-glow: var(--theme-accent-glow, rgba(234, 88, 12, 0.3));
+  }
+
+  /* ==========================================================================
+     DARK MOOD OVERRIDES (Explicit Dark Mode & Dark Presets)
      ========================================================================== */
   html.dark .fp-site,
-  body.dark .fp-site,
-  :root.dark .fp-site,
-  [data-theme-mood="dark"] .fp-site,
-  :root[data-theme-mood="dark"] .fp-site,
-  :root[data-theme-active="true"][data-theme-mood="dark"] .fp-site {
-    --fp-limestone:         var(--theme-bg-base, #071320);
-    --fp-limestone-card:    var(--theme-bg-card, #0c2031);
-    --fp-stone-border:      var(--theme-border, rgba(255, 255, 255, 0.1));
-    --fp-text-dark:         var(--theme-text-primary, #f8fafc);
-    --fp-text-muted-dark:   var(--theme-text-muted, #94a3b8);
-    background-color: var(--fp-limestone);
-    color: var(--fp-text-dark);
-  }
+  :root[data-theme-mood="dark"] .fp-site {
+    --fp-bg-page: var(--theme-bg-base, #07111d);
+    --fp-bg-alt: var(--theme-bg-surface, #0c1929);
+    --fp-bg-card: var(--theme-bg-card, #112136);
+    --fp-bg-subtle: var(--theme-bg-surface, #0d1c2e);
+    --fp-bg-hover: var(--theme-bg-card-hover, #172c47);
+    --fp-text-primary: var(--theme-text-primary, #f8fafc);
+    --fp-text-secondary: var(--theme-text-secondary, #cbd5e1);
+    --fp-text-muted: var(--theme-text-muted, #94a3b8);
+    --fp-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+    --fp-border-strong: rgba(255, 255, 255, 0.2);
+    --fp-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
+    --fp-shadow-md: 0 20px 48px rgba(0, 0, 0, 0.42);
+    --fp-shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
 
-  html.dark .fp-site .fp-stats-ribbon,
-  [data-theme-mood="dark"] .fp-site .fp-stats-ribbon {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-bottom-color: var(--fp-stone-border) !important;
-  }
-  html.dark .fp-site .fp-stat-cell,
-  [data-theme-mood="dark"] .fp-site .fp-stat-cell {
-    border-right-color: var(--fp-stone-border) !important;
-  }
-  html.dark .fp-site .fp-stat-info h3,
-  [data-theme-mood="dark"] .fp-site .fp-stat-info h3 {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-stat-info p,
-  [data-theme-mood="dark"] .fp-site .fp-stat-info p {
-    color: var(--fp-text-muted-dark) !important;
-  }
+    --fp-topbar-bg: var(--theme-bg-base, #050c15);
+    --fp-topbar-text: var(--theme-text-secondary, #cbd5e1);
+    --fp-topbar-border: var(--theme-border, rgba(255, 255, 255, 0.1));
+    --fp-topbar-pill-bg: rgba(255, 255, 255, 0.07);
+    --fp-topbar-pill-text: var(--theme-text-primary, #f8fafc);
 
-  html.dark .fp-site .fp-section.sand,
-  [data-theme-mood="dark"] .fp-site .fp-section.sand {
-    background: var(--theme-bg-surface, #091726) !important;
-  }
-  html.dark .fp-site .fp-section-title,
-  [data-theme-mood="dark"] .fp-site .fp-section-title {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-section-desc,
-  [data-theme-mood="dark"] .fp-site .fp-section-desc {
-    color: var(--fp-text-muted-dark) !important;
-  }
+    --fp-header-bg: color-mix(in srgb, var(--theme-bg-surface, #0c1929) 92%, transparent);
+    --fp-header-text: var(--theme-text-primary, #f8fafc);
+    --fp-header-muted: var(--theme-text-secondary, #cbd5e1);
+    --fp-header-border: var(--theme-border, rgba(255, 255, 255, 0.1));
 
-  html.dark .fp-site .fp-estimator-card,
-  [data-theme-mood="dark"] .fp-site .fp-estimator-card {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-color: var(--fp-stone-border) !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
-  }
-  html.dark .fp-site .fp-control-label,
-  [data-theme-mood="dark"] .fp-site .fp-control-label {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-chip-btn,
-  [data-theme-mood="dark"] .fp-site .fp-chip-btn {
-    background: var(--theme-bg-surface, #112a40) !important;
-    border-color: var(--fp-stone-border) !important;
-  }
-  html.dark .fp-site .fp-chip-btn:hover,
-  [data-theme-mood="dark"] .fp-site .fp-chip-btn:hover {
-    background: var(--theme-bg-elevated, #183753) !important;
-  }
-  html.dark .fp-site .fp-chip-title,
-  [data-theme-mood="dark"] .fp-site .fp-chip-title {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-chip-sub,
-  [data-theme-mood="dark"] .fp-site .fp-chip-sub {
-    color: var(--fp-text-muted-dark) !important;
-  }
+    --fp-drawer-bg: var(--theme-bg-surface, #0c1929);
+    --fp-drawer-text: var(--theme-text-primary, #f8fafc);
+    --fp-drawer-muted: var(--theme-text-muted, #94a3b8);
+    --fp-drawer-border: var(--theme-border, rgba(255, 255, 255, 0.1));
 
-  html.dark .fp-site .fp-service-card,
-  [data-theme-mood="dark"] .fp-site .fp-service-card {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-color: var(--fp-stone-border) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-  }
-  html.dark .fp-site .fp-service-body h3,
-  [data-theme-mood="dark"] .fp-site .fp-service-body h3 {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-service-body p,
-  [data-theme-mood="dark"] .fp-site .fp-service-body p {
-    color: var(--fp-text-muted-dark) !important;
-  }
-  html.dark .fp-site .fp-service-bullets,
-  [data-theme-mood="dark"] .fp-site .fp-service-bullets {
-    color: var(--fp-text-muted-dark) !important;
-  }
+    --fp-showcase-bg: var(--theme-bg-surface, #0a1524);
+    --fp-showcase-card: var(--theme-bg-card, #112136);
+    --fp-showcase-text: var(--theme-text-primary, #f8fafc);
+    --fp-showcase-muted: var(--theme-text-secondary, #cbd5e1);
+    --fp-showcase-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+    --fp-showcase-chip-bg: rgba(255, 255, 255, 0.07);
 
-  html.dark .fp-site .fp-process-card,
-  [data-theme-mood="dark"] .fp-site .fp-process-card {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-color: var(--fp-stone-border) !important;
-  }
-  html.dark .fp-site .fp-step-num,
-  [data-theme-mood="dark"] .fp-site .fp-step-num {
-    background: var(--theme-bg-surface, #112a40) !important;
-    color: var(--fp-forge-amber) !important;
-  }
-  html.dark .fp-site .fp-process-card h3,
-  [data-theme-mood="dark"] .fp-site .fp-process-card h3 {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-process-card p,
-  [data-theme-mood="dark"] .fp-site .fp-process-card p {
-    color: var(--fp-text-muted-dark) !important;
-  }
+    /* Distinct elevated surface inside dark estimator card */
+    --fp-readout-bg: var(--theme-bg-base, #07111d);
+    --fp-readout-surface: rgba(255, 255, 255, 0.06);
+    --fp-readout-text: var(--theme-text-primary, #f8fafc);
+    --fp-readout-muted: var(--theme-text-secondary, #cbd5e1);
+    --fp-readout-border: var(--fp-accent-border);
 
-  html.dark .fp-site .fp-testimonial-card,
-  [data-theme-mood="dark"] .fp-site .fp-testimonial-card {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-color: var(--fp-stone-border) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-  }
-  html.dark .fp-site .fp-quote-copy,
-  [data-theme-mood="dark"] .fp-site .fp-quote-copy {
-    color: #f8fafc !important;
-  }
-  html.dark .fp-site .fp-author-row,
-  [data-theme-mood="dark"] .fp-site .fp-author-row {
-    border-top-color: var(--fp-stone-border) !important;
-  }
-  html.dark .fp-site .fp-author-row h4,
-  [data-theme-mood="dark"] .fp-site .fp-author-row h4 {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-author-row p,
-  [data-theme-mood="dark"] .fp-site .fp-author-row p {
-    color: var(--fp-text-muted-dark) !important;
-  }
+    --fp-footer-bg: var(--theme-bg-base, #050c15);
+    --fp-footer-text: var(--theme-text-secondary, #cbd5e1);
+    --fp-footer-heading: var(--theme-text-primary, #f8fafc);
+    --fp-footer-muted: var(--theme-text-muted, #94a3b8);
+    --fp-footer-border: var(--theme-border, rgba(255, 255, 255, 0.1));
 
-  html.dark .fp-site .fp-form-wrapper,
-  [data-theme-mood="dark"] .fp-site .fp-form-wrapper {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-color: var(--fp-stone-border) !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
-  }
-  html.dark .fp-site .fp-field-group label,
-  [data-theme-mood="dark"] .fp-site .fp-field-group label {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-input,
-  [data-theme-mood="dark"] .fp-site .fp-input,
-  html.dark .fp-site .fp-select,
-  [data-theme-mood="dark"] .fp-site .fp-select,
-  html.dark .fp-site .fp-textarea,
-  [data-theme-mood="dark"] .fp-site .fp-textarea {
-    background: var(--theme-bg-surface, #112a40) !important;
-    border-color: var(--fp-stone-border) !important;
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-select option,
-  [data-theme-mood="dark"] .fp-site .fp-select option {
-    background: #0c2031 !important;
-    color: #ffffff !important;
-  }
+    --fp-badge-dark-bg: var(--fp-accent-soft);
+    --fp-badge-dark-text: var(--fp-accent-bright);
 
-  html.dark .fp-site .fp-faq-card,
-  [data-theme-mood="dark"] .fp-site .fp-faq-card {
-    background: var(--theme-bg-card, #0c2031) !important;
-    border-color: var(--fp-stone-border) !important;
-  }
-  html.dark .fp-site .fp-faq-btn,
-  [data-theme-mood="dark"] .fp-site .fp-faq-btn {
-    color: #ffffff !important;
-  }
-  html.dark .fp-site .fp-faq-body,
-  [data-theme-mood="dark"] .fp-site .fp-faq-body {
-    color: var(--fp-text-muted-dark) !important;
+    --fp-success-bg: rgba(16, 185, 129, 0.12);
+    --fp-success-border: rgba(16, 185, 129, 0.35);
+    --fp-success-icon-bg: rgba(16, 185, 129, 0.2);
+    --fp-success-icon-color: #34d399;
+
+    color-scheme: dark;
   }
 
   /* ==========================================================================
-     LIGHT MOOD SPECIFICS
+     LIGHT MOOD OVERRIDES (Full Luminous Architectural Light Mode)
      ========================================================================== */
   html.light .fp-site,
-  body.light .fp-site,
-  :root.light .fp-site,
-  [data-theme-mood="light"] .fp-site,
-  :root[data-theme-mood="light"] .fp-site,
-  :root[data-theme-active="true"][data-theme-mood="light"] .fp-site {
-    --fp-limestone:         var(--theme-bg-base, #fbf9f5);
-    --fp-limestone-card:    var(--theme-bg-card, #f4efe6);
-    --fp-stone-border:      var(--theme-border, rgba(0, 0, 0, 0.08));
-    --fp-text-dark:         var(--theme-text-primary, #0f172a);
-    --fp-text-muted-dark:   var(--theme-text-muted, #475569);
-    background-color: var(--fp-limestone);
-    color: var(--fp-text-dark);
+  :root[data-theme-mood="light"] .fp-site {
+    --fp-bg-page: var(--theme-bg-base, #fbf9f5);
+    --fp-bg-alt: var(--theme-bg-card, #f3efe8);
+    --fp-bg-card: var(--theme-bg-surface, #ffffff);
+    --fp-bg-subtle: var(--theme-bg-card, #f5f2ec);
+    --fp-bg-hover: var(--theme-bg-card-hover, #eae4d9);
+    --fp-text-primary: var(--theme-text-primary, #0f172a);
+    --fp-text-secondary: var(--theme-text-secondary, #334155);
+    --fp-text-muted: var(--theme-text-muted, #5b6779);
+    --fp-border: var(--theme-border, rgba(15, 23, 42, 0.1));
+    --fp-border-strong: rgba(15, 23, 42, 0.18);
+
+    /* Crisp Light Topbar, Header & Mobile Drawer */
+    --fp-topbar-bg: var(--theme-bg-card, #f1ece3);
+    --fp-topbar-text: var(--theme-text-secondary, #334155);
+    --fp-topbar-border: var(--theme-border, rgba(15, 23, 42, 0.09));
+    --fp-topbar-pill-bg: var(--theme-bg-surface, #ffffff);
+    --fp-topbar-pill-text: var(--theme-text-primary, #0f172a);
+
+    --fp-header-bg: color-mix(in srgb, var(--theme-bg-surface, #ffffff) 92%, transparent);
+    --fp-header-text: var(--theme-text-primary, #0f172a);
+    --fp-header-muted: var(--theme-text-secondary, #475569);
+    --fp-header-border: var(--theme-border, rgba(15, 23, 42, 0.1));
+
+    --fp-drawer-bg: var(--theme-bg-surface, #ffffff);
+    --fp-drawer-text: var(--theme-text-primary, #0f172a);
+    --fp-drawer-muted: var(--theme-text-muted, #475569);
+    --fp-drawer-border: var(--theme-border, rgba(15, 23, 42, 0.1));
+
+    /* Luminous Light Showcase Band (#fp-projects) */
+    --fp-showcase-bg: var(--theme-bg-card, #f3efe8);
+    --fp-showcase-card: var(--theme-bg-surface, #ffffff);
+    --fp-showcase-text: var(--theme-text-primary, #0f172a);
+    --fp-showcase-muted: var(--theme-text-secondary, #475569);
+    --fp-showcase-border: var(--theme-border, rgba(15, 23, 42, 0.1));
+    --fp-showcase-chip-bg: var(--theme-bg-base, #f8fafc);
+
+    /* Crisp Light-Harmonized Estimator Readout */
+    --fp-readout-bg: var(--theme-bg-base, #f8fafc);
+    --fp-readout-surface: var(--theme-bg-surface, #ffffff);
+    --fp-readout-text: var(--theme-text-primary, #0f172a);
+    --fp-readout-muted: var(--theme-text-secondary, #475569);
+    --fp-readout-border: var(--fp-accent-border);
+
+    /* Light Architectural Footer */
+    --fp-footer-bg: var(--theme-bg-card, #f1ece3);
+    --fp-footer-text: var(--theme-text-secondary, #334155);
+    --fp-footer-heading: var(--theme-text-primary, #0f172a);
+    --fp-footer-muted: var(--theme-text-muted, #5b6779);
+    --fp-footer-border: var(--theme-border, rgba(15, 23, 42, 0.1));
+
+    --fp-badge-dark-bg: #0f172a;
+    --fp-badge-dark-text: #ffffff;
+
+    color-scheme: light;
+  }
+
+  /* Ensure darker accent contrast on light surfaces for topbar phone, license & readout */
+  html.light .fp-site .fp-topbar-phone,
+  :root[data-theme-mood="light"] .fp-site .fp-topbar-phone,
+  html.light .fp-site .fp-est-kicker,
+  :root[data-theme-mood="light"] .fp-site .fp-est-kicker,
+  html.light .fp-site .fp-price-val span,
+  :root[data-theme-mood="light"] .fp-site .fp-price-val span,
+  html.light .fp-site .fp-included-list li svg,
+  :root[data-theme-mood="light"] .fp-site .fp-included-list li svg,
+  html.light .fp-site .fp-section-showcase .fp-eyebrow-tag,
+  :root[data-theme-mood="light"] .fp-site .fp-section-showcase .fp-eyebrow-tag,
+  html.light .fp-site .fp-project-loc svg,
+  :root[data-theme-mood="light"] .fp-site .fp-project-loc svg,
+  html.light .fp-site .fp-footer-license,
+  :root[data-theme-mood="light"] .fp-site .fp-footer-license,
+  html.light .fp-site .fp-footer-contact-item svg,
+  :root[data-theme-mood="light"] .fp-site .fp-footer-contact-item svg,
+  html.light .fp-site .fp-logo-text span,
+  :root[data-theme-mood="light"] .fp-site .fp-logo-text span {
+    color: var(--fp-accent);
+  }
+
+  html.light .fp-site .fp-header.is-scrolled,
+  :root[data-theme-mood="light"] .fp-site .fp-header.is-scrolled {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
   }
 
   /* ==========================================================================
-     CUSTOM BACKGROUND MODE
+     CUSTOM BACKGROUND MODE SAFETY (Respects dark OR light custom hexes)
      ========================================================================== */
   [data-theme-bg-mode="custom"] .fp-site {
-    background-color: var(--theme-bg-base) !important;
-  }
-  [data-theme-bg-mode="custom"] .fp-site .fp-stats-ribbon,
-  [data-theme-bg-mode="custom"] .fp-site .fp-estimator-card,
-  [data-theme-bg-mode="custom"] .fp-site .fp-service-card,
-  [data-theme-bg-mode="custom"] .fp-site .fp-process-card,
-  [data-theme-bg-mode="custom"] .fp-site .fp-testimonial-card,
-  [data-theme-bg-mode="custom"] .fp-site .fp-form-wrapper,
-  [data-theme-bg-mode="custom"] .fp-site .fp-faq-card {
-    background-color: var(--theme-bg-card, var(--theme-bg-base)) !important;
+    --fp-bg-page: var(--theme-bg-base);
+    --fp-bg-alt: var(--theme-bg-card);
+    --fp-bg-card: var(--theme-bg-surface);
+    --fp-bg-subtle: var(--theme-bg-card);
+    --fp-bg-hover: var(--theme-bg-card-hover);
+    --fp-text-primary: var(--theme-text-primary);
+    --fp-text-secondary: var(--theme-text-secondary);
+    --fp-text-muted: var(--theme-text-muted);
+    --fp-border: var(--theme-border);
+    --fp-showcase-bg: var(--theme-bg-card);
+    --fp-showcase-card: var(--theme-bg-surface);
+    --fp-showcase-text: var(--theme-text-primary);
+    --fp-showcase-muted: var(--theme-text-secondary);
+    --fp-showcase-border: var(--theme-border);
+    --fp-footer-bg: var(--theme-bg-card);
+    --fp-footer-text: var(--theme-text-secondary);
+    --fp-footer-heading: var(--theme-text-primary);
+    --fp-footer-muted: var(--theme-text-muted);
+    --fp-footer-border: var(--theme-border);
   }
 
-  /* Responsive Breakpoints */
-  @media (max-width: 1280px) {
+  /* ==========================================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================================== */
+  @media (max-width: 1200px) {
     .fp-nav-links {
-      gap: 18px;
+      gap: 16px;
     }
     .fp-nav-links a {
-      font-size: 0.875rem;
-    }
-  }
-
-  @media (max-width: 1100px) {
-    .fp-nav-links {
-      gap: 14px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .fp-estimator-layout,
-    .fp-form-grid {
-      grid-template-columns: 1fr;
-    }
-    .fp-services-grid,
-    .fp-projects-grid,
-    .fp-testimonials-grid {
-      grid-template-columns: repeat(2, 1fr);
+      font-size: 0.84rem;
     }
     .fp-process-grid {
       grid-template-columns: repeat(3, 1fr);
     }
-    .fp-footer-grid {
+    .fp-process-track {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .fp-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .fp-hero-aside {
+      justify-content: flex-start;
+    }
+    .fp-estimator-layout,
+    .fp-form-grid,
+    .fp-doc-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .fp-services-grid,
+    .fp-projects-grid,
+    .fp-projects-grid.is-two-col,
+    .fp-testimonials-grid {
       grid-template-columns: repeat(2, 1fr);
     }
-    .fp-hero-floating-spec {
-      display: none;
+    .fp-footer-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 920px) {
-    .fp-nav-links {
+    .fp-nav-links,
+    .fp-nav-cta {
       display: none;
     }
     .fp-hamburger {
-      display: flex;
-    }
-    .fp-nav-cta {
-      display: none;
+      display: inline-flex;
     }
     .fp-nav {
       height: 68px;
     }
+    .fp-topbar-region,
+    .fp-topbar-studio {
+      display: none;
+    }
   }
 
   @media (max-width: 768px) {
+    .fp-section {
+      padding: 72px 0;
+    }
     .fp-stats-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+    .fp-stat-cell {
+      border-bottom: 1px solid var(--fp-border);
+    }
+    .fp-stat-cell:nth-child(2n) {
+      border-right: none;
+    }
+    .fp-stat-cell:nth-last-child(-n + 2) {
+      border-bottom: none;
+    }
     .fp-services-grid,
     .fp-projects-grid,
+    .fp-projects-grid.is-two-col,
     .fp-process-grid,
     .fp-testimonials-grid,
-    .fp-footer-grid {
+    .fp-footer-grid,
+    .fp-form-row-2,
+    .fp-chips-3 {
       grid-template-columns: 1fr;
+    }
+    .fp-chips-compact {
+      grid-template-columns: repeat(2, 1fr);
     }
     .fp-estimator-card,
     .fp-form-wrapper {
       padding: 24px;
     }
+    .fp-modal-media {
+      height: 220px;
+    }
+    .fp-modal-body {
+      padding: 22px;
+    }
   }
 
-  @media (max-width: 480px) {
-    .fp-section {
-      padding: 64px 0;
+  @media (max-width: 520px) {
+    .fp-chips-grid {
+      grid-template-columns: 1fr;
     }
-    .fp-hero-content {
-      padding: 60px 0;
+    .fp-chips-compact {
+      grid-template-columns: repeat(2, 1fr);
     }
-    .fp-hero-title {
-      font-size: clamp(2rem, 8vw, 2.75rem);
+    .fp-hero {
+      padding: 56px 0;
+      min-height: auto;
     }
     .fp-hero-actions {
       flex-direction: column;
     }
     .fp-hero-actions .fp-btn {
       width: 100%;
-      justify-content: center;
+    }
+    .fp-hero-proof-metrics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fp-site *,
+    .fp-site *::before,
+    .fp-site *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 `;
-

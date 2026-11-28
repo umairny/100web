@@ -7,12 +7,12 @@ export function FlowPilotHome() {
   const location = useLocation()
   const basePath = location.pathname.startsWith('/flowpilot') ? '/flowpilot' : '/saas/flowpilot-crm'
 
-  // Interactive state for Comparison slider/view
-  const [comparisonMode, setComparisonMode] = useState<'side-by-side' | 'toggle'>('side-by-side')
+  // Interactive state for mobile Comparison toggle
   const [activeWay, setActiveWay] = useState<'old' | 'flowpilot'>('flowpilot')
 
-  // Interactive state for Follow-ups funnel filter
-  const [activeFollowUp, setActiveFollowUp] = useState<number | null>(0)
+  // Interactive state for Follow-ups funnel filter & quick execution
+  const [activeFollowUp, setActiveFollowUp] = useState<number>(0)
+  const [sentFollowUps, setSentFollowUps] = useState<Record<string, boolean>>({})
 
   // Pricing billing toggle: monthly vs annual
   const [annualBilling, setAnnualBilling] = useState(true)
@@ -58,9 +58,9 @@ export function FlowPilotHome() {
       {/* ========================================================= */}
       {/* 1. HERO SECTION                                           */}
       {/* ========================================================= */}
-      <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32 bg-gradient-to-b from-[#F0FDF9] via-[#E8F7FB] to-[#FAFDFF]">
+      <section className="fp-hero-bg relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
         {/* Soft atmospheric wave background */}
-        <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute inset-0 pointer-events-none opacity-35">
           <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 800" fill="none">
             <path
               d="M-100 400C250 320 450 520 850 430C1250 340 1400 500 1600 450V800H-100V400Z"
@@ -68,8 +68,8 @@ export function FlowPilotHome() {
             />
             <defs>
               <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="1440" y2="800" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#CCFBF1" stopOpacity="0.4" />
-                <stop offset="1" stopColor="#BAE6FD" stopOpacity="0.15" />
+                <stop stopColor="var(--fp-accent-light, #CCFBF1)" stopOpacity="0.28" />
+                <stop offset="1" stopColor="var(--fp-accent-secondary, #BAE6FD)" stopOpacity="0.1" />
               </linearGradient>
             </defs>
           </svg>
@@ -133,15 +133,18 @@ export function FlowPilotHome() {
             {/* Right Visual: Upward Curved Arrow with Floating Deal Badges */}
             <div className="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[460px]">
               {/* Background soft glow ring */}
-              <div className="absolute w-72 h-72 rounded-full bg-teal-200/40 blur-3xl pointer-events-none" />
+              <div
+                className="absolute w-72 h-72 rounded-full blur-3xl pointer-events-none"
+                style={{ backgroundColor: 'var(--fp-accent-glow)' }}
+              />
 
               {/* SVG Fluid Upward Curve & Arrow */}
               <svg className="w-full h-[440px]" viewBox="0 0 420 440" fill="none">
                 <defs>
                   <linearGradient id="arrowGrad" x1="40" y1="400" x2="380" y2="40" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#99F6E4" stopOpacity="0.4" />
-                    <stop offset="0.4" stopColor="#2DD4BF" />
-                    <stop offset="1" stopColor="#0D9488" />
+                    <stop stopColor="var(--fp-accent-light, #99F6E4)" stopOpacity="0.4" />
+                    <stop offset="0.45" stopColor="var(--fp-accent-light, #2DD4BF)" />
+                    <stop offset="1" stopColor="var(--fp-accent, #0D9488)" />
                   </linearGradient>
                   <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
                     <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#0F172A" floodOpacity="0.08" />
@@ -151,10 +154,10 @@ export function FlowPilotHome() {
                 {/* Soft ambient wave trails */}
                 <path
                   d="M10 380 C 80 370, 140 330, 210 260 C 280 190, 320 120, 360 40"
-                  stroke="#E0F2FE"
+                  stroke="var(--fp-accent-soft, #E0F2FE)"
                   strokeWidth="32"
                   strokeLinecap="round"
-                  opacity="0.6"
+                  opacity="0.8"
                 />
                 <path
                   d="M30 400 C 100 390, 160 340, 230 250 C 300 160, 340 100, 380 40"
@@ -168,7 +171,7 @@ export function FlowPilotHome() {
                 {/* Arrow head pointing to top right */}
                 <path
                   d="M350 40 L385 35 L378 70 Z"
-                  fill="#0D9488"
+                  fill="var(--fp-accent, #0D9488)"
                 />
               </svg>
 
@@ -430,30 +433,57 @@ export function FlowPilotHome() {
 
                   {/* Ranked Action rows 01, 02, 03 */}
                   <div className="w-full space-y-2.5">
-                    {followUpItems.map((item, idx) => (
-                      <div
-                        key={item.id}
-                        onClick={() => setActiveFollowUp(idx)}
-                        className={`cursor-pointer rounded-xl p-3 border transition flex items-center justify-between text-xs ${
-                          activeFollowUp === idx
-                            ? 'bg-[#F0FDFA] border-teal-400 shadow-sm'
-                            : 'bg-white border-slate-100 hover:border-slate-200'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className={`px-2 py-0.5 rounded font-black text-[11px] ${item.color}`}>
-                            {item.id}
-                          </span>
-                          <div>
-                            <p className="font-bold text-slate-800">{item.name} <span className="text-slate-600 font-normal">· {item.deal}</span></p>
-                            <p className="text-[10px] text-slate-500">{item.timing}</p>
+                    {followUpItems.map((item, idx) => {
+                      const isSent = !!sentFollowUps[item.id]
+                      return (
+                        <div
+                          key={item.id}
+                          onClick={() => setActiveFollowUp(idx)}
+                          className={`cursor-pointer rounded-xl p-3 border transition flex items-center justify-between text-xs ${
+                            activeFollowUp === idx
+                              ? 'bg-[#F0FDFA] border-teal-400 shadow-sm'
+                              : 'bg-white border-slate-100 hover:border-slate-200'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className={`px-2 py-0.5 rounded font-black text-[11px] ${item.color}`}>
+                              {item.id}
+                            </span>
+                            <div>
+                              <p className="font-bold text-slate-800">{item.name} <span className="text-slate-600 font-normal">· {item.deal}</span></p>
+                              <p className="text-[10px] text-slate-500">{item.timing}</p>
+                            </div>
                           </div>
+                          <span className="font-bold text-[11px] px-2 py-1 rounded-md bg-amber-50 text-amber-700">
+                            {isSent ? '✓ Sent' : `★ ${item.score}`}
+                          </span>
                         </div>
-                        <span className="font-bold text-[11px] px-2 py-1 rounded-md bg-amber-50 text-amber-700">
-                          ★ {item.score}
+                      )
+                    })}
+
+                    {/* Contextual Quick Action Bar for selected item */}
+                    <div className="rounded-xl p-3 bg-[#F8FDFF] border border-sky-100 flex items-center justify-between gap-3 text-xs">
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                          Next Best Move · {followUpItems[activeFollowUp].name}
+                        </span>
+                        <span className="font-semibold text-slate-800 truncate block">
+                          {followUpItems[activeFollowUp].action}
                         </span>
                       </div>
-                    ))}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSentFollowUps((prev) => ({
+                            ...prev,
+                            [followUpItems[activeFollowUp].id]: true,
+                          }))
+                        }
+                        className="shrink-0 px-3 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-bold transition cursor-pointer"
+                      >
+                        {sentFollowUps[followUpItems[activeFollowUp].id] ? '✓ Logged' : 'Execute →'}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -983,13 +1013,13 @@ export function FlowPilotHome() {
       {/* ========================================================= */}
       {/* 7. FINAL CTA BANNER                                       */}
       {/* ========================================================= */}
-      <section className="relative py-24 overflow-hidden bg-gradient-to-r from-[#E0F2FE] via-[#CCFBF1] to-[#E0F2FE] border-b border-sky-100 text-center">
+      <section className="fp-cta-bg relative py-24 overflow-hidden text-center">
         {/* Subtle wavy vector background */}
-        <div className="absolute inset-0 pointer-events-none opacity-30">
+        <div className="absolute inset-0 pointer-events-none opacity-20">
           <svg className="w-full h-full" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
             <path
               d="M0 160 C 320 280, 720 40, 1140 220 C 1300 290, 1400 120, 1440 160 L1440 320 L0 320 Z"
-              fill="#FFFFFF"
+              fill="var(--fp-surface, #FFFFFF)"
             />
           </svg>
         </div>

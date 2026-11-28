@@ -14,6 +14,7 @@ export function FlowPilotTrial() {
     primaryCrm: 'salesforce',
   })
   const [completedTasks, setCompletedTasks] = useState<Record<number, boolean>>({})
+  const [mailboxConnected, setMailboxConnected] = useState(false)
   const [notification, setNotification] = useState<string | null>(null)
 
   const mockTasks = [
@@ -51,7 +52,7 @@ export function FlowPilotTrial() {
 
   return (
     <FlowPilotLayout>
-      <section className="bg-gradient-to-b from-[#F0FDF9] via-[#E8F7FB] to-white py-16 md:py-24">
+      <section className="fp-hero-bg py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {notification && (
             <div className="fixed top-24 right-6 z-50 bg-[#0F172A] text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 animate-fade-in">
@@ -82,8 +83,9 @@ export function FlowPilotTrial() {
                 className="space-y-4 max-w-md mx-auto"
               >
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                  <label htmlFor="fp-trial-name" className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
                   <input
+                    id="fp-trial-name"
                     type="text"
                     required
                     value={formData.name}
@@ -93,8 +95,9 @@ export function FlowPilotTrial() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
+                  <label htmlFor="fp-trial-email" className="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
                   <input
+                    id="fp-trial-email"
                     type="email"
                     required
                     value={formData.email}
@@ -104,8 +107,9 @@ export function FlowPilotTrial() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Current CRM / Source</label>
+                  <label htmlFor="fp-trial-crm" className="block text-xs font-bold text-slate-700 mb-1">Current CRM / Source</label>
                   <select
+                    id="fp-trial-crm"
                     value={formData.primaryCrm}
                     onChange={(e) => setFormData({ ...formData, primaryCrm: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-[#0D9488] focus:outline-none bg-white"
@@ -221,10 +225,15 @@ export function FlowPilotTrial() {
                   </p>
                 </div>
                 <button
-                  onClick={() => alert('In full production, this triggers OAuth with your email provider!')}
-                  className="px-4 py-2 rounded-lg bg-[#0D9488] text-white text-xs font-bold shadow-xs hover:bg-[#0F766E] transition"
+                  type="button"
+                  onClick={() => {
+                    setMailboxConnected(true)
+                    setNotification('Mailbox OAuth preview connected! Scanning pipeline signals...')
+                    setTimeout(() => setNotification(null), 3500)
+                  }}
+                  className="px-4 py-2 rounded-lg bg-[#0D9488] text-white text-xs font-bold shadow-xs hover:bg-[#0F766E] transition cursor-pointer shrink-0"
                 >
-                  Connect Mailbox
+                  {mailboxConnected ? '✓ Mailbox Connected' : 'Connect Mailbox'}
                 </button>
               </div>
             </div>

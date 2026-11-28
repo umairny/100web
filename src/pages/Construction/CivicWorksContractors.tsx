@@ -2,61 +2,44 @@ import React, { useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import {
   Activity,
-  AlertOctagon,
-  AlertTriangle,
   ArrowRight,
   Award,
-  BadgeAlert,
   BadgeCheck,
-  Building,
   Building2,
   Calculator,
-  Check,
   CheckCircle2,
   ChevronDown,
   CircleDollarSign,
   Compass,
   Cpu,
-  Droplets,
-  FileCheck,
   FileSpreadsheet,
-  FileText,
   Gauge,
-  Hammer,
-  HardHat,
   HelpCircle,
-  Layers,
-  Lightbulb,
-  Lock,
-  Mail,
-  MapPin,
   Menu,
   Phone,
-  Radio,
   Ruler,
-  Scale,
-  Search,
   Shield,
-  ShieldAlert,
   ShieldCheck,
-  Shovel,
-  Sparkles,
-  Target,
-  Trees,
   Truck,
   UploadCloud,
-  Users,
-  Wrench,
   X,
   Zap,
 } from "lucide-react";
 import { imageUrl } from "../../assets/images";
 
 // Asset Image Resolvers
-const heroImg = imageUrl("Construction/civicworks/hero.webp") || "/images/Construction/civicworks/hero.webp";
-const roadImg = imageUrl("Construction/civicworks/road.webp") || "/images/Construction/civicworks/road.webp";
-const waterImg = imageUrl("Construction/civicworks/water.webp") || "/images/Construction/civicworks/water.webp";
-const bridgeImg = imageUrl("Construction/civicworks/bridge.webp") || "/images/Construction/civicworks/bridge.webp";
+const heroImg =
+  imageUrl("Construction/civicworks/hero.webp") ||
+  "/images/Construction/civicworks/hero.webp";
+const roadImg =
+  imageUrl("Construction/civicworks/road.webp") ||
+  "/images/Construction/civicworks/road.webp";
+const waterImg =
+  imageUrl("Construction/civicworks/water.webp") ||
+  "/images/Construction/civicworks/water.webp";
+const bridgeImg =
+  imageUrl("Construction/civicworks/bridge.webp") ||
+  "/images/Construction/civicworks/bridge.webp";
 
 // Nav items
 const navItems = [
@@ -83,7 +66,7 @@ const corridorStations = [
   },
   {
     station: "STA 14+20",
-    title: "60\" Precast Concrete Box Culvert",
+    title: '60" Precast Concrete Box Culvert',
     elevation: "ELEV +729.10'",
     chainage: "Milepost 0.27",
     subgrade: "Crushed Riprap & Geotextile Bedding",
@@ -93,7 +76,7 @@ const corridorStations = [
   },
   {
     station: "STA 28+50",
-    title: "48\" Zinc-Coated Water Transmission Main",
+    title: '48" Zinc-Coated Water Transmission Main',
     elevation: "ELEV +736.40'",
     chainage: "Milepost 0.54",
     subgrade: "Washed Granular Aggregate Bedding",
@@ -106,7 +89,7 @@ const corridorStations = [
     title: "Superpave Paving & ITS Fiber Gantry",
     elevation: "ELEV +751.20'",
     chainage: "Milepost 0.80",
-    subgrade: "10\" Graded Aggregate Base (100% Proctor)",
+    subgrade: '10" Graded Aggregate Base (100% Proctor)',
     utilities: "96-Strand Single-Mode DOT Fiber Duct",
     inspection: "Nuclear Density Gauge 99.1% Density",
     desc: "Continuous asphalt paving train with polymer-modified FC-9.5 wearing surface and dynamic electronic message gantries.",
@@ -138,7 +121,7 @@ const heavyFleet = [
     model: "Wirtgen W 220 Fi Cold Profiler",
     role: "Full-Width Asphalt Cold Milling",
     gps: "Level Pro Plus Automatic Grade System",
-    accuracy: "8' 2\" Milling Width • 13\" Depth in Single Pass",
+    accuracy: `8' 2" Milling Width • 13" Depth in Single Pass`,
     telemetry: "Active 801 HP • Real-Time Vacuum Extraction",
   },
   {
@@ -161,10 +144,34 @@ const heavyFleet = [
 
 // 3. Fast-Track Scope Options
 const fastTrackScopes = [
-  { id: "arterial", name: "Arterial Highway & Corridor Widening", baseMonths: 18, fastMonths: 11, baseCost: 32000000 },
-  { id: "bridge", name: "Multi-Span Structural Bridge Replacement", baseMonths: 14, fastMonths: 8, baseCost: 24000000 },
-  { id: "trunkline", name: "Deep Trench Utility & Water Interceptor", baseMonths: 12, fastMonths: 7, baseCost: 18500000 },
-  { id: "site_megaproject", name: "Civic Logistics & Regional Stormwater Basin", baseMonths: 16, fastMonths: 9, baseCost: 28000000 },
+  {
+    id: "arterial",
+    name: "Arterial Highway & Corridor Widening",
+    baseMonths: 18,
+    fastMonths: 11,
+    baseCost: 32000000,
+  },
+  {
+    id: "bridge",
+    name: "Multi-Span Structural Bridge Replacement",
+    baseMonths: 14,
+    fastMonths: 8,
+    baseCost: 24000000,
+  },
+  {
+    id: "trunkline",
+    name: "Deep Trench Utility & Water Interceptor",
+    baseMonths: 12,
+    fastMonths: 7,
+    baseCost: 18500000,
+  },
+  {
+    id: "site_megaproject",
+    name: "Civic Logistics & Regional Stormwater Basin",
+    baseMonths: 16,
+    fastMonths: 9,
+    baseCost: 28000000,
+  },
 ];
 
 // 4. Featured Megaprojects
@@ -182,7 +189,7 @@ const megaprojects = [
     agency: "Regional Water Supply Board",
     contract: "$36.2M",
     fastTrack: "Zero Customer Outage Recorded",
-    stats: "38,000 LF 54\" Ductile Iron • 12 Microtunnel Crossings",
+    stats: '38,000 LF 54" Ductile Iron • 12 Microtunnel Crossings',
     image: waterImg,
   },
   {
@@ -247,23 +254,24 @@ export function CivicWorksContractors() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
-      const scrollPos = window.scrollY + 180;
 
-      // Top area
       if (window.scrollY < 200) {
         setActiveNav(navItems[0].id);
         return;
       }
 
-      // Bottom area
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 70) {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 70
+      ) {
         setActiveNav(navItems[navItems.length - 1].id);
         return;
       }
 
+      const threshold = 180;
       for (let i = navItems.length - 1; i >= 0; i--) {
         const el = document.getElementById(navItems[i].id);
-        if (el && scrollPos >= el.offsetTop) {
+        if (el && el.getBoundingClientRect().top <= threshold) {
           setActiveNav(navItems[i].id);
           return;
         }
@@ -283,11 +291,11 @@ export function CivicWorksContractors() {
       };
       window.addEventListener("keydown", handleKeyDown);
       return () => {
-        document.body.style.overflow = "auto";
+        document.body.style.overflow = "";
         window.removeEventListener("keydown", handleKeyDown);
       };
     } else {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     }
   }, [menuOpen]);
 
@@ -297,9 +305,9 @@ export function CivicWorksContractors() {
     setMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -70;
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      const yOffset = -72;
+      const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
 
@@ -307,13 +315,17 @@ export function CivicWorksContractors() {
   const scheduleMetrics = useMemo(() => {
     const monthsSaved = activeScope.baseMonths - activeScope.fastMonths;
     const daysSaved = monthsSaved * 30;
-    const motSavings = daysSaved * 3200; // $3.2k/day in traffic control & overhead savings
-    const dotBonus = daysSaved * 12500; // $12.5k/day DOT early incentive
+    const motSavings = daysSaved * 3200;
+    const dotBonus = daysSaved * 12500;
     const totalBenefit = motSavings + dotBonus;
 
     return {
-      duration: acceleratedMode ? `${activeScope.fastMonths} Months` : `${activeScope.baseMonths} Months`,
-      daysSaved: acceleratedMode ? `${daysSaved} Days Faster` : "Standard Timeline",
+      duration: acceleratedMode
+        ? `${activeScope.fastMonths} Months`
+        : `${activeScope.baseMonths} Months`,
+      daysSaved: acceleratedMode
+        ? `${daysSaved} Days Faster`
+        : "Standard Timeline",
       motSavings: `$${(motSavings / 1000000).toFixed(2)}M`,
       dotBonus: `$${(dotBonus / 1000000).toFixed(2)}M`,
       totalBenefit: `$${(totalBenefit / 1000000).toFixed(2)}M`,
@@ -329,17 +341,19 @@ export function CivicWorksContractors() {
     <div className="cw-site" id="cw-top">
       <style>{css}</style>
 
-      {/* Simple Classic Header */}
-      <header className={`cw-header ${scrolled ? "scrolled" : ""}`}>
+      {/* 1. Sticky Header */}
+      <header className={`cw-header${scrolled ? " scrolled" : ""}`}>
         <div className="cw-wrap cw-header-inner">
-          <a href="#cw-top" className="cw-brand-link" onClick={(e) => scrollTo(e, "cw-top")}>
-            <div className="cw-brand-box">
-              CW
-            </div>
+          <a
+            href="#cw-top"
+            className="cw-brand-link"
+            onClick={(e) => scrollTo(e, "cw-top")}
+          >
+            <div className="cw-brand-box">CW</div>
             <h2 className="cw-brand-title">CIVICWORKS</h2>
           </a>
 
-          {/* Desktop Nav Links with Prominent Active State */}
+          {/* Desktop Nav Links */}
           <nav className="cw-nav-links" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activeNav === item.id;
@@ -347,7 +361,7 @@ export function CivicWorksContractors() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`cw-nav-item ${isActive ? "active" : ""}`}
+                  className={`cw-nav-item${isActive ? " active" : ""}`}
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => scrollTo(e, item.id)}
                 >
@@ -371,6 +385,7 @@ export function CivicWorksContractors() {
               className="cw-menu-toggle"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -378,73 +393,75 @@ export function CivicWorksContractors() {
         </div>
       </header>
 
-      {/* Mobile Slide-Out Drawer Portal mounted to document.body */}
-      {menuOpen && typeof document !== "undefined" && createPortal(
-        <div className="cw-drawer-root">
-          <div
-            className="cw-drawer-backdrop"
-            onClick={() => setMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="cw-drawer-menu" role="dialog" aria-modal="true" aria-label="Civil Engineering Menu">
-            <div className="cw-drawer-header">
-              <div className="flex items-center gap-3">
-                <div className="cw-brand-box !w-8 !h-8 !text-base">
-                  CW
+      {/* Mobile Slide-Out Drawer Portal */}
+      {menuOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="cw-drawer-root">
+            <div
+              className="cw-drawer-backdrop"
+              onClick={() => setMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              className="cw-drawer-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Civil Engineering Menu"
+            >
+              <div className="cw-drawer-header">
+                <div className="flex items-center gap-3">
+                  <div className="cw-brand-box cw-brand-box-sm">CW</div>
+                  <div>
+                    <h2 className="cw-drawer-title">CIVICWORKS</h2>
+                    <span className="cw-drawer-sub">Terminal Menu</span>
+                  </div>
                 </div>
-                <div className="cw-brand-text">
-                  <h2 className="cw-drawer-title !text-base font-bold">CIVICWORKS</h2>
-                  <span className="text-xs text-slate-400 font-mono">Terminal Menu</span>
-                </div>
+                <button
+                  type="button"
+                  className="cw-drawer-close"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                className="text-slate-400 hover:text-white p-2 bg-transparent border-0 cursor-pointer"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
 
-            <div className="cw-drawer-body">
-              {navItems.map((item) => {
-                const isActive = activeNav === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className={`cw-drawer-link ${isActive ? "active" : ""}`}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={(e) => scrollTo(e, item.id)}
-                  >
-                    <span>{item.label}</span>
-                    <ArrowRight className="w-4 h-4 opacity-50 cw-drawer-arrow" />
-                  </a>
-                );
-              })}
-            </div>
+              <div className="cw-drawer-body">
+                {navItems.map((item) => {
+                  const isActive = activeNav === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={`cw-drawer-link${isActive ? " active" : ""}`}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={(e) => scrollTo(e, item.id)}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="w-4 h-4 cw-drawer-arrow" />
+                    </a>
+                  );
+                })}
+              </div>
 
-            <div className="cw-drawer-footer">
-              <a
-                href="tel:8005559400"
-                className="cw-drawer-phone flex items-center justify-center gap-2 p-3 rounded font-mono text-xs font-bold"
-              >
-                <Phone className="w-4 h-4 text-[#d4ff00] cw-phone-icon" />
-                <span>Heavy Civil Desk: (800) 555-9400</span>
-              </a>
-              <a
-                href="#cw-rfp-portal"
-                className="cw-btn cw-btn-neon w-full"
-                onClick={(e) => scrollTo(e, "cw-rfp-portal")}
-              >
-                Submit RFP Plan Set
-              </a>
+              <div className="cw-drawer-footer">
+                <a href="tel:8005559400" className="cw-drawer-phone">
+                  <Phone className="w-4 h-4 cw-accent-text" />
+                  <span>Heavy Civil Desk: (800) 555-9400</span>
+                </a>
+                <a
+                  href="#cw-rfp-portal"
+                  className="cw-btn cw-btn-neon w-full"
+                  onClick={(e) => scrollTo(e, "cw-rfp-portal")}
+                >
+                  Submit RFP Plan Set
+                </a>
+              </div>
             </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* 3. Hero Section (Blueprint Terminal Aesthetic) */}
       <section className="cw-hero-terminal">
@@ -466,7 +483,9 @@ export function CivicWorksContractors() {
               <span>built for public impact.</span>
             </h1>
             <p className="cw-hero-p">
-              We engineer and construct arterial highway corridors, structural multi-span bridges, and deep-trench water interceptors with 24/7 fast-track acceleration and zero bond defaults.
+              We engineer and construct arterial highway corridors, structural
+              multi-span bridges, and deep-trench water interceptors with 24/7
+              fast-track acceleration and zero bond defaults.
             </p>
             <div className="flex gap-4 flex-wrap">
               <a
@@ -553,9 +572,13 @@ export function CivicWorksContractors() {
               <Ruler className="w-4 h-4" />
               CAD Chainage Profile (Milepost 0.00 – 1.00)
             </div>
-            <h2 className="cw-section-title">Interactive Corridor Station Viewer</h2>
+            <h2 className="cw-section-title">
+              Interactive Corridor Station Viewer
+            </h2>
             <p className="cw-section-desc text-sm max-w-2xl mx-auto">
-              Select corridor stations along the 1-mile project alignment to inspect laser grade elevations, subterranean utility clearances, and QA/QC inspection sign-offs.
+              Select corridor stations along the 1-mile project alignment to
+              inspect laser grade elevations, subterranean utility clearances,
+              and QA/QC inspection sign-offs.
             </p>
           </div>
 
@@ -566,11 +589,17 @@ export function CivicWorksContractors() {
                 <button
                   key={st.station}
                   type="button"
-                  className={`cw-station-btn ${activeStation.station === st.station ? "active" : ""}`}
+                  className={`cw-station-btn${
+                    activeStation.station === st.station ? " active" : ""
+                  }`}
                   onClick={() => setActiveStation(st)}
                 >
-                  <div className="cw-font-stencil text-sm font-black">{st.station}</div>
-                  <div className="text-[11px] opacity-75 font-mono">{st.chainage}</div>
+                  <div className="cw-font-stencil text-sm font-black">
+                    {st.station}
+                  </div>
+                  <div className="text-[11px] opacity-80 font-mono">
+                    {st.chainage}
+                  </div>
                 </button>
               ))}
             </div>
@@ -578,54 +607,71 @@ export function CivicWorksContractors() {
             {/* Station Telemetry Display */}
             <div className="cw-station-grid">
               <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="px-2.5 py-1 rounded bg-[#d4ff00]/10 border border-[#d4ff00]/30 text-[#d4ff00] font-mono text-xs font-bold cw-station-badge">
+                <div className="flex items-center gap-3 mb-2 flex-wrap">
+                  <span className="cw-station-badge">
                     {activeStation.station}
                   </span>
-                  <span className="font-mono text-xs text-slate-400 cw-datum-text">
-                    Chainage: {activeStation.chainage} • Datum Elevation: {activeStation.elevation}
+                  <span className="font-mono text-xs cw-muted-text">
+                    Chainage: {activeStation.chainage} • Datum Elevation:{" "}
+                    {activeStation.elevation}
                   </span>
                 </div>
-                <h3 className="cw-font-stencil text-3xl font-black text-white mb-3 cw-station-head-title">
+                <h3 className="cw-font-stencil text-3xl font-black cw-primary-text mb-3">
                   {activeStation.title}
                 </h3>
-                <p className="text-slate-300 text-sm mb-6 leading-relaxed cw-station-desc">
+                <p className="cw-secondary-text text-sm mb-6 leading-relaxed">
                   {activeStation.desc}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded bg-[#10141a] border border-white/10 font-mono text-xs cw-subgrade-box">
-                    <span className="text-slate-400 block mb-1">Subgrade &amp; Foundation:</span>
-                    <strong className="text-white cw-subgrade-val">{activeStation.subgrade}</strong>
+                  <div className="cw-spec-inset-box">
+                    <span className="cw-muted-text block mb-1">
+                      Subgrade &amp; Foundation:
+                    </span>
+                    <strong className="cw-primary-text">
+                      {activeStation.subgrade}
+                    </strong>
                   </div>
-                  <div className="p-3.5 rounded bg-[#10141a] border border-white/10 font-mono text-xs cw-utilities-box">
-                    <span className="text-slate-400 block mb-1">Utility / Conflict Status:</span>
-                    <strong className="text-[#d4ff00] cw-utilities-val">{activeStation.utilities}</strong>
+                  <div className="cw-spec-inset-box">
+                    <span className="cw-muted-text block mb-1">
+                      Utility / Conflict Status:
+                    </span>
+                    <strong className="cw-accent-text">
+                      {activeStation.utilities}
+                    </strong>
                   </div>
                 </div>
               </div>
 
               {/* Inspector QC Sign-off Card */}
               <div className="cw-station-telemetry-box">
-                <div className="text-xs font-bold text-[#d4ff00] uppercase tracking-wider mb-3 flex items-center justify-between cw-qc-head">
+                <div className="cw-qc-head">
                   <span>DOT Station QC Log</span>
-                  <BadgeCheck className="w-4 h-4 text-[#d4ff00] cw-badge-icon" />
+                  <BadgeCheck className="w-4 h-4" />
                 </div>
                 <div className="cw-telemetry-row">
-                  <span className="text-slate-400">Station ID:</span>
-                  <strong className="text-white">{activeStation.station}</strong>
+                  <span className="cw-muted-text">Station ID:</span>
+                  <strong className="cw-primary-text">
+                    {activeStation.station}
+                  </strong>
                 </div>
                 <div className="cw-telemetry-row">
-                  <span className="text-slate-400">Surface Elevation:</span>
-                  <strong className="text-[#d4ff00] cw-elevation-val">{activeStation.elevation}</strong>
+                  <span className="cw-muted-text">Surface Elevation:</span>
+                  <strong className="cw-accent-text">
+                    {activeStation.elevation}
+                  </strong>
                 </div>
                 <div className="cw-telemetry-row">
-                  <span className="text-slate-400">Compliance Code:</span>
-                  <strong className="text-emerald-400">{activeStation.inspection}</strong>
+                  <span className="cw-muted-text">Compliance Code:</span>
+                  <strong className="cw-pass-text">
+                    {activeStation.inspection}
+                  </strong>
                 </div>
                 <div className="cw-telemetry-row">
-                  <span className="text-slate-400">GPS Tolerance:</span>
-                  <strong className="text-white">±0.015 ft (Trimble 3D)</strong>
+                  <span className="cw-muted-text">GPS Tolerance:</span>
+                  <strong className="cw-primary-text">
+                    ±0.015 ft (Trimble 3D)
+                  </strong>
                 </div>
 
                 <a
@@ -633,7 +679,9 @@ export function CivicWorksContractors() {
                   className="cw-btn cw-btn-neon w-full mt-4 !text-xs !py-2.5"
                   onClick={(e) => {
                     scrollTo(e, "cw-rfp-portal");
-                    setRfpNotes(`Requesting CAD Alignment Profiles for: ${activeStation.station} - ${activeStation.title}`);
+                    setRfpNotes(
+                      `Requesting CAD Alignment Profiles for: ${activeStation.station} - ${activeStation.title}`
+                    );
                   }}
                 >
                   Download Alignment Plan Sets
@@ -645,16 +693,21 @@ export function CivicWorksContractors() {
       </section>
 
       {/* 6. Accelerated Schedule & Incentive Matrix */}
-      <section id="cw-fasttrack" className="cw-section light-mode">
+      <section id="cw-fasttrack" className="cw-section cw-section-paper">
         <div className="cw-wrap">
           <div className="cw-section-head">
             <div className="cw-section-eyebrow">
               <Zap className="w-4 h-4" />
               Contract Schedule Engineering
             </div>
-            <h2 className="cw-section-title">24/7 Fast-Track Schedule &amp; Incentive Matrix</h2>
+            <h2 className="cw-section-title">
+              24/7 Fast-Track Schedule &amp; Incentive Matrix
+            </h2>
             <p className="cw-section-desc text-sm max-w-2xl mx-auto">
-              Compare standard linear construction schedules against CivicWorks' 24/7 dual-shift accelerated operations to quantify liquidated damage mitigation and early completion bonuses.
+              Compare standard linear construction schedules against
+              CivicWorks&apos; 24/7 dual-shift accelerated operations to
+              quantify liquidated damage mitigation and early completion
+              bonuses.
             </p>
           </div>
 
@@ -662,7 +715,7 @@ export function CivicWorksContractors() {
             <div className="cw-calc-grid">
               <div className="space-y-6">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 font-mono cw-step-label">
+                  <div className="cw-paper-label">
                     1. Select Public Works Scope Category:
                   </div>
                   <div className="cw-scope-selector">
@@ -670,12 +723,15 @@ export function CivicWorksContractors() {
                       <button
                         key={sc.id}
                         type="button"
-                        className={`cw-scope-chip ${activeScope.id === sc.id ? "active" : ""}`}
+                        className={`cw-scope-chip${
+                          activeScope.id === sc.id ? " active" : ""
+                        }`}
                         onClick={() => setActiveScope(sc)}
                       >
-                        <div className="font-bold text-slate-900 text-sm mb-1 cw-scope-name">{sc.name}</div>
-                        <div className="text-xs font-mono text-blue-700 cw-scope-timeline">
-                          Baseline: {sc.baseMonths} Mos • Fast-Track: {sc.fastMonths} Mos
+                        <div className="cw-scope-name">{sc.name}</div>
+                        <div className="cw-scope-timeline">
+                          Baseline: {sc.baseMonths} Mos • Fast-Track:{" "}
+                          {sc.fastMonths} Mos
                         </div>
                       </button>
                     ))}
@@ -684,16 +740,14 @@ export function CivicWorksContractors() {
 
                 {/* Schedule Toggle */}
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 font-mono cw-step-label">
+                  <div className="cw-paper-label">
                     2. Shift &amp; Crew Mobilization Mode:
                   </div>
-                  <div className="flex gap-3">
+                  <div className="flex gap-3 flex-col sm:flex-row">
                     <button
                       type="button"
-                      className={`cw-shift-btn flex-1 p-3.5 rounded border text-xs font-bold font-mono transition-all ${
-                        acceleratedMode
-                          ? "bg-blue-900 text-white border-blue-900 shadow-md cw-shift-active"
-                          : "bg-slate-100 text-slate-700 border-slate-300"
+                      className={`cw-shift-btn${
+                        acceleratedMode ? " is-active" : ""
                       }`}
                       onClick={() => setAcceleratedMode(true)}
                     >
@@ -701,10 +755,8 @@ export function CivicWorksContractors() {
                     </button>
                     <button
                       type="button"
-                      className={`cw-shift-btn flex-1 p-3.5 rounded border text-xs font-bold font-mono transition-all ${
-                        !acceleratedMode
-                          ? "bg-slate-800 text-white border-slate-800 cw-shift-active"
-                          : "bg-slate-100 text-slate-700 border-slate-300"
+                      className={`cw-shift-btn${
+                        !acceleratedMode ? " is-active" : ""
                       }`}
                       onClick={() => setAcceleratedMode(false)}
                     >
@@ -715,29 +767,33 @@ export function CivicWorksContractors() {
               </div>
 
               {/* Incentive Metrics Display */}
-              <div className="cw-scorecard-panel p-8 rounded bg-[#0b1522] text-white border border-blue-500/30">
-                <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#d4ff00] mb-2 cw-scorecard-tag">
+              <div className="cw-scorecard-panel">
+                <div className="cw-scorecard-tag">
                   Accelerated Impact Scorecard
                 </div>
-                <div className="cw-font-stencil text-4xl font-black text-white mb-1">
+                <div className="cw-font-stencil cw-scorecard-duration">
                   {scheduleMetrics.duration}
                 </div>
-                <div className="text-xs font-mono text-[#d4ff00] font-bold mb-6 cw-scorecard-highlight">
+                <div className="cw-scorecard-highlight">
                   {scheduleMetrics.daysSaved}
                 </div>
 
-                <div className="space-y-2.5 text-xs font-mono py-4 border-t border-b border-white/10 mb-6">
+                <div className="cw-scorecard-rows">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Traffic (MOT) Cost Savings:</span>
-                    <strong className="text-white">{scheduleMetrics.motSavings}</strong>
+                    <span>Traffic (MOT) Cost Savings:</span>
+                    <strong>{scheduleMetrics.motSavings}</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">DOT Early Bonus Potential:</span>
-                    <strong className="text-[#d4ff00] cw-scorecard-bonus">{scheduleMetrics.dotBonus}</strong>
+                    <span>DOT Early Bonus Potential:</span>
+                    <strong className="cw-scorecard-accent">
+                      {scheduleMetrics.dotBonus}
+                    </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Total Public Value Saved:</span>
-                    <strong className="text-emerald-400">{scheduleMetrics.totalBenefit}</strong>
+                    <span>Total Public Value Saved:</span>
+                    <strong className="cw-scorecard-pass">
+                      {scheduleMetrics.totalBenefit}
+                    </strong>
                   </div>
                 </div>
 
@@ -767,31 +823,38 @@ export function CivicWorksContractors() {
               <Cpu className="w-4 h-4" />
               Machine Control Fleet
             </div>
-            <h2 className="cw-section-title">GPS-Guided Machine Control Fleet</h2>
+            <h2 className="cw-section-title">
+              GPS-Guided Machine Control Fleet
+            </h2>
             <p className="cw-section-desc text-sm max-w-2xl mx-auto">
-              Our 320+ unit fleet operates with real-time 3D CAD grade telemetry, continuous compaction monitoring, and telematics dispatch.
+              Our 320+ unit fleet operates with real-time 3D CAD grade
+              telemetry, continuous compaction monitoring, and telematics
+              dispatch.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {heavyFleet.map((fleet) => (
-              <div key={fleet.id} className="cw-fleet-card p-6 rounded bg-[#132236] border border-blue-500/20 hover:border-[#d4ff00] transition-all">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold text-[#d4ff00] cw-fleet-role">
+              <div key={fleet.id} className="cw-fleet-card">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-xs font-mono font-bold cw-accent-text">
                     {fleet.role}
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 cw-fleet-badge">
-                    Live Telemetry
-                  </span>
+                  <span className="cw-fleet-badge">Live Telemetry</span>
                 </div>
-                <h4 className="cw-font-stencil text-2xl font-black text-white mb-2 cw-fleet-title">
+                <h4 className="cw-font-stencil text-2xl font-black cw-primary-text mb-3">
                   {fleet.model}
                 </h4>
-                <div className="p-3 rounded bg-black/40 border border-white/10 font-mono text-xs space-y-1 text-slate-300 mb-3 cw-fleet-specs">
-                  <div>GNSS: <strong className="text-white">{fleet.gps}</strong></div>
-                  <div>Tolerance: <strong className="text-[#d4ff00] cw-fleet-acc">{fleet.accuracy}</strong></div>
+                <div className="cw-fleet-specs">
+                  <div>
+                    GNSS: <strong className="cw-primary-text">{fleet.gps}</strong>
+                  </div>
+                  <div>
+                    Tolerance:{" "}
+                    <strong className="cw-accent-text">{fleet.accuracy}</strong>
+                  </div>
                 </div>
-                <div className="text-xs font-mono text-slate-400 cw-fleet-rating">
+                <div className="text-xs font-mono cw-muted-text">
                   Rating: {fleet.telemetry}
                 </div>
               </div>
@@ -808,9 +871,12 @@ export function CivicWorksContractors() {
               <Building2 className="w-4 h-4" />
               Turnkey Heavy Civil
             </div>
-            <h2 className="cw-section-title">Municipal &amp; Civil Capabilities</h2>
+            <h2 className="cw-section-title">
+              Municipal &amp; Civil Capabilities
+            </h2>
             <p className="cw-section-desc text-sm max-w-2xl mx-auto">
-              Self-performing complex civil scopes with internal asphalt batching, stone quarries, and heavy crane logistics.
+              Self-performing complex civil scopes with internal asphalt
+              batching, stone quarries, and heavy crane logistics.
             </p>
           </div>
 
@@ -821,8 +887,11 @@ export function CivicWorksContractors() {
               </div>
               <div className="cw-cap-body">
                 <h3>Highway &amp; Arterials</h3>
-                <p>Multi-lane interstate widening, Superpave asphalt placement, concrete barrier walls, and intelligent signalization.</p>
-                <div className="mt-auto font-mono text-xs text-[#d4ff00] font-bold cw-cap-tag">
+                <p>
+                  Multi-lane interstate widening, Superpave asphalt placement,
+                  concrete barrier walls, and intelligent signalization.
+                </p>
+                <div className="mt-auto font-mono text-xs cw-accent-text font-bold">
                   DOT Prequalified Class A
                 </div>
               </div>
@@ -834,8 +903,11 @@ export function CivicWorksContractors() {
               </div>
               <div className="cw-cap-body">
                 <h3>Water &amp; Interceptors</h3>
-                <p>Large-diameter zinc ductile iron transmission mains, sanitary interceptors, pump stations, and storm culverts.</p>
-                <div className="mt-auto font-mono text-xs text-[#d4ff00] font-bold cw-cap-tag">
+                <p>
+                  Large-diameter zinc ductile iron transmission mains, sanitary
+                  interceptors, pump stations, and storm culverts.
+                </p>
+                <div className="mt-auto font-mono text-xs cw-accent-text font-bold">
                   AWWA / EPA Standards
                 </div>
               </div>
@@ -847,8 +919,11 @@ export function CivicWorksContractors() {
               </div>
               <div className="cw-cap-body">
                 <h3>Bridge &amp; Structures</h3>
-                <p>Post-tensioned concrete spans, driven H-piles, bridge deck hydrodemolition, and railroad overpasses.</p>
-                <div className="mt-auto font-mono text-xs text-[#d4ff00] font-bold cw-cap-tag">
+                <p>
+                  Post-tensioned concrete spans, driven H-piles, bridge deck
+                  hydrodemolition, and railroad overpasses.
+                </p>
+                <div className="mt-auto font-mono text-xs cw-accent-text font-bold">
                   AASHTO Structural Specs
                 </div>
               </div>
@@ -860,8 +935,11 @@ export function CivicWorksContractors() {
               </div>
               <div className="cw-cap-body">
                 <h3>Site Civil &amp; Basins</h3>
-                <p>Mass grading, 3D GPS laser excavation, regional stormwater retention lakes, and airport logistics pads.</p>
-                <div className="mt-auto font-mono text-xs text-[#d4ff00] font-bold cw-cap-tag">
+                <p>
+                  Mass grading, 3D GPS laser excavation, regional stormwater
+                  retention lakes, and airport logistics pads.
+                </p>
+                <div className="mt-auto font-mono text-xs cw-accent-text font-bold">
                   LEED Site Prequalified
                 </div>
               </div>
@@ -880,40 +958,35 @@ export function CivicWorksContractors() {
             </div>
             <h2 className="cw-section-title">Major Civil Case Studies</h2>
             <p className="cw-section-desc text-sm max-w-2xl mx-auto">
-              Delivered on-spec, under budget, and with stellar audit compliance for state and federal transportation boards.
+              Delivered on-spec, under budget, and with stellar audit compliance
+              for state and federal transportation boards.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {megaprojects.map((proj, idx) => (
-              <div key={idx} className="cw-project-card rounded bg-[#0d1b2a] border border-blue-500/20 overflow-hidden hover:border-[#d4ff00] transition-all group">
+              <div key={idx} className="cw-project-card group">
                 <div className="h-60 relative overflow-hidden">
                   <img
                     src={proj.image}
                     alt={proj.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 bg-[#d4ff00] text-slate-950 font-black text-xs px-2.5 py-1 font-mono uppercase cw-proj-badge">
-                    {proj.contract}
-                  </div>
-                  <div className="absolute bottom-3 right-3 bg-black/80 text-white font-mono text-xs px-3 py-1">
-                    {proj.fastTrack}
-                  </div>
+                  <div className="cw-proj-badge">{proj.contract}</div>
+                  <div className="cw-proj-fasttrack">{proj.fastTrack}</div>
                 </div>
 
                 <div className="p-6">
-                  <div className="text-xs font-mono text-[#d4ff00] mb-1 cw-proj-agency">
+                  <div className="text-xs font-mono cw-accent-text font-bold mb-1">
                     Agency: {proj.agency}
                   </div>
-                  <h3 className="cw-font-stencil text-2xl font-black text-white mb-2 cw-proj-title">
+                  <h3 className="cw-font-stencil text-2xl font-black cw-primary-text mb-2">
                     {proj.name}
                   </h3>
-                  <p className="font-mono text-xs text-slate-300 mb-4 bg-black/30 p-2.5 rounded border border-white/10 cw-proj-stats">
-                    {proj.stats}
-                  </p>
+                  <p className="cw-proj-stats">{proj.stats}</p>
                   <a
                     href="#cw-rfp-portal"
-                    className="text-xs font-mono font-bold text-[#d4ff00] hover:underline cw-proj-link"
+                    className="text-xs font-mono font-bold cw-accent-text hover:underline"
                     onClick={(e) => scrollTo(e, "cw-rfp-portal")}
                   >
                     View DOT Verification Record →
@@ -945,10 +1018,12 @@ export function CivicWorksContractors() {
               { title: "Davis-Bacon", subtitle: "Certified Payroll Audited" },
               { title: "APWA Member", subtitle: "Public Works Association" },
             ].map((cred, idx) => (
-              <div key={idx} className="cw-cred-card p-5 rounded bg-white/5 border border-white/10 text-center font-mono hover:border-[#d4ff00] transition-colors">
-                <Shield className="w-7 h-7 text-[#d4ff00] mx-auto mb-2 cw-cred-icon" />
-                <div className="font-bold text-white text-sm mb-1 cw-cred-title">{cred.title}</div>
-                <div className="text-[11px] text-slate-400 cw-cred-sub">{cred.subtitle}</div>
+              <div key={idx} className="cw-cred-card">
+                <Shield className="w-7 h-7 cw-accent-text mx-auto mb-2" />
+                <div className="font-bold cw-primary-text text-sm mb-1">
+                  {cred.title}
+                </div>
+                <div className="text-[11px] cw-muted-text">{cred.subtitle}</div>
               </div>
             ))}
           </div>
@@ -956,55 +1031,71 @@ export function CivicWorksContractors() {
       </section>
 
       {/* 11. RFP / IFB Plan Submission Portal */}
-      <section id="cw-rfp-portal" className="cw-section light-mode">
+      <section id="cw-rfp-portal" className="cw-section cw-section-paper">
         <div className="cw-wrap">
-          <div className="cw-rfp-card p-8 sm:p-12 rounded bg-white border border-slate-300 shadow-2xl">
+          <div className="cw-rfp-card">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-5">
                 <div className="cw-section-eyebrow">
                   <FileSpreadsheet className="w-4 h-4" />
                   Estimating Gateway
                 </div>
-                <h2 className="cw-font-stencil text-3xl sm:text-4xl font-black text-slate-900 mb-4 leading-tight cw-rfp-title">
+                <h2 className="cw-font-stencil text-3xl sm:text-4xl font-black cw-paper-heading mb-4 leading-tight">
                   Submit RFP Plan Sets <br />
-                  <span className="text-blue-700 cw-rfp-accent">&amp; Bid Documents</span>
+                  <span className="cw-paper-accent">&amp; Bid Documents</span>
                 </h2>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 cw-rfp-desc">
-                  Our Chief Estimator reviews municipal capital improvement plan sets, quantity takeoffs, and engineering specifications with 24-hour bid bond verification.
+                <p className="cw-paper-muted text-sm leading-relaxed mb-6">
+                  Our Chief Estimator reviews municipal capital improvement plan
+                  sets, quantity takeoffs, and engineering specifications with
+                  24-hour bid bond verification.
                 </p>
 
-                <div className="space-y-3 font-mono text-xs text-slate-700 mb-8 cw-rfp-bullets">
+                <div className="space-y-3 font-mono text-xs cw-paper-secondary mb-8">
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 cw-bullet-icon" />
-                    <span>Instant $75M single-project bid bond pre-clearance</span>
+                    <CheckCircle2 className="w-4 h-4 cw-paper-accent shrink-0" />
+                    <span>
+                      Instant $75M single-project bid bond pre-clearance
+                    </span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 cw-bullet-icon" />
-                    <span>Complete itemized unit-price schedule of values</span>
+                    <CheckCircle2 className="w-4 h-4 cw-paper-accent shrink-0" />
+                    <span>
+                      Complete itemized unit-price schedule of values
+                    </span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 cw-bullet-icon" />
+                    <CheckCircle2 className="w-4 h-4 cw-paper-accent shrink-0" />
                     <span>DBE &amp; Small Business participation commitment</span>
                   </div>
                 </div>
 
-                <div className="cw-rfp-contact-box p-4 rounded bg-slate-100 border border-slate-300 font-mono text-xs">
-                  <div className="text-slate-500">Estimating Hotline Direct:</div>
-                  <div className="text-base font-bold text-slate-900 mt-0.5 cw-contact-phone">(800) 555-9400</div>
-                  <div className="text-[11px] text-slate-500 mt-1">bids@civicworkscontractors.com</div>
+                <div className="cw-rfp-contact-box">
+                  <div className="cw-paper-muted">Estimating Hotline Direct:</div>
+                  <div className="text-base font-bold cw-paper-heading mt-0.5">
+                    (800) 555-9400
+                  </div>
+                  <div className="text-[11px] cw-paper-muted mt-1">
+                    bids@civicworkscontractors.com
+                  </div>
                 </div>
               </div>
 
               {/* Submission Form */}
               <div className="lg:col-span-7">
                 {rfpSubmitted ? (
-                  <div className="p-8 rounded bg-emerald-50 border border-emerald-300 text-center font-mono">
-                    <div className="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <div className="cw-rfp-success">
+                    <div className="cw-rfp-success-icon">
                       <CheckCircle2 className="w-7 h-7" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">RFP Documents Logged!</h3>
-                    <p className="text-slate-600 text-xs mb-6">
-                      Thank you, <strong>{rfpContact || "Procurement Officer"}</strong> ({rfpAgency || "Agency"}). Our estimating desk has registered RFP #{rfpCode || "CW-BID"} and will confirm review within <strong>2 hours</strong>.
+                    <h3 className="text-xl font-bold cw-paper-heading mb-2">
+                      RFP Documents Logged!
+                    </h3>
+                    <p className="cw-paper-muted text-xs mb-6">
+                      Thank you,{" "}
+                      <strong>{rfpContact || "Procurement Officer"}</strong> (
+                      {rfpAgency || "Agency"}). Our estimating desk has
+                      registered RFP #{rfpCode || "CW-BID"} and will confirm
+                      review within <strong>2 hours</strong>.
                     </p>
                     <button
                       type="button"
@@ -1018,7 +1109,7 @@ export function CivicWorksContractors() {
                   <form onSubmit={handleRfpSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-600 block mb-1 font-mono cw-label">
+                        <label className="cw-paper-label">
                           Agency / Municipality *
                         </label>
                         <input
@@ -1031,7 +1122,7 @@ export function CivicWorksContractors() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-600 block mb-1 font-mono cw-label">
+                        <label className="cw-paper-label">
                           RFP / Contract Number *
                         </label>
                         <input
@@ -1047,7 +1138,7 @@ export function CivicWorksContractors() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-600 block mb-1 font-mono cw-label">
+                        <label className="cw-paper-label">
                           Contact Name &amp; Title *
                         </label>
                         <input
@@ -1060,7 +1151,7 @@ export function CivicWorksContractors() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold uppercase text-slate-600 block mb-1 font-mono cw-label">
+                        <label className="cw-paper-label">
                           Official Agency Email *
                         </label>
                         <input
@@ -1075,7 +1166,7 @@ export function CivicWorksContractors() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold uppercase text-slate-600 block mb-1 font-mono cw-label">
+                      <label className="cw-paper-label">
                         Scope Summary &amp; Milestone Timeline
                       </label>
                       <textarea
@@ -1088,20 +1179,26 @@ export function CivicWorksContractors() {
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold uppercase text-slate-600 block mb-1 font-mono cw-label">
+                      <label className="cw-paper-label">
                         Upload Plan Sheets, CAD, or Specs (Optional)
                       </label>
-                      <div className="cw-upload-box border border-dashed border-slate-300 rounded p-6 text-center bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer">
-                        <UploadCloud className="w-8 h-8 text-blue-700 mx-auto mb-2 cw-upload-icon" />
-                        <p className="text-xs text-slate-700 font-mono font-bold cw-upload-p">
-                          Drag &amp; drop PDF plan sets, ZIP files, or DWG CAD sheets
+                      <label className="cw-upload-box">
+                        <UploadCloud className="w-8 h-8 cw-paper-accent mx-auto mb-2" />
+                        <p className="text-xs cw-paper-secondary font-mono font-bold">
+                          Drag &amp; drop PDF plan sets, ZIP files, or DWG CAD
+                          sheets
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1 font-mono">Max file size 150MB</p>
+                        <p className="text-[10px] cw-paper-muted mt-1 font-mono">
+                          Max file size 150MB
+                        </p>
                         <input type="file" className="hidden" />
-                      </div>
+                      </label>
                     </div>
 
-                    <button type="submit" className="cw-btn cw-btn-neon cw-btn-lg w-full mt-2">
+                    <button
+                      type="submit"
+                      className="cw-btn cw-btn-neon cw-btn-lg w-full mt-2"
+                    >
                       Transmit RFP for Engineering Takeoff
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -1128,21 +1225,24 @@ export function CivicWorksContractors() {
             {faqsList.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className={`cw-faq-box p-6 rounded bg-white/5 border border-white/10 mb-3 transition-all ${isOpen ? "border-[#d4ff00] active" : ""}`}>
+                <div
+                  key={idx}
+                  className={`cw-faq-box${isOpen ? " active" : ""}`}
+                >
                   <button
                     type="button"
-                    className="w-full flex justify-between items-center bg-transparent border-0 text-left font-bold text-white text-base cursor-pointer gap-4 cw-font-stencil cw-faq-btn"
+                    className="cw-faq-btn cw-font-stencil"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-[#d4ff00] transition-transform cw-faq-chevron ${isOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown
+                      className={`w-5 h-5 cw-faq-chevron${
+                        isOpen ? " rotate-180" : ""
+                      }`}
+                    />
                   </button>
-                  {isOpen && (
-                    <div className="pt-4 text-xs text-slate-300 leading-relaxed border-t border-white/10 mt-4 font-mono cw-faq-answer">
-                      {faq.a}
-                    </div>
-                  )}
+                  {isOpen && <div className="cw-faq-answer">{faq.a}</div>}
                 </div>
               );
             })}
@@ -1156,18 +1256,20 @@ export function CivicWorksContractors() {
           <div className="cw-footer-grid">
             <div className="cw-footer-col">
               <div className="cw-brand-link mb-4">
-                <div className="cw-brand-box">
-                  CW
-                </div>
+                <div className="cw-brand-box">CW</div>
                 <div>
                   <h2 className="cw-brand-title">CIVICWORKS</h2>
-                  <span className="text-[10px] text-slate-400 font-mono tracking-wider">HEAVY CIVIL INFRASTRUCTURE</span>
+                  <span className="text-[10px] cw-muted-text font-mono tracking-wider block">
+                    HEAVY CIVIL INFRASTRUCTURE
+                  </span>
                 </div>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed mb-4 font-mono">
-                Prequalified municipal general contractor and heavy civil engineering builder. $250M aggregate surety line with 0.61 EMR safety record.
+              <p className="text-xs cw-muted-text leading-relaxed mb-4 font-mono">
+                Prequalified municipal general contractor and heavy civil
+                engineering builder. $250M aggregate surety line with 0.61 EMR
+                safety record.
               </p>
-              <div className="text-xs text-[#d4ff00] font-mono font-bold cw-footer-tag">
+              <div className="text-xs cw-accent-text font-mono font-bold">
                 DOT Vendor ID #CW-99201 • Buy America Certified
               </div>
             </div>
@@ -1175,41 +1277,121 @@ export function CivicWorksContractors() {
             <div className="cw-footer-col">
               <h4>Infrastructure Scopes</h4>
               <ul className="cw-footer-links font-mono">
-                <li><a href="#cw-capabilities" onClick={(e) => scrollTo(e, "cw-capabilities")}>Heavy Highway Paving</a></li>
-                <li><a href="#cw-capabilities" onClick={(e) => scrollTo(e, "cw-capabilities")}>Deep Water Interceptors</a></li>
-                <li><a href="#cw-capabilities" onClick={(e) => scrollTo(e, "cw-capabilities")}>Structural Bridge Spans</a></li>
-                <li><a href="#cw-capabilities" onClick={(e) => scrollTo(e, "cw-capabilities")}>Mass Site Logistics</a></li>
-                <li><a href="#cw-capabilities" onClick={(e) => scrollTo(e, "cw-capabilities")}>ITS Traffic Signalization</a></li>
+                <li>
+                  <a
+                    href="#cw-capabilities"
+                    onClick={(e) => scrollTo(e, "cw-capabilities")}
+                  >
+                    Heavy Highway Paving
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#cw-capabilities"
+                    onClick={(e) => scrollTo(e, "cw-capabilities")}
+                  >
+                    Deep Water Interceptors
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#cw-capabilities"
+                    onClick={(e) => scrollTo(e, "cw-capabilities")}
+                  >
+                    Structural Bridge Spans
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#cw-capabilities"
+                    onClick={(e) => scrollTo(e, "cw-capabilities")}
+                  >
+                    Mass Site Logistics
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#cw-capabilities"
+                    onClick={(e) => scrollTo(e, "cw-capabilities")}
+                  >
+                    ITS Traffic Signalization
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="cw-footer-col">
               <h4>Technical Systems</h4>
               <ul className="cw-footer-links font-mono">
-                <li><a href="#cw-stations" onClick={(e) => scrollTo(e, "cw-stations")}>CAD Station Chainage Profile</a></li>
-                <li><a href="#cw-fasttrack" onClick={(e) => scrollTo(e, "cw-fasttrack")}>24/7 Fast-Track Schedule Matrix</a></li>
-                <li><a href="#cw-fleet" onClick={(e) => scrollTo(e, "cw-fleet")}>GPS Machine Telemetry</a></li>
-                <li><a href="#cw-credentials" onClick={(e) => scrollTo(e, "cw-credentials")}>Prequalification Matrix</a></li>
-                <li><a href="#cw-faq" onClick={(e) => scrollTo(e, "cw-faq")}>Procurement FAQ</a></li>
+                <li>
+                  <a
+                    href="#cw-stations"
+                    onClick={(e) => scrollTo(e, "cw-stations")}
+                  >
+                    CAD Station Chainage Profile
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#cw-fasttrack"
+                    onClick={(e) => scrollTo(e, "cw-fasttrack")}
+                  >
+                    24/7 Fast-Track Schedule Matrix
+                  </a>
+                </li>
+                <li>
+                  <a href="#cw-fleet" onClick={(e) => scrollTo(e, "cw-fleet")}>
+                    GPS Machine Telemetry
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#cw-credentials"
+                    onClick={(e) => scrollTo(e, "cw-credentials")}
+                  >
+                    Prequalification Matrix
+                  </a>
+                </li>
+                <li>
+                  <a href="#cw-faq" onClick={(e) => scrollTo(e, "cw-faq")}>
+                    Procurement FAQ
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="cw-footer-col">
               <h4>Dispatch &amp; Headquarters</h4>
-              <div className="space-y-2 text-xs text-slate-400 font-mono">
-                <p>📍 4400 Civic Infrastructure Parkway<br />Heavy Industrial Logistics Hub</p>
-                <p>📞 Estimating Desk: <strong className="text-white">(800) 555-9400</strong></p>
+              <div className="space-y-2 text-xs cw-muted-text font-mono">
+                <p>
+                  📍 4400 Civic Infrastructure Parkway
+                  <br />
+                  Heavy Industrial Logistics Hub
+                </p>
+                <p>
+                  📞 Estimating Desk:{" "}
+                  <strong className="cw-primary-text">(800) 555-9400</strong>
+                </p>
                 <p>✉️ bids@civicworkscontractors.com</p>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-white/10 flex justify-between items-center flex-wrap gap-4 text-xs font-mono text-slate-500">
-            <div>© {new Date().getFullYear()} CivicWorks Contractors Inc. All Rights Reserved.</div>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-slate-400">Safety Charter</a>
-              <a href="#" className="hover:text-slate-400">DBE Compliance</a>
-              <a href="#" className="hover:text-slate-400">Surety Certificate</a>
+          <div className="cw-footer-bottom">
+            <div>
+              © {new Date().getFullYear()} CivicWorks Contractors Inc. All
+              Rights Reserved.
+            </div>
+            <div className="flex gap-6 flex-wrap">
+              <a href="#cw-credentials" onClick={(e) => scrollTo(e, "cw-credentials")}>
+                Safety Charter
+              </a>
+              <a href="#cw-credentials" onClick={(e) => scrollTo(e, "cw-credentials")}>
+                DBE Compliance
+              </a>
+              <a href="#cw-rfp-portal" onClick={(e) => scrollTo(e, "cw-rfp-portal")}>
+                Surety Certificate
+              </a>
             </div>
           </div>
         </div>
@@ -1220,42 +1402,80 @@ export function CivicWorksContractors() {
 
 const css = `
   /* ==========================================================================
-     CIVICWORKS CONTRACTORS - BRUTALIST HEAVY CIVIL & THEME ENGINE
+     CIVICWORKS CONTRACTORS — HEAVY CIVIL & FULL LIGHT/DARK THEME ENGINE
      ========================================================================== */
   @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;0,800;1,700&family=Space+Grotesk:wght@500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
+  .cw-site,
+  .cw-drawer-menu {
+    /* Primary Accent Tokens (Author Default: High-Vis Safety Chartreuse) */
+    --cw-accent:            #d4ff00;
+    --cw-accent-hover:      #b8de00;
+    --cw-accent-text:       #d4ff00;
+    --cw-accent-contrast:   #0c0e11;
+    --cw-accent-soft:       rgba(212, 255, 0, 0.12);
+    --cw-accent-border:     rgba(212, 255, 0, 0.36);
+    --cw-accent-glow:       rgba(212, 255, 0, 0.3);
+
+    /* Dark / Author Default Surfaces */
+    --cw-bg-base:           #0c0e11;
+    --cw-bg-surface:        #14171d;
+    --cw-bg-panel:          #1b2028;
+    --cw-bg-inset:          #0a0d11;
+    --cw-bg-blueprint:      #0b1522;
+    --cw-bg-blueprint-card: #122033;
+    --cw-bg-footer:         #08090c;
+    --cw-hud-bg:            #0f1217;
+    --cw-header-bg:         rgba(12, 14, 17, 0.94);
+
+    /* Dark / Author Default Text & Borders */
+    --cw-text-primary:      #f3f5f8;
+    --cw-text-secondary:    #cbd5e1;
+    --cw-text-muted:        #94a3b8;
+    --cw-border:            #28303d;
+    --cw-border-subtle:     rgba(255, 255, 255, 0.1);
+    --cw-pass-text:         #34d399;
+    --cw-badge-info-bg:     rgba(30, 58, 138, 0.45);
+    --cw-badge-info-text:   #93c5fd;
+    --cw-badge-info-border: rgba(59, 130, 246, 0.4);
+
+    /* Author Default "Blueprint Paper" Contrast Sections (#cw-fasttrack, #cw-rfp-portal) */
+    --cw-paper-bg:          #f3f5f8;
+    --cw-paper-card:        #ffffff;
+    --cw-paper-inset:       #f1f5f9;
+    --cw-paper-border:      #cbd5e1;
+    --cw-paper-heading:     #0f141c;
+    --cw-paper-secondary:   #334155;
+    --cw-paper-muted:       #526071;
+    --cw-paper-accent:      #004488;
+    --cw-paper-accent-contrast: #ffffff;
+    --cw-paper-accent-soft: rgba(0, 68, 136, 0.09);
+    --cw-paper-input-bg:    #ffffff;
+    --cw-paper-success-bg:  #ecfdf5;
+    --cw-paper-success-bdr: #86efac;
+    --cw-paper-success-ico: #047857;
+
+    /* Scorecard Panel inside Schedule Matrix */
+    --cw-score-bg:          #0b1522;
+    --cw-score-text:        #ffffff;
+    --cw-score-muted:       #94a3b8;
+    --cw-score-border:      rgba(59, 130, 246, 0.32);
+    --cw-score-accent:      #d4ff00;
+    --cw-score-pass:        #34d399;
+    --cw-score-divider:     rgba(255, 255, 255, 0.12);
+
+    /* Hero Tokens */
+    --cw-hero-bg:           #080a0d;
+    --cw-hero-text:         #ffffff;
+    --cw-hero-muted:        #cbd5e1;
+    --cw-hero-grid:         rgba(0, 180, 216, 0.08);
+    --cw-hero-shade:        linear-gradient(90deg, rgba(8, 10, 13, 0.97) 0%, rgba(8, 10, 13, 0.84) 48%, rgba(8, 10, 13, 0.45) 82%, rgba(8, 10, 13, 0.22) 100%);
+    --cw-shadow-card:       0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
   .cw-site {
-    /* Brand Accent Colors (Theme Selector Compatible) */
-    --cw-neon:            var(--theme-accent-primary, #d4ff00);
-    --cw-neon-dark:       var(--theme-accent-primary-hover, #a8cc00);
-    --cw-neon-glow:       var(--theme-accent-glow, rgba(212, 255, 0, 0.35));
-    --cw-contrast:        var(--theme-accent-contrast, #0c0e11);
-
-    --cw-blueprint-blue:  var(--theme-accent-primary, #004488);
-    --cw-blueprint-cyan:  var(--theme-accent-secondary, #00b4d8);
-    --cw-hazard-orange:   #ff5500;
-
-    /* Dark/Author Mode Defaults */
-    --cw-concrete-black:  var(--theme-bg-base, #0c0e11);
-    --cw-concrete-dark:   var(--theme-bg-surface, #14171d);
-    --cw-concrete-panel:  var(--theme-bg-card, #1b2028);
-    --cw-concrete-border: var(--theme-border, #28303d);
-    --cw-hud-bg:          #0f1217;
-
-    --cw-light-bg:        #f3f5f8;
-    --cw-light-card:      #ffffff;
-    --cw-light-border:    #d0d7e2;
-
-    --cw-text-dark:       #0f141c;
-    --cw-text-muted:      #526071;
-    --cw-text-light:      var(--theme-text-primary, #f3f5f8);
-    --cw-text-light-muted: var(--theme-text-muted, #9ba8b8);
-
-    --cw-header-bg:       rgba(12, 14, 17, 0.94);
-    --cw-header-border:   var(--cw-concrete-border);
-
-    background-color: var(--cw-concrete-black);
-    color: var(--cw-text-light);
+    background-color: var(--cw-bg-base);
+    color: var(--cw-text-primary);
     font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
     line-height: 1.55;
     overflow-x: clip;
@@ -1271,14 +1491,21 @@ const css = `
     color: inherit;
   }
 
+  .cw-primary-text { color: var(--cw-text-primary); }
+  .cw-secondary-text { color: var(--cw-text-secondary); }
+  .cw-muted-text { color: var(--cw-text-muted); }
+  .cw-accent-text { color: var(--cw-accent-text); }
+  .cw-pass-text { color: var(--cw-pass-text); }
+
+  .cw-paper-heading { color: var(--cw-paper-heading); }
+  .cw-paper-secondary { color: var(--cw-paper-secondary); }
+  .cw-paper-muted { color: var(--cw-paper-muted); }
+  .cw-paper-accent { color: var(--cw-paper-accent); }
+
   .cw-font-stencil {
     font-family: 'Chakra Petch', sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  .cw-font-mono {
-    font-family: 'Space Mono', monospace;
   }
 
   .cw-wrap {
@@ -1293,7 +1520,7 @@ const css = `
   }
 
   /* ==========================================================================
-     HEADER & NAV BAR WITH PROMINENT ACTIVE STATE
+     HEADER & NAVIGATION
      ========================================================================== */
   .cw-header {
     position: sticky;
@@ -1301,14 +1528,14 @@ const css = `
     z-index: 100;
     width: 100%;
     background: var(--cw-header-bg);
-    border-bottom: 1px solid var(--cw-header-border);
+    border-bottom: 1px solid var(--cw-border);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   .cw-header-inner {
-    height: 60px;
+    height: 62px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1316,18 +1543,17 @@ const css = `
   }
 
   .cw-brand-link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 10px;
-    text-decoration: none;
     flex-shrink: 0;
   }
 
   .cw-brand-box {
     width: 34px;
     height: 34px;
-    background: var(--cw-neon);
-    color: var(--cw-contrast);
+    background: var(--cw-accent);
+    color: var(--cw-accent-contrast);
     border-radius: 4px;
     display: flex;
     align-items: center;
@@ -1337,15 +1563,20 @@ const css = `
     font-size: 0.95rem;
     transform: skewX(-6deg);
     flex-shrink: 0;
-    box-shadow: 0 0 12px var(--cw-neon-glow);
-    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 12px var(--cw-accent-glow);
+  }
+
+  .cw-brand-box-sm {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
   }
 
   .cw-brand-title {
     font-family: 'Chakra Petch', sans-serif;
     font-size: 1.2rem;
     font-weight: 900;
-    color: var(--cw-text-light);
+    color: var(--cw-text-primary);
     margin: 0;
     line-height: 1;
     letter-spacing: 0.04em;
@@ -1358,35 +1589,31 @@ const css = `
     gap: 6px;
   }
 
-  /* Nav Item & Active State */
   .cw-nav-item {
     font-family: 'Chakra Petch', sans-serif;
     font-size: 0.8125rem;
     font-weight: 700;
-    color: var(--cw-text-light-muted);
+    color: var(--cw-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    text-decoration: none;
     padding: 6px 14px;
     border-radius: 9999px;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.2s ease;
     position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
   }
 
   .cw-nav-item:hover {
-    color: var(--cw-neon);
-    background: color-mix(in srgb, var(--cw-neon) 10%, transparent);
+    color: var(--cw-accent-text);
+    background: var(--cw-accent-soft);
   }
 
-  /* ACTIVE CLASS: Crisp neon pill & indicator */
   .cw-nav-item.active {
-    color: var(--cw-neon) !important;
-    background: color-mix(in srgb, var(--cw-neon) 14%, transparent) !important;
+    color: var(--cw-accent-text);
+    background: var(--cw-accent-soft);
     font-weight: 800;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cw-neon) 35%, transparent);
+    box-shadow: inset 0 0 0 1px var(--cw-accent-border);
   }
 
   .cw-nav-item.active::after {
@@ -1398,7 +1625,7 @@ const css = `
     width: 14px;
     height: 2px;
     border-radius: 9999px;
-    background-color: var(--cw-neon);
+    background-color: var(--cw-accent-text);
   }
 
   .cw-header-actions {
@@ -1412,91 +1639,62 @@ const css = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
     font-family: 'Chakra Petch', sans-serif;
     font-weight: 800;
     border-radius: 4px;
     font-size: 0.8125rem;
     height: 38px;
     padding: 0 18px;
-    background: var(--cw-neon);
-    color: var(--cw-contrast);
-    text-decoration: none;
+    background: var(--cw-accent);
+    color: var(--cw-accent-contrast);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     white-space: nowrap;
-    box-shadow: 0 0 16px var(--cw-neon-glow);
-    transition: background 0.15s ease, transform 0.15s ease;
+    box-shadow: 0 0 14px var(--cw-accent-glow);
+    transition: background-color 0.15s ease, transform 0.15s ease;
   }
 
   .cw-cta-btn:hover {
-    background: var(--cw-neon-dark);
+    background: var(--cw-accent-hover);
     transform: translateY(-1px);
   }
 
   .cw-menu-toggle {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 4px;
-    border: 1px solid var(--cw-concrete-border);
-    background: var(--cw-concrete-dark);
-    color: var(--cw-text-light);
+    border: 1px solid var(--cw-border);
+    background: var(--cw-bg-surface);
+    color: var(--cw-text-primary);
     cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .cw-menu-toggle:hover {
-    border-color: var(--cw-neon);
-    color: var(--cw-neon);
-  }
-
-  @media (min-width: 1024px) {
-    .cw-nav-links {
-      display: flex !important;
-    }
-    .cw-menu-toggle {
-      display: none !important;
-    }
   }
 
   @media (max-width: 1023px) {
-    .cw-nav-links {
-      display: none !important;
-    }
-    .cw-menu-toggle {
-      display: flex !important;
-    }
+    .cw-nav-links { display: none; }
+    .cw-menu-toggle { display: flex; }
   }
 
   @media (max-width: 520px) {
-    .cw-cta-btn {
-      display: none !important;
-    }
+    .cw-cta-btn { display: none; }
   }
 
   /* ==========================================================================
-     MOBILE PORTAL DRAWER WITH ACTIVE STATE
+     MOBILE PORTAL DRAWER
      ========================================================================== */
   .cw-drawer-root {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
     z-index: 99999;
-    pointer-events: auto;
   }
 
   .cw-drawer-backdrop {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(8, 10, 13, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(8, 10, 13, 0.78);
+    backdrop-filter: blur(8px);
     z-index: 100000;
     cursor: pointer;
   }
@@ -1507,25 +1705,50 @@ const css = `
     right: 0;
     bottom: 0;
     width: min(360px, 86vw);
-    height: 100%;
-    height: 100dvh;
-    background: var(--cw-concrete-dark);
-    color: var(--cw-text-light);
+    background: var(--cw-bg-surface);
+    color: var(--cw-text-primary);
     z-index: 100001;
-    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.9);
+    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.55);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    border-left: 3px solid var(--cw-neon);
-    transition: background-color 0.25s ease, color 0.25s ease;
+    border-left: 3px solid var(--cw-accent);
   }
 
   .cw-drawer-header {
-    padding: 20px;
+    padding: 18px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--cw-concrete-border);
+    border-bottom: 1px solid var(--cw-border);
+  }
+
+  .cw-drawer-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--cw-text-primary);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .cw-drawer-sub {
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--cw-text-muted);
+  }
+
+  .cw-drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid var(--cw-border);
+    background: transparent;
+    color: var(--cw-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
   }
 
   .cw-drawer-body {
@@ -1541,51 +1764,64 @@ const css = `
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px;
-    border-radius: 9999px;
+    border-radius: 8px;
     font-family: 'Chakra Petch', sans-serif;
     font-size: 0.9375rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--cw-text-light-muted);
+    color: var(--cw-text-muted);
     transition: all 0.2s ease;
-    text-decoration: none;
-    cursor: pointer;
   }
 
   .cw-drawer-link:hover {
-    background: color-mix(in srgb, var(--cw-neon) 10%, transparent);
-    color: var(--cw-neon);
+    background: var(--cw-accent-soft);
+    color: var(--cw-accent-text);
   }
 
   .cw-drawer-link.active {
-    background: color-mix(in srgb, var(--cw-neon) 16%, transparent) !important;
-    border-left: 4px solid var(--cw-neon) !important;
-    color: var(--cw-neon) !important;
+    background: var(--cw-accent-soft);
+    border-left: 4px solid var(--cw-accent);
+    color: var(--cw-accent-text);
     padding-left: 14px;
     font-weight: 800;
   }
 
+  .cw-drawer-arrow {
+    opacity: 0.55;
+  }
+
   .cw-drawer-link.active .cw-drawer-arrow {
-    opacity: 1 !important;
-    color: var(--cw-neon);
-    transform: translateX(3px);
+    opacity: 1;
+    color: var(--cw-accent-text);
   }
 
   .cw-drawer-footer {
     padding: 20px;
-    border-top: 1px solid var(--cw-concrete-border);
+    border-top: 1px solid var(--cw-border);
     display: flex;
     flex-direction: column;
     gap: 12px;
-    background: var(--cw-concrete-panel);
+    background: var(--cw-bg-panel);
   }
 
   .cw-drawer-phone {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--cw-text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    border-radius: 6px;
+    border: 1px solid var(--cw-border);
+    background: var(--cw-bg-surface);
+    color: var(--cw-text-primary);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
   }
 
-  /* General Layout Buttons */
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
   .cw-btn {
     display: inline-flex;
     align-items: center;
@@ -1595,10 +1831,10 @@ const css = `
     font-weight: 800;
     border-radius: 4px;
     font-size: 0.8125rem;
-    padding: 10px 20px;
+    padding: 11px 20px;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.2s ease;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     white-space: nowrap;
@@ -1606,33 +1842,27 @@ const css = `
   }
 
   .cw-btn-neon {
-    background: var(--cw-neon);
-    color: var(--cw-contrast);
-    box-shadow: 0 0 18px var(--cw-neon-glow);
+    background: var(--cw-accent);
+    color: var(--cw-accent-contrast);
+    box-shadow: 0 0 18px var(--cw-accent-glow);
   }
 
   .cw-btn-neon:hover {
-    background: var(--cw-neon-dark);
+    background: var(--cw-accent-hover);
     transform: translateY(-1px);
-    box-shadow: 0 0 24px var(--cw-neon-glow);
   }
 
   .cw-btn-outline {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    border: 1px solid var(--cw-border);
+    color: var(--cw-hero-text);
   }
 
   .cw-btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--cw-neon);
-    color: var(--cw-neon);
+    background: var(--cw-accent-soft);
+    border-color: var(--cw-accent);
+    color: var(--cw-accent-text);
     transform: translateY(-1px);
-  }
-
-  .cw-btn-sm {
-    padding: 7px 14px;
-    font-size: 0.72rem;
   }
 
   .cw-btn-lg {
@@ -1641,19 +1871,18 @@ const css = `
   }
 
   /* ==========================================================================
-     PAGE SECTIONS & COMPONENTS
+     HERO & TELEMETRY HUD
      ========================================================================== */
   .cw-hero-terminal {
     position: relative;
-    min-height: 720px;
+    min-height: 680px;
     display: flex;
     align-items: center;
-    background: #080a0d;
-    color: #ffffff;
+    background: var(--cw-hero-bg);
+    color: var(--cw-hero-text);
     overflow: hidden;
-    border-bottom: 1px solid var(--cw-concrete-border);
-    padding-top: 80px;
-    transition: background 0.25s ease;
+    border-bottom: 1px solid var(--cw-border);
+    padding-top: 40px;
   }
 
   .cw-hero-bg {
@@ -1663,15 +1892,15 @@ const css = `
     height: 100%;
     object-fit: cover;
     opacity: 0.32;
-    filter: contrast(1.2) grayscale(0.3);
+    filter: contrast(1.15) grayscale(0.25);
   }
 
   .cw-hero-blueprint-grid {
     position: absolute;
     inset: 0;
-    background-image: 
-      linear-gradient(rgba(0, 180, 216, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 180, 216, 0.08) 1px, transparent 1px);
+    background-image:
+      linear-gradient(var(--cw-hero-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cw-hero-grid) 1px, transparent 1px);
     background-size: 40px 40px;
     pointer-events: none;
   }
@@ -1679,29 +1908,23 @@ const css = `
   .cw-hero-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgba(8, 10, 13, 0.98) 0%,
-      rgba(8, 10, 13, 0.85) 45%,
-      rgba(8, 10, 13, 0.45) 80%,
-      rgba(8, 10, 13, 0.2) 100%
-    );
+    background: var(--cw-hero-shade);
   }
 
   .cw-hero-inner {
     position: relative;
     z-index: 2;
     max-width: 820px;
-    padding: 80px 0;
+    padding: 76px 0;
   }
 
   .cw-tag-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: color-mix(in srgb, var(--cw-neon) 12%, transparent);
-    border: 1px solid var(--cw-neon);
-    color: var(--cw-neon);
+    background: var(--cw-accent-soft);
+    border: 1px solid var(--cw-accent-border);
+    color: var(--cw-accent-text);
     padding: 6px 14px;
     border-radius: 4px;
     font-family: 'Space Mono', monospace;
@@ -1714,32 +1937,29 @@ const css = `
 
   .cw-hero-h1 {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: clamp(3.2rem, 6.5vw, 5.4rem);
+    font-size: clamp(3rem, 6vw, 5.2rem);
     font-weight: 900;
-    line-height: 0.95;
+    line-height: 0.96;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     margin-bottom: 24px;
+    color: var(--cw-hero-text);
   }
 
   .cw-hero-h1 span {
-    color: var(--cw-neon);
-    text-shadow: 0 0 30px var(--cw-neon-glow);
-    transition: color 0.25s ease;
+    color: var(--cw-accent-text);
   }
 
   .cw-hero-p {
-    font-size: 1.15rem;
-    color: var(--cw-text-light-muted);
+    font-size: 1.12rem;
+    color: var(--cw-hero-muted);
     line-height: 1.75;
     margin-bottom: 36px;
   }
 
-  /* Telemetry Metric HUD */
   .cw-hud-bar {
     background: var(--cw-hud-bg);
-    border-bottom: 1px solid var(--cw-concrete-border);
-    transition: background-color 0.25s ease;
+    border-bottom: 1px solid var(--cw-border);
   }
 
   .cw-hud-grid {
@@ -1749,7 +1969,7 @@ const css = `
 
   .cw-hud-stat {
     padding: 24px 20px;
-    border-right: 1px solid var(--cw-concrete-border);
+    border-right: 1px solid var(--cw-border);
     display: flex;
     align-items: center;
     gap: 16px;
@@ -1763,9 +1983,9 @@ const css = `
     width: 44px;
     height: 44px;
     border-radius: 4px;
-    background: color-mix(in srgb, var(--cw-neon) 12%, transparent);
-    color: var(--cw-neon);
-    border: 1px solid color-mix(in srgb, var(--cw-neon) 35%, transparent);
+    background: var(--cw-accent-soft);
+    color: var(--cw-accent-text);
+    border: 1px solid var(--cw-accent-border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1776,7 +1996,7 @@ const css = `
     font-family: 'Chakra Petch', sans-serif;
     font-size: 2rem;
     font-weight: 900;
-    color: var(--cw-text-light);
+    color: var(--cw-text-primary);
     line-height: 1;
     margin-bottom: 4px;
   }
@@ -1785,33 +2005,37 @@ const css = `
     font-family: 'Space Mono', monospace;
     font-size: 0.625rem;
     font-weight: 700;
-    color: var(--cw-text-light-muted);
+    color: var(--cw-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin: 0;
   }
 
-  /* Section Containers */
+  /* ==========================================================================
+     SECTIONS
+     ========================================================================== */
   .cw-section {
-    padding: 96px 0;
+    padding: 92px 0;
     position: relative;
+    background: var(--cw-bg-base);
+    color: var(--cw-text-primary);
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  .cw-section.light-mode {
-    background: var(--cw-light-bg);
-    color: var(--cw-text-dark);
+  .cw-section.blueprint-mode {
+    background: var(--cw-bg-blueprint);
+    color: var(--cw-text-primary);
   }
 
-  .cw-section.blueprint-mode {
-    background: #0b1522;
-    color: #ffffff;
+  .cw-section.cw-section-paper {
+    background: var(--cw-paper-bg);
+    color: var(--cw-paper-heading);
   }
 
   .cw-section-head {
     text-align: center;
     max-width: 780px;
-    margin: 0 auto 60px;
+    margin: 0 auto 56px;
   }
 
   .cw-section-eyebrow {
@@ -1821,78 +2045,80 @@ const css = `
     font-family: 'Space Mono', monospace;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--cw-neon);
+    color: var(--cw-accent-text);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     margin-bottom: 12px;
   }
 
-  .cw-section.light-mode .cw-section-eyebrow {
-    color: var(--cw-blueprint-blue);
+  .cw-section-paper .cw-section-eyebrow {
+    color: var(--cw-paper-accent);
   }
 
   .cw-section-title {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.02em;
-    line-height: 1.02;
-    margin-bottom: 16px;
-    color: var(--cw-text-light);
+    line-height: 1.04;
+    margin-bottom: 14px;
+    color: var(--cw-text-primary);
   }
 
-  .cw-section.light-mode .cw-section-title {
-    color: var(--cw-text-dark);
+  .cw-section-paper .cw-section-title {
+    color: var(--cw-paper-heading);
   }
 
   .cw-section-desc {
-    color: var(--cw-text-light-muted);
-  }
-  .cw-section.light-mode .cw-section-desc {
     color: var(--cw-text-muted);
   }
 
-  /* 1. CAD Station Profile Tool */
+  .cw-section-paper .cw-section-desc {
+    color: var(--cw-paper-muted);
+  }
+
+  /* ==========================================================================
+     CAD STATION VIEWER
+     ========================================================================== */
   .cw-station-card {
-    background: var(--cw-concrete-panel);
-    border: 1px solid var(--cw-concrete-border);
+    background: var(--cw-bg-panel);
+    border: 1px solid var(--cw-border);
     border-radius: 8px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--cw-shadow-card);
     padding: 40px;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   .cw-station-track {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding-bottom: 16px;
-    margin-bottom: 32px;
+    padding-bottom: 14px;
+    margin-bottom: 28px;
   }
 
   .cw-station-btn {
-    background: var(--cw-concrete-dark);
-    border: 1px solid var(--cw-concrete-border);
+    background: var(--cw-bg-surface);
+    border: 1px solid var(--cw-border);
     border-radius: 4px;
     padding: 12px 18px;
     cursor: pointer;
     transition: all 0.2s ease;
     white-space: nowrap;
-    color: var(--cw-text-light-muted);
+    color: var(--cw-text-muted);
     text-align: left;
   }
 
   .cw-station-btn:hover {
-    border-color: var(--cw-neon);
-    color: var(--cw-text-light);
+    border-color: var(--cw-accent);
+    color: var(--cw-text-primary);
   }
 
   .cw-station-btn.active {
-    background: var(--cw-neon);
-    border-color: var(--cw-neon);
-    color: var(--cw-contrast);
-    box-shadow: 0 0 16px var(--cw-neon-glow);
+    background: var(--cw-accent);
+    border-color: var(--cw-accent);
+    color: var(--cw-accent-contrast);
+    box-shadow: 0 0 14px var(--cw-accent-glow);
     font-weight: 800;
   }
 
@@ -1903,39 +2129,83 @@ const css = `
     align-items: center;
   }
 
+  .cw-station-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--cw-accent-soft);
+    border: 1px solid var(--cw-accent-border);
+    color: var(--cw-accent-text);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .cw-spec-inset-box {
+    padding: 14px;
+    border-radius: 6px;
+    background: var(--cw-bg-inset);
+    border: 1px solid var(--cw-border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+  }
+
   .cw-station-telemetry-box {
-    background: #0a0d11;
-    border: 1px solid var(--cw-concrete-border);
+    background: var(--cw-bg-inset);
+    border: 1px solid var(--cw-border);
     border-radius: 6px;
     padding: 24px;
     font-family: 'Space Mono', monospace;
     font-size: 0.75rem;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .cw-qc-head {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--cw-accent-text);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .cw-telemetry-row {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
     padding: 8px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--cw-border);
   }
 
-  /* 2. Fast-Track Accelerated Schedule Card */
+  /* ==========================================================================
+     FAST-TRACK SCHEDULE MATRIX
+     ========================================================================== */
   .cw-fasttrack-card {
-    background: var(--cw-light-card);
-    color: var(--cw-text-dark);
-    border: 1px solid var(--cw-light-border);
+    background: var(--cw-paper-card);
+    color: var(--cw-paper-heading);
+    border: 1px solid var(--cw-paper-border);
     border-radius: 8px;
-    padding: 48px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    padding: 44px;
+    box-shadow: var(--cw-shadow-card);
   }
 
   .cw-calc-grid {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 48px;
+    gap: 44px;
     align-items: center;
+  }
+
+  .cw-paper-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cw-paper-muted);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 10px;
   }
 
   .cw-scope-selector {
@@ -1945,26 +2215,162 @@ const css = `
   }
 
   .cw-scope-chip {
-    background: var(--cw-light-bg);
-    border: 1px solid var(--cw-light-border);
+    background: var(--cw-paper-inset);
+    border: 1.5px solid var(--cw-paper-border);
     border-radius: 6px;
-    padding: 16px;
+    padding: 15px;
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: left;
   }
 
   .cw-scope-chip:hover {
-    border-color: var(--cw-blueprint-blue);
+    border-color: var(--cw-paper-accent);
   }
 
   .cw-scope-chip.active {
-    border-color: var(--cw-blueprint-blue);
-    background: rgba(0, 68, 136, 0.08);
-    box-shadow: 0 0 0 2px var(--cw-blueprint-blue);
+    border-color: var(--cw-paper-accent);
+    background: var(--cw-paper-accent-soft);
+    box-shadow: 0 0 0 1px var(--cw-paper-accent);
   }
 
-  /* Capabilities Grid */
+  .cw-scope-name {
+    font-weight: 700;
+    color: var(--cw-paper-heading);
+    font-size: 0.875rem;
+    margin-bottom: 4px;
+  }
+
+  .cw-scope-timeline {
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--cw-paper-accent);
+  }
+
+  .cw-shift-btn {
+    flex: 1;
+    padding: 13px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--cw-paper-border);
+    background: var(--cw-paper-inset);
+    color: var(--cw-paper-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .cw-shift-btn.is-active {
+    background: var(--cw-paper-accent);
+    border-color: var(--cw-paper-accent);
+    color: var(--cw-paper-accent-contrast);
+  }
+
+  /* Scorecard Panel */
+  .cw-scorecard-panel {
+    padding: 32px;
+    border-radius: 8px;
+    background: var(--cw-score-bg);
+    color: var(--cw-score-text);
+    border: 1px solid var(--cw-score-border);
+  }
+
+  .cw-scorecard-tag {
+    font-size: 0.72rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--cw-score-accent);
+    margin-bottom: 8px;
+  }
+
+  .cw-scorecard-duration {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: var(--cw-score-text);
+    margin-bottom: 4px;
+    line-height: 1.05;
+  }
+
+  .cw-scorecard-highlight {
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--cw-score-accent);
+    margin-bottom: 22px;
+  }
+
+  .cw-scorecard-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.76rem;
+    font-family: 'Space Mono', monospace;
+    padding: 16px 0;
+    margin-bottom: 22px;
+    border-top: 1px solid var(--cw-score-divider);
+    border-bottom: 1px solid var(--cw-score-divider);
+  }
+
+  .cw-scorecard-rows span {
+    color: var(--cw-score-muted);
+  }
+
+  .cw-scorecard-rows strong {
+    color: var(--cw-score-text);
+  }
+
+  .cw-scorecard-rows .cw-scorecard-accent {
+    color: var(--cw-score-accent);
+  }
+
+  .cw-scorecard-rows .cw-scorecard-pass {
+    color: var(--cw-score-pass);
+  }
+
+  /* ==========================================================================
+     FLEET, CAPABILITIES, MEGAPROJECTS & CREDENTIALS
+     ========================================================================== */
+  .cw-fleet-card {
+    padding: 24px;
+    border-radius: 6px;
+    background: var(--cw-bg-blueprint-card);
+    border: 1px solid var(--cw-border);
+    transition: border-color 0.2s ease;
+  }
+
+  .cw-fleet-card:hover {
+    border-color: var(--cw-accent);
+  }
+
+  .cw-fleet-badge {
+    font-size: 0.65rem;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--cw-badge-info-bg);
+    color: var(--cw-badge-info-text);
+    border: 1px solid var(--cw-badge-info-border);
+    white-space: nowrap;
+  }
+
+  .cw-fleet-specs {
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: var(--cw-bg-inset);
+    border: 1px solid var(--cw-border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cw-text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
   .cw-capabilities-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1972,24 +2378,23 @@ const css = `
   }
 
   .cw-cap-box {
-    background: var(--cw-concrete-panel);
-    border: 1px solid var(--cw-concrete-border);
+    background: var(--cw-bg-panel);
+    border: 1px solid var(--cw-border);
     border-radius: 6px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
   .cw-cap-box:hover {
-    transform: translateY(-6px);
-    border-color: var(--cw-neon);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    transform: translateY(-5px);
+    border-color: var(--cw-accent);
+    box-shadow: var(--cw-shadow-card);
   }
 
   .cw-cap-frame {
     height: 200px;
-    position: relative;
     overflow: hidden;
   }
 
@@ -1997,16 +2402,15 @@ const css = `
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(1.1);
     transition: transform 0.6s ease;
   }
 
   .cw-cap-box:hover .cw-cap-frame img {
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
 
   .cw-cap-body {
-    padding: 24px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -2014,61 +2418,232 @@ const css = `
 
   .cw-cap-body h3 {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     font-weight: 800;
     text-transform: uppercase;
-    color: var(--cw-text-light);
-    margin: 6px 0;
+    color: var(--cw-text-primary);
+    margin: 4px 0 8px;
   }
 
   .cw-cap-body p {
     font-size: 0.8125rem;
-    color: var(--cw-text-light-muted);
+    color: var(--cw-text-muted);
     line-height: 1.6;
     margin-bottom: 16px;
   }
 
-  /* Input Fields */
+  .cw-project-card {
+    border-radius: 6px;
+    background: var(--cw-bg-blueprint-card);
+    border: 1px solid var(--cw-border);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .cw-project-card:hover {
+    border-color: var(--cw-accent);
+    box-shadow: var(--cw-shadow-card);
+  }
+
+  .cw-proj-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--cw-accent);
+    color: var(--cw-accent-contrast);
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    border-radius: 3px;
+  }
+
+  .cw-proj-fasttrack {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(8, 10, 13, 0.85);
+    color: #ffffff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+
+  .cw-proj-stats {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cw-text-secondary);
+    background: var(--cw-bg-inset);
+    border: 1px solid var(--cw-border);
+    padding: 10px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .cw-cred-card {
+    padding: 20px 14px;
+    border-radius: 6px;
+    background: var(--cw-bg-panel);
+    border: 1px solid var(--cw-border);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    transition: border-color 0.2s ease;
+  }
+
+  .cw-cred-card:hover {
+    border-color: var(--cw-accent);
+  }
+
+  /* ==========================================================================
+     RFP PORTAL FORM
+     ========================================================================== */
+  .cw-rfp-card {
+    padding: 44px;
+    border-radius: 8px;
+    background: var(--cw-paper-card);
+    border: 1px solid var(--cw-paper-border);
+    box-shadow: var(--cw-shadow-card);
+  }
+
+  .cw-rfp-contact-box {
+    padding: 16px;
+    border-radius: 6px;
+    background: var(--cw-paper-inset);
+    border: 1px solid var(--cw-paper-border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  .cw-rfp-success {
+    padding: 32px;
+    border-radius: 8px;
+    background: var(--cw-paper-success-bg);
+    border: 1px solid var(--cw-paper-success-bdr);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .cw-rfp-success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cw-paper-success-ico) 16%, transparent);
+    color: var(--cw-paper-success-ico);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+
   .cw-input-field {
     width: 100%;
-    background: #ffffff;
-    border: 1px solid var(--cw-light-border);
+    background: var(--cw-paper-input-bg);
+    border: 1px solid var(--cw-paper-border);
     border-radius: 4px;
     padding: 13px 16px;
     font-size: 0.9375rem;
     font-family: inherit;
-    color: var(--cw-text-dark);
+    color: var(--cw-paper-heading);
     outline: none;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cw-input-field::placeholder {
+    color: var(--cw-paper-muted);
+    opacity: 0.78;
   }
 
   .cw-input-field:focus {
-    border-color: var(--cw-blueprint-blue);
-    box-shadow: 0 0 0 3px rgba(0, 68, 136, 0.2);
+    border-color: var(--cw-paper-accent);
+    box-shadow: 0 0 0 3px var(--cw-paper-accent-soft);
   }
 
-  /* Footer */
+  .cw-upload-box {
+    display: block;
+    border: 1.5px dashed var(--cw-paper-border);
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+    background: var(--cw-paper-inset);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .cw-upload-box:hover {
+    border-color: var(--cw-paper-accent);
+    background: var(--cw-paper-accent-soft);
+  }
+
+  /* ==========================================================================
+     FAQ & FOOTER
+     ========================================================================== */
+  .cw-faq-box {
+    padding: 22px 24px;
+    border-radius: 6px;
+    background: var(--cw-bg-panel);
+    border: 1px solid var(--cw-border);
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease;
+  }
+
+  .cw-faq-box.active {
+    border-color: var(--cw-accent);
+  }
+
+  .cw-faq-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font-weight: 700;
+    color: var(--cw-text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    gap: 16px;
+  }
+
+  .cw-faq-chevron {
+    color: var(--cw-accent-text);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .cw-faq-answer {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--cw-border);
+    font-size: 0.78rem;
+    color: var(--cw-text-secondary);
+    line-height: 1.7;
+    font-family: 'Space Mono', monospace;
+  }
+
   .cw-footer-block {
-    background: #08090c;
-    color: var(--cw-text-light-muted);
-    border-top: 1px solid var(--cw-concrete-border);
-    padding: 80px 0 36px;
+    background: var(--cw-bg-footer);
+    color: var(--cw-text-muted);
+    border-top: 1px solid var(--cw-border);
+    padding: 76px 0 98px;
   }
 
   .cw-footer-grid {
     display: grid;
     grid-template-columns: 1.4fr 0.9fr 0.9fr 1.2fr;
-    gap: 48px;
-    margin-bottom: 64px;
+    gap: 44px;
+    margin-bottom: 52px;
   }
 
   .cw-footer-col h4 {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
-    color: #ffffff;
+    color: var(--cw-text-primary);
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin: 0 0 18px;
   }
 
   .cw-footer-links {
@@ -2077,521 +2652,203 @@ const css = `
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    font-size: 0.875rem;
+    gap: 11px;
+    font-size: 0.84rem;
   }
 
   .cw-footer-links a:hover {
-    color: var(--cw-neon);
+    color: var(--cw-accent-text);
+  }
+
+  .cw-footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid var(--cw-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--cw-text-muted);
+  }
+
+  .cw-footer-bottom a:hover {
+    color: var(--cw-text-primary);
   }
 
   /* ==========================================================================
-     THEME SELECTOR & PRESETS SYSTEM
+     THEME SELECTOR ACCENT PRESETS
      ========================================================================== */
-  [data-theme-preset]:not([data-theme-preset="original"]) .cw-site,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site,
-  [data-theme-preset]:not([data-theme-preset="original"]) .cw-drawer-menu,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-drawer-menu {
-    --cw-neon:            var(--theme-accent-primary, #d4ff00) !important;
-    --cw-neon-dark:       var(--theme-accent-primary-hover, #a8cc00) !important;
-    --cw-neon-glow:       var(--theme-accent-glow, rgba(212, 255, 0, 0.35)) !important;
-    --cw-contrast:        var(--theme-accent-contrast, #0c0e11) !important;
-    --cw-blueprint-cyan:  var(--theme-accent-secondary, #00b4d8) !important;
-    --cw-blueprint-blue:  var(--theme-accent-primary, #004488) !important;
-  }
-
-  /* Dynamic Preset Buttons, Highlights & Accents */
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-btn-neon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-cta-btn,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-brand-box,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-station-btn.active,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-drawer-menu .cw-btn-neon {
-    background-color: var(--cw-neon) !important;
-    color: var(--cw-contrast) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-btn-neon:hover,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-cta-btn:hover {
-    background-color: var(--cw-neon-dark) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-nav-item.active {
-    color: var(--cw-neon) !important;
-    background: color-mix(in srgb, var(--cw-neon) 14%, transparent) !important;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cw-neon) 35%, transparent) !important;
-  }
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-nav-item.active::after {
-    background-color: var(--cw-neon) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-station-badge,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-utilities-val,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-qc-head,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-badge-icon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-elevation-val,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-scorecard-tag,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-scorecard-highlight,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-scorecard-bonus,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-fleet-role,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-fleet-acc,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-cap-tag,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-proj-badge,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-proj-agency,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-proj-link,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-cred-icon,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-footer-tag,
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-phone-icon {
-    color: var(--cw-neon) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site [class*="text-[#d4ff00]"] {
-    color: var(--cw-neon) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-hud-icon {
-    color: var(--cw-neon) !important;
-    background: color-mix(in srgb, var(--cw-neon) 12%, transparent) !important;
-    border-color: color-mix(in srgb, var(--cw-neon) 35%, transparent) !important;
-  }
-
-  [data-theme-active="true"]:not([data-theme-preset="original"]) .cw-site .cw-scope-chip.active {
-    border-color: var(--cw-neon) !important;
-    box-shadow: 0 0 0 2px var(--cw-neon) !important;
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .cw-site,
+  :root[data-theme-preset]:not([data-theme-preset="original"]) .cw-drawer-menu {
+    --cw-accent:            var(--theme-accent-primary, #d4ff00);
+    --cw-accent-hover:      var(--theme-accent-primary-hover, #a8cc00);
+    --cw-accent-text:       var(--theme-accent-primary, #d4ff00);
+    --cw-accent-contrast:   var(--theme-accent-contrast, #ffffff);
+    --cw-accent-soft:       var(--theme-accent-primary-light, rgba(212, 255, 0, 0.12));
+    --cw-accent-border:     color-mix(in srgb, var(--theme-accent-primary, #d4ff00) 42%, transparent);
+    --cw-accent-glow:       var(--theme-accent-glow, rgba(212, 255, 0, 0.3));
+    --cw-paper-accent:      var(--theme-accent-primary, #004488);
+    --cw-paper-accent-soft: var(--theme-accent-primary-light, rgba(0, 68, 136, 0.1));
+    --cw-score-accent:      var(--theme-accent-secondary, var(--theme-accent-primary, #d4ff00));
   }
 
   /* ==========================================================================
-     DARK MOOD SYSTEM OVERRIDES
+     DARK MOOD OVERRIDES (UNIFIED CONCRETE DARK ACROSS EVERY SECTION)
      ========================================================================== */
   html.dark .cw-site,
-  body.dark .cw-site,
-  :root.dark .cw-site,
-  [data-theme-mood="dark"] .cw-site,
   :root[data-theme-mood="dark"] .cw-site,
-  :root[data-theme-active="true"][data-theme-mood="dark"] .cw-site {
-    --cw-concrete-black:  var(--theme-bg-base, #0c0e11);
-    --cw-concrete-dark:   var(--theme-bg-surface, #14171d);
-    --cw-concrete-panel:  var(--theme-bg-card, #1b2028);
-    --cw-concrete-border: var(--theme-border, #28303d);
-    --cw-hud-bg:          #0f1217;
-    --cw-header-bg:       rgba(12, 14, 17, 0.94);
+  html.dark .cw-drawer-menu,
+  :root[data-theme-mood="dark"] .cw-drawer-menu {
+    --cw-bg-base:           var(--theme-bg-base, #0c0e11);
+    --cw-bg-surface:        var(--theme-bg-surface, #14171d);
+    --cw-bg-panel:          var(--theme-bg-card, #1b2028);
+    --cw-bg-inset:          var(--theme-bg-base, #0a0d11);
+    --cw-bg-blueprint:      var(--theme-bg-surface, #0d1624);
+    --cw-bg-blueprint-card: var(--theme-bg-card, #142235);
+    --cw-bg-footer:         var(--theme-bg-base, #08090c);
+    --cw-hud-bg:            var(--theme-bg-surface, #0f1217);
+    --cw-header-bg:         color-mix(in srgb, var(--theme-bg-base, #0c0e11) 92%, transparent);
 
-    --cw-text-light:      var(--theme-text-primary, #f3f5f8);
-    --cw-text-light-muted: var(--theme-text-muted, #9ba8b8);
-  }
+    --cw-text-primary:      var(--theme-text-primary, #f3f5f8);
+    --cw-text-secondary:    var(--theme-text-secondary, #cbd5e1);
+    --cw-text-muted:        var(--theme-text-muted, #94a3b8);
+    --cw-border:            var(--theme-border, #28303d);
 
-  /* Dark Mood: Adapt Originally Light Sections so they aren't jarring */
-  html.dark .cw-site .cw-section.light-mode,
-  [data-theme-mood="dark"] .cw-site .cw-section.light-mode {
-    background: var(--theme-bg-base, #0c0e11) !important;
-    color: var(--cw-text-light) !important;
-  }
+    /* Adapt Paper Sections to Dark Concrete seamlessly in Dark Mode */
+    --cw-paper-bg:          var(--theme-bg-base, #0c0e11);
+    --cw-paper-card:        var(--theme-bg-card, #1b2028);
+    --cw-paper-inset:       var(--theme-bg-surface, #131820);
+    --cw-paper-border:      var(--theme-border, #28303d);
+    --cw-paper-heading:     var(--theme-text-primary, #f3f5f8);
+    --cw-paper-secondary:   var(--theme-text-secondary, #cbd5e1);
+    --cw-paper-muted:       var(--theme-text-muted, #94a3b8);
+    --cw-paper-accent:      var(--cw-accent-text);
+    --cw-paper-accent-contrast: var(--cw-accent-contrast);
+    --cw-paper-accent-soft: var(--cw-accent-soft);
+    --cw-paper-input-bg:    var(--theme-bg-base, #0c0f15);
+    --cw-paper-success-bg:  rgba(16, 185, 129, 0.14);
+    --cw-paper-success-bdr: rgba(52, 211, 153, 0.38);
+    --cw-paper-success-ico: #34d399;
 
-  html.dark .cw-site .cw-fasttrack-card,
-  [data-theme-mood="dark"] .cw-site .cw-fasttrack-card {
-    background: var(--theme-bg-card, #1b2028) !important;
-    border-color: var(--theme-border, #28303d) !important;
-    color: var(--cw-text-light) !important;
-  }
+    --cw-score-bg:          var(--theme-bg-base, #0a0f18);
+    --cw-score-border:      var(--cw-accent-border);
+    --cw-score-accent:      var(--cw-accent-text);
 
-  html.dark .cw-site .cw-scope-chip,
-  [data-theme-mood="dark"] .cw-site .cw-scope-chip {
-    background: var(--theme-bg-surface, #14171d) !important;
-    border-color: var(--theme-border, #28303d) !important;
-  }
-
-  html.dark .cw-site .cw-scope-name,
-  [data-theme-mood="dark"] .cw-site .cw-scope-name {
-    color: #ffffff !important;
-  }
-
-  html.dark .cw-site .cw-scope-timeline,
-  [data-theme-mood="dark"] .cw-site .cw-scope-timeline {
-    color: var(--cw-blueprint-cyan) !important;
-  }
-
-  html.dark .cw-site .cw-step-label,
-  [data-theme-mood="dark"] .cw-site .cw-step-label {
-    color: var(--cw-text-light-muted) !important;
-  }
-
-  html.dark .cw-site .cw-rfp-card,
-  [data-theme-mood="dark"] .cw-site .cw-rfp-card {
-    background: var(--theme-bg-card, #1b2028) !important;
-    border-color: var(--theme-border, #28303d) !important;
-    color: var(--cw-text-light) !important;
-  }
-
-  html.dark .cw-site .cw-rfp-title,
-  [data-theme-mood="dark"] .cw-site .cw-rfp-title {
-    color: #ffffff !important;
-  }
-
-  html.dark .cw-site .cw-rfp-desc,
-  [data-theme-mood="dark"] .cw-site .cw-rfp-desc {
-    color: var(--cw-text-light-muted) !important;
-  }
-
-  html.dark .cw-site .cw-rfp-bullets,
-  [data-theme-mood="dark"] .cw-site .cw-rfp-bullets {
-    color: var(--cw-text-light-muted) !important;
-  }
-
-  html.dark .cw-site .cw-rfp-contact-box,
-  [data-theme-mood="dark"] .cw-site .cw-rfp-contact-box {
-    background: #14171d !important;
-    border-color: var(--theme-border, #28303d) !important;
-  }
-
-  html.dark .cw-site .cw-contact-phone,
-  [data-theme-mood="dark"] .cw-site .cw-contact-phone {
-    color: #ffffff !important;
-  }
-
-  html.dark .cw-site .cw-label,
-  [data-theme-mood="dark"] .cw-site .cw-label {
-    color: var(--cw-text-light-muted) !important;
-  }
-
-  html.dark .cw-site .cw-input-field,
-  [data-theme-mood="dark"] .cw-site .cw-input-field {
-    background: #0f131a !important;
-    border-color: var(--theme-border, #28303d) !important;
-    color: #ffffff !important;
-  }
-
-  html.dark .cw-site .cw-upload-box,
-  [data-theme-mood="dark"] .cw-site .cw-upload-box {
-    background: #10141a !important;
-    border-color: var(--theme-border, #28303d) !important;
-  }
-
-  html.dark .cw-site .cw-upload-p,
-  [data-theme-mood="dark"] .cw-site .cw-upload-p {
-    color: var(--cw-text-light-muted) !important;
+    color-scheme: dark;
   }
 
   /* ==========================================================================
-     LIGHT MOOD SYSTEM OVERRIDES (AUTHORITATIVE MUNICIPAL BLUEPRINT)
+     LIGHT MOOD OVERRIDES (AUTHORITATIVE MUNICIPAL BLUEPRINT LIGHT)
      ========================================================================== */
   html.light .cw-site,
-  body.light .cw-site,
-  :root.light .cw-site,
-  [data-theme-mood="light"] .cw-site,
   :root[data-theme-mood="light"] .cw-site,
-  :root[data-theme-active="true"][data-theme-mood="light"] .cw-site {
-    --cw-concrete-black:  var(--theme-bg-base, #f3f5f8);
-    --cw-concrete-dark:   var(--theme-bg-surface, #ffffff);
-    --cw-concrete-panel:  var(--theme-bg-card, #ffffff);
-    --cw-concrete-border: var(--theme-border, #d0d7e2);
-    --cw-hud-bg:          #ffffff;
-    --cw-header-bg:       rgba(255, 255, 255, 0.94);
-    --cw-header-border:   #d0d7e2;
-
-    --cw-text-light:      var(--theme-text-primary, #0f141c);
-    --cw-text-light-muted: var(--theme-text-muted, #526071);
-  }
-
-  html.light .cw-site .cw-header .cw-brand-title,
-  [data-theme-mood="light"] .cw-site .cw-header .cw-brand-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-nav-item,
-  [data-theme-mood="light"] .cw-site .cw-nav-item {
-    color: #526071;
-  }
-  html.light .cw-site .cw-nav-item:hover,
-  [data-theme-mood="light"] .cw-site .cw-nav-item:hover {
-    color: var(--cw-blueprint-blue, #004488);
-    background: rgba(0, 68, 136, 0.08);
-  }
-  html.light .cw-site .cw-nav-item.active,
-  [data-theme-mood="light"] .cw-site .cw-nav-item.active {
-    color: var(--cw-blueprint-blue, #004488) !important;
-    background: rgba(0, 68, 136, 0.1) !important;
-    box-shadow: inset 0 0 0 1px rgba(0, 68, 136, 0.25) !important;
-  }
-  html.light .cw-site .cw-nav-item.active::after,
-  [data-theme-mood="light"] .cw-site .cw-nav-item.active::after {
-    background-color: var(--cw-blueprint-blue, #004488);
-  }
-
-  html.light .cw-site .cw-menu-toggle,
-  [data-theme-mood="light"] .cw-site .cw-menu-toggle {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-    color: #0f141c !important;
-  }
-
-  /* Light Mood: Hero Terminal */
-  html.light .cw-site .cw-hero-terminal,
-  [data-theme-mood="light"] .cw-site .cw-hero-terminal {
-    background: #edf2f7 !important;
-    color: #0f141c !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-hero-shade,
-  [data-theme-mood="light"] .cw-site .cw-hero-shade {
-    background: linear-gradient(
-      90deg,
-      rgba(237, 242, 247, 0.98) 0%,
-      rgba(237, 242, 247, 0.88) 45%,
-      rgba(237, 242, 247, 0.45) 80%,
-      rgba(237, 242, 247, 0.1) 100%
-    ) !important;
-  }
-
-  html.light .cw-site .cw-hero-h1,
-  [data-theme-mood="light"] .cw-site .cw-hero-h1 {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-hero-h1 span,
-  [data-theme-mood="light"] .cw-site .cw-hero-h1 span {
-    color: var(--cw-blueprint-blue, #004488) !important;
-    text-shadow: none !important;
-  }
-
-  html.light .cw-site .cw-hero-p,
-  [data-theme-mood="light"] .cw-site .cw-hero-p {
-    color: #526071 !important;
-  }
-
-  html.light .cw-site .cw-btn-outline,
-  [data-theme-mood="light"] .cw-site .cw-btn-outline {
-    border-color: #cbd5e1;
-    color: #0f141c;
-  }
-  html.light .cw-site .cw-btn-outline:hover,
-  [data-theme-mood="light"] .cw-site .cw-btn-outline:hover {
-    background: rgba(0, 68, 136, 0.08);
-    border-color: var(--cw-blueprint-blue, #004488);
-    color: var(--cw-blueprint-blue, #004488);
-  }
-
-  /* Light Mood: HUD Bar */
-  html.light .cw-site .cw-hud-bar,
-  [data-theme-mood="light"] .cw-site .cw-hud-bar {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-hud-stat h3,
-  [data-theme-mood="light"] .cw-site .cw-hud-stat h3 {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-hud-stat p,
-  [data-theme-mood="light"] .cw-site .cw-hud-stat p {
-    color: #64748b !important;
-  }
-
-  html.light .cw-site .cw-hud-stat,
-  [data-theme-mood="light"] .cw-site .cw-hud-stat {
-    border-color: #e2e8f0 !important;
-  }
-
-  /* Light Mood: Section Headings */
-  html.light .cw-site .cw-section-title,
-  [data-theme-mood="light"] .cw-site .cw-section-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-section-desc,
-  [data-theme-mood="light"] .cw-site .cw-section-desc {
-    color: #526071 !important;
-  }
-
-  /* Light Mood: CAD Station Profile */
-  html.light .cw-site .cw-station-card,
-  [data-theme-mood="light"] .cw-site .cw-station-card {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
-  }
-
-  html.light .cw-site .cw-station-btn,
-  [data-theme-mood="light"] .cw-site .cw-station-btn {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #475569;
-  }
-
-  html.light .cw-site .cw-station-head-title,
-  [data-theme-mood="light"] .cw-site .cw-station-head-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-station-desc,
-  [data-theme-mood="light"] .cw-site .cw-station-desc {
-    color: #526071 !important;
-  }
-
-  html.light .cw-site .cw-subgrade-box,
-  [data-theme-mood="light"] .cw-site .cw-subgrade-box,
-  html.light .cw-site .cw-utilities-box,
-  [data-theme-mood="light"] .cw-site .cw-utilities-box {
-    background: #f8fafc !important;
-    border-color: #e2e8f0 !important;
-  }
-
-  html.light .cw-site .cw-subgrade-val,
-  [data-theme-mood="light"] .cw-site .cw-subgrade-val {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-station-telemetry-box,
-  [data-theme-mood="light"] .cw-site .cw-station-telemetry-box {
-    background: #f8fafc !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-station-telemetry-box strong,
-  [data-theme-mood="light"] .cw-site .cw-station-telemetry-box strong {
-    color: #0f141c !important;
-  }
-
-  /* Light Mood: Machine Fleet & Megaprojects */
-  html.light .cw-site .cw-section.blueprint-mode,
-  [data-theme-mood="light"] .cw-site .cw-section.blueprint-mode {
-    background: #eef2f8 !important;
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-fleet-card,
-  [data-theme-mood="light"] .cw-site .cw-fleet-card {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-fleet-title,
-  [data-theme-mood="light"] .cw-site .cw-fleet-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-project-card,
-  [data-theme-mood="light"] .cw-site .cw-project-card {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-proj-title,
-  [data-theme-mood="light"] .cw-site .cw-proj-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-proj-stats,
-  [data-theme-mood="light"] .cw-site .cw-proj-stats {
-    background: #f1f5f9 !important;
-    color: #475569 !important;
-    border-color: #e2e8f0 !important;
-  }
-
-  /* Light Mood: Capabilities & Credentials & FAQs */
-  html.light .cw-site .cw-cap-box,
-  [data-theme-mood="light"] .cw-site .cw-cap-box {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-cap-body h3,
-  [data-theme-mood="light"] .cw-site .cw-cap-body h3 {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-cap-body p,
-  [data-theme-mood="light"] .cw-site .cw-cap-body p {
-    color: #526071 !important;
-  }
-
-  html.light .cw-site .cw-cred-card,
-  [data-theme-mood="light"] .cw-site .cw-cred-card {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-cred-title,
-  [data-theme-mood="light"] .cw-site .cw-cred-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-cred-sub,
-  [data-theme-mood="light"] .cw-site .cw-cred-sub {
-    color: #64748b !important;
-  }
-
-  html.light .cw-site .cw-faq-box,
-  [data-theme-mood="light"] .cw-site .cw-faq-box {
-    background: #ffffff !important;
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-site .cw-faq-btn,
-  [data-theme-mood="light"] .cw-site .cw-faq-btn {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-site .cw-faq-answer,
-  [data-theme-mood="light"] .cw-site .cw-faq-answer {
-    color: #526071 !important;
-    border-color: #e2e8f0 !important;
-  }
-
-  /* Light Mood: Mobile Drawer */
   html.light .cw-drawer-menu,
-  [data-theme-mood="light"] .cw-drawer-menu {
-    background: #ffffff !important;
-    color: #0f141c !important;
+  :root[data-theme-mood="light"] .cw-drawer-menu {
+    /* High-contrast Municipal Blueprint Blue replaces unreadable neon yellow on white */
+    --cw-accent:            #004488;
+    --cw-accent-hover:      #003366;
+    --cw-accent-text:       #004488;
+    --cw-accent-contrast:   #ffffff;
+    --cw-accent-soft:       rgba(0, 68, 136, 0.09);
+    --cw-accent-border:     rgba(0, 68, 136, 0.28);
+    --cw-accent-glow:       rgba(0, 68, 136, 0.2);
+
+    --cw-bg-base:           var(--theme-bg-base, #f3f5f8);
+    --cw-bg-surface:        var(--theme-bg-surface, #ffffff);
+    --cw-bg-panel:          var(--theme-bg-surface, #ffffff);
+    --cw-bg-inset:          var(--theme-bg-card, #eef2f7);
+    --cw-bg-blueprint:      var(--theme-bg-card, #e8eef6);
+    --cw-bg-blueprint-card: var(--theme-bg-surface, #ffffff);
+    --cw-bg-footer:         var(--theme-bg-card, #e9eef5);
+    --cw-hud-bg:            var(--theme-bg-surface, #ffffff);
+    --cw-header-bg:         color-mix(in srgb, var(--theme-bg-surface, #ffffff) 94%, transparent);
+
+    --cw-text-primary:      var(--theme-text-primary, #0f141c);
+    --cw-text-secondary:    var(--theme-text-secondary, #334155);
+    --cw-text-muted:        var(--theme-text-muted, #526071);
+    --cw-border:            var(--theme-border, #cbd5e1);
+    --cw-pass-text:         #047857;
+    --cw-badge-info-bg:     rgba(0, 68, 136, 0.1);
+    --cw-badge-info-text:   #004488;
+    --cw-badge-info-border: rgba(0, 68, 136, 0.25);
+
+    --cw-paper-bg:          var(--theme-bg-card, #ebeff5);
+    --cw-paper-card:        var(--theme-bg-surface, #ffffff);
+    --cw-paper-inset:       var(--theme-bg-base, #f4f6fa);
+    --cw-paper-border:      var(--theme-border, #cbd5e1);
+    --cw-paper-heading:     var(--theme-text-primary, #0f141c);
+    --cw-paper-secondary:   var(--theme-text-secondary, #334155);
+    --cw-paper-muted:       var(--theme-text-muted, #526071);
+    --cw-paper-accent:      var(--cw-accent-text);
+    --cw-paper-accent-contrast: var(--cw-accent-contrast);
+    --cw-paper-accent-soft: var(--cw-accent-soft);
+    --cw-paper-input-bg:    #ffffff;
+
+    /* Light-harmonized Blueprint Scorecard */
+    --cw-score-bg:          var(--theme-bg-base, #f4f7fb);
+    --cw-score-text:        var(--theme-text-primary, #0f141c);
+    --cw-score-muted:       var(--theme-text-muted, #526071);
+    --cw-score-border:      var(--cw-accent-border);
+    --cw-score-accent:      var(--cw-accent-text);
+    --cw-score-pass:        #047857;
+    --cw-score-divider:     var(--theme-border, #cbd5e1);
+
+    /* Crisp Light Blueprint Hero */
+    --cw-hero-bg:           #edf2f7;
+    --cw-hero-text:         #0f141c;
+    --cw-hero-muted:        #475569;
+    --cw-hero-grid:         rgba(0, 68, 136, 0.08);
+    --cw-hero-shade:        linear-gradient(90deg, rgba(237, 242, 247, 0.97) 0%, rgba(237, 242, 247, 0.88) 48%, rgba(237, 242, 247, 0.45) 82%, rgba(237, 242, 247, 0.15) 100%);
+    --cw-shadow-card:       0 12px 34px rgba(15, 20, 28, 0.07);
+
+    color-scheme: light;
   }
 
-  html.light .cw-drawer-header,
-  [data-theme-mood="light"] .cw-drawer-header {
-    border-color: #d0d7e2 !important;
-  }
-
-  html.light .cw-drawer-title,
-  [data-theme-mood="light"] .cw-drawer-title {
-    color: #0f141c !important;
-  }
-
-  html.light .cw-drawer-link,
-  [data-theme-mood="light"] .cw-drawer-link {
-    color: #475569 !important;
-  }
-
-  html.light .cw-drawer-link:hover,
-  [data-theme-mood="light"] .cw-drawer-link:hover {
-    background: rgba(0, 68, 136, 0.08) !important;
-    color: var(--cw-blueprint-blue, #004488) !important;
-  }
-
-  html.light .cw-drawer-link.active,
-  [data-theme-mood="light"] .cw-drawer-link.active {
-    background: rgba(0, 68, 136, 0.12) !important;
-    color: var(--cw-blueprint-blue, #004488) !important;
-    border-left-color: var(--cw-blueprint-blue, #004488) !important;
-  }
-
-  html.light .cw-drawer-footer,
-  [data-theme-mood="light"] .cw-drawer-footer {
-    background: #f1f5f9 !important;
-    border-color: #d0d7e2 !important;
+  /* Keep custom preset accent active when combined with Light Mode */
+  :root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-mood="light"] .cw-site,
+  html.light[data-theme-preset]:not([data-theme-preset="original"]) .cw-site,
+  :root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-mood="light"] .cw-drawer-menu,
+  html.light[data-theme-preset]:not([data-theme-preset="original"]) .cw-drawer-menu {
+    --cw-accent:            var(--theme-accent-primary, #004488);
+    --cw-accent-hover:      var(--theme-accent-primary-hover, #003366);
+    --cw-accent-text:       var(--theme-accent-primary, #004488);
+    --cw-accent-contrast:   var(--theme-accent-contrast, #ffffff);
+    --cw-accent-soft:       var(--theme-accent-primary-light, rgba(0, 68, 136, 0.1));
+    --cw-accent-border:     color-mix(in srgb, var(--theme-accent-primary, #004488) 35%, transparent);
+    --cw-paper-accent:      var(--theme-accent-primary, #004488);
+    --cw-score-accent:      var(--theme-accent-primary, #004488);
   }
 
   /* ==========================================================================
      CUSTOM BACKGROUND MODE
      ========================================================================== */
   [data-theme-bg-mode="custom"] .cw-site {
-    background-color: var(--theme-bg-base) !important;
-  }
-
-  [data-theme-bg-mode="custom"] .cw-site .cw-station-card,
-  [data-theme-bg-mode="custom"] .cw-site .cw-fasttrack-card,
-  [data-theme-bg-mode="custom"] .cw-site .cw-cap-box,
-  [data-theme-bg-mode="custom"] .cw-site .cw-project-card,
-  [data-theme-bg-mode="custom"] .cw-site .cw-rfp-card {
-    background-color: var(--theme-bg-card, var(--theme-bg-base)) !important;
+    --cw-bg-base:           var(--theme-bg-base);
+    --cw-bg-surface:        var(--theme-bg-surface);
+    --cw-bg-panel:          var(--theme-bg-surface);
+    --cw-bg-inset:          var(--theme-bg-card);
+    --cw-bg-blueprint:      var(--theme-bg-card);
+    --cw-bg-blueprint-card: var(--theme-bg-surface);
+    --cw-bg-footer:         var(--theme-bg-card);
+    --cw-hud-bg:            var(--theme-bg-surface);
+    --cw-header-bg:         color-mix(in srgb, var(--theme-bg-surface) 92%, transparent);
+    --cw-text-primary:      var(--theme-text-primary);
+    --cw-text-secondary:    var(--theme-text-secondary);
+    --cw-text-muted:        var(--theme-text-muted);
+    --cw-border:            var(--theme-border);
+    --cw-paper-bg:          var(--theme-bg-card);
+    --cw-paper-card:        var(--theme-bg-surface);
+    --cw-paper-inset:       var(--theme-bg-base);
+    --cw-paper-border:      var(--theme-border);
+    --cw-paper-heading:     var(--theme-text-primary);
+    --cw-paper-secondary:   var(--theme-text-secondary);
+    --cw-paper-muted:       var(--theme-text-muted);
+    --cw-paper-input-bg:    var(--theme-bg-base);
+    --cw-score-bg:          var(--theme-bg-base);
+    --cw-score-text:        var(--theme-text-primary);
+    --cw-score-muted:       var(--theme-text-muted);
   }
 
   /* ==========================================================================
@@ -2624,7 +2881,8 @@ const css = `
       grid-template-columns: 1fr;
     }
     .cw-station-card,
-    .cw-fasttrack-card {
+    .cw-fasttrack-card,
+    .cw-rfp-card {
       padding: 24px;
     }
   }

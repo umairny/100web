@@ -79,13 +79,28 @@ export interface CaseStudy {
 
 interface CaseModalProps {
   study: CaseStudy | null;
+  currentIndex: number;
+  totalCount: number;
   onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onInquire: (study: CaseStudy) => void;
 }
 
-function CaseStudyModal({ study, onClose }: CaseModalProps) {
+function CaseStudyModal({
+  study,
+  currentIndex,
+  totalCount,
+  onClose,
+  onPrev,
+  onNext,
+  onInquire,
+}: CaseModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") onPrev();
+      if (e.key === "ArrowRight") onNext();
     };
     if (study) {
       window.addEventListener("keydown", handleKeyDown);
@@ -95,12 +110,15 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [study, onClose]);
+  }, [study, onClose, onPrev, onNext]);
 
   if (!study) return null;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={study.title}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md cedar-modal-overlay"
       onClick={onClose}
     >
@@ -111,7 +129,10 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
         {/* Modal Header */}
         <div className="flex items-start justify-between pb-5 border-b cedar-border mb-6">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full cedar-kpi-badge border font-semibold">
+                0{currentIndex + 1} / 0{totalCount}
+              </span>
               <span className="text-xs font-mono uppercase tracking-widest cedar-accent-text font-bold">
                 {study.category}
               </span>
@@ -124,13 +145,29 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
               {study.title}
             </h3>
           </div>
-          <button
-            onClick={onClose}
-            className="p-2.5 rounded-full cedar-close-btn transition-colors cursor-pointer shrink-0 ml-4"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0 ml-4">
+            <button
+              onClick={onPrev}
+              className="p-2 rounded-full cedar-close-btn transition-colors cursor-pointer"
+              aria-label="Previous case study"
+            >
+              <ChevronRight className="w-4 h-4 rotate-180" />
+            </button>
+            <button
+              onClick={onNext}
+              className="p-2 rounded-full cedar-close-btn transition-colors cursor-pointer"
+              aria-label="Next case study"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={onClose}
+              className="p-2 rounded-full cedar-close-btn transition-colors cursor-pointer"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* High-Definition Mockup Preview */}
@@ -140,8 +177,8 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
             alt={study.title}
             className="w-full h-auto object-cover max-h-[50vh] mx-auto transition-transform duration-500 group-hover:scale-102"
           />
-          <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-mono text-white flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 cedar-accent-text" />
+          <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-[11px] font-mono text-white flex items-center gap-1.5 border border-white/15">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <span>Interactive Production System</span>
           </div>
         </div>
@@ -180,7 +217,7 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
                 The Strategic Challenge
               </h4>
             </div>
-            <p className="cedar-muted-text font-light leading-relaxed">{study.challenge}</p>
+            <p className="cedar-muted-text font-normal leading-relaxed">{study.challenge}</p>
           </div>
 
           <div className="p-5 rounded-2xl cedar-info-box border">
@@ -190,26 +227,36 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
                 The Cedar UX Intervention
               </h4>
             </div>
-            <p className="cedar-muted-text font-light leading-relaxed">{study.solution}</p>
+            <p className="cedar-muted-text font-normal leading-relaxed">{study.solution}</p>
           </div>
         </div>
 
-        {/* Core Deliverables */}
-        <div className="pt-4 border-t cedar-border">
-          <span className="text-[11px] font-mono uppercase tracking-widest cedar-muted-text font-bold block mb-3">
-            Production Deliverables &amp; Design Architecture
-          </span>
-          <div className="flex flex-wrap gap-2.5">
-            {study.deliverables.map((item, idx) => (
-              <span
-                key={idx}
-                className="text-xs font-mono px-3.5 py-2 rounded-xl cedar-deliverable-chip border flex items-center gap-2"
-              >
-                <Check className="w-3.5 h-3.5 cedar-accent-text" />
-                <span>{item}</span>
-              </span>
-            ))}
+        {/* Core Deliverables & Inquiry Action */}
+        <div className="pt-4 border-t cedar-border flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-widest cedar-muted-text font-bold block mb-3">
+              Production Deliverables &amp; Design Architecture
+            </span>
+            <div className="flex flex-wrap gap-2.5">
+              {study.deliverables.map((item, idx) => (
+                <span
+                  key={idx}
+                  className="text-xs font-mono px-3.5 py-2 rounded-xl cedar-deliverable-chip border flex items-center gap-2"
+                >
+                  <Check className="w-3.5 h-3.5 cedar-accent-text" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
           </div>
+
+          <button
+            onClick={() => onInquire(study)}
+            className="px-6 py-3 rounded-full cedar-btn-primary text-xs cursor-pointer inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <span>Discuss Similar Scope</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </div>
@@ -221,11 +268,12 @@ function CaseStudyModal({ study, onClose }: CaseModalProps) {
 // -----------------------------------------------------------------------------
 export function CedarUXConsultant() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("work");
+  const [activeSection, setActiveSection] = useState<string>("positioning");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Selected Case Study State
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  // Selected Case Study Index
+  const [selectedCaseStudyIndex, setSelectedCaseStudyIndex] = useState<number | null>(null);
 
   // Filter for Case Studies
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -256,10 +304,10 @@ export function CedarUXConsultant() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // Navigation Items
+  // Navigation Items (ordered to match page sections)
   const navItems = [
-    { id: "work", label: "Selected Work" },
     { id: "positioning", label: "Strategic Pillars" },
+    { id: "work", label: "Selected Work" },
     { id: "process", label: "The Cedar Method" },
     { id: "calculator", label: "ROI Estimator" },
     { id: "impact", label: "Credible Outcomes" },
@@ -467,13 +515,18 @@ export function CedarUXConsultant() {
     },
   ];
 
-  // Scroll Spy
+  // Scroll Spy & Fixed-on-Scroll Progress
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      const y = window.scrollY;
+      setIsScrolled(y > 56);
 
-      const sections = ["inquire", "impact", "calculator", "process", "positioning", "work"];
-      const scrollPos = window.scrollY + 180;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+
+      const sections = ["inquire", "impact", "calculator", "process", "work", "positioning"];
+      const scrollPos = y + 180;
 
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -482,13 +535,27 @@ export function CedarUXConsultant() {
           return;
         }
       }
-      setActiveSection("work");
+      setActiveSection("positioning");
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Hero Zoom Lightbox Escape key & scroll lock
+  useEffect(() => {
+    if (!isHeroZoomed) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsHeroZoomed(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = "";
+    };
+  }, [isHeroZoomed]);
 
   const scrollToSection = (id: string) => {
     setActiveSection(id);
@@ -498,6 +565,38 @@ export function CedarUXConsultant() {
       const y = el.getBoundingClientRect().top + window.pageYOffset - 85;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
+  };
+
+  const handleInquireFromCaseStudy = (study: CaseStudy) => {
+    setSelectedCaseStudyIndex(null);
+    setFormSubmitted(false);
+    setFormData((prev) => ({
+      ...prev,
+      projectType:
+        study.category === "AI Systems"
+          ? "AI Workflow & Canvas UX"
+          : study.category === "FinTech"
+          ? "Onboarding & Conversion Optimization"
+          : "Full Product UX Redesign",
+      message: `Interested in a strategic UX engagement similar to "${study.title}" (${study.metric} ${study.metricLabel}).`,
+    }));
+    scrollToSection("inquire");
+  };
+
+  const handleInquireFromCalculator = () => {
+    const tierLabel =
+      calcTier === "seed"
+        ? "Seed / Series A"
+        : calcTier === "growth"
+        ? "Growth SaaS"
+        : "Enterprise Core";
+    setFormSubmitted(false);
+    setFormData((prev) => ({
+      ...prev,
+      projectType: "Onboarding & Conversion Optimization",
+      message: `ROI Estimator Benchmark: ${tierLabel} (~${calcUsers.toLocaleString()} MAU), projected ${calculatedLift.rate} lift (${calculatedLift.estAnnualValue} annualized value). Looking to validate these targets.`,
+    }));
+    scrollToSection("inquire");
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -536,42 +635,45 @@ export function CedarUXConsultant() {
   }, [calcTier, calcUsers]);
 
   return (
-    <div className="cedar-page selection:bg-[#1e3a29] selection:text-white">
+    <div className="cedar-page selection:bg-[#b85d3b] selection:text-white">
       {/* ======================================================================= */}
       {/* THEME & DESIGN SYSTEM STYLES                                            */}
-      {/* Automatically binds to ThemeSelector & light/dark mode variables        */}
+      {/* Architectural Limestone, Smoked Pine & Burnished Cedar Copper           */}
       {/* ======================================================================= */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-        /* Default Cedar Palette (Adapts smoothly to themeAccent.ts) */
+        /* Default Cedar Light Palette: Architectural Limestone & Burnished Cedar Copper */
         .cedar-page {
-          --c-bg: var(--theme-bg-base, #faf7f0);
-          --c-surface: var(--theme-bg-surface, #ffffff);
-          --c-card: var(--theme-bg-card, #f4efe4);
-          --c-card-hover: var(--theme-bg-card-hover, #ede6d8);
-          --c-border: var(--theme-border, rgba(30, 58, 41, 0.12));
-          --c-border-subtle: rgba(30, 58, 41, 0.08);
+          --c-bg: #f7f5f0;
+          --c-surface: #ffffff;
+          --c-card: #efeae2;
+          --c-card-hover: #e6dfd4;
+          --c-border: rgba(28, 36, 33, 0.11);
+          --c-border-subtle: rgba(28, 36, 33, 0.07);
 
-          --c-primary: var(--theme-accent-primary, #1e3a29);
-          --c-primary-hover: var(--theme-accent-primary-hover, #14281c);
-          --c-accent: var(--theme-accent-secondary, #c89f5b);
-          --c-accent-hover: var(--theme-accent-secondary-hover, #b88d48);
-          --c-accent-glow: var(--theme-accent-glow, rgba(200, 159, 91, 0.35));
-          --c-gradient: var(--theme-accent-gradient, linear-gradient(135deg, #1e3a29 0%, #c89f5b 100%));
+          --c-primary: #1c332d;
+          --c-primary-hover: #132520;
+          --c-accent: #b85d3b;
+          --c-accent-hover: #9e4a2b;
+          --c-accent-text: #9e4a2b;
+          --c-accent-fg: #ffffff;
+          --c-accent-glow: rgba(184, 93, 59, 0.28);
+          --c-gradient: linear-gradient(135deg, #1c332d 0%, #b85d3b 100%);
 
-          --c-contrast-bg: var(--theme-bg-dark, #16261c);
-          --c-contrast-surface: #1f3527;
-          --c-contrast-card: #274232;
-          --c-contrast-card-hover: #31523f;
-          --c-contrast-text: #ffffff;
-          --c-contrast-muted: #cbd5e1;
-          --c-contrast-border: rgba(200, 159, 91, 0.22);
+          --c-contrast-bg: #131d1a;
+          --c-contrast-surface: #1a2723;
+          --c-contrast-card: #20302b;
+          --c-contrast-card-hover: #283c36;
+          --c-contrast-text: #f8f6f2;
+          --c-contrast-muted: #b9c6c1;
+          --c-contrast-border: rgba(224, 132, 95, 0.24);
 
-          --c-text: var(--theme-text-primary, #18201a);
-          --c-text-muted: var(--theme-text-muted, #556259);
-          --c-text-heading: var(--theme-accent-primary, #1e3a29);
+          --c-text: #1a221f;
+          --c-text-muted: #52605b;
+          --c-text-heading: #111c19;
 
+          color-scheme: light;
           background-color: var(--c-bg);
           color: var(--c-text);
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -581,34 +683,85 @@ export function CedarUXConsultant() {
           transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* DARK MODE SUPPORT (html.dark or [data-theme-mood="dark"]) */
+        /* Allow non-original ThemeSelector accent presets to tint Cedar accents */
+        :root[data-theme-preset]:not([data-theme-preset="original"]) .cedar-page {
+          --c-primary: var(--theme-accent-primary, #1c332d);
+          --c-primary-hover: var(--theme-accent-primary-hover, #132520);
+          --c-accent: var(--theme-accent-primary, #b85d3b);
+          --c-accent-hover: var(--theme-accent-primary-hover, #9e4a2b);
+          --c-accent-text: var(--theme-accent-primary, #9e4a2b);
+          --c-accent-glow: var(--theme-accent-glow, rgba(184, 93, 59, 0.28));
+        }
+
+        /* Respect Custom / Immersive Backgrounds when selected in ThemeSelector */
+        :root[data-theme-bg-mode="custom"] .cedar-page,
+        :root[data-theme-bg-immersive="true"] .cedar-page {
+          --c-bg: var(--theme-bg-base, #f7f5f0);
+          --c-surface: var(--theme-bg-surface, #ffffff);
+          --c-card: var(--theme-bg-card, #efeae2);
+          --c-border: var(--theme-border, rgba(28, 36, 33, 0.11));
+          --c-text: var(--theme-text-primary, #1a221f);
+          --c-text-muted: var(--theme-text-muted, #52605b);
+          --c-text-heading: var(--theme-text-primary, #111c19);
+        }
+
+        /* DARK MODE SUPPORT: Obsidian Cypress & Luminous Cedar Copper */
         html.dark .cedar-page,
         [data-theme-mood="dark"] .cedar-page {
-          --c-bg: var(--theme-bg-base, #0b140f);
-          --c-surface: var(--theme-bg-surface, #111e17);
-          --c-card: var(--theme-bg-card, #17281f);
-          --c-card-hover: var(--theme-bg-card-hover, #1e3328);
-          --c-border: var(--theme-border, rgba(255, 255, 255, 0.12));
-          --c-border-subtle: rgba(255, 255, 255, 0.08);
+          --c-bg: #0c1210;
+          --c-surface: #131c19;
+          --c-card: #192420;
+          --c-card-hover: #21302b;
+          --c-border: rgba(244, 240, 232, 0.11);
+          --c-border-subtle: rgba(244, 240, 232, 0.07);
 
-          --c-primary: var(--theme-accent-primary, #2d5a3f);
-          --c-primary-hover: var(--theme-accent-primary-hover, #3b7452);
-          --c-accent: var(--theme-accent-secondary, #d8b26e);
-          --c-accent-hover: var(--theme-accent-secondary-hover, #e4c485);
-          --c-accent-glow: var(--theme-accent-glow, rgba(216, 178, 110, 0.4));
-          --c-gradient: var(--theme-accent-gradient, linear-gradient(135deg, #2d5a3f 0%, #d8b26e 100%));
+          --c-primary: #2b4d42;
+          --c-primary-hover: #366153;
+          --c-accent: #e0845f;
+          --c-accent-hover: #ec9977;
+          --c-accent-text: #eb9674;
+          --c-accent-fg: #0c1210;
+          --c-accent-glow: rgba(224, 132, 95, 0.34);
+          --c-gradient: linear-gradient(135deg, #2b4d42 0%, #e0845f 100%);
 
-          --c-contrast-bg: var(--theme-bg-base, #070d0a);
-          --c-contrast-surface: #0e1712;
-          --c-contrast-card: #15221b;
-          --c-contrast-card-hover: #1c2e24;
-          --c-contrast-text: #ffffff;
-          --c-contrast-muted: #94a3b8;
-          --c-contrast-border: rgba(216, 178, 110, 0.28);
+          --c-contrast-bg: #080d0b;
+          --c-contrast-surface: #101815;
+          --c-contrast-card: #16211d;
+          --c-contrast-card-hover: #1d2c27;
+          --c-contrast-text: #f8f6f2;
+          --c-contrast-muted: #a3b3ad;
+          --c-contrast-border: rgba(224, 132, 95, 0.26);
 
-          --c-text: var(--theme-text-primary, #f0f4f1);
-          --c-text-muted: var(--theme-text-muted, #94a3b8);
-          --c-text-heading: #f0f4f1;
+          --c-text: #eef2f0;
+          --c-text-muted: #9db0a8;
+          --c-text-heading: #f7f5f0;
+
+          color-scheme: dark;
+        }
+
+        :root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .cedar-page {
+          --c-accent: var(--theme-accent-secondary, #e0845f);
+          --c-accent-text: var(--theme-accent-secondary, #eb9674);
+          --c-accent-glow: var(--theme-accent-glow, rgba(224, 132, 95, 0.34));
+        }
+
+        :root[data-theme-mood="dark"][data-theme-bg-mode="custom"] .cedar-page,
+        :root[data-theme-mood="dark"][data-theme-bg-immersive="true"] .cedar-page {
+          --c-bg: var(--theme-bg-base, #0c1210);
+          --c-surface: var(--theme-bg-surface, #131c19);
+          --c-card: var(--theme-bg-card, #192420);
+          --c-border: var(--theme-border, rgba(244, 240, 232, 0.11));
+        }
+
+        /* Keep luminous copper accent inside deep smoked-pine contrast sections */
+        .cedar-bg-contrast,
+        .cedar-modal-panel {
+          --c-accent-text: #eb9674;
+        }
+
+        /* Client Logos auto-adapt in Dark Mode */
+        :is(html.dark, [data-theme-mood="dark"]) .cedar-client-logos-img {
+          filter: brightness(0) invert(1) opacity(0.84);
         }
 
         /* Serif Display Typography */
@@ -631,41 +784,66 @@ export function CedarUXConsultant() {
         .cedar-heading-text { color: var(--c-text-heading); }
         .cedar-body-text { color: var(--c-text); }
         .cedar-muted-text { color: var(--c-text-muted); }
-        .cedar-accent-text { color: var(--c-accent); }
+        .cedar-accent-text { color: var(--c-accent-text); }
         .cedar-contrast-text { color: var(--c-contrast-text); }
         .cedar-contrast-muted { color: var(--c-contrast-muted); }
 
         .cedar-border { border-color: var(--c-border); }
         .cedar-contrast-border { border-color: var(--c-contrast-border); }
 
-        /* Desktop Floating Dock Navbar */
+        /* Editorial Architectural Navbar (Fixed on Scroll) */
         .cedar-navbar {
+          position: relative;
+          width: 100%;
+          z-index: 45;
+          background-color: var(--c-bg);
+          border-bottom: 1px solid var(--c-border);
+          transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .cedar-navbar.cedar-navbar-fixed {
           position: fixed;
           top: 0;
           left: 0;
           right: 0;
-          z-index: 50;
-          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+          background-color: color-mix(in srgb, var(--c-surface) 88%, transparent);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border-bottom-color: var(--c-border);
+          box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.16);
+          animation: cedarNavSlideDown 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .cedar-navbar-dock {
-          background-color: color-mix(in srgb, var(--c-surface) 86%, transparent);
-          border: 1px solid var(--c-border);
-          box-shadow: 0 10px 35px -8px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.05);
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        @keyframes cedarNavSlideDown {
+          from { transform: translateY(-100%); opacity: 0.6; }
+          to { transform: translateY(0); opacity: 1; }
         }
 
-        .cedar-navbar.scrolled .cedar-navbar-dock {
-          background-color: color-mix(in srgb, var(--c-surface) 96%, transparent);
-          box-shadow: 0 16px 45px -10px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--c-border);
+        .cedar-nav-link {
+          position: relative;
+          color: var(--c-text-muted);
+          transition: color 0.2s ease;
         }
-
-        /* Nav Segmented Pill Capsule */
-        .cedar-nav-capsule {
-          background-color: color-mix(in srgb, var(--c-card) 65%, transparent);
-          border: 1px solid var(--c-border);
-          padding: 3px;
+        .cedar-nav-link:hover,
+        .cedar-nav-link.active {
+          color: var(--c-text-heading);
+        }
+        .cedar-nav-link::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -2px;
+          height: 2px;
           border-radius: 9999px;
+          background-color: var(--c-accent);
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cedar-nav-link:hover::after,
+        .cedar-nav-link.active::after {
+          transform: scaleX(1);
         }
 
         /* Grand Hero Artwork Showcase */
@@ -673,31 +851,31 @@ export function CedarUXConsultant() {
           background-color: var(--c-surface);
           border: 1px solid var(--c-border);
           border-radius: 32px;
-          box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.28);
+          box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.2);
           transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, border-color 0.4s ease;
         }
 
         .cedar-hero-grand-card:hover {
           border-color: var(--c-accent);
-          box-shadow: 0 35px 85px -15px rgba(0, 0, 0, 0.38), 0 0 40px var(--c-accent-glow);
+          box-shadow: 0 35px 85px -15px rgba(0, 0, 0, 0.3), 0 0 36px var(--c-accent-glow);
         }
 
         /* Buttons */
         .cedar-btn-primary {
           background: linear-gradient(135deg, var(--c-accent) 0%, var(--c-accent-hover) 100%);
-          color: #ffffff;
+          color: var(--c-accent-fg);
           font-family: 'JetBrains Mono', monospace;
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           box-shadow: 0 6px 20px var(--c-accent-glow);
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-          border: 1px solid rgba(255, 255, 255, 0.15);
+          border: 1px solid rgba(255, 255, 255, 0.14);
         }
         .cedar-btn-primary:hover {
           transform: translateY(-2px);
           box-shadow: 0 10px 28px var(--c-accent-glow);
-          filter: brightness(1.08);
+          filter: brightness(1.06);
         }
 
         .cedar-btn-secondary {
@@ -711,7 +889,7 @@ export function CedarUXConsultant() {
         }
         .cedar-btn-secondary:hover {
           border-color: var(--c-accent);
-          color: var(--c-accent);
+          color: var(--c-accent-text);
           transform: translateY(-1px);
         }
 
@@ -720,13 +898,16 @@ export function CedarUXConsultant() {
           transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
         }
         .cedar-card-interactive:hover {
-          transform: translateY(-5px);
+          transform: translateY(-4px);
           border-color: var(--c-accent);
-          box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.25);
+          box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
         }
 
-        /* Modal styling */
+        /* Modal styling — crisp contrast in both Light and Dark moods */
         .cedar-modal-panel {
+          --c-text-heading: #ffffff;
+          --c-text-muted: #cbd5e1;
+          --c-border: rgba(255, 255, 255, 0.14);
           background-color: var(--c-contrast-bg);
           color: var(--c-contrast-text);
           border-color: var(--c-contrast-border);
@@ -794,8 +975,23 @@ export function CedarUXConsultant() {
 
       {/* Case Study Deep-Dive Interactive Modal */}
       <CaseStudyModal
-        study={selectedCaseStudy}
-        onClose={() => setSelectedCaseStudy(null)}
+        study={
+          selectedCaseStudyIndex !== null ? caseStudies[selectedCaseStudyIndex] : null
+        }
+        currentIndex={selectedCaseStudyIndex ?? 0}
+        totalCount={caseStudies.length}
+        onClose={() => setSelectedCaseStudyIndex(null)}
+        onPrev={() =>
+          setSelectedCaseStudyIndex((prev) =>
+            prev !== null ? (prev - 1 + caseStudies.length) % caseStudies.length : 0
+          )
+        }
+        onNext={() =>
+          setSelectedCaseStudyIndex((prev) =>
+            prev !== null ? (prev + 1) % caseStudies.length : 0
+          )
+        }
+        onInquire={handleInquireFromCaseStudy}
       />
 
       {/* ======================================================================= */}
@@ -804,6 +1000,9 @@ export function CedarUXConsultant() {
       {/* Fullscreen Hero Image Lightbox Modal */}
       {isHeroZoomed && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Cedar Architectural Specimen Full Resolution"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-xl cedar-modal-overlay"
           onClick={() => setIsHeroZoomed(false)}
         >
@@ -832,75 +1031,83 @@ export function CedarUXConsultant() {
       )}
 
       {/* ======================================================================= */}
-      {/* FLOATING EXECUTIVE DOCK NAVBAR FOR DESKTOP                              */}
+      {/* EDITORIAL ARCHITECTURAL NAVBAR (FIXED ON SCROLL)                        */}
       {/* ======================================================================= */}
+      {/* Height-preserving placeholder prevents layout jump when navbar fixes */}
+      {isScrolled && <div className="h-[72px]" aria-hidden="true" />}
+
       <header
-        className={`cedar-navbar ${
-          isScrolled ? "py-2 sm:py-3" : "py-3 sm:py-5"
-        }`}
+        className={`cedar-navbar ${isScrolled ? "cedar-navbar-fixed" : ""}`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="cedar-navbar-dock rounded-full px-4 sm:px-6 py-2 sm:py-2.5 backdrop-blur-xl flex items-center justify-between shadow-xl">
-            {/* Logo with Green Cedar Tree Icon & Pro Badge */}
-            <Link
-              to="/portfolio/cedar-ux-consultant"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="flex items-center gap-3 group cursor-pointer select-none shrink-0"
-            >
-              <div className="w-10 h-10 rounded-2xl cedar-bg-card border cedar-border flex items-center justify-center p-2 shadow-inner group-hover:scale-108 transition-all duration-300">
-                <img
-                  src="/images/cedar/logo-tree.webp"
-                  alt="Cedar UX Consultant Tree Icon"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="flex flex-col text-left leading-tight">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-sm font-black tracking-wider cedar-heading-text uppercase">
-                    CEDAR
-                  </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-[var(--c-accent)]/15 cedar-accent-text font-bold">
-                    STUDIO
-                  </span>
-                </div>
-                <span className="text-[9px] cedar-mono tracking-[0.22em] cedar-accent-text uppercase font-bold">
-                  UX ADVISORY
-                </span>
-              </div>
-            </Link>
+        <div
+          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
+            isScrolled ? "h-16" : "h-[72px]"
+          }`}
+        >
+          {/* Left: Editorial Brand Wordmark */}
+          <Link
+            to="/portfolio/cedar-ux-consultant"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-3 group cursor-pointer select-none shrink-0"
+          >
+            <div className="w-9 h-9 rounded-xl cedar-bg-card border cedar-border flex items-center justify-center p-1.5 group-hover:border-[var(--c-accent)] transition-colors">
+              <img
+                src="/images/cedar/logo-tree.webp"
+                alt="Cedar UX Consultant Tree Icon"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="text-lg font-black tracking-tight cedar-serif cedar-heading-text">
+                Cedar
+              </span>
+              <span className="hidden sm:inline-block h-4 w-px bg-[var(--c-border)]" />
+              <span className="hidden sm:inline-block text-[10px] cedar-mono tracking-[0.22em] cedar-accent-text uppercase font-bold">
+                UX Advisory
+              </span>
+            </div>
+          </Link>
 
-            {/* Desktop Navigation: Segmented Floating Capsule */}
-            <nav
-              aria-label="Main Navigation"
-              className="hidden lg:flex items-center cedar-nav-capsule shadow-inner"
-            >
-              {navItems.map((item, idx) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`relative px-4 py-2 rounded-full text-[11px] cedar-mono uppercase tracking-wider font-semibold transition-all duration-300 cursor-pointer select-none flex items-center gap-1.5 ${
-                      isActive
-                        ? "bg-[var(--c-accent)] text-white shadow-md font-bold scale-[1.02]"
-                        : "cedar-muted-text hover:cedar-heading-text hover:bg-[var(--c-surface)]/75"
-                    }`}
-                  >
-                    <span className={`text-[9px] ${isActive ? "text-white/80" : "opacity-45"}`}>
-                      0{idx + 1}
-                    </span>
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
+          {/* Center: Clean Editorial Underline Navigation */}
+          <nav
+            aria-label="Main Navigation"
+            className="hidden lg:flex items-center gap-7"
+          >
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`cedar-nav-link py-1.5 text-[11px] cedar-mono uppercase tracking-[0.14em] cursor-pointer select-none ${
+                    isActive ? "active font-bold" : "font-medium"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
 
-            
+          {/* Right: Availability Status + Strategy CTA */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg cedar-bg-card border cedar-border text-[10px] cedar-mono cedar-muted-text">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 cedar-pulse-dot" />
+              <span className="font-semibold cedar-heading-text">2 Q2 Slots</span>
+            </div>
+
+            <button
+              onClick={() => scrollToSection("inquire")}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg cedar-btn-primary text-[10px] cursor-pointer"
+            >
+              <span>Start Inquiry</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
 
             {/* Mobile menu toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl border cedar-border cedar-bg-surface cedar-body-text hover:cedar-accent-text"
+              className="lg:hidden p-2 rounded-lg border cedar-border cedar-bg-surface cedar-body-text hover:text-[var(--c-accent-text)] cursor-pointer transition-colors"
               aria-label="Toggle Navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -908,45 +1115,49 @@ export function CedarUXConsultant() {
           </div>
         </div>
 
+        {/* Scroll Progress Hairline (visible when fixed on scroll) */}
+        {isScrolled && (
+          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none">
+            <div
+              className="h-full bg-[var(--c-accent)] transition-[width] duration-150 ease-out"
+              style={{ width: `${scrollProgress}%` }}
+            />
+          </div>
+        )}
+
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-2 max-w-7xl mx-auto px-3 sm:px-6">
-            <div className="border cedar-border cedar-bg-surface p-5 rounded-3xl space-y-2 text-xs cedar-mono uppercase tracking-wider text-left cedar-modal-anim shadow-2xl">
-              {navItems.map((item, idx) => {
+          <div className="lg:hidden border-t cedar-border cedar-bg-surface shadow-2xl cedar-modal-anim">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1.5 text-xs cedar-mono uppercase tracking-wider text-left">
+              {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left transition-all ${
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-left transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[var(--c-accent)] text-white font-bold"
-                        : "cedar-muted-text hover:cedar-bg-card"
+                        ? "bg-[var(--c-accent)] text-[var(--c-accent-fg)] font-bold"
+                        : "cedar-muted-text hover:bg-[var(--c-card)] hover:text-[var(--c-text-heading)]"
                     }`}
                   >
-                    <span className="flex items-center gap-2">
-                      <span className="text-[10px] opacity-60">0{idx + 1}</span>
-                      <span>{item.label}</span>
-                    </span>
-                    {isActive && <span className="w-2 h-2 rounded-full bg-white" />}
+                    <span>{item.label}</span>
+                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-current" />}
                   </button>
                 );
               })}
               <div className="pt-3 border-t cedar-border">
                 <button
                   onClick={() => scrollToSection("inquire")}
-                  className="w-full py-3.5 rounded-2xl cedar-btn-primary text-center text-xs"
+                  className="w-full py-3 rounded-xl cedar-btn-primary text-center text-xs cursor-pointer"
                 >
-                  Book Strategy Call
+                  Start Inquiry
                 </button>
               </div>
             </div>
           </div>
         )}
       </header>
-
-      {/* Spacer for floating navbar */}
-      <div className="h-20 sm:h-24" />
 
       {/* ======================================================================= */}
       {/* HERO SECTION WITH EXPANSIVE, GRAND HERO ARTWORK                         */}
@@ -1097,13 +1308,16 @@ export function CedarUXConsultant() {
           {/* 3 Illustrated Pillar Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch text-left">
             {/* Pillar 01 */}
-            <div className="cedar-card-interactive rounded-3xl overflow-hidden cedar-bg-contrast-card border cedar-contrast-border p-6 flex flex-col justify-between shadow-xl">
+            <div
+              onClick={() => scrollToSection("work")}
+              className="cedar-card-interactive rounded-3xl overflow-hidden cedar-bg-contrast-card border cedar-contrast-border p-6 flex flex-col justify-between shadow-xl cursor-pointer group"
+            >
               <div>
                 <div className="rounded-2xl overflow-hidden bg-black/40 border border-white/10 mb-6 aspect-[4/3] relative">
                   <img
                     src="/images/cedar/pillar-ecosystem.jpg"
                     alt="Ecosystem Thinking 3D Sculpture"
-                    className="w-full h-full object-cover rounded-xl hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] cedar-mono text-white font-bold border border-white/15">
                     PILLAR 01
@@ -1119,18 +1333,24 @@ export function CedarUXConsultant() {
 
               <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] cedar-mono cedar-accent-text font-bold">
                 <span>ORGANIC SYSTEMS ALIGNMENT</span>
-                <span>LEARN MORE &rarr;</span>
+                <span className="group-hover:translate-x-1 transition-transform">SEE WORK &rarr;</span>
               </div>
             </div>
 
             {/* Pillar 02 */}
-            <div className="cedar-card-interactive rounded-3xl overflow-hidden cedar-bg-contrast-card border cedar-contrast-border p-6 flex flex-col justify-between shadow-xl">
+            <div
+              onClick={() => {
+                setActiveProcessStep(0);
+                scrollToSection("process");
+              }}
+              className="cedar-card-interactive rounded-3xl overflow-hidden cedar-bg-contrast-card border cedar-contrast-border p-6 flex flex-col justify-between shadow-xl cursor-pointer group"
+            >
               <div>
                 <div className="rounded-2xl overflow-hidden bg-black/40 border border-white/10 mb-6 aspect-[4/3] relative">
                   <img
                     src="/images/cedar/pillar-empathy.jpg"
                     alt="Data-Driven Empathy 3D Sculpture"
-                    className="w-full h-full object-cover rounded-xl hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] cedar-mono text-white font-bold border border-white/15">
                     PILLAR 02
@@ -1146,18 +1366,21 @@ export function CedarUXConsultant() {
 
               <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] cedar-mono cedar-accent-text font-bold">
                 <span>BEHAVIORAL TELEMETRY</span>
-                <span>LEARN MORE &rarr;</span>
+                <span className="group-hover:translate-x-1 transition-transform">SEE METHOD &rarr;</span>
               </div>
             </div>
 
             {/* Pillar 03 */}
-            <div className="cedar-card-interactive rounded-3xl overflow-hidden cedar-bg-contrast-card border cedar-contrast-border p-6 flex flex-col justify-between shadow-xl">
+            <div
+              onClick={() => scrollToSection("calculator")}
+              className="cedar-card-interactive rounded-3xl overflow-hidden cedar-bg-contrast-card border cedar-contrast-border p-6 flex flex-col justify-between shadow-xl cursor-pointer group"
+            >
               <div>
                 <div className="rounded-2xl overflow-hidden bg-black/40 border border-white/10 mb-6 aspect-[4/3] relative">
                   <img
                     src="/images/cedar/pillar-strategy.jpg"
                     alt="Actionable Strategy 3D Sculpture"
-                    className="w-full h-full object-cover rounded-xl hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] cedar-mono text-white font-bold border border-white/15">
                     PILLAR 03
@@ -1173,7 +1396,7 @@ export function CedarUXConsultant() {
 
               <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] cedar-mono cedar-accent-text font-bold">
                 <span>VELOCITY ENGINE</span>
-                <span>LEARN MORE &rarr;</span>
+                <span className="group-hover:translate-x-1 transition-transform">ESTIMATE ROI &rarr;</span>
               </div>
             </div>
           </div>
@@ -1201,24 +1424,32 @@ export function CedarUXConsultant() {
 
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-            {["All", "FinTech", "Cloud SaaS", "HealthTech", "AI Systems"].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs cedar-mono uppercase tracking-wider transition-all cursor-pointer border ${
-                  selectedCategory === cat
-                    ? "cedar-btn-primary border-transparent"
-                    : "cedar-bg-surface cedar-muted-text cedar-border hover:cedar-heading-text"
-                }`}
-              >
-                {cat} {cat === "All" ? `(${caseStudies.length})` : ""}
-              </button>
-            ))}
+            {["All", "FinTech", "Cloud SaaS", "HealthTech", "AI Systems"].map((cat) => {
+              const count =
+                cat === "All"
+                  ? caseStudies.length
+                  : caseStudies.filter((s) => s.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-xs cedar-mono uppercase tracking-wider transition-all cursor-pointer border ${
+                    selectedCategory === cat
+                      ? "cedar-btn-primary border-transparent"
+                      : "cedar-bg-surface cedar-muted-text cedar-border hover:text-[var(--c-text-heading)] hover:border-[var(--c-accent)]"
+                  }`}
+                >
+                  {cat} ({count})
+                </button>
+              );
+            })}
           </div>
 
           {/* Case Studies Grid */}
           <div className="space-y-8 max-w-6xl mx-auto">
-            {filteredStudies.map((study) => (
+            {filteredStudies.map((study) => {
+              const studyIndex = caseStudies.findIndex((s) => s.id === study.id);
+              return (
               <div
                 key={study.id}
                 className="cedar-card-interactive rounded-3xl cedar-bg-surface border cedar-border p-6 sm:p-9 text-left shadow-lg"
@@ -1240,7 +1471,7 @@ export function CedarUXConsultant() {
                       {study.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm cedar-muted-text leading-relaxed font-light">
+                    <p className="text-xs sm:text-sm cedar-muted-text leading-relaxed font-normal">
                       {study.overview}
                     </p>
 
@@ -1259,7 +1490,7 @@ export function CedarUXConsultant() {
 
                     <div className="pt-2 flex items-center gap-3">
                       <button
-                        onClick={() => setSelectedCaseStudy(study)}
+                        onClick={() => setSelectedCaseStudyIndex(studyIndex >= 0 ? studyIndex : 0)}
                         className="px-6 py-3 rounded-full cedar-btn-primary text-xs cursor-pointer inline-flex items-center gap-2"
                       >
                         <span>Examine Case Study</span>
@@ -1270,7 +1501,7 @@ export function CedarUXConsultant() {
 
                   {/* Right Column: Dashboard Mockup */}
                   <div
-                    onClick={() => setSelectedCaseStudy(study)}
+                    onClick={() => setSelectedCaseStudyIndex(studyIndex >= 0 ? studyIndex : 0)}
                     className="lg:col-span-7 relative rounded-2xl overflow-hidden cedar-bg-card border cedar-border cursor-pointer group shadow-xl"
                   >
                     <img
@@ -1279,14 +1510,15 @@ export function CedarUXConsultant() {
                       className="w-full h-auto object-cover group-hover:scale-104 transition-transform duration-600 max-h-[380px]"
                     />
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
-                    <div className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] cedar-mono text-white flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
+                    <div className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] cedar-mono text-white flex items-center gap-1.5 opacity-90 group-hover:opacity-100 border border-white/15">
                       <span>Click to view breakdown</span>
-                      <ChevronRight className="w-3 h-3 cedar-accent-text" />
+                      <ChevronRight className="w-3 h-3 text-amber-300" />
                     </div>
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1322,8 +1554,8 @@ export function CedarUXConsultant() {
                   onClick={() => setActiveProcessStep(idx)}
                   className={`p-6 rounded-3xl transition-all cursor-pointer text-center flex flex-col items-center justify-between border ${
                     isSelected
-                      ? "cedar-bg-surface border-[var(--c-accent)] shadow-2xl scale-102 ring-2 ring-[var(--c-accent)]/30"
-                      : "cedar-bg-surface/60 cedar-border hover:cedar-bg-surface hover:border-[var(--c-accent)]"
+                      ? "bg-[var(--c-surface)] border-[var(--c-accent)] shadow-2xl scale-102 ring-2 ring-[var(--c-accent)]/30"
+                      : "bg-[var(--c-surface)]/75 cedar-border hover:bg-[var(--c-surface)] hover:border-[var(--c-accent)]"
                   }`}
                 >
                   <div className="flex flex-col items-center">
@@ -1442,7 +1674,7 @@ export function CedarUXConsultant() {
                         onClick={() => setCalcTier(t.id as any)}
                         className={`p-3 rounded-2xl text-xs cedar-mono font-semibold transition-all cursor-pointer border text-center ${
                           calcTier === t.id
-                            ? "bg-[var(--c-accent)] text-white border-transparent shadow-lg font-bold"
+                            ? "bg-[var(--c-accent)] text-[var(--c-accent-fg)] border-transparent shadow-lg font-bold"
                             : "bg-black/30 border-white/10 text-slate-300 hover:border-white/25"
                         }`}
                       >
@@ -1508,7 +1740,7 @@ export function CedarUXConsultant() {
 
                 <div className="pt-2">
                   <button
-                    onClick={() => scrollToSection("inquire")}
+                    onClick={handleInquireFromCalculator}
                     className="w-full py-3 rounded-full cedar-btn-primary text-xs cursor-pointer"
                   >
                     Validate Your Metrics With Us
@@ -1544,7 +1776,7 @@ export function CedarUXConsultant() {
             <img
               src="/images/cedar/client-logos.webp"
               alt="Client Logos: Stripe, Google, Medium, Impact, Growth"
-              className="w-full h-auto object-contain mx-auto opacity-80 hover:opacity-100 transition-opacity"
+              className="cedar-client-logos-img w-full h-auto object-contain mx-auto opacity-85 hover:opacity-100 transition-opacity"
             />
           </div>
 
@@ -1586,19 +1818,43 @@ export function CedarUXConsultant() {
             </div>
 
             {/* Testimonial Selectors */}
-            <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-center gap-3">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveTestimonial(i)}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                    activeTestimonial === i
-                      ? "w-8 bg-[var(--c-accent)]"
-                      : "w-2.5 bg-white/25 hover:bg-white/50"
-                  }`}
-                  aria-label={`View testimonial ${i + 1}`}
-                />
-              ))}
+            <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button
+                onClick={() =>
+                  setActiveTestimonial(
+                    (prev) => (prev - 1 + testimonials.length) % testimonials.length
+                  )
+                }
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                aria-label="Previous testimonial"
+              >
+                <ChevronRight className="w-4 h-4 rotate-180" />
+              </button>
+
+              <div className="flex items-center justify-center gap-3">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveTestimonial(i)}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                      activeTestimonial === i
+                        ? "w-8 bg-[var(--c-accent)]"
+                        : "w-2.5 bg-white/25 hover:bg-white/50"
+                    }`}
+                    aria-label={`View testimonial ${i + 1}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={() =>
+                  setActiveTestimonial((prev) => (prev + 1) % testimonials.length)
+                }
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                aria-label="Next testimonial"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
@@ -1694,10 +1950,14 @@ export function CedarUXConsultant() {
               {/* Row 1: Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-300 font-bold block mb-1.5">
+                  <label
+                    htmlFor="cedar-name"
+                    className="text-[11px] cedar-mono uppercase tracking-wider text-slate-200 font-bold block mb-1.5"
+                  >
                     Your Name *
                   </label>
                   <input
+                    id="cedar-name"
                     type="text"
                     required
                     placeholder="e.g. Jessica Sterling"
@@ -1705,14 +1965,18 @@ export function CedarUXConsultant() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder-slate-500 focus:outline-none focus:border-[var(--c-accent)]"
+                    className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder:text-slate-400 focus:outline-none focus:border-[var(--c-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-300 font-bold block mb-1.5">
+                  <label
+                    htmlFor="cedar-email"
+                    className="text-[11px] cedar-mono uppercase tracking-wider text-slate-200 font-bold block mb-1.5"
+                  >
                     Work Email *
                   </label>
                   <input
+                    id="cedar-email"
                     type="email"
                     required
                     placeholder="jessica@company.com"
@@ -1720,7 +1984,7 @@ export function CedarUXConsultant() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder-slate-500 focus:outline-none focus:border-[var(--c-accent)]"
+                    className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder:text-slate-400 focus:outline-none focus:border-[var(--c-accent)]"
                   />
                 </div>
               </div>
@@ -1728,42 +1992,50 @@ export function CedarUXConsultant() {
               {/* Row 2: Company & Project Scope */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-300 font-bold block mb-1.5">
+                  <label
+                    htmlFor="cedar-company"
+                    className="text-[11px] cedar-mono uppercase tracking-wider text-slate-200 font-bold block mb-1.5"
+                  >
                     Company / Organization
                   </label>
                   <input
+                    id="cedar-company"
                     type="text"
                     placeholder="e.g. NextWave Labs"
                     value={formData.company}
                     onChange={(e) =>
                       setFormData({ ...formData, company: e.target.value })
                     }
-                    className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder-slate-500 focus:outline-none focus:border-[var(--c-accent)]"
+                    className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder:text-slate-400 focus:outline-none focus:border-[var(--c-accent)]"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-300 font-bold block mb-1.5">
+                  <label
+                    htmlFor="cedar-focus"
+                    className="text-[11px] cedar-mono uppercase tracking-wider text-slate-200 font-bold block mb-1.5"
+                  >
                     Engagement Focus
                   </label>
                   <select
+                    id="cedar-focus"
                     value={formData.projectType}
                     onChange={(e) =>
                       setFormData({ ...formData, projectType: e.target.value })
                     }
                     className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs focus:outline-none focus:border-[var(--c-accent)]"
                   >
-                    <option value="Full Product UX Redesign" className="bg-[#16261c] text-white">Full Product UX Redesign</option>
-                    <option value="Onboarding & Conversion Optimization" className="bg-[#16261c] text-white">Onboarding &amp; Conversion Optimization</option>
-                    <option value="Design System & Token Architecture" className="bg-[#16261c] text-white">Design System &amp; Token Architecture</option>
-                    <option value="Strategic Root-Cause Audit" className="bg-[#16261c] text-white">Strategic Root-Cause Audit</option>
-                    <option value="AI Workflow & Canvas UX" className="bg-[#16261c] text-white">AI Workflow &amp; Canvas UX</option>
+                    <option value="Full Product UX Redesign" className="bg-[#131d1a] text-white">Full Product UX Redesign</option>
+                    <option value="Onboarding & Conversion Optimization" className="bg-[#131d1a] text-white">Onboarding &amp; Conversion Optimization</option>
+                    <option value="Design System & Token Architecture" className="bg-[#131d1a] text-white">Design System &amp; Token Architecture</option>
+                    <option value="Strategic Root-Cause Audit" className="bg-[#131d1a] text-white">Strategic Root-Cause Audit</option>
+                    <option value="AI Workflow & Canvas UX" className="bg-[#131d1a] text-white">AI Workflow &amp; Canvas UX</option>
                   </select>
                 </div>
               </div>
 
               {/* Budget Range Chips */}
               <div>
-                <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-300 font-bold block mb-2">
+                <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-200 font-bold block mb-2">
                   Expected Capital Allocation (USD)
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -1774,7 +2046,7 @@ export function CedarUXConsultant() {
                       onClick={() => setFormData({ ...formData, budget: b })}
                       className={`py-2.5 rounded-xl text-xs cedar-mono transition-all cursor-pointer border text-center ${
                         formData.budget === b
-                          ? "bg-[var(--c-accent)] text-white border-transparent font-bold"
+                          ? "bg-[var(--c-accent)] text-[var(--c-accent-fg)] border-transparent font-bold"
                           : "bg-black/30 border-white/10 text-slate-300 hover:border-white/25"
                       }`}
                     >
@@ -1786,10 +2058,14 @@ export function CedarUXConsultant() {
 
               {/* Message */}
               <div>
-                <label className="text-[11px] cedar-mono uppercase tracking-wider text-slate-300 font-bold block mb-1.5">
+                <label
+                  htmlFor="cedar-brief"
+                  className="text-[11px] cedar-mono uppercase tracking-wider text-slate-200 font-bold block mb-1.5"
+                >
                   Project Brief &amp; Goals *
                 </label>
                 <textarea
+                  id="cedar-brief"
                   rows={4}
                   required
                   placeholder="Tell us about your product, key friction points, and target launch timeline..."
@@ -1797,7 +2073,7 @@ export function CedarUXConsultant() {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder-slate-500 focus:outline-none focus:border-[var(--c-accent)] resize-none"
+                  className="w-full rounded-xl bg-black/40 text-white border border-white/15 px-4 py-3 text-xs placeholder:text-slate-400 focus:outline-none focus:border-[var(--c-accent)] resize-none"
                 />
               </div>
 
@@ -1830,7 +2106,7 @@ export function CedarUXConsultant() {
       {/* ======================================================================= */}
       {/* FOOTER                                                                  */}
       {/* ======================================================================= */}
-      <footer className="py-10 cedar-bg-main cedar-body-text text-xs cedar-mono border-t cedar-border">
+      <footer className="pt-10 pb-24 cedar-bg-main cedar-body-text text-xs cedar-mono border-t cedar-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <div className="w-7 h-7 rounded-lg cedar-bg-surface border cedar-border flex items-center justify-center p-1">
@@ -1851,7 +2127,7 @@ export function CedarUXConsultant() {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:cedar-accent-text transition-colors"
+              className="hover:text-[var(--c-accent-text)] transition-colors"
               aria-label="LinkedIn"
             >
               <LinkedInIcon className="w-4 h-4" />
@@ -1860,7 +2136,7 @@ export function CedarUXConsultant() {
               href="https://medium.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:cedar-accent-text transition-colors"
+              className="hover:text-[var(--c-accent-text)] transition-colors"
               aria-label="Medium"
             >
               <MediumIcon className="w-4 h-4" />
@@ -1869,11 +2145,17 @@ export function CedarUXConsultant() {
               href="https://dribbble.com"
               target="_blank"
               rel="noreferrer"
-              className="hover:cedar-accent-text transition-colors"
+              className="hover:text-[var(--c-accent-text)] transition-colors"
               aria-label="Portfolio"
             >
               <GlobeIcon className="w-4 h-4" />
             </a>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="px-3 py-1 rounded-full border cedar-border hover:border-[var(--c-accent)] text-[10px] uppercase tracking-widest cedar-muted-text hover:text-[var(--c-text-heading)] transition-all cursor-pointer"
+            >
+              Top &uarr;
+            </button>
           </div>
 
           <div className="cedar-muted-text text-[11px] text-center md:text-right">

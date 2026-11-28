@@ -1925,29 +1925,21 @@ const pageStyles = `
    SCHOLARSPRING PRESCHOOL - ULTRA-PREMIUM, JOYFUL & FULLY RESPONSIVE CSS
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+.ss-site,
+.ss-site *,
+.ss-site *::before,
+.ss-site *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-}
-
-img,
-video {
+.ss-site img,
+.ss-site video {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-:root {
+.ss-site {
   --ss-coral: #fb7185;
   --ss-coral-dark: #e11d48;
   --ss-coral-light: #fff1f2;
@@ -1966,7 +1958,9 @@ video {
   --ss-teal-light: #f0fdfa;
   --ss-gold: #ca8a04;
   --ss-gold-light: #fefce8;
+  --ss-btn-contrast: #ffffff;
   --ss-card-bg: #ffffff;
+  --ss-surface-soft: #f8fafc;
   --ss-text-main: #1e293b;
   --ss-text-muted: #475569;
   --ss-text-light: #64748b;
@@ -1981,9 +1975,7 @@ video {
   --ss-shadow-subtle: 0 4px 18px rgba(15, 23, 42, 0.05);
   --ss-shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
   --ss-shadow-float: 0 20px 45px rgba(15, 23, 42, 0.12);
-}
 
-.ss-site {
   background-color: var(--ss-card-bg);
   color: var(--ss-text-main);
   font-family: var(--ss-font);
@@ -2010,13 +2002,15 @@ video {
   box-sizing: border-box;
 }
 
-/* Helper text colors */
-.text-green, .text-mint { color: var(--ss-mint) !important; }
-.text-coral { color: var(--ss-coral) !important; }
-.text-sky, .text-blue { color: var(--ss-sky) !important; }
-.text-amber, .text-orange { color: var(--ss-amber) !important; }
-.text-purple { color: var(--ss-purple) !important; }
-.text-teal { color: var(--ss-teal) !important; }
+/* Helper text colors (scoped to .ss-site) */
+.ss-site .text-green, .ss-site .text-mint { color: var(--ss-mint) !important; }
+.ss-site .text-coral, .ss-site .text-pink { color: var(--ss-coral) !important; }
+.ss-site .text-sky, .ss-site .text-blue { color: var(--ss-sky) !important; }
+.ss-site .text-amber, .ss-site .text-orange { color: var(--ss-amber) !important; }
+.ss-site .text-purple { color: var(--ss-purple) !important; }
+.ss-site .text-teal { color: var(--ss-teal) !important; }
+.ss-site .text-indigo { color: #6366f1 !important; }
+.ss-site .text-red { color: #ef4444 !important; }
 
 /* ==========================================================================
    STICKY HEADER NAVBAR
@@ -4514,5 +4508,526 @@ video {
   .ss-tab-title {
     font-size: 13px;
   }
+}
+
+/* ==========================================================================
+   FLOATING SHOWCASE TOOLBAR CLEARANCE
+   ========================================================================== */
+.ss-footer-bottom {
+  padding: 20px 0 92px;
+}
+
+@media (max-width: 768px) {
+  .ss-footer-bottom {
+    padding: 20px 0 36px;
+  }
+}
+
+/* ==========================================================================
+   DARK MOOD SUPPORT (FULL HIGH-CONTRAST WARM MIDNIGHT HARMONIZATION)
+   ========================================================================== */
+:root[data-theme-mood="dark"] .ss-site,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site,
+html.dark .ss-site,
+html.dark .demo-canvas .ss-site {
+  --ss-card-bg: var(--theme-bg-surface, #131a29);
+  --ss-surface-soft: var(--theme-bg-card, #182235);
+  --ss-text-main: var(--theme-text-primary, #f8fafc);
+  --ss-text-muted: var(--theme-text-secondary, #cbd5e1);
+  --ss-text-light: var(--theme-text-muted, #94a3b8);
+  --ss-border: var(--theme-border, rgba(255, 255, 255, 0.1));
+  --ss-border-dark: rgba(255, 255, 255, 0.14);
+
+  --ss-coral: #fb7185;
+  --ss-coral-dark: #fda4af;
+  --ss-coral-light: rgba(251, 113, 133, 0.16);
+  --ss-mint: #4ade80;
+  --ss-mint-dark: #86efac;
+  --ss-mint-light: rgba(34, 197, 94, 0.16);
+  --ss-sky: #38bdf8;
+  --ss-sky-light: rgba(56, 189, 248, 0.16);
+  --ss-amber: #fbbf24;
+  --ss-amber-light: rgba(245, 158, 11, 0.16);
+  --ss-purple: #c084fc;
+  --ss-purple-light: rgba(168, 85, 247, 0.18);
+  --ss-teal: #2dd4bf;
+  --ss-teal-light: rgba(20, 184, 166, 0.16);
+  --ss-gold: #fde047;
+  --ss-gold-light: rgba(234, 179, 8, 0.16);
+
+  --ss-shadow-subtle: 0 4px 18px rgba(0, 0, 0, 0.34);
+  --ss-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --ss-shadow-float: 0 22px 48px rgba(0, 0, 0, 0.56);
+
+  background-color: var(--theme-bg-base, #0b101b);
+  color: var(--ss-text-main);
+  color-scheme: dark;
+}
+
+/* Dark Mood: Fix all --ss-navy dark text on dark surfaces */
+:root[data-theme-mood="dark"] .ss-site .ss-brand-title,
+html.dark .ss-site .ss-brand-title,
+:root[data-theme-mood="dark"] .ss-site .ss-nav-phone-link,
+html.dark .ss-site .ss-nav-phone-link,
+:root[data-theme-mood="dark"] .ss-site .ss-drawer-link,
+html.dark .ss-site .ss-drawer-link,
+:root[data-theme-mood="dark"] .ss-site .ss-drawer-phone-btn,
+html.dark .ss-site .ss-drawer-phone-btn,
+:root[data-theme-mood="dark"] .ss-site .ss-hero-tag-pill,
+html.dark .ss-site .ss-hero-tag-pill,
+:root[data-theme-mood="dark"] .ss-site .ss-title-navy,
+html.dark .ss-site .ss-title-navy,
+:root[data-theme-mood="dark"] .ss-site .ss-side-tag,
+html.dark .ss-site .ss-side-tag,
+:root[data-theme-mood="dark"] .ss-site .ss-floating-badge strong,
+html.dark .ss-site .ss-floating-badge strong,
+:root[data-theme-mood="dark"] .ss-site .ss-mobile-chip,
+html.dark .ss-site .ss-mobile-chip,
+:root[data-theme-mood="dark"] .ss-site .ss-stat-pill strong,
+html.dark .ss-site .ss-stat-pill strong,
+:root[data-theme-mood="dark"] .ss-site .ss-acc-badge,
+html.dark .ss-site .ss-acc-badge,
+:root[data-theme-mood="dark"] .ss-site .ss-section-title,
+html.dark .ss-site .ss-section-title,
+:root[data-theme-mood="dark"] .ss-site .ss-why-card h3,
+html.dark .ss-site .ss-why-card h3,
+:root[data-theme-mood="dark"] .ss-site .ss-tab-title,
+html.dark .ss-site .ss-tab-title,
+:root[data-theme-mood="dark"] .ss-site .ss-space-info-col h3,
+html.dark .ss-site .ss-space-info-col h3,
+:root[data-theme-mood="dark"] .ss-site .ss-space-info-col h4,
+html.dark .ss-site .ss-space-info-col h4,
+:root[data-theme-mood="dark"] .ss-site .ss-program-badge,
+html.dark .ss-site .ss-program-badge,
+:root[data-theme-mood="dark"] .ss-site .ss-program-name,
+html.dark .ss-site .ss-program-name,
+:root[data-theme-mood="dark"] .ss-site .ss-btn-learn-more,
+html.dark .ss-site .ss-btn-learn-more,
+:root[data-theme-mood="dark"] .ss-site .ss-pillar-card h4,
+html.dark .ss-site .ss-pillar-card h4,
+:root[data-theme-mood="dark"] .ss-site .ss-calc-label,
+html.dark .ss-site .ss-calc-label,
+:root[data-theme-mood="dark"] .ss-site .ss-calc-option,
+html.dark .ss-site .ss-calc-option,
+:root[data-theme-mood="dark"] .ss-site .ss-sibling-copy strong,
+html.dark .ss-site .ss-sibling-copy strong,
+:root[data-theme-mood="dark"] .ss-site .ss-teacher-name,
+html.dark .ss-site .ss-teacher-name,
+:root[data-theme-mood="dark"] .ss-site .ss-teacher-exp,
+html.dark .ss-site .ss-teacher-exp,
+:root[data-theme-mood="dark"] .ss-site .ss-col-title,
+html.dark .ss-site .ss-col-title,
+:root[data-theme-mood="dark"] .ss-site .ss-time-col,
+html.dark .ss-site .ss-time-col,
+:root[data-theme-mood="dark"] .ss-site .ss-activity-col strong,
+html.dark .ss-site .ss-activity-col strong,
+:root[data-theme-mood="dark"] .ss-site .ss-m-body h4,
+html.dark .ss-site .ss-m-body h4,
+:root[data-theme-mood="dark"] .ss-site .ss-enroll-step h4,
+html.dark .ss-site .ss-enroll-step h4,
+:root[data-theme-mood="dark"] .ss-site .ss-google-badge,
+html.dark .ss-site .ss-google-badge,
+:root[data-theme-mood="dark"] .ss-site .ss-fam-name,
+html.dark .ss-site .ss-fam-name,
+:root[data-theme-mood="dark"] .ss-site .ss-support-card h3,
+html.dark .ss-site .ss-support-card h3,
+:root[data-theme-mood="dark"] .ss-site .ss-faq-q,
+html.dark .ss-site .ss-faq-q,
+:root[data-theme-mood="dark"] .ss-site .ss-mob-action-btn.phone,
+html.dark .ss-site .ss-mob-action-btn.phone,
+:root[data-theme-mood="dark"] .ss-site .ss-modal-header h2,
+html.dark .ss-site .ss-modal-header h2,
+:root[data-theme-mood="dark"] .ss-site .ss-modal-card h4,
+html.dark .ss-site .ss-modal-card h4,
+:root[data-theme-mood="dark"] .ss-site .ss-form-group label,
+html.dark .ss-site .ss-form-group label,
+:root[data-theme-mood="dark"] .ss-site .ss-modal-success h3,
+html.dark .ss-site .ss-modal-success h3 {
+  color: #f8fafc;
+}
+
+/* Dark Mood: Replace all hardcoded light section gradients & #f8fafc / #f1f5f9 surfaces */
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-hero-section,
+:root[data-theme-mood="dark"] .ss-site .ss-hero-section,
+html.dark .demo-canvas .ss-site .ss-hero-section,
+html.dark .ss-site .ss-hero-section {
+  background: radial-gradient(circle at 18% 20%, rgba(20, 184, 166, 0.14) 0%, transparent 48%),
+              radial-gradient(circle at 82% 24%, rgba(251, 113, 133, 0.12) 0%, transparent 46%),
+              linear-gradient(180deg, var(--theme-bg-base, #0b101b) 0%, var(--ss-card-bg) 100%);
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-stats-section,
+:root[data-theme-mood="dark"] .ss-site .ss-stats-section,
+html.dark .demo-canvas .ss-site .ss-stats-section,
+html.dark .ss-site .ss-stats-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-roadmap-section,
+:root[data-theme-mood="dark"] .ss-site .ss-roadmap-section,
+html.dark .demo-canvas .ss-site .ss-roadmap-section,
+html.dark .ss-site .ss-roadmap-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-enrollment-section,
+:root[data-theme-mood="dark"] .ss-site .ss-enrollment-section,
+html.dark .demo-canvas .ss-site .ss-enrollment-section,
+html.dark .ss-site .ss-enrollment-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-support-section,
+:root[data-theme-mood="dark"] .ss-site .ss-support-section,
+html.dark .demo-canvas .ss-site .ss-support-section,
+html.dark .ss-site .ss-support-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-section,
+:root[data-theme-mood="dark"] .ss-site .ss-section,
+html.dark .demo-canvas .ss-site .ss-section,
+html.dark .ss-site .ss-section {
+  background: var(--theme-bg-base, #0b101b);
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-accreditation-bar,
+:root[data-theme-mood="dark"] .ss-site .ss-accreditation-bar,
+html.dark .demo-canvas .ss-site .ss-accreditation-bar,
+html.dark .ss-site .ss-accreditation-bar,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-campus-section,
+:root[data-theme-mood="dark"] .ss-site .ss-campus-section,
+html.dark .demo-canvas .ss-site .ss-campus-section,
+html.dark .ss-site .ss-campus-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-tuition-section,
+:root[data-theme-mood="dark"] .ss-site .ss-tuition-section,
+html.dark .demo-canvas .ss-site .ss-tuition-section,
+html.dark .ss-site .ss-tuition-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-schedule-split-section,
+:root[data-theme-mood="dark"] .ss-site .ss-schedule-split-section,
+html.dark .demo-canvas .ss-site .ss-schedule-split-section,
+html.dark .ss-site .ss-schedule-split-section,
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-reviews-section,
+:root[data-theme-mood="dark"] .ss-site .ss-reviews-section,
+html.dark .demo-canvas .ss-site .ss-reviews-section,
+html.dark .ss-site .ss-reviews-section {
+  background: color-mix(in srgb, var(--ss-card-bg) 72%, var(--theme-bg-base, #0b101b));
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-nav-phone-link,
+html.dark .ss-site .ss-nav-phone-link,
+:root[data-theme-mood="dark"] .ss-site .ss-drawer-close,
+html.dark .ss-site .ss-drawer-close,
+:root[data-theme-mood="dark"] .ss-site .ss-drawer-phone-btn,
+html.dark .ss-site .ss-drawer-phone-btn,
+:root[data-theme-mood="dark"] .ss-site .ss-stat-pill,
+html.dark .ss-site .ss-stat-pill,
+:root[data-theme-mood="dark"] .ss-site .ss-space-feature-pill,
+html.dark .ss-site .ss-space-feature-pill,
+:root[data-theme-mood="dark"] .ss-site .ss-btn-learn-more,
+html.dark .ss-site .ss-btn-learn-more,
+:root[data-theme-mood="dark"] .ss-site .ss-calc-option,
+html.dark .ss-site .ss-calc-option,
+:root[data-theme-mood="dark"] .ss-site .ss-sibling-toggle-btn,
+html.dark .ss-site .ss-sibling-toggle-btn,
+:root[data-theme-mood="dark"] .ss-site .ss-teacher-exp,
+html.dark .ss-site .ss-teacher-exp,
+:root[data-theme-mood="dark"] .ss-site .ss-schedule-row:hover,
+html.dark .ss-site .ss-schedule-row:hover,
+:root[data-theme-mood="dark"] .ss-site .ss-m-bar-track,
+html.dark .ss-site .ss-m-bar-track,
+:root[data-theme-mood="dark"] .ss-site .ss-support-card,
+html.dark .ss-site .ss-support-card,
+:root[data-theme-mood="dark"] .ss-site .ss-mob-action-btn.phone,
+html.dark .ss-site .ss-mob-action-btn.phone,
+:root[data-theme-mood="dark"] .ss-site .ss-modal-close,
+html.dark .ss-site .ss-modal-close {
+  background: var(--ss-surface-soft);
+  border-color: var(--ss-border-dark);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-modal-close,
+html.dark .ss-site .ss-modal-close,
+:root[data-theme-mood="dark"] .ss-site .ss-drawer-close,
+html.dark .ss-site .ss-drawer-close {
+  color: #f8fafc;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-collage-main-img-card,
+html.dark .ss-site .ss-collage-main-img-card,
+:root[data-theme-mood="dark"] .ss-site .ss-side-img-card,
+html.dark .ss-site .ss-side-img-card,
+:root[data-theme-mood="dark"] .ss-site .ss-fam-img,
+html.dark .ss-site .ss-fam-img {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-floating-badge,
+html.dark .ss-site .ss-floating-badge {
+  background: color-mix(in srgb, var(--ss-card-bg) 94%, transparent);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-pillar-num,
+html.dark .ss-site .ss-pillar-num {
+  color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme-mood="dark"] .ss-site .p-indigo .ss-pillar-icon,
+html.dark .ss-site .p-indigo .ss-pillar-icon {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-enroll-step,
+html.dark .ss-site .ss-enroll-step {
+  background: transparent;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-calc-option.active,
+html.dark .ss-site .ss-calc-option.active,
+:root[data-theme-mood="dark"] .ss-site .ss-sibling-toggle-btn.active,
+html.dark .ss-site .ss-sibling-toggle-btn.active {
+  background: var(--ss-coral-light);
+  border-color: var(--ss-coral);
+  color: #fda4af;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-sched-btn:hover,
+html.dark .ss-site .ss-sched-btn:hover {
+  color: #f8fafc;
+  border-color: var(--ss-coral);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-sched-btn.active,
+html.dark .ss-site .ss-sched-btn.active,
+:root[data-theme-mood="dark"] .ss-site .ss-program-card:hover .ss-btn-learn-more,
+html.dark .ss-site .ss-program-card:hover .ss-btn-learn-more {
+  background: var(--ss-coral);
+  border-color: var(--ss-coral);
+  color: var(--ss-btn-contrast, #ffffff);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-tuition-result-panel,
+html.dark .ss-site .ss-tuition-result-panel {
+  background: linear-gradient(145deg, #090f1d 0%, #162238 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-btn-coral,
+html.dark .ss-site .ss-btn-coral {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-btn-coral:hover,
+html.dark .ss-site .ss-btn-coral:hover {
+  background: #be123c;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-btn-mint,
+html.dark .ss-site .ss-btn-mint {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-btn-mint:hover,
+html.dark .ss-site .ss-btn-mint:hover {
+  background: #15803d;
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-banner-box,
+html.dark .ss-site .ss-banner-box {
+  background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-footer,
+html.dark .ss-site .ss-footer {
+  background: color-mix(in srgb, var(--theme-bg-base, #0b101b) 78%, #000000 22%);
+  border-top: 1px solid var(--ss-border);
+}
+
+:root[data-theme-mood="dark"] .demo-canvas .ss-site .ss-modal-backdrop,
+:root[data-theme-mood="dark"] .ss-site .ss-modal-backdrop,
+html.dark .demo-canvas .ss-site .ss-modal-backdrop,
+html.dark .ss-site .ss-modal-backdrop {
+  background: rgba(7, 11, 20, 0.78);
+}
+
+:root[data-theme-mood="dark"] .ss-site .ss-form-group select option,
+html.dark .ss-site .ss-form-group select option {
+  background: var(--ss-card-bg);
+  color: #f8fafc;
+}
+
+/* ==========================================================================
+   LIGHT MOOD SUPPORT (HARMONIZED AIRY PRESCHOOL DAYLIGHT)
+   ========================================================================== */
+:root[data-theme-mood="light"] .ss-site,
+:root[data-theme-mood="light"] .demo-canvas .ss-site,
+html.light .ss-site,
+html.light .demo-canvas .ss-site {
+  color-scheme: light;
+}
+
+/* Light Mood: Tuition Estimator Result Panel */
+:root[data-theme-mood="light"] .ss-site .ss-tuition-result-panel,
+html.light .ss-site .ss-tuition-result-panel {
+  background: linear-gradient(145deg, #f0f9ff 0%, #fff1f2 100%);
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-result-tag,
+html.light .ss-site .ss-result-tag {
+  color: var(--ss-coral-dark);
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-curr,
+html.light .ss-site .ss-curr,
+:root[data-theme-mood="light"] .ss-site .ss-amt,
+html.light .ss-site .ss-amt {
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-mo,
+html.light .ss-site .ss-mo,
+:root[data-theme-mood="light"] .ss-site .ss-orig-price,
+html.light .ss-site .ss-orig-price,
+:root[data-theme-mood="light"] .ss-site .ss-calc-note,
+html.light .ss-site .ss-calc-note {
+  color: #475569;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-inc-item,
+html.light .ss-site .ss-inc-item {
+  color: #334155;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-discount-ribbon,
+html.light .ss-site .ss-discount-ribbon {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-discount-ribbon strong,
+html.light .ss-site .ss-discount-ribbon strong {
+  color: #065f46;
+}
+
+/* Light Mood: Warm Daylight Editorial Footer */
+:root[data-theme-mood="light"] .ss-site .ss-footer,
+html.light .ss-site .ss-footer {
+  background: #f8fafc;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-footer-brand-col .ss-brand-title,
+html.light .ss-site .ss-footer-brand-col .ss-brand-title,
+:root[data-theme-mood="light"] .ss-site .ss-footer-col h4,
+html.light .ss-site .ss-footer-col h4 {
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-footer-slogan,
+html.light .ss-site .ss-footer-slogan,
+:root[data-theme-mood="light"] .ss-site .ss-footer-col p,
+html.light .ss-site .ss-footer-col p,
+:root[data-theme-mood="light"] .ss-site .ss-footer-col a,
+html.light .ss-site .ss-footer-col a,
+:root[data-theme-mood="light"] .ss-site .ss-contact-item,
+html.light .ss-site .ss-contact-item {
+  color: #475569;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-footer-col a:hover,
+html.light .ss-site .ss-footer-col a:hover {
+  color: var(--ss-coral-dark);
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-footer-socials a,
+html.light .ss-site .ss-footer-socials a {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-footer-socials a:hover,
+html.light .ss-site .ss-footer-socials a:hover {
+  background: var(--ss-coral);
+  border-color: var(--ss-coral);
+  color: #ffffff;
+}
+
+:root[data-theme-mood="light"] .ss-site .ss-footer-bottom,
+html.light .ss-site .ss-footer-bottom {
+  border-top-color: #e2e8f0;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   THEME SELECTOR & CUSTOM BACKGROUND SUPPORT
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .ss-site {
+  --ss-coral: var(--theme-accent-primary, #fb7185);
+  --ss-coral-dark: var(--theme-accent-primary-hover, #e11d48);
+  --ss-coral-light: var(--theme-accent-primary-light, rgba(251, 113, 133, 0.14));
+  --ss-mint: var(--theme-accent-secondary, #22c55e);
+  --ss-mint-dark: var(--theme-accent-secondary-hover, var(--theme-accent-secondary, #16a34a));
+  --ss-mint-light: color-mix(in srgb, var(--theme-accent-secondary, #22c55e) 15%, transparent);
+  --ss-btn-contrast: var(--theme-accent-contrast, #ffffff);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-btn-coral,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-space-tab-btn.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-mob-action-btn.tour,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-sched-btn.active {
+  background: var(--theme-accent-primary);
+  border-color: var(--theme-accent-primary);
+  color: var(--theme-accent-contrast, #ffffff);
+  box-shadow: 0 6px 18px var(--theme-accent-glow, rgba(0, 0, 0, 0.2));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-btn-mint {
+  background: var(--theme-accent-secondary);
+  color: #ffffff;
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-banner-box {
+  background: var(--theme-accent-gradient, linear-gradient(135deg, var(--theme-accent-primary), var(--theme-accent-secondary)));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .ss-site .ss-m-bar-fill {
+  background: var(--theme-accent-gradient, var(--theme-accent-primary));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-mood="dark"] .ss-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]).dark .ss-site {
+  --ss-coral-dark: color-mix(in srgb, var(--theme-accent-primary, #fb7185) 82%, #ffffff);
+  --ss-mint-dark: color-mix(in srgb, var(--theme-accent-secondary, #4ade80) 82%, #ffffff);
+}
+
+/* Custom Background & Immersive Light Surface Harmony */
+:root[data-theme-bg-mode="custom"] .ss-site,
+:root[data-theme-bg-mode="custom"] .demo-canvas .ss-site,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .demo-canvas .ss-site {
+  --ss-card-bg: var(--theme-bg-surface, #ffffff);
+  --ss-surface-soft: var(--theme-bg-card, #f8fafc);
+  --ss-border: var(--theme-border, #e2e8f0);
+  --ss-border-dark: var(--theme-border, #cbd5e1);
+  --ss-text-main: var(--theme-text-primary, #1e293b);
+  --ss-text-muted: var(--theme-text-secondary, #475569);
+  background-color: var(--theme-bg-base, var(--ss-card-bg));
+  color: var(--theme-text-primary, var(--ss-text-main));
+}
+
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-hero-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-tuition-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-reviews-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-campus-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-schedule-split-section,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-accreditation-bar,
+:root[data-theme-bg-mode="custom"][data-theme-mood="light"] .ss-site .ss-footer,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-hero-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-tuition-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-reviews-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-campus-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-schedule-split-section,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-accreditation-bar,
+:root[data-theme-preset]:not([data-theme-preset="original"])[data-theme-bg-mode="immersive"][data-theme-mood="light"] .ss-site .ss-footer {
+  background: var(--theme-bg-base, #ffffff);
 }
 `;

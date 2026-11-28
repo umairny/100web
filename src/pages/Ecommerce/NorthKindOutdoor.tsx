@@ -62,20 +62,20 @@ function NorthKindLogo({ size = 26 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <path
         d="M16 2L29 27H3L16 2Z"
-        stroke="#C85A32"
+        stroke="var(--nk-rust, #C85A32)"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M16 9L23 23H9L16 9Z"
-        fill="#C85A32"
+        fill="var(--nk-rust, #C85A32)"
         fillOpacity="0.2"
         stroke="#FFFFFF"
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
-      <circle cx="16" cy="18" r="2" fill="#C85A32" />
+      <circle cx="16" cy="18" r="2" fill="var(--nk-rust, #C85A32)" />
     </svg>
   );
 }
@@ -784,7 +784,7 @@ export function NorthKindOutdoor() {
             </div>
 
             <div className="nk-spotlight-body">
-              <span className="nk-spotlight-eyebrow">SEASONAL PINNACLE HARD置HELL</span>
+              <span className="nk-spotlight-eyebrow">SEASONAL PINNACLE HARDSHELL</span>
               <h2 className="nk-spotlight-title">Summit Pro Jacket</h2>
               <p className="nk-spotlight-tagline">
                 Our ultimate alpine armor. 3-Layer GORE-TEX® Pro fabric with micro-grid backer provides unmatched abrasion resistance on sheer granite while weighing only 445 grams.
@@ -974,8 +974,8 @@ export function NorthKindOutdoor() {
                   >
                     <Heart
                       size={16}
-                      fill={wishlist[prod.id] ? "#C85A32" : "none"}
-                      color={wishlist[prod.id] ? "#C85A32" : "#94A3B8"}
+                      fill={wishlist[prod.id] ? "var(--nk-rust, #C85A32)" : "none"}
+                      color={wishlist[prod.id] ? "var(--nk-rust, #C85A32)" : "var(--nk-text-light, #94A3B8)"}
                     />
                   </button>
                   <span className="nk-prod-weight">{prod.weight}</span>
@@ -985,7 +985,7 @@ export function NorthKindOutdoor() {
                   <div className="nk-prod-meta">
                     <span className="nk-prod-cat">{prod.category}</span>
                     <div className="nk-prod-rating">
-                      <Star size={13} fill="#C85A32" color="#C85A32" />
+                      <Star size={13} fill="var(--nk-rust, #C85A32)" color="var(--nk-rust, #C85A32)" />
                       <span>{prod.rating.toFixed(1)}</span>
                       <small>({prod.reviews})</small>
                     </div>
@@ -1183,7 +1183,7 @@ export function NorthKindOutdoor() {
             <div className="nk-rating-summary">
               <div className="nk-stars">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={16} fill="#C85A32" color="#C85A32" />
+                  <Star key={i} size={16} fill="var(--nk-rust, #C85A32)" color="var(--nk-rust, #C85A32)" />
                 ))}
               </div>
               <strong>4.9 / 5.0 Star Rating</strong>
@@ -1196,7 +1196,7 @@ export function NorthKindOutdoor() {
               <div key={report.id} className="nk-report-card">
                 <div className="nk-report-stars">
                   {[...Array(report.rating)].map((_, i) => (
-                    <Star key={i} size={14} fill="#C85A32" color="#C85A32" />
+                    <Star key={i} size={14} fill="var(--nk-rust, #C85A32)" color="var(--nk-rust, #C85A32)" />
                   ))}
                 </div>
                 <p className="nk-report-quote">"{report.quote}"</p>
@@ -1603,7 +1603,7 @@ export function NorthKindOutdoor() {
                 <div className="nk-modal-rating-row">
                   <div className="nk-stars">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} fill="#C85A32" color="#C85A32" />
+                      <Star key={i} size={14} fill="var(--nk-rust, #C85A32)" color="var(--nk-rust, #C85A32)" />
                     ))}
                   </div>
                   <strong>{selectedProduct.rating.toFixed(1)}</strong>
@@ -1663,8 +1663,8 @@ export function NorthKindOutdoor() {
                   >
                     <Heart
                       size={18}
-                      fill={wishlist[selectedProduct.id] ? "#C85A32" : "none"}
-                      color={wishlist[selectedProduct.id] ? "#C85A32" : "currentColor"}
+                      fill={wishlist[selectedProduct.id] ? "var(--nk-rust, #C85A32)" : "none"}
+                      color={wishlist[selectedProduct.id] ? "var(--nk-rust, #C85A32)" : "currentColor"}
                     />
                   </button>
                 </div>
@@ -1753,25 +1753,25 @@ const pageStyles = `
    Graphite Navy, Alpine Rust Orange, Technical Slate & Crisp Alpine White
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+.nk-site,
+.nk-site *,
+.nk-site *::before,
+.nk-site *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-:root {
+.nk-site {
   --nk-navy-dark: #111722;
   --nk-navy-card: #1A222C;
   --nk-navy-deep: #0C1017;
   --nk-rust: #C85A32;
   --nk-rust-hover: #B34D28;
   --nk-rust-light: #FDF1ED;
+  --nk-green: #15803D;
+  --nk-btn-contrast: #FFFFFF;
   --nk-slate-bg: #F8FAFC;
   --nk-card-bg: #FFFFFF;
+  --nk-surface-subtle: #F1F5F9;
   --nk-border: #E2E8F0;
   --nk-border-light: #F1F5F9;
   --nk-text-main: #0F172A;
@@ -1785,11 +1785,9 @@ html {
   --nk-radius-md: 8px;
   --nk-radius-sm: 4px;
   --nk-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-.nk-site {
   background-color: var(--nk-slate-bg);
   color: var(--nk-text-main);
+  color-scheme: light;
   font-family: var(--nk-font-sans);
   min-height: 100vh;
   width: 100%;
@@ -1808,11 +1806,11 @@ html {
 }
 
 /* Helpers */
-.text-rust { color: var(--nk-rust) !important; }
-.text-green { color: #15803D !important; }
-.text-muted { color: var(--nk-text-muted) !important; }
-.mt-2 { margin-top: 8px !important; }
-.mt-3 { margin-top: 14px !important; }
+.nk-site .text-rust { color: var(--nk-rust) !important; }
+.nk-site .text-green { color: var(--nk-green, #15803D) !important; }
+.nk-site .text-muted { color: var(--nk-text-muted) !important; }
+.nk-site .mt-2 { margin-top: 8px !important; }
+.nk-site .mt-3 { margin-top: 14px !important; }
 
 /* ==========================================================================
    TOAST NOTIFICATION
@@ -2006,7 +2004,7 @@ html {
 }
 
 .nk-search-bar input::placeholder {
-  color: #64748B;
+  color: #94A3B8;
 }
 
 .nk-search-clear {
@@ -2750,8 +2748,9 @@ html {
 }
 
 .nk-size-btn {
-  background: var(--nk-slate-bg);
+  background: var(--nk-surface-subtle);
   border: 1px solid var(--nk-border);
+  color: var(--nk-text-main);
   width: 32px;
   height: 32px;
   border-radius: 4px;
@@ -3576,6 +3575,10 @@ html {
   outline: none;
 }
 
+.nk-news-form input::placeholder {
+  color: #94A3B8;
+}
+
 .nk-news-form button {
   background: var(--nk-rust);
   color: #FFFFFF;
@@ -3693,6 +3696,13 @@ html {
   font-weight: 600;
 }
 
+.nk-meter-text span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .nk-meter-track {
   height: 6px;
   background: #CBD5E1;
@@ -3775,8 +3785,9 @@ html {
 }
 
 .nk-cart-qty-row button {
-  background: var(--nk-slate-bg);
+  background: var(--nk-surface-subtle);
   border: 1px solid var(--nk-border);
+  color: var(--nk-text-main);
   width: 26px;
   height: 26px;
   border-radius: 4px;
@@ -3827,10 +3838,15 @@ html {
   flex: 1;
   background: var(--nk-card-bg);
   border: 1px solid var(--nk-border);
+  color: var(--nk-text-main);
   padding: 8px 12px;
   border-radius: 4px;
   font-size: 12px;
   outline: none;
+}
+
+.nk-coupon-form input::placeholder {
+  color: var(--nk-text-light);
 }
 
 .nk-coupon-form button {
@@ -4453,5 +4469,495 @@ html {
   .nk-journal-modal-body {
     padding: 22px;
   }
+}
+
+/* ==========================================================================
+   BASE FORM OPTIONS & FLOATING TOOLBAR CLEARANCE
+   ========================================================================== */
+.nk-site .nk-sort-select option {
+  background: var(--nk-card-bg);
+  color: var(--nk-text-main);
+}
+
+.nk-site .nk-subfooter {
+  padding-bottom: 92px;
+}
+
+.nk-site .nk-toast {
+  bottom: 84px;
+}
+
+@media (max-width: 820px) {
+  .nk-site .nk-subfooter {
+    padding-bottom: 112px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MOOD POLISH & EXPLICIT DAYLIGHT TOKENS
+   ========================================================================== */
+:root[data-theme-mood="light"] .nk-site,
+:root[data-theme-mood="light"] .demo-canvas .nk-site,
+html.light .nk-site,
+html.light .demo-canvas .nk-site {
+  --nk-navy-dark: #111722;
+  --nk-navy-card: #1A222C;
+  --nk-navy-deep: #0C1017;
+  --nk-rust: #C85A32;
+  --nk-rust-hover: #B34D28;
+  --nk-rust-light: #FDF1ED;
+  --nk-green: #15803D;
+  --nk-btn-contrast: #FFFFFF;
+  --nk-slate-bg: var(--theme-bg-base, #F8FAFC);
+  --nk-card-bg: var(--theme-bg-surface, #FFFFFF);
+  --nk-surface-subtle: var(--theme-bg-card, #F1F5F9);
+  --nk-border: var(--theme-border, #E2E8F0);
+  --nk-border-light: #E9EFF6;
+  --nk-text-main: var(--theme-text-primary, #0F172A);
+  --nk-text-muted: var(--theme-text-secondary, #475569);
+  --nk-text-light: var(--theme-text-muted, #64748B);
+  --nk-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --nk-shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --nk-shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.13);
+  color-scheme: light;
+  background-color: var(--nk-slate-bg);
+  color: var(--nk-text-main);
+}
+
+:root[data-theme-mood="light"] .nk-site .nk-search-bar input,
+:root[data-theme-mood="light"] .demo-canvas .nk-site .nk-search-bar input,
+html.light .nk-site .nk-search-bar input,
+html.light .demo-canvas .nk-site .nk-search-bar input {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+:root[data-theme-mood="light"] .nk-site :is(.nk-prod-tech-tag, .nk-spec-pill, .nk-features-list, .nk-tech-tab, .nk-tech-detail-card, .nk-shipping-meter-box),
+:root[data-theme-mood="light"] .demo-canvas .nk-site :is(.nk-prod-tech-tag, .nk-spec-pill, .nk-features-list, .nk-tech-tab, .nk-tech-detail-card, .nk-shipping-meter-box),
+html.light .nk-site :is(.nk-prod-tech-tag, .nk-spec-pill, .nk-features-list, .nk-tech-tab, .nk-tech-detail-card, .nk-shipping-meter-box),
+html.light .demo-canvas .nk-site :is(.nk-prod-tech-tag, .nk-spec-pill, .nk-features-list, .nk-tech-tab, .nk-tech-detail-card, .nk-shipping-meter-box) {
+  background-color: var(--nk-surface-subtle);
+}
+
+:root[data-theme-mood="light"] .nk-site :is(.nk-empty-catalog h3, .nk-rating-summary strong, .nk-modal-rating-row strong, .nk-cart-item-info h4),
+:root[data-theme-mood="light"] .demo-canvas .nk-site :is(.nk-empty-catalog h3, .nk-rating-summary strong, .nk-modal-rating-row strong, .nk-cart-item-info h4),
+html.light .nk-site :is(.nk-empty-catalog h3, .nk-rating-summary strong, .nk-modal-rating-row strong, .nk-cart-item-info h4),
+html.light .demo-canvas .nk-site :is(.nk-empty-catalog h3, .nk-rating-summary strong, .nk-modal-rating-row strong, .nk-cart-item-info h4) {
+  color: var(--nk-text-main);
+}
+
+:root[data-theme-mood="light"] .nk-site .nk-empty-catalog p,
+:root[data-theme-mood="light"] .demo-canvas .nk-site .nk-empty-catalog p,
+html.light .nk-site .nk-empty-catalog p,
+html.light .demo-canvas .nk-site .nk-empty-catalog p {
+  color: var(--nk-text-muted);
+}
+
+:root[data-theme-mood="light"] .nk-site .nk-wish-btn,
+:root[data-theme-mood="light"] .demo-canvas .nk-site .nk-wish-btn,
+html.light .nk-site .nk-wish-btn,
+html.light .demo-canvas .nk-site .nk-wish-btn {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   DARK MOOD SUPPORT (ALPINE CARBON SLATE & HIGH-VISIBILITY RUST)
+   ========================================================================== */
+:root[data-theme-mood="dark"] .nk-site,
+:root[data-theme-mood="dark"] .demo-canvas .nk-site,
+html.dark .nk-site,
+html.dark .demo-canvas .nk-site {
+  --nk-navy-dark: #0E1420;
+  --nk-navy-card: #161F30;
+  --nk-navy-deep: #070B12;
+  --nk-rust: #E07148;
+  --nk-rust-hover: #C85A32;
+  --nk-rust-light: rgba(224, 113, 72, 0.16);
+  --nk-green: #4ADE80;
+  --nk-btn-contrast: #FFFFFF;
+  --nk-slate-bg: var(--theme-bg-base, #0A0E16);
+  --nk-card-bg: var(--theme-bg-surface, #121824);
+  --nk-surface-subtle: var(--theme-bg-card, #182131);
+  --nk-border: var(--theme-border, rgba(255, 255, 255, 0.11));
+  --nk-border-light: rgba(255, 255, 255, 0.08);
+  --nk-text-main: var(--theme-text-primary, #F8FAFC);
+  --nk-text-muted: var(--theme-text-secondary, #CBD5E1);
+  --nk-text-light: var(--theme-text-muted, #94A3B8);
+  --nk-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.34);
+  --nk-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.46);
+  --nk-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.62);
+  color-scheme: dark;
+  background-color: var(--nk-slate-bg);
+  color: var(--nk-text-main);
+}
+
+/* Restore luminous alpine white headings, titles, prices & metrics in Dark Mood */
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(
+  .nk-section-title,
+  .nk-spotlight-title,
+  .nk-picker-label strong,
+  .nk-spotlight-specs strong,
+  .nk-spotlight-price,
+  .nk-trust-info h3,
+  .nk-sort-select,
+  .nk-prod-rating,
+  .nk-prod-title,
+  .nk-prod-tech-tag,
+  .nk-prod-price,
+  .nk-empty-catalog h3,
+  .nk-tech-detail-main h3,
+  .nk-metric-box strong,
+  .nk-journal-body h3,
+  .nk-rating-summary strong,
+  .nk-report-footer strong,
+  .nk-meter-text,
+  .nk-cart-title-row h4,
+  .nk-cart-item-info h4,
+  .nk-cart-item-price,
+  .nk-cart-final-total,
+  .nk-empty-cart h4,
+  .nk-modal-close:hover,
+  .nk-modal-info h2,
+  .nk-modal-rating-row strong,
+  .nk-modal-price-row strong,
+  .nk-modal-tech-box strong,
+  .nk-spec-pill,
+  .nk-journal-modal-body h2,
+  .nk-journal-lead,
+  .nk-size-btn,
+  .nk-cart-qty-row button,
+  .nk-cart-qty-row span
+),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(
+  .nk-section-title,
+  .nk-spotlight-title,
+  .nk-picker-label strong,
+  .nk-spotlight-specs strong,
+  .nk-spotlight-price,
+  .nk-trust-info h3,
+  .nk-sort-select,
+  .nk-prod-rating,
+  .nk-prod-title,
+  .nk-prod-tech-tag,
+  .nk-prod-price,
+  .nk-empty-catalog h3,
+  .nk-tech-detail-main h3,
+  .nk-metric-box strong,
+  .nk-journal-body h3,
+  .nk-rating-summary strong,
+  .nk-report-footer strong,
+  .nk-meter-text,
+  .nk-cart-title-row h4,
+  .nk-cart-item-info h4,
+  .nk-cart-item-price,
+  .nk-cart-final-total,
+  .nk-empty-cart h4,
+  .nk-modal-close:hover,
+  .nk-modal-info h2,
+  .nk-modal-rating-row strong,
+  .nk-modal-price-row strong,
+  .nk-modal-tech-box strong,
+  .nk-spec-pill,
+  .nk-journal-modal-body h2,
+  .nk-journal-lead,
+  .nk-size-btn,
+  .nk-cart-qty-row button,
+  .nk-cart-qty-row span
+) {
+  color: var(--nk-text-main);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-empty-catalog p,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-empty-catalog p {
+  color: var(--nk-text-muted);
+}
+
+/* Dark Header, Footer, Hero Seamless Fade, Search, Sort & Chrome */
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-header,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-header {
+  background: color-mix(in srgb, var(--nk-navy-dark) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--nk-border);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-hero-overlay,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-hero-overlay {
+  background:
+    linear-gradient(180deg, transparent 74%, var(--nk-slate-bg) 100%),
+    linear-gradient(
+      90deg,
+      rgba(10, 14, 22, 0.95) 0%,
+      rgba(10, 14, 22, 0.8) 46%,
+      rgba(10, 14, 22, 0.34) 100%
+    );
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-footer,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-footer {
+  background: var(--nk-navy-deep);
+  border-top-color: var(--nk-border);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-search-bar input,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-search-bar input,
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-sort-select,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-sort-select {
+  background: transparent !important;
+  border: none !important;
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-sort-select option,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-sort-select option {
+  background: var(--nk-card-bg);
+  color: var(--nk-text-main);
+}
+
+/* Crisp light buttons over dark photo overlays & promo banner */
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-btn-white-box, .nk-btn-outline-white:hover),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-btn-white-box, .nk-btn-outline-white:hover) {
+  background: #FFFFFF;
+  color: #0E1420;
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-btn-white-box:hover,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-btn-white-box:hover {
+  background: var(--nk-rust);
+  color: var(--nk-btn-contrast, #FFFFFF);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-btn-white-pill,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-btn-white-pill {
+  background: #FFFFFF;
+  color: #B34D28;
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-btn-white-pill:hover,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-btn-white-pill:hover {
+  background: #0C1017;
+  color: #FFFFFF;
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-btn-quick-add,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-btn-quick-add {
+  background: var(--nk-rust-light);
+  color: var(--nk-rust);
+  border-color: rgba(224, 113, 72, 0.55);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-btn-quick-add:hover,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-btn-quick-add:hover {
+  background: var(--nk-rust);
+  border-color: var(--nk-rust);
+  color: var(--nk-btn-contrast, #FFFFFF);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-promo-card,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-promo-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 46px rgba(200, 90, 50, 0.28);
+}
+
+/* Active filter/tech/size buttons pop with rust accent in Dark Mood */
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-filter-tab.active, .nk-tech-tab.active, .nk-size-btn.active, .nk-coupon-form button),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-filter-tab.active, .nk-tech-tab.active, .nk-size-btn.active, .nk-coupon-form button) {
+  background: var(--nk-rust);
+  border-color: var(--nk-rust);
+  color: var(--nk-btn-contrast, #FFFFFF);
+}
+
+/* Dark recessed surfaces, tags, pills & image frames */
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(
+  .nk-shipping-meter-box,
+  .nk-cat-img-box,
+  .nk-spotlight-img-wrap,
+  .nk-prod-img-box,
+  .nk-journal-img-wrap,
+  .nk-cart-item img,
+  .nk-modal-img,
+  .nk-prod-tech-tag,
+  .nk-spec-pill,
+  .nk-features-list,
+  .nk-size-btn,
+  .nk-cart-qty-row button
+),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(
+  .nk-shipping-meter-box,
+  .nk-cat-img-box,
+  .nk-spotlight-img-wrap,
+  .nk-prod-img-box,
+  .nk-journal-img-wrap,
+  .nk-cart-item img,
+  .nk-modal-img,
+  .nk-prod-tech-tag,
+  .nk-spec-pill,
+  .nk-features-list,
+  .nk-size-btn,
+  .nk-cart-qty-row button
+) {
+  background: var(--nk-surface-subtle);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-prod-tech-tag, .nk-features-list),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-prod-tech-tag, .nk-features-list) {
+  border: 1px solid var(--nk-border-light);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-wish-btn,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-wish-btn {
+  background: rgba(14, 20, 32, 0.82);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-prod-badge, .nk-spotlight-photo-pill, .nk-journal-tag),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-prod-badge, .nk-spotlight-photo-pill, .nk-journal-tag) {
+  background: rgba(14, 20, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-report-avatar,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-report-avatar {
+  background: var(--nk-rust-light);
+  color: var(--nk-rust);
+  border: 1px solid rgba(224, 113, 72, 0.38);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-product-card:hover, .nk-journal-card:hover, .nk-trust-card:hover),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-product-card:hover, .nk-journal-card:hover, .nk-trust-card:hover) {
+  border-color: rgba(224, 113, 72, 0.42);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-meter-track,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-meter-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-swatch-btn,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-swatch-btn {
+  border-color: var(--nk-card-bg);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site .nk-instock-pill,
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site .nk-instock-pill {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86EFAC;
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-coupon-status, .nk-cart-total-row.highlight),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-coupon-status, .nk-cart-total-row.highlight) {
+  color: #4ADE80;
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-modal-card, .nk-journal-modal, .nk-cart-drawer, .nk-search-dropdown),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-modal-card, .nk-journal-modal, .nk-cart-drawer, .nk-search-dropdown) {
+  background: var(--nk-card-bg);
+  border: 1px solid var(--nk-border);
+}
+
+:is(:root[data-theme-mood="dark"], html.dark) .nk-site :is(.nk-subfooter, .nk-subfooter-links a),
+:is(:root[data-theme-mood="dark"], html.dark) .demo-canvas .nk-site :is(.nk-subfooter, .nk-subfooter-links a) {
+  color: #94A3B8;
+}
+
+/* ==========================================================================
+   THEME SELECTOR (PRESETS, QUICK BRAND COLORS & CUSTOM ACCENTS)
+   ========================================================================== */
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .nk-site {
+  --nk-rust: var(--theme-accent-primary, #C85A32);
+  --nk-rust-hover: var(--theme-accent-primary-hover, #B34D28);
+  --nk-rust-light: color-mix(in srgb, var(--theme-accent-primary, #C85A32) 13%, transparent);
+  --nk-btn-contrast: var(--theme-accent-contrast, #FFFFFF);
+}
+
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .nk-site,
+:root[data-theme-mood="dark"][data-theme-preset]:not([data-theme-preset="original"]) .demo-canvas .nk-site {
+  --nk-rust: var(--theme-accent-primary-light, var(--theme-accent-primary, #E07148));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-rust,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-rust-sm,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-cart-btn,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-badge,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-badge-pill,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-search-add-btn,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-news-form button,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-meter-fill,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-filter-tab.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-tech-tab.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-size-btn.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-coupon-form button {
+  background: var(--theme-accent-gradient, var(--theme-accent-primary));
+  border-color: var(--theme-accent-primary);
+  color: var(--nk-btn-contrast, #FFFFFF);
+  box-shadow: 0 6px 18px var(--theme-accent-glow, rgba(200, 90, 50, 0.32));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-rust:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-rust-sm:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-cart-btn:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-news-form button:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-quick-add:hover,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-white-box:hover {
+  background: var(--theme-accent-primary-hover, var(--theme-accent-primary));
+  border-color: var(--theme-accent-primary);
+  color: var(--nk-btn-contrast, #FFFFFF);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-promo-card {
+  background: var(--theme-accent-gradient, linear-gradient(135deg, var(--theme-accent-primary) 0%, var(--theme-accent-secondary, var(--theme-accent-primary-hover)) 100%));
+  color: var(--nk-btn-contrast, #FFFFFF);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-promo-eyebrow,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-promo-card p {
+  color: var(--nk-btn-contrast, #FFFFFF);
+  opacity: 0.9;
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-btn-white-pill {
+  color: var(--theme-accent-primary);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-hero-tag,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-mobile-promo-banner {
+  background: color-mix(in srgb, var(--theme-accent-primary) 18%, transparent);
+  border-color: var(--theme-accent-primary);
+  color: var(--theme-accent-primary-light, #FDBA74);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-toast {
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 45%, transparent);
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-search-bar.active,
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-search-bar:focus-within {
+  border-color: var(--theme-accent-primary);
+  box-shadow: 0 0 0 3px var(--theme-accent-glow, rgba(200, 90, 50, 0.25));
+}
+
+:root[data-theme-preset]:not([data-theme-preset="original"]) .nk-site .nk-product-card:hover {
+  border-color: color-mix(in srgb, var(--theme-accent-primary) 42%, transparent);
+}
+
+/* ==========================================================================
+   CUSTOM / IMMERSIVE BACKGROUND SUPPORT
+   ========================================================================== */
+:root[data-theme-bg-mode="custom"] .nk-site,
+:root[data-theme-bg-mode="custom"] .demo-canvas .nk-site,
+:root[data-theme-bg-immersive="true"] .nk-site,
+:root[data-theme-bg-immersive="true"] .demo-canvas .nk-site {
+  --nk-slate-bg: var(--theme-bg-base, var(--nk-slate-bg));
+  --nk-card-bg: var(--theme-bg-surface, var(--nk-card-bg));
+  --nk-surface-subtle: var(--theme-bg-card, var(--nk-surface-subtle));
+  --nk-border: var(--theme-border, var(--nk-border));
+  background-color: var(--nk-slate-bg);
+}
+
+:root[data-theme-bg-mode="custom"] .nk-site .nk-tech-section,
+:root[data-theme-bg-immersive="true"] .nk-site .nk-tech-section {
+  background: var(--theme-bg-surface, var(--nk-card-bg));
 }
 `;

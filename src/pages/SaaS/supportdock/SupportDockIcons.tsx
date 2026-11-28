@@ -6,27 +6,30 @@ export function SupportDockLogo({ className = 'w-7 h-7', showText = true, textCl
       <div className={`relative flex items-center justify-center ${className}`}>
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
           {/* Lighthouse Base Platform */}
-          <rect x="8" y="30" width="20" height="3" rx="1.5" fill="#0F2942" />
+          <rect x="8" y="30" width="20" height="3" rx="1.5" fill="var(--sd-logo-tower, #0F2942)" />
           
           {/* Lighthouse Tower Structure */}
-          <path d="M12 30 L14 14 L22 14 L24 30 Z" fill="#0F2942" />
+          <path d="M12 30 L14 14 L22 14 L24 30 Z" fill="var(--sd-logo-tower, #0F2942)" />
           
-          {/* White/Mint Tower Stripes */}
-          <path d="M13.2 24 L22.8 24 L22.3 20 L13.7 20 Z" fill="#10B981" />
-          <path d="M14.2 16 L21.8 16 L21.5 14 L14.5 14 Z" fill="#E2E8F0" />
+          {/* Accent Tower Stripes */}
+          <path d="M13.2 24 L22.8 24 L22.3 20 L13.7 20 Z" fill="var(--sd-accent, #10B981)" />
+          <path d="M14.2 16 L21.8 16 L21.5 14 L14.5 14 Z" fill="var(--sd-logo-stripe, #E2E8F0)" />
 
           {/* Lantern Room & Dome */}
-          <rect x="13" y="10" width="10" height="4" rx="1" fill="#0F2942" />
-          <path d="M14 10 C 14 6, 22 6, 22 10 Z" fill="#10B981" />
+          <rect x="13" y="10" width="10" height="4" rx="1" fill="var(--sd-logo-tower, #0F2942)" />
+          <path d="M14 10 C 14 6, 22 6, 22 10 Z" fill="var(--sd-accent, #10B981)" />
 
           {/* Light Beams Radiating */}
-          <path d="M13 12 L2 8 L4 16 Z" fill="#34D399" opacity="0.4" />
-          <path d="M23 12 L34 8 L32 16 Z" fill="#34D399" opacity="0.4" />
+          <path d="M13 12 L2 8 L4 16 Z" fill="var(--sd-accent-light, #34D399)" opacity="0.45" />
+          <path d="M23 12 L34 8 L32 16 Z" fill="var(--sd-accent-light, #34D399)" opacity="0.45" />
         </svg>
       </div>
       {showText && (
-        <span className={`font-black tracking-tight text-slate-900 ${textClass}`}>
-          Support<span className="text-[#10B981]">Dock</span> <span className="bg-[#10B981] text-white text-[10px] uppercase font-black px-1.5 py-0.5 rounded ml-1">AI</span>
+        <span className={`font-black tracking-tight text-[var(--sd-text,#0F172A)] ${textClass}`}>
+          Support<span className="text-[var(--sd-accent,#10B981)]">Dock</span>{' '}
+          <span className="bg-[var(--sd-accent,#10B981)] text-[var(--sd-accent-fg,#FFFFFF)] text-[10px] uppercase font-black px-1.5 py-0.5 rounded ml-1 align-middle">
+            AI
+          </span>
         </span>
       )}
     </div>
@@ -76,7 +79,7 @@ export function SupportPartnerIcon({ name, className = 'w-8 h-8' }: { name: stri
           <rect width="32" height="32" rx="8" fill="#95BF47"/>
           <path d="M19.5 8.5L14 10L12.5 13.5L12 16L19 14.5L20 8.5H19.5Z" fill="#5E8E3E"/>
           <path d="M12.5 13.5L10 14L8 23.5L18 26L24 23.5L22 13.5L19 14.5L12.5 13.5Z" fill="white"/>
-          <text x="16" y="21" font-family="sans-serif" font-size="9" font-weight="900" fill="#95BF47" text-anchor="middle">S</text>
+          <text x="16" y="21" fontFamily="sans-serif" fontSize="9" fontWeight="900" fill="#95BF47" textAnchor="middle">S</text>
         </svg>
       )
     case 'intercom':

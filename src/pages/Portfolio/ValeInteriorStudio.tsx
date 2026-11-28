@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Compass,
@@ -13,18 +13,11 @@ import {
   ArrowRight,
   X,
   Menu,
-  Heart,
   Sparkles,
   MapPin,
-  Phone,
-  Mail,
-  Sliders,
   Calendar,
-  Layers,
-  Award,
   Check,
   Copy,
-  ExternalLink,
 } from "lucide-react";
 
 interface ProjectCaseStudy {
@@ -178,15 +171,17 @@ export function ValeInteriorStudio() {
   // Active project modal
   const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(null);
 
-  // Active gallery lightbox
-  const [activeGalleryPhoto, setActiveGalleryPhoto] = useState<{
-    src: string;
-    title: string;
-    subtitle: string;
-  } | null>(null);
+  // Active gallery lightbox index
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState<number | null>(null);
+  const activeGalleryPhoto =
+    activeGalleryIdx !== null ? GALLERY_PHOTOS[activeGalleryIdx] : null;
 
   // Consultation booking modal
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
+  const [bookedSlot, setBookedSlot] = useState<string | null>(null);
+
+  // Toast feedback
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Testimonial selector
   const [testimonialIdx, setTestimonialIdx] = useState(0);
@@ -207,12 +202,58 @@ export function ValeInteriorStudio() {
     email: "",
     message: "",
   });
+  const [submittedName, setSubmittedName] = useState("");
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   // Carousel refs
   const positioningCarouselRef = useRef<HTMLDivElement>(null);
   const galleryCarouselRef = useRef<HTMLDivElement>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 3000);
+  };
+
+  // Keyboard navigation & body scroll lock for modals
+  useEffect(() => {
+    const anyModalOpen =
+      Boolean(activeProject) || activeGalleryIdx !== null || consultationModalOpen;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveProject(null);
+        setActiveGalleryIdx(null);
+        setConsultationModalOpen(false);
+        setBookedSlot(null);
+        setMobileMenuOpen(false);
+      } else if (activeGalleryIdx !== null && e.key === "ArrowRight") {
+        setActiveGalleryIdx((prev) =>
+          prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length
+        );
+      } else if (activeGalleryIdx !== null && e.key === "ArrowLeft") {
+        setActiveGalleryIdx((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+        );
+      }
+    };
+
+    if (anyModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [activeProject, activeGalleryIdx, consultationModalOpen]);
 
   const scrollCarousel = (
     ref: React.RefObject<HTMLDivElement | null>,
@@ -235,34 +276,35 @@ export function ValeInteriorStudio() {
   };
 
   const handleCopyPhone = () => {
-    navigator.clipboard.writeText("415-551-0199");
+    navigator.clipboard?.writeText("415-551-0199").catch(() => {});
     setCopiedPhone(true);
+    showToast("Studio phone copied: 415-551-0199");
     setTimeout(() => setCopiedPhone(false), 3000);
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("studio@valeinteriors.com");
+    navigator.clipboard?.writeText("studio@valeinteriors.com").catch(() => {});
     setCopiedEmail(true);
+    showToast("Studio email copied: studio@valeinteriors.com");
     setTimeout(() => setCopiedEmail(false), 3000);
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email) return;
+    if (!formData.name.trim() || !formData.email.trim()) return;
 
+    const clientName = formData.name.trim();
     setFormSubmitting(true);
     setTimeout(() => {
+      setSubmittedName(clientName);
       setFormSubmitting(false);
       setFormSubmitted(true);
-      setTimeout(() => {
-        setFormData({
-          name: "",
-          email: "",
-          message: "",
-        });
-        setFormSubmitted(false);
-      }, 6000);
-    }, 1200);
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    }, 900);
   };
 
   const scrollToSection = (id: string) => {
@@ -290,91 +332,115 @@ export function ValeInteriorStudio() {
         /* Default: Warm Luxury Organic Sanctuary                       */
         /* ============================================================ */
         .vale-container {
-          --vale-bg:             var(--theme-bg-base,    #fcfbf9);
-          --vale-surface:        var(--theme-bg-surface, #ffffff);
-          --vale-card:           var(--theme-bg-card,    #ffffff);
-          --vale-card-hover:     var(--theme-bg-card-hover, #f8f6f0);
-          --vale-glass:          rgba(255, 255, 255, 0.90);
+          --vale-bg:             #fcfbf9;
+          --vale-bg-band:        #f5f1e8;
+          --vale-surface:        #ffffff;
+          --vale-card:           #ffffff;
+          --vale-card-hover:     #f8f5ef;
+          --vale-surface-subtle: #f4efe4;
+          --vale-sage-bg:        #e4eadf;
+          --vale-sage-border:    #c5cdbc;
+          --vale-glass:          rgba(255, 255, 255, 0.92);
 
-          --vale-text:           var(--theme-text-primary,   #292524);
-          --vale-text-muted:     var(--theme-text-muted,     #57534e);
-          --vale-text-dim:       var(--theme-text-secondary, #78716c);
+          --vale-text:           #1c1917;
+          --vale-text-muted:     #57534e;
+          --vale-text-dim:       #6b645c;
 
-          --vale-border:         var(--theme-border, #e9e4d9);
+          --vale-border:         #e7e1d6;
           --vale-border-subtle:  #d5cec2;
 
-          --vale-accent:         var(--theme-accent-primary,       #525b44);
-          --vale-accent-hover:   var(--theme-accent-primary-hover, #434b37);
-          --vale-accent-glow:    var(--theme-accent-glow,          rgba(82, 91, 68, 0.25));
-          --vale-accent-sec:     var(--theme-accent-secondary,     #856b54);
-          --vale-contrast:       var(--theme-accent-contrast,      #ffffff);
+          --vale-accent:         #525b44;
+          --vale-accent-hover:   #414935;
+          --vale-accent-glow:    rgba(82, 91, 68, 0.24);
+          --vale-accent-sec:     #856b54;
+          --vale-contrast:       #ffffff;
 
-          --vale-nav-bg:         rgba(252, 251, 249, 0.95);
+          --vale-nav-bg:         rgba(252, 251, 249, 0.94);
+          --vale-shadow-sm:      0 10px 30px -10px rgba(68, 57, 45, 0.08), 0 4px 12px -4px rgba(68, 57, 45, 0.04);
+          --vale-shadow-lg:      0 24px 48px -12px rgba(68, 57, 45, 0.13), 0 8px 20px -6px rgba(68, 57, 45, 0.06);
+          --vale-shadow-xl:      0 32px 64px -16px rgba(56, 45, 32, 0.18), 0 12px 28px -8px rgba(56, 45, 32, 0.08);
 
           background-color: var(--vale-bg);
           color: var(--vale-text);
+          color-scheme: light;
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          overflow-x: hidden;
+          overflow-x: clip;
           position: relative;
           transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* ===== DARK MOOD OVERRIDES ===== */
-        html.dark .vale-container,
-        body.dark .vale-container,
-        [data-theme-mood="dark"] .vale-container,
-        :root[data-theme-mood="dark"] .vale-container,
-        :root[data-theme-active="true"][data-theme-mood="dark"] .vale-container,
-        :root.dark .vale-container {
-          --vale-bg:             var(--theme-bg-base,    #1c1917);
-          --vale-surface:        var(--theme-bg-surface, #24201d);
-          --vale-card:           var(--theme-bg-card,    #2c2724);
-          --vale-card-hover:     var(--theme-bg-card-hover, #38322e);
-          --vale-glass:          rgba(44, 39, 36, 0.88);
+        /* ===== DARK MOOD OVERRIDES (WARM OBSIDIAN & BOTANICAL MOSS) ===== */
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root[data-theme-mood="dark"], :root.dark) .vale-container {
+          --vale-bg:             var(--theme-bg-base,    #141210);
+          --vale-bg-band:        #1b1815;
+          --vale-surface:        var(--theme-bg-surface, #1e1b18);
+          --vale-card:           var(--theme-bg-surface, #211e1a);
+          --vale-card-hover:     var(--theme-bg-card-hover, #2c2722);
+          --vale-surface-subtle: var(--theme-bg-card,    #28231e);
+          --vale-sage-bg:        #1e251c;
+          --vale-sage-border:    rgba(163, 181, 138, 0.24);
+          --vale-glass:          rgba(33, 30, 26, 0.88);
 
           --vale-text:           var(--theme-text-primary,   #f5f1e8);
-          --vale-text-muted:     var(--theme-text-muted,     #d6cfc4);
-          --vale-text-dim:       var(--theme-text-secondary, #a89f91);
+          --vale-text-muted:     var(--theme-text-secondary, #d4cdc2);
+          --vale-text-dim:       var(--theme-text-muted,     #a89f92);
 
-          --vale-border:         var(--theme-border, rgba(255, 255, 255, 0.12));
-          --vale-border-subtle:  rgba(255, 255, 255, 0.08);
+          --vale-border:         var(--theme-border, rgba(255, 255, 255, 0.11));
+          --vale-border-subtle:  rgba(255, 255, 255, 0.16);
 
-          --vale-accent:         var(--theme-accent-primary,       #8a9a73);
-          --vale-accent-hover:   var(--theme-accent-primary-hover, #9fb087);
-          --vale-accent-glow:    var(--theme-accent-glow,          rgba(138, 154, 115, 0.35));
-          --vale-accent-sec:     var(--theme-accent-secondary,     #d8b26e);
-          --vale-contrast:       var(--theme-accent-contrast,      #1c1917);
+          --vale-accent:         #96a87c;
+          --vale-accent-hover:   #a9bc8f;
+          --vale-accent-glow:    rgba(150, 168, 124, 0.32);
+          --vale-accent-sec:     #d8b589;
+          --vale-contrast:       #141210;
 
-          --vale-nav-bg:         rgba(28, 25, 23, 0.94);
+          --vale-nav-bg:         rgba(20, 18, 16, 0.92);
+          --vale-shadow-sm:      0 10px 28px -8px rgba(0, 0, 0, 0.45), 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+          --vale-shadow-lg:      0 24px 52px -12px rgba(0, 0, 0, 0.62), 0 8px 20px -6px rgba(0, 0, 0, 0.4);
+          --vale-shadow-xl:      0 32px 68px -16px rgba(0, 0, 0, 0.72), 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+          background-color: var(--vale-bg);
+          color: var(--vale-text);
         }
 
-        /* ===== LIGHT MOOD OVERRIDES ===== */
-        html.light .vale-container,
-        body.light .vale-container,
-        [data-theme-mood="light"] .vale-container,
-        :root[data-theme-mood="light"] .vale-container,
-        :root[data-theme-active="true"][data-theme-mood="light"] .vale-container,
-        :root.light .vale-container {
-          --vale-bg:             var(--theme-bg-base,    #fcfbf9);
-          --vale-surface:        var(--theme-bg-surface, #ffffff);
-          --vale-card:           var(--theme-bg-card,    #ffffff);
-          --vale-card-hover:     var(--theme-bg-card-hover, #f8f6f0);
-          --vale-glass:          rgba(255, 255, 255, 0.90);
+        /* ===== LIGHT MOOD OVERRIDES (WARM IVORY & BOTANICAL OLIVE) ===== */
+        :is(html.light, body.light, [data-theme-mood="light"], :root[data-theme-mood="light"], :root.light) .vale-container {
+          --vale-bg:             #fcfbf9;
+          --vale-bg-band:        #f5f1e8;
+          --vale-surface:        #ffffff;
+          --vale-card:           #ffffff;
+          --vale-card-hover:     #f8f5ef;
+          --vale-surface-subtle: #f4efe4;
+          --vale-sage-bg:        #e4eadf;
+          --vale-sage-border:    #c5cdbc;
+          --vale-glass:          rgba(255, 255, 255, 0.92);
 
-          --vale-text:           var(--theme-text-primary,   #292524);
-          --vale-text-muted:     var(--theme-text-muted,     #57534e);
-          --vale-text-dim:       var(--theme-text-secondary, #78716c);
+          --vale-text:           #1c1917;
+          --vale-text-muted:     #57534e;
+          --vale-text-dim:       #6b645c;
 
-          --vale-border:         var(--theme-border, #e9e4d9);
+          --vale-border:         #e7e1d6;
           --vale-border-subtle:  #d5cec2;
 
-          --vale-accent:         var(--theme-accent-primary,       #525b44);
-          --vale-accent-hover:   var(--theme-accent-primary-hover, #434b37);
-          --vale-accent-glow:    var(--theme-accent-glow,          rgba(82, 91, 68, 0.25));
-          --vale-accent-sec:     var(--theme-accent-secondary,     #856b54);
-          --vale-contrast:       var(--theme-accent-contrast,      #ffffff);
+          --vale-accent:         #525b44;
+          --vale-accent-hover:   #414935;
+          --vale-accent-glow:    rgba(82, 91, 68, 0.24);
+          --vale-accent-sec:     #856b54;
+          --vale-contrast:       #ffffff;
 
-          --vale-nav-bg:         rgba(252, 251, 249, 0.95);
+          --vale-nav-bg:         rgba(252, 251, 249, 0.94);
+          color-scheme: light;
+          background-color: var(--vale-bg);
+          color: var(--vale-text);
+        }
+
+        /* Custom / Immersive Background Support */
+        :is(:root[data-theme-bg-mode="custom"], :root[data-theme-bg-immersive="true"]) .vale-container {
+          --vale-bg:             var(--theme-bg-base, var(--vale-bg));
+          --vale-surface:        var(--theme-bg-surface, var(--vale-surface));
+          --vale-card:           var(--theme-bg-surface, var(--vale-card));
+          --vale-surface-subtle: var(--theme-bg-card, var(--vale-surface-subtle));
+          --vale-border:         var(--theme-border, var(--vale-border));
         }
 
         /* ===== DYNAMIC RECOLORING: THEME PRESETS (THEME SELECTOR) ===== */
@@ -395,7 +461,7 @@ export function ValeInteriorStudio() {
         [data-theme-preset]:not([data-theme-preset="original"]) .vale-container [class*="bg-[#475138]"],
         [data-theme-active="true"]:not([data-theme-preset="original"]) .vale-container [class*="bg-[#475138]"] {
           background-color: var(--vale-accent) !important;
-          color: #ffffff !important;
+          color: var(--vale-contrast, #ffffff) !important;
         }
 
         [data-theme-preset]:not([data-theme-preset="original"]) .vale-container [class*="hover:bg-[#434b37]"]:hover,
@@ -415,6 +481,26 @@ export function ValeInteriorStudio() {
         [data-theme-preset]:not([data-theme-preset="original"]) .vale-container [class*="border-[#525b44]"],
         [data-theme-active="true"]:not([data-theme-preset="original"]) .vale-container [class*="border-[#525b44]"] {
           border-color: var(--vale-accent) !important;
+        }
+
+        /* Semantic surface helpers */
+        .vale-header-bar {
+          background-color: var(--vale-nav-bg);
+          border-color: var(--vale-border);
+        }
+
+        .vale-band-section {
+          background-color: var(--vale-bg-band);
+          border-color: var(--vale-border);
+        }
+
+        .vale-positioning-section {
+          background: linear-gradient(180deg, var(--vale-bg) 0%, var(--vale-bg-band) 50%, var(--vale-bg) 100%);
+        }
+
+        .vale-inquiry-panel {
+          background-color: var(--vale-sage-bg);
+          border-color: var(--vale-sage-border);
         }
 
         /* ===== BUTTON & INTERACTIVE ELEMENTS GEOMETRY PROTECTION ===== */
@@ -439,7 +525,7 @@ export function ValeInteriorStudio() {
         /* Primary Action Buttons */
         .vale-container .vale-btn-primary {
           background-color: var(--vale-accent) !important;
-          color: #ffffff !important;
+          color: var(--vale-contrast, #ffffff) !important;
           border-radius: 9999px !important;
           border: none !important;
           box-shadow: 0 4px 14px var(--vale-accent-glow) !important;
@@ -447,13 +533,13 @@ export function ValeInteriorStudio() {
         }
         .vale-container .vale-btn-primary:hover {
           background-color: var(--vale-accent-hover) !important;
-          color: #ffffff !important;
+          color: var(--vale-contrast, #ffffff) !important;
         }
 
         /* Form Submit Button */
         .vale-container .vale-btn-submit {
           background-color: var(--vale-accent) !important;
-          color: #ffffff !important;
+          color: var(--vale-contrast, #ffffff) !important;
           border-radius: 0.5rem !important;
           border: none !important;
           box-shadow: 0 4px 14px var(--vale-accent-glow) !important;
@@ -461,7 +547,7 @@ export function ValeInteriorStudio() {
         }
         .vale-container .vale-btn-submit:hover:not(:disabled) {
           background-color: var(--vale-accent-hover) !important;
-          color: #ffffff !important;
+          color: var(--vale-contrast, #ffffff) !important;
         }
 
         /* Hero Light Button - Always High-Contrast White Pill */
@@ -503,7 +589,7 @@ export function ValeInteriorStudio() {
         /* Carousel Navigation Buttons */
         .vale-container .vale-carousel-btn {
           background-color: var(--vale-surface) !important;
-          color: var(--vale-text-dim) !important;
+          color: var(--vale-text-muted) !important;
           border: 1px solid var(--vale-border) !important;
           border-radius: 9999px !important;
           transition: all 0.2s ease !important;
@@ -520,21 +606,23 @@ export function ValeInteriorStudio() {
           background-color: var(--vale-surface) !important;
           color: var(--vale-text) !important;
           border-radius: 0.5rem !important;
-          box-shadow: 0 1px 4px var(--vale-accent-glow) !important;
+          box-shadow: 0 2px 8px var(--vale-accent-glow) !important;
         }
         .vale-container .vale-chip-unselected {
-          border: 1px solid var(--vale-border) !important;
-          background-color: rgba(255, 255, 255, 0.45) !important;
-          color: var(--vale-accent) !important;
+          border: 1px solid var(--vale-border-subtle) !important;
+          background-color: rgba(255, 255, 255, 0.58) !important;
+          color: var(--vale-text-muted) !important;
           border-radius: 0.5rem !important;
         }
-        html.dark .vale-container .vale-chip-unselected,
-        [data-theme-mood="dark"] .vale-container .vale-chip-unselected {
-          background-color: rgba(0, 0, 0, 0.25) !important;
+        :is(html.dark, [data-theme-mood="dark"], :root.dark) .vale-container .vale-chip-unselected {
+          background-color: rgba(255, 255, 255, 0.04) !important;
+          border-color: var(--vale-border) !important;
+          color: var(--vale-text-muted) !important;
         }
         .vale-container .vale-chip-unselected:hover {
           background-color: var(--vale-surface) !important;
           border-color: var(--vale-accent) !important;
+          color: var(--vale-text) !important;
         }
 
         /* Testimonial Active / Inactive Dots */
@@ -564,78 +652,83 @@ export function ValeInteriorStudio() {
         }
 
         /* ===== DARK MOOD HARDCODED CLASS OVERRIDES ===== */
-        html.dark .vale-container [class*="bg-[#fcfbf9]"],
-        [data-theme-mood="dark"] .vale-container [class*="bg-[#fcfbf9]"],
-        :root.dark .vale-container [class*="bg-[#fcfbf9]"] {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container [class*="bg-[#fcfbf9]"]:not(.vale-header-bar) {
           background-color: var(--vale-bg) !important;
         }
 
-        html.dark .vale-container [class*="bg-white"]:not(.vale-btn-hero-light):not(.vale-chip-selected),
-        [data-theme-mood="dark"] .vale-container [class*="bg-white"]:not(.vale-btn-hero-light):not(.vale-chip-selected),
-        :root.dark .vale-container [class*="bg-white"]:not(.vale-btn-hero-light):not(.vale-chip-selected) {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container [class*="bg-white"]:not(.vale-btn-hero-light):not(.vale-chip-selected):not(.vale-chip-unselected) {
           background-color: var(--vale-card) !important;
         }
 
-        html.dark .vale-container [class*="bg-[#f4efe4]"],
-        [data-theme-mood="dark"] .vale-container [class*="bg-[#f4efe4]"],
-        :root.dark .vale-container [class*="bg-[#f4efe4]"] {
-          background-color: var(--vale-card-hover) !important;
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container :is(
+          [class*="bg-[#f4efe4]"],
+          [class*="bg-[#f0ebd9]"],
+          [class*="bg-[#eef1e6]"],
+          [class*="bg-[#f2ede4]"],
+          [class*="bg-[#e5dfd5]"],
+          [class*="bg-[#e8e4dc]"],
+          [class*="bg-[#eae4d8]"]
+        ) {
+          background-color: var(--vale-surface-subtle) !important;
           color: var(--vale-text) !important;
         }
 
-        html.dark .vale-container [class*="bg-[#f0ebd9]"],
-        [data-theme-mood="dark"] .vale-container [class*="bg-[#f0ebd9]"],
-        html.dark .vale-container [class*="bg-[#eef1e6]"],
-        [data-theme-mood="dark"] .vale-container [class*="bg-[#eef1e6]"],
-        html.dark .vale-container [class*="bg-[#f2ede4]"],
-        [data-theme-mood="dark"] .vale-container [class*="bg-[#f2ede4]"] {
-          background-color: var(--vale-card-hover) !important;
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container [class*="bg-[#c5beaf]"] {
+          background-color: var(--vale-border-subtle) !important;
         }
 
-        html.dark .vale-container [class*="text-[#1c1917]"],
-        [data-theme-mood="dark"] .vale-container [class*="text-[#1c1917]"],
-        html.dark .vale-container [class*="text-[#292524]"],
-        [data-theme-mood="dark"] .vale-container [class*="text-[#292524]"],
-        html.dark .vale-container [class*="text-[#44403c]"],
-        [data-theme-mood="dark"] .vale-container [class*="text-[#44403c]"] {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container :is(
+          [class*="text-[#1c1917]"],
+          [class*="text-[#292524]"],
+          [class*="text-[#44403c]"]
+        ):not(.vale-btn-hero-light) {
           color: var(--vale-text) !important;
         }
 
-        html.dark .vale-container [class*="text-[#78716c]"],
-        [data-theme-mood="dark"] .vale-container [class*="text-[#78716c]"],
-        html.dark .vale-container [class*="text-[#a8a29e]"],
-        [data-theme-mood="dark"] .vale-container [class*="text-[#a8a29e]"] {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container :is(
+          [class*="text-[#525b44]"],
+          [class*="text-[#746651]"],
+          [class*="text-[#856b54]"]
+        ) {
+          color: var(--vale-accent) !important;
+        }
+
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container :is(
+          [class*="text-[#78716c]"],
+          [class*="text-[#57534e]"],
+          [class*="text-[#a89f91]"],
+          [class*="text-[#a8a29e]"]
+        ) {
           color: var(--vale-text-dim) !important;
         }
 
-        html.dark .vale-container [class*="border-[#e9e4d9]"],
-        [data-theme-mood="dark"] .vale-container [class*="border-[#e9e4d9]"],
-        html.dark .vale-container [class*="border-[#d5cec2]"],
-        [data-theme-mood="dark"] .vale-container [class*="border-[#d5cec2]"],
-        html.dark .vale-container [class*="border-[#c5beaf]"],
-        [data-theme-mood="dark"] .vale-container [class*="border-[#c5beaf]"],
-        html.dark .vale-container [class*="border-[#ede8df]"],
-        [data-theme-mood="dark"] .vale-container [class*="border-[#ede8df]"],
-        html.dark .vale-container [class*="border-[#d6cebe]"],
-        [data-theme-mood="dark"] .vale-container [class*="border-[#d6cebe]"] {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root.dark) .vale-container :is(
+          [class*="border-[#e9e4d9]"],
+          [class*="border-[#eae4d8]"],
+          [class*="border-[#d5cec2]"],
+          [class*="border-[#c5beaf]"],
+          [class*="border-[#ede8df]"],
+          [class*="border-[#d6cebe]"],
+          [class*="border-[#c5cdbc]"]
+        ) {
           border-color: var(--vale-border) !important;
         }
 
-        /* ===== TYPOGRAPHY & CARDS (ORIGINAL STYLES PRESERVED) ===== */
+        /* ===== TYPOGRAPHY & CARDS ===== */
         .vale-serif {
           font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
         }
 
         .vale-card-shadow {
-          box-shadow: 0 10px 30px -10px rgba(68, 57, 45, 0.08), 0 4px 12px -4px rgba(68, 57, 45, 0.04);
+          box-shadow: var(--vale-shadow-sm);
         }
 
         .vale-card-shadow-lg {
-          box-shadow: 0 24px 48px -12px rgba(68, 57, 45, 0.12), 0 8px 20px -6px rgba(68, 57, 45, 0.06);
+          box-shadow: var(--vale-shadow-lg);
         }
 
         .vale-card-shadow-xl {
-          box-shadow: 0 32px 64px -16px rgba(56, 45, 32, 0.18), 0 12px 28px -8px rgba(56, 45, 32, 0.08);
+          box-shadow: var(--vale-shadow-xl);
         }
 
         .vale-glass-card {
@@ -750,10 +843,27 @@ export function ValeInteriorStudio() {
           transform: scale(1.05);
         }
       `}</style>
+      {/* Toast Feedback */}
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 right-5 z-[90] flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-semibold shadow-xl backdrop-blur-md vale-animate-in"
+          style={{
+            backgroundColor: "var(--vale-surface)",
+            borderColor: "var(--vale-border)",
+            color: "var(--vale-text)",
+          }}
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: "var(--vale-accent)" }} />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
       {/* ========================================================================= */}
       {/* HEADER / NAVIGATION BAR                                                  */}
       {/* ========================================================================= */}
-      <header className="sticky top-0 left-0 right-0 z-50 border-b border-[#e9e4d9] bg-[#fcfbf9]/95 backdrop-blur-md transition-all duration-300">
+      <header className="vale-header-bar sticky top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-all duration-300">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <Link
@@ -919,7 +1029,7 @@ export function ValeInteriorStudio() {
         {/* ========================================================================= */}
         {/* POSITIONING SECTION                                                      */}
         {/* ========================================================================= */}
-        <section className="py-16 sm:py-24 bg-gradient-to-b from-[#fcfbf9] via-[#f5f1e8] to-[#fcfbf9]">
+        <section className="vale-positioning-section py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10 sm:mb-14">
               <h2 className="vale-serif text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase text-[#78716c]">
@@ -1035,13 +1145,18 @@ export function ValeInteriorStudio() {
                     </div>
 
                     {/* Scope Pill Badge on Card */}
-                    <div className="absolute top-3.5 right-3.5 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#44403c] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 shadow-sm">
-                      <Sparkles className="h-2.5 w-2.5 text-[#525b44]" /> View Story
+                    <div className="absolute top-3.5 right-3.5 rounded-full border border-white/25 bg-black/50 backdrop-blur-md px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white transition-all group-hover:bg-black/70 flex items-center gap-1.5 shadow-sm">
+                      <Sparkles className="h-2.5 w-2.5" /> View Story
                     </div>
                   </div>
 
                   {/* Caption Details Underneath */}
                   <div className="pt-4 pb-2 px-1">
+                    <div className="mb-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#525b44]">
+                      <span>{project.category}</span>
+                      <span className="opacity-40">•</span>
+                      <span className="text-[#78716c]">{project.location}</span>
+                    </div>
                     <p className="text-xs sm:text-sm text-[#78716c] leading-relaxed">
                       {project.description}
                     </p>
@@ -1050,9 +1165,10 @@ export function ValeInteriorStudio() {
                         e.stopPropagation();
                         setActiveProject(project);
                       }}
-                      className="vale-text-btn mt-2.5 inline-block text-[11px] font-bold tracking-[0.2em] uppercase text-[#1c1917] underline decoration-[#a89f91] underline-offset-4 hover:text-[#525b44] hover:decoration-[#525b44] transition-colors"
+                      className="vale-text-btn mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.2em] uppercase text-[#1c1917] underline decoration-[#a89f91] underline-offset-4 hover:text-[#525b44] hover:decoration-[#525b44] transition-colors"
                     >
                       VIEW CASE STUDY
+                      <ArrowRight className="h-3 w-3" />
                     </button>
                   </div>
                 </div>
@@ -1064,7 +1180,7 @@ export function ValeInteriorStudio() {
         {/* ========================================================================= */}
         {/* DETAILS & COLLECTIONS (GALLERY STRIP)                                    */}
         {/* ========================================================================= */}
-        <section className="py-14 sm:py-20 bg-[#f5f1e8] border-y border-[#eae4d8]">
+        <section className="vale-band-section py-14 sm:py-20 border-y">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8 sm:mb-12">
               <h2 className="vale-serif text-sm sm:text-base font-semibold tracking-[0.25em] uppercase text-[#78716c]">
@@ -1072,46 +1188,48 @@ export function ValeInteriorStudio() {
               </h2>
             </div>
 
-            {/* 4 High-Res Thumbnails Carousel Strip */}
+            {/* 4 High-Res Thumbnails Carousel Strip (4-col grid on md+, smooth carousel on mobile) */}
             <div className="relative group/gallery">
               <div
                 ref={galleryCarouselRef}
-                className="vale-carousel-track flex gap-4 overflow-x-auto pb-4 scroll-smooth px-1"
+                className="vale-carousel-track flex gap-4 overflow-x-auto pb-4 md:pb-0 md:grid md:grid-cols-4 md:overflow-visible scroll-smooth px-1"
               >
-                {GALLERY_PHOTOS.map((photo) => (
-                  <div
+                {GALLERY_PHOTOS.map((photo, idx) => (
+                  <button
                     key={photo.id}
-                    onClick={() => setActiveGalleryPhoto(photo)}
-                    className="flex-none w-[220px] sm:w-[260px] md:w-[260px] cursor-pointer group/item overflow-hidden rounded-xl bg-white p-2 vale-card-shadow hover:vale-card-shadow-lg transition-all hover:-translate-y-0.5"
+                    type="button"
+                    onClick={() => setActiveGalleryIdx(idx)}
+                    className="flex-none w-[230px] sm:w-[260px] md:w-auto text-left cursor-pointer group/item overflow-hidden rounded-xl border border-[#e9e4d9] bg-white p-2 vale-card-shadow hover:vale-card-shadow-lg transition-all hover:-translate-y-0.5"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#eae4d8]">
                       <img
                         src={photo.src}
                         alt={photo.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover/item:scale-105"
+                        loading="lazy"
                       />
                     </div>
-                    <div className="pt-2 px-1 text-center">
-                      <p className="vale-serif text-xs font-semibold tracking-wider text-[#1c1917]">
+                    <div className="pt-2.5 pb-1 px-1 text-center">
+                      <p className="vale-serif text-sm font-semibold tracking-wider text-[#1c1917]">
                         {photo.title}
                       </p>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
 
-              {/* Navigation Arrows */}
+              {/* Mobile Carousel Navigation Arrows */}
               <button
                 onClick={() => scrollCarousel(galleryCarouselRef, "left")}
                 aria-label="Previous photos"
-                className="vale-carousel-btn absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] shadow-md hover:text-[#1c1917] transition-all"
+                className="vale-carousel-btn md:hidden absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] shadow-md hover:text-[#1c1917] transition-all"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 onClick={() => scrollCarousel(galleryCarouselRef, "right")}
                 aria-label="Next photos"
-                className="vale-carousel-btn absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] shadow-md hover:text-[#1c1917] transition-all"
+                className="vale-carousel-btn md:hidden absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] shadow-md hover:text-[#1c1917] transition-all"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -1143,7 +1261,7 @@ export function ValeInteriorStudio() {
               >
                 <path
                   d="M 120 70 C 230 40, 310 110, 420 70 C 530 30, 620 110, 780 70"
-                  stroke="#d5cec2"
+                  stroke="var(--vale-border-subtle)"
                   strokeWidth="1.5"
                   className="vale-animated-arc"
                 />
@@ -1217,7 +1335,7 @@ export function ValeInteriorStudio() {
         {/* ========================================================================= */}
         {/* CREDIBLE OUTCOMES: IMPACT & LEGACY                                        */}
         {/* ========================================================================= */}
-        <section id="outcomes" className="py-20 sm:py-28 bg-[#f5f1e8] border-t border-[#eae4d8]">
+        <section id="outcomes" className="vale-band-section py-20 sm:py-28 border-t">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 sm:mb-16">
               <span className="vale-serif text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase text-[#78716c]">
@@ -1291,10 +1409,10 @@ export function ValeInteriorStudio() {
 
               <div className="border-b sm:border-b-0 sm:border-r border-[#e9e4d9] pb-4 sm:pb-0 sm:pr-4">
                 <div className="vale-serif text-3xl sm:text-4xl font-normal text-[#1c1917]">
-                  98%
+                  45+
                 </div>
                 <div className="text-xs text-[#78716c] font-medium tracking-wider uppercase mt-1">
-                  Client Impact Satisfaction
+                  Sanctuaries Completed
                 </div>
               </div>
 
@@ -1319,7 +1437,7 @@ export function ValeInteriorStudio() {
         <section id="inquire" className="py-20 sm:py-28 bg-[#fcfbf9]">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             {/* Sage Green Tinted Container */}
-            <div className="rounded-3xl border border-[#c5cdbc] bg-[#dbe2d4] p-8 sm:p-12 lg:p-14 vale-card-shadow-lg text-center">
+            <div className="vale-inquiry-panel rounded-3xl border p-8 sm:p-12 lg:p-14 vale-card-shadow-lg text-center">
               <span className="vale-serif text-xs font-semibold tracking-[0.3em] uppercase text-[#525b44]">
                 CONFIDENT INQUIRY PATH
               </span>
@@ -1332,47 +1450,63 @@ export function ValeInteriorStudio() {
 
               {/* Working Form */}
               {formSubmitted ? (
-                <div className="mt-8 rounded-2xl bg-white/90 p-8 text-center vale-animate-in">
+                <div className="mt-8 rounded-2xl border border-[#e9e4d9] bg-white p-8 text-center vale-animate-in">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#eef1e6] text-[#525b44]">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
                   <h3 className="vale-serif mt-4 text-xl font-semibold text-[#1c1917]">
                     Sanctuary Inquiry Received
                   </h3>
-                  <p className="mt-2 text-xs text-[#78716c] max-w-md mx-auto">
-                    Thank you, {formData.name}. Our principal design team will review your project details and connect with you within 24 business hours.
+                  <p className="mt-2 text-xs text-[#78716c] max-w-md mx-auto leading-relaxed">
+                    Thank you, {submittedName || "friend"}. Our principal design team will review your{" "}
+                    <span className="font-semibold text-[#1c1917]">{selectedProjectType}</span> inquiry ({formattedBudget()}) and connect with you within 24 business hours.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setFormSubmitted(false)}
+                    className="vale-text-btn mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#525b44] underline underline-offset-4 hover:opacity-80"
+                  >
+                    Send Another Inquiry
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="mt-8 space-y-4 text-left">
-                  <div>
-                    <label htmlFor="vale-name" className="sr-only">
-                      Name
-                    </label>
-                    <input
-                      id="vale-name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Name"
-                      className="vale-input w-full rounded-lg px-4 py-3 text-sm placeholder-[#a89f91]"
-                    />
-                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="vale-name"
+                        className="block text-[11px] font-semibold text-[#525b44] uppercase tracking-wider mb-1.5"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        id="vale-name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Clara Vance"
+                        className="vale-input w-full rounded-lg px-4 py-3 text-sm"
+                      />
+                    </div>
 
-                  <div>
-                    <label htmlFor="vale-email" className="sr-only">
-                      Email
-                    </label>
-                    <input
-                      id="vale-email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="Email"
-                      className="vale-input w-full rounded-lg px-4 py-3 text-sm placeholder-[#a89f91]"
-                    />
+                    <div>
+                      <label
+                        htmlFor="vale-email"
+                        className="block text-[11px] font-semibold text-[#525b44] uppercase tracking-wider mb-1.5"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="vale-email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="clara@residence.com"
+                        className="vale-input w-full rounded-lg px-4 py-3 text-sm"
+                      />
+                    </div>
                   </div>
 
                   {/* Project Type Select Chips */}
@@ -1421,16 +1555,19 @@ export function ValeInteriorStudio() {
                   </div>
 
                   <div>
-                    <label htmlFor="vale-message" className="sr-only">
-                      Message
+                    <label
+                      htmlFor="vale-message"
+                      className="block text-[11px] font-semibold text-[#525b44] uppercase tracking-wider mb-1.5"
+                    >
+                      Project Vision & Timeline
                     </label>
                     <textarea
                       id="vale-message"
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Message / Vision details, residence address, or timeline..."
-                      className="vale-input w-full rounded-lg px-4 py-3 text-sm placeholder-[#a89f91]"
+                      placeholder="Share residence location, desired atmosphere, or target timeline..."
+                      className="vale-input w-full rounded-lg px-4 py-3 text-sm"
                     />
                   </div>
 
@@ -1453,7 +1590,7 @@ export function ValeInteriorStudio() {
       {/* ========================================================================= */}
       {/* FOOTER                                                                    */}
       {/* ========================================================================= */}
-      <footer className="border-t border-[#eae4d8] bg-[#fcfbf9] py-12 text-[#78716c]">
+      <footer className="border-t border-[#eae4d8] bg-[#fcfbf9] pt-12 pb-24 text-[#78716c]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             {/* Left: Brand & Copyright */}
@@ -1466,7 +1603,7 @@ export function ValeInteriorStudio() {
                   INTERIOR STUDIO
                 </span>
               </Link>
-              <p className="mt-3 text-[11px] text-[#a89f91]">
+              <p className="mt-3 text-[11px] text-[#78716c]">
                 Copyright © 2026 Vale Interior Studio. All Rights Reserved.
               </p>
             </div>
@@ -1479,31 +1616,43 @@ export function ValeInteriorStudio() {
               <div>Vale Interior Studio</div>
               <div>420 Belvedere Suite 300</div>
               <div>San Francisco, CA 94109</div>
-              <div className="pt-1 flex items-center justify-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={handleCopyPhone}
-                  className="vale-text-btn font-mono text-[#525b44] font-medium hover:underline flex items-center gap-1"
+                  className="vale-text-btn font-mono text-[#525b44] font-medium hover:underline flex items-center gap-1.5"
                 >
                   <span>Tel: 415-551-0199</span>
-                  {copiedPhone && <Check className="h-3 w-3 text-emerald-600" />}
+                  {copiedPhone ? (
+                    <Check className="h-3 w-3 text-emerald-500" />
+                  ) : (
+                    <Copy className="h-3 w-3 opacity-60" />
+                  )}
                 </button>
                 <span>•</span>
                 <button
                   onClick={handleCopyEmail}
-                  className="vale-text-btn font-mono text-[#525b44] font-medium hover:underline flex items-center gap-1"
+                  className="vale-text-btn font-mono text-[#525b44] font-medium hover:underline flex items-center gap-1.5"
                 >
                   <span>studio@valeinteriors.com</span>
-                  {copiedEmail && <Check className="h-3 w-3 text-emerald-600" />}
+                  {copiedEmail ? (
+                    <Check className="h-3 w-3 text-emerald-500" />
+                  ) : (
+                    <Copy className="h-3 w-3 opacity-60" />
+                  )}
                 </button>
               </div>
             </div>
 
             {/* Right: Social Icons */}
-            <div className="flex items-center gap-4 text-[#78716c]">
+            <div className="flex items-center gap-3 text-[#78716c]">
               <a
                 href="#instagram"
+                onClick={(e) => {
+                  e.preventDefault();
+                  showToast("Follow @valeinteriors on Instagram");
+                }}
                 aria-label="Instagram"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] hover:text-[#525b44] hover:border-[#525b44] transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] hover:text-[#525b44] hover:border-[#525b44] transition-colors"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -1511,15 +1660,23 @@ export function ValeInteriorStudio() {
               </a>
               <a
                 href="#pinterest"
+                onClick={(e) => {
+                  e.preventDefault();
+                  showToast("Explore Vale moodboards on Pinterest");
+                }}
                 aria-label="Pinterest"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] hover:text-[#525b44] hover:border-[#525b44] transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] hover:text-[#525b44] hover:border-[#525b44] transition-colors"
               >
                 <span className="font-serif font-bold text-xs">P</span>
               </a>
               <a
                 href="#linkedin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  showToast("Connect with Vale Interior Studio on LinkedIn");
+                }}
                 aria-label="LinkedIn"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] hover:text-[#525b44] hover:border-[#525b44] transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d6cebe] bg-white text-[#78716c] hover:text-[#525b44] hover:border-[#525b44] transition-colors"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.65 1.65 0 0 0-1.66 1.66 1.66 1.66 0 0 0 1.66 1.66 1.66 1.66 0 0 0 1.66-1.66 1.66 1.66 0 0 0-1.66-1.66Z" />
@@ -1535,19 +1692,23 @@ export function ValeInteriorStudio() {
       {/* ========================================================================= */}
       {activeProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm vale-animate-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-sm vale-animate-in"
           onClick={() => setActiveProject(null)}
         >
           <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-[#fcfbf9] p-6 sm:p-8 vale-card-shadow-lg text-left"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeProject.title}
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#e9e4d9] bg-[#fcfbf9] p-6 sm:p-8 vale-card-shadow-lg text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               onClick={() => setActiveProject(null)}
-              className="absolute top-5 right-5 rounded-full border border-[#d6cebe] bg-white p-1.5 text-[#78716c] hover:text-[#1c1917]"
+              aria-label="Close case study"
+              className="absolute top-5 right-5 z-10 rounded-full border border-[#d6cebe] bg-white p-2 text-[#78716c] hover:text-[#1c1917] transition-colors"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
 
             {/* Project Header Image */}
@@ -1561,7 +1722,8 @@ export function ValeInteriorStudio() {
 
             {/* Project Header Info */}
             <div className="mt-5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#525b44]">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#525b44]">
+                <MapPin className="h-3 w-3" />
                 {activeProject.location} • {activeProject.category}
               </span>
               <h3 className="vale-serif text-2xl sm:text-3xl font-normal tracking-wide text-[#1c1917] mt-1">
@@ -1571,6 +1733,13 @@ export function ValeInteriorStudio() {
                 {activeProject.description}
               </p>
             </div>
+
+            {/* Client Reflection Quote */}
+            <blockquote className="mt-5 rounded-2xl border border-[#e9e4d9] bg-[#f4efe4] px-5 py-4">
+              <p className="vale-serif text-base sm:text-lg italic text-[#1c1917] leading-snug">
+                “{activeProject.clientReview}”
+              </p>
+            </blockquote>
 
             {/* Project Deliverables & Materials */}
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[#e9e4d9] pt-4">
@@ -1628,30 +1797,68 @@ export function ValeInteriorStudio() {
       {/* ========================================================================= */}
       {/* GALLERY PHOTO LIGHTBOX                                                    */}
       {/* ========================================================================= */}
-      {activeGalleryPhoto && (
+      {activeGalleryPhoto && activeGalleryIdx !== null && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm vale-animate-in"
-          onClick={() => setActiveGalleryPhoto(null)}
+          onClick={() => setActiveGalleryIdx(null)}
         >
           <div
-            className="relative max-w-xl w-full bg-[#fcfbf9] rounded-3xl p-6 text-center"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeGalleryPhoto.title}
+            className="relative max-w-xl w-full border border-[#e9e4d9] bg-[#fcfbf9] rounded-3xl p-5 sm:p-6 text-center vale-card-shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => setActiveGalleryPhoto(null)}
-              className="absolute top-4 right-4 rounded-full border border-[#d6cebe] bg-white p-1 text-[#78716c]"
+              onClick={() => setActiveGalleryIdx(null)}
+              aria-label="Close gallery lightbox"
+              className="absolute top-4 right-4 z-10 rounded-full border border-[#d6cebe] bg-white p-1.5 text-[#78716c] hover:text-[#1c1917] transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
-            <img
-              src={activeGalleryPhoto.src}
-              alt={activeGalleryPhoto.title}
-              className="w-full aspect-[4/3] object-cover rounded-2xl"
-            />
-            <h4 className="vale-serif text-lg font-semibold text-[#1c1917] mt-4">
+
+            <div className="relative">
+              <img
+                src={activeGalleryPhoto.src}
+                alt={activeGalleryPhoto.title}
+                className="w-full aspect-[4/3] object-cover rounded-2xl"
+              />
+              <button
+                type="button"
+                aria-label="Previous photo"
+                onClick={() =>
+                  setActiveGalleryIdx(
+                    (activeGalleryIdx - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+                  )
+                }
+                className="vale-carousel-btn absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full shadow-md"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next photo"
+                onClick={() =>
+                  setActiveGalleryIdx((activeGalleryIdx + 1) % GALLERY_PHOTOS.length)
+                }
+                className="vale-carousel-btn absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full shadow-md"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between gap-2 px-1">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#78716c]">
+                Collection Detail
+              </span>
+              <span className="text-[11px] font-mono text-[#78716c]">
+                {activeGalleryIdx + 1} / {GALLERY_PHOTOS.length}
+              </span>
+            </div>
+            <h4 className="vale-serif text-xl font-semibold text-[#1c1917] mt-1">
               {activeGalleryPhoto.title}
             </h4>
-            <p className="text-xs text-[#78716c] mt-1">
+            <p className="text-xs text-[#78716c] mt-1 leading-relaxed">
               {activeGalleryPhoto.subtitle}
             </p>
           </div>
@@ -1663,66 +1870,107 @@ export function ValeInteriorStudio() {
       {/* ========================================================================= */}
       {consultationModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm vale-animate-in"
-          onClick={() => setConsultationModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm vale-animate-in"
+          onClick={() => {
+            setConsultationModalOpen(false);
+            setBookedSlot(null);
+          }}
         >
           <div
-            className="relative max-w-md w-full bg-[#fcfbf9] rounded-3xl p-6 sm:p-8 text-left border border-[#d6cebe] shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Book a Discovery Session"
+            className="relative max-w-md w-full bg-[#fcfbf9] rounded-3xl p-6 sm:p-8 text-left border border-[#d6cebe] vale-card-shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => setConsultationModalOpen(false)}
-              className="absolute top-5 right-5 rounded-full border border-[#d6cebe] bg-white p-1 text-[#78716c]"
+              onClick={() => {
+                setConsultationModalOpen(false);
+                setBookedSlot(null);
+              }}
+              aria-label="Close consultation modal"
+              className="absolute top-5 right-5 rounded-full border border-[#d6cebe] bg-white p-1.5 text-[#78716c] hover:text-[#1c1917] transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="flex items-center gap-2 text-[#525b44]">
-              <Calendar className="h-5 w-5" />
-              <span className="text-xs font-bold uppercase tracking-widest">
-                Private Consultation
-              </span>
-            </div>
-
-            <h3 className="vale-serif text-2xl font-normal text-[#1c1917] mt-2">
-              Book a Discovery Session
-            </h3>
-            <p className="text-xs text-[#78716c] mt-1.5 leading-relaxed">
-              Reserve an exclusive 20-minute conceptual discovery call with our principal design studio.
-            </p>
-
-            <div className="mt-5 space-y-2">
-              {[
-                "Tuesday • 11:00 AM (PST)",
-                "Wednesday • 02:00 PM (PST)",
-                "Thursday • 10:30 AM (PST)",
-                "Friday • 01:30 PM (PST)",
-              ].map((slot) => (
+            {bookedSlot ? (
+              <div className="py-4 text-center vale-animate-in">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#eef1e6] text-[#525b44]">
+                  <CheckCircle2 className="h-6 w-6" />
+                </div>
+                <h3 className="vale-serif text-2xl font-normal text-[#1c1917] mt-4">
+                  Session Reserved
+                </h3>
+                <p className="text-xs font-semibold text-[#525b44] mt-1.5">
+                  {bookedSlot}
+                </p>
+                <p className="text-xs text-[#78716c] mt-2 leading-relaxed max-w-xs mx-auto">
+                  Our studio coordinator will send your private calendar invitation and pre-call sanctuary brief shortly.
+                </p>
                 <button
-                  key={slot}
+                  type="button"
                   onClick={() => {
-                    alert(`Consultation booked for ${slot}. Our studio coordinator will send the calendar invitation.`);
                     setConsultationModalOpen(false);
+                    setBookedSlot(null);
                   }}
-                  className="vale-slot-btn w-full p-3 rounded-xl border border-[#d6cebe] bg-white hover:border-[#525b44] hover:bg-[#f4efe4] text-xs font-semibold text-[#44403c] flex items-center justify-between transition-all"
+                  className="vale-btn-primary mt-6 px-7 py-2.5 text-xs font-semibold tracking-[0.18em] uppercase"
                 >
-                  <span>{slot}</span>
-                  <ArrowRight className="h-4 w-4 text-[#525b44]" />
+                  Done
                 </button>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-2 text-[#525b44]">
+                  <Calendar className="h-5 w-5" />
+                  <span className="text-xs font-bold uppercase tracking-widest">
+                    Private Consultation
+                  </span>
+                </div>
 
-            <div className="mt-6 pt-4 border-t border-[#e9e4d9] text-center">
-              <button
-                onClick={() => {
-                  setConsultationModalOpen(false);
-                  scrollToSection("inquire");
-                }}
-                className="vale-text-btn text-xs text-[#525b44] font-semibold hover:underline"
-              >
-                Or submit a detailed written brief &rarr;
-              </button>
-            </div>
+                <h3 className="vale-serif text-2xl font-normal text-[#1c1917] mt-2">
+                  Book a Discovery Session
+                </h3>
+                <p className="text-xs text-[#78716c] mt-1.5 leading-relaxed">
+                  Reserve an exclusive 20-minute conceptual discovery call with our principal design studio.
+                </p>
+
+                <div className="mt-5 space-y-2">
+                  {[
+                    "Tuesday • 11:00 AM (PST)",
+                    "Wednesday • 02:00 PM (PST)",
+                    "Thursday • 10:30 AM (PST)",
+                    "Friday • 01:30 PM (PST)",
+                  ].map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => {
+                        setBookedSlot(slot);
+                        showToast(`Discovery call reserved: ${slot}`);
+                      }}
+                      className="vale-slot-btn w-full p-3 rounded-xl border border-[#d6cebe] bg-white hover:border-[#525b44] hover:bg-[#f4efe4] text-xs font-semibold text-[#44403c] flex items-center justify-between transition-all"
+                    >
+                      <span>{slot}</span>
+                      <ArrowRight className="h-4 w-4 text-[#525b44]" />
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#e9e4d9] text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConsultationModalOpen(false);
+                      scrollToSection("inquire");
+                    }}
+                    className="vale-text-btn text-xs text-[#525b44] font-semibold hover:underline"
+                  >
+                    Or submit a detailed written brief &rarr;
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

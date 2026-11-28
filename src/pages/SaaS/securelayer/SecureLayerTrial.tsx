@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SecureLayerLayout } from './SecureLayerLayout'
-import { AwsIcon, GitHubIcon, OktaIcon } from './SecureLayerIcons'
+import { AwsIcon, AzureIcon, GoogleCloudIcon, GitHubIcon, OktaIcon } from './SecureLayerIcons'
 
 export function SecureLayerTrial() {
   const [step, setStep] = useState<1 | 2 | 3>(1)
@@ -71,8 +71,9 @@ export function SecureLayerTrial() {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Company / Team Name</label>
+                    <label htmlFor="sl-company-name" className="block text-xs font-bold text-slate-700 mb-1">Company / Team Name</label>
                     <input
+                      id="sl-company-name"
                       type="text"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
@@ -126,18 +127,22 @@ export function SecureLayerTrial() {
 
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {['AWS', 'Google Cloud', 'Microsoft Azure'].map((item) => (
+                    {[
+                      { name: 'AWS', Icon: AwsIcon },
+                      { name: 'Google Cloud', Icon: GoogleCloudIcon },
+                      { name: 'Microsoft Azure', Icon: AzureIcon },
+                    ].map(({ name: item, Icon }) => (
                       <button
                         key={item}
                         type="button"
                         onClick={() => setCloud(item)}
-                        className={`p-4 rounded-xl text-left border text-xs font-bold transition-all ${
+                        className={`p-4 rounded-xl text-left border text-xs font-bold transition-all cursor-pointer ${
                           cloud === item
                             ? 'border-[#0284C7] bg-blue-50 text-[#0284C7] shadow-sm'
                             : 'border-slate-200 hover:border-slate-300 text-slate-700'
                         }`}
                       >
-                        <AwsIcon className="w-6 h-6 mb-2" />
+                        <Icon className="w-6 h-6 mb-2" />
                         <div>{item}</div>
                       </button>
                     ))}

@@ -65,12 +65,23 @@ interface ProjectData {
 
 interface LightboxModalProps {
   project: ProjectData | null;
+  currentIndex: number;
+  totalCount: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
+  onInquire: (project: ProjectData) => void;
 }
 
-function LightboxModal({ project, onClose, onPrev, onNext }: LightboxModalProps) {
+function LightboxModal({
+  project,
+  currentIndex,
+  totalCount,
+  onClose,
+  onPrev,
+  onNext,
+  onInquire,
+}: LightboxModalProps) {
   if (!project) return null;
 
   return (
@@ -79,17 +90,23 @@ function LightboxModal({ project, onClose, onPrev, onNext }: LightboxModalProps)
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.title}
         className="w-full max-w-5xl max-h-[92vh] overflow-y-auto framelab-scrollbar rounded-3xl border border-[var(--fl-border)] bg-[var(--fl-surface)] text-[var(--fl-text)] p-5 sm:p-8 shadow-2xl text-left framelab-modal-anim relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Controls */}
-        <div className="flex items-center justify-between pb-4 border-b border-[var(--fl-border)] mb-6">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--fl-border)] mb-6">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[var(--fl-text-muted)] font-bold bg-[var(--fl-card)] px-2.5 py-1 rounded-full border border-[var(--fl-border)]">
               {project.category} // {project.year}
             </span>
             <span className="text-xs font-mono text-[var(--fl-text-muted)]">
               Client: <strong className="text-[var(--fl-text)]">{project.publication}</strong>
+            </span>
+            <span className="text-[10px] font-mono text-[var(--fl-text-muted)]">
+              {String(currentIndex + 1).padStart(2, "0")} / {String(totalCount).padStart(2, "0")}
             </span>
           </div>
 
@@ -190,11 +207,7 @@ function LightboxModal({ project, onClose, onPrev, onNext }: LightboxModalProps)
 
             {/* Quick Action */}
             <button
-              onClick={() => {
-                onClose();
-                const el = document.getElementById("inquire");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-              }}
+              onClick={() => onInquire(project)}
               className="framelab-btn-primary w-full py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-md text-center"
             >
               Inquire About Similar Campaign
@@ -491,21 +504,58 @@ export function FrameLabPhoto() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Keyboard shortcut listener: Cmd/Ctrl+K to search, Esc to close
+  // Keyboard navigation (/ to search, Esc to close, ArrowLeft/ArrowRight in lightbox) & body scroll lock
   useEffect(() => {
+    const anyOpen = searchOpen || activeProjectIndex !== null;
+    document.body.style.overflow = anyOpen ? "hidden" : "";
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable);
+
+      if (e.key === "/" && !isTyping && activeProjectIndex === null) {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        setSearchOpen(true);
       } else if (e.key === "Escape") {
         setSearchOpen(false);
         setActiveProjectIndex(null);
         setMobileMenuOpen(false);
+      } else if (activeProjectIndex !== null && e.key === "ArrowRight") {
+        setActiveProjectIndex((prev) =>
+          prev !== null ? (prev + 1) % projects.length : null
+        );
+      } else if (activeProjectIndex !== null && e.key === "ArrowLeft") {
+        setActiveProjectIndex((prev) =>
+          prev !== null ? (prev - 1 + projects.length) % projects.length : null
+        );
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [searchOpen, activeProjectIndex, projects.length]);
+
+  const handleInquireFromProject = (project: ProjectData) => {
+    setActiveProjectIndex(null);
+    setFormData((prev) => ({
+      ...prev,
+      projectType:
+        project.category === "Covers"
+          ? "Editorial Cover & Spread"
+          : project.category === "Motion"
+          ? "Haute Couture Runway"
+          : "Lookbook & Campaign",
+      message: `Inquiring about a campaign inspired by "${project.title}" (${project.publication}, ${project.year}).`,
+    }));
+    const el = document.getElementById("inquire");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   const scrollToSection = (id: string) => {
     setActiveSection(id);
@@ -537,97 +587,77 @@ export function FrameLabPhoto() {
 
         .framelab-container {
           /* Default Base: Original Editorial Haute Couture Dark Palette */
-          --fl-bg: var(--theme-bg-base, #08090a);
-          --fl-surface: var(--theme-bg-surface, #111215);
-          --fl-card: var(--theme-bg-card, #16171c);
-          --fl-card-hover: var(--theme-bg-card-hover, #1e2027);
-          --fl-accent: var(--theme-accent-primary, #e5dfd3);
-          --fl-accent-secondary: var(--theme-accent-secondary, #c5b8a5);
-          --fl-accent-glow: var(--theme-accent-glow, rgba(229, 223, 211, 0.22));
-          --fl-accent-gradient: var(--theme-accent-gradient, linear-gradient(135deg, #f5f2eb 0%, #c5b8a5 100%));
-          --fl-text: var(--theme-text-primary, #f7f6f4);
-          --fl-text-muted: var(--theme-text-muted, #9da3af);
-          --fl-border: var(--theme-border, rgba(255, 255, 255, 0.08));
-          --fl-header-bg: color-mix(in srgb, var(--fl-bg) 85%, transparent);
-          --fl-process-bg: color-mix(in srgb, var(--fl-surface) 90%, var(--fl-accent) 10%);
-          --fl-inquire-bg: var(--fl-surface);
-          --fl-input-bg: rgba(255, 255, 255, 0.04);
+          --fl-bg: #08090a;
+          --fl-surface: #111215;
+          --fl-card: #16171c;
+          --fl-card-hover: #1e2027;
+          --fl-accent: #e5dfd3;
+          --fl-accent-secondary: #c5b8a5;
+          --fl-accent-glow: rgba(229, 223, 211, 0.22);
+          --fl-accent-gradient: linear-gradient(135deg, #f5f2eb 0%, #c5b8a5 100%);
+          --fl-text: #f7f6f4;
+          --fl-text-muted: #a1a7b3;
+          --fl-border: rgba(255, 255, 255, 0.09);
+          --fl-header-bg: rgba(8, 9, 10, 0.88);
+          --fl-process-bg: #0d0e11;
+          --fl-inquire-bg: #111215;
+          --fl-input-bg: rgba(255, 255, 255, 0.05);
 
           background-color: var(--fl-bg);
           color: var(--fl-text);
+          color-scheme: dark;
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-          overflow-x: hidden;
+          overflow-x: clip;
           position: relative;
           transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Light Mode Adaptive Tokens */
-        html.light .framelab-container,
-        body.light .framelab-container,
-        [data-theme-mood="light"] .framelab-container,
-        :root[data-theme-mood="light"] .framelab-container,
-        :root[data-theme-active="true"][data-theme-mood="light"] .framelab-container,
-        :root.light .framelab-container {
-          --fl-bg: var(--theme-bg-base, #faf8f5);
-          --fl-surface: var(--theme-bg-surface, #ffffff);
-          --fl-card: var(--theme-bg-card, #ffffff);
-          --fl-card-hover: var(--theme-bg-card-hover, #f3f0ea);
-          --fl-accent: var(--theme-accent-primary, #181716);
-          --fl-accent-secondary: var(--theme-accent-secondary, #5e5750);
-          --fl-accent-glow: var(--theme-accent-glow, rgba(24, 23, 22, 0.15));
-          --fl-accent-gradient: var(--theme-accent-gradient, linear-gradient(135deg, #181716 0%, #3e3a36 100%));
-          --fl-text: var(--theme-text-primary, #181716);
-          --fl-text-muted: var(--theme-text-muted, #68635c);
-          --fl-border: var(--theme-border, rgba(0, 0, 0, 0.09));
-          --fl-header-bg: color-mix(in srgb, var(--fl-bg) 88%, transparent);
-          --fl-process-bg: #f4f0e8;
-          --fl-inquire-bg: #ede8df;
+        /* Light Mode Adaptive Tokens (Warm Editorial Ivory & Espresso Ink) */
+        :is(html.light, body.light, [data-theme-mood="light"], :root[data-theme-mood="light"], :root.light) .framelab-container {
+          --fl-bg: #faf8f5;
+          --fl-surface: #f4f0e8;
+          --fl-card: #ffffff;
+          --fl-card-hover: #f3f0ea;
+          --fl-accent: #181716;
+          --fl-accent-secondary: #5e5750;
+          --fl-accent-glow: rgba(24, 23, 22, 0.16);
+          --fl-accent-gradient: linear-gradient(135deg, #181716 0%, #3e3a36 100%);
+          --fl-text: #181716;
+          --fl-text-muted: #5c5750;
+          --fl-border: rgba(24, 23, 22, 0.11);
+          --fl-header-bg: rgba(250, 248, 245, 0.92);
+          --fl-process-bg: #f3eee5;
+          --fl-inquire-bg: #ece6dc;
           --fl-input-bg: #ffffff;
+          color-scheme: light;
         }
 
         /* Dark Mode Explicit Tokens when theme active */
-        html.dark .framelab-container,
-        body.dark .framelab-container,
-        [data-theme-mood="dark"] .framelab-container,
-        :root[data-theme-mood="dark"] .framelab-container,
-        :root[data-theme-active="true"][data-theme-mood="dark"] .framelab-container,
-        :root.dark .framelab-container {
+        :is(html.dark, body.dark, [data-theme-mood="dark"], :root[data-theme-mood="dark"], :root.dark) .framelab-container {
           --fl-bg: var(--theme-bg-base, #08090a);
           --fl-surface: var(--theme-bg-surface, #111215);
           --fl-card: var(--theme-bg-card, #16171c);
           --fl-card-hover: var(--theme-bg-card-hover, #1e2027);
-          --fl-accent: var(--theme-accent-primary, #e5dfd3);
-          --fl-accent-secondary: var(--theme-accent-secondary, #c5b8a5);
-          --fl-accent-glow: var(--theme-accent-glow, rgba(229, 223, 211, 0.22));
-          --fl-accent-gradient: var(--theme-accent-gradient, linear-gradient(135deg, #f5f2eb 0%, #c5b8a5 100%));
+          --fl-accent: #e5dfd3;
+          --fl-accent-secondary: #c5b8a5;
+          --fl-accent-glow: rgba(229, 223, 211, 0.22);
+          --fl-accent-gradient: linear-gradient(135deg, #f5f2eb 0%, #c5b8a5 100%);
           --fl-text: var(--theme-text-primary, #f7f6f4);
-          --fl-text-muted: var(--theme-text-muted, #9da3af);
-          --fl-border: var(--theme-border, rgba(255, 255, 255, 0.08));
-          --fl-header-bg: color-mix(in srgb, var(--fl-bg) 86%, transparent);
-          --fl-process-bg: color-mix(in srgb, var(--fl-surface) 90%, var(--fl-accent) 10%);
-          --fl-inquire-bg: var(--fl-surface);
-          --fl-input-bg: rgba(255, 255, 255, 0.04);
+          --fl-text-muted: var(--theme-text-secondary, #a1a7b3);
+          --fl-border: var(--theme-border, rgba(255, 255, 255, 0.09));
+          --fl-header-bg: rgba(8, 9, 10, 0.88);
+          --fl-process-bg: #0d0e11;
+          --fl-inquire-bg: var(--theme-bg-surface, #111215);
+          --fl-input-bg: rgba(255, 255, 255, 0.05);
+          color-scheme: dark;
         }
 
-        /* Original Preset: High-Fashion Monochromatic & Cashmere Perfection */
-        [data-theme-preset="original"][data-theme-mood="light"] .framelab-container,
-        html.light[data-theme-preset="original"] .framelab-container,
-        html.light:not([data-theme-preset]) .framelab-container,
-        :root:not([data-theme-preset])[data-theme-mood="light"] .framelab-container {
-          --fl-accent: #181716 !important;
-          --fl-accent-secondary: #5e5750 !important;
-          --fl-accent-glow: rgba(24, 23, 22, 0.15) !important;
-          --fl-accent-gradient: linear-gradient(135deg, #181716 0%, #3e3a36 100%) !important;
-        }
-
-        [data-theme-preset="original"][data-theme-mood="dark"] .framelab-container,
-        html.dark[data-theme-preset="original"] .framelab-container,
-        html.dark:not([data-theme-preset]) .framelab-container,
-        :root:not([data-theme-preset])[data-theme-mood="dark"] .framelab-container {
-          --fl-accent: #e5dfd3 !important;
-          --fl-accent-secondary: #c5b8a5 !important;
-          --fl-accent-glow: rgba(229, 223, 211, 0.22) !important;
-          --fl-accent-gradient: linear-gradient(135deg, #f5f2eb 0%, #c5b8a5 100%) !important;
+        /* Custom / Immersive Background Support */
+        :is(:root[data-theme-bg-mode="custom"], :root[data-theme-bg-immersive="true"]) .framelab-container {
+          --fl-bg: var(--theme-bg-base, var(--fl-bg));
+          --fl-surface: var(--theme-bg-card, var(--fl-surface));
+          --fl-card: var(--theme-bg-surface, var(--fl-card));
+          --fl-border: var(--theme-border, var(--fl-border));
         }
 
         /* Non-Original Theme Preset Override (Ensures preset primary color illuminates buttons, borders, tabs) */
@@ -650,13 +680,13 @@ export function FrameLabPhoto() {
           letter-spacing: 0.08em;
         }
 
-        /* Sticky Navigation Bar */
+        /* Sticky Navigation Bar (never overlaps ShowcaseToolbar) */
         .framelab-navbar-sticky {
-          position: fixed;
+          position: sticky;
           top: 0;
           left: 0;
           right: 0;
-          z-index: 50;
+          z-index: 40;
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
           background-color: var(--fl-header-bg);
@@ -665,7 +695,7 @@ export function FrameLabPhoto() {
         }
 
         .framelab-navbar-scrolled {
-          box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15);
+          box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.14);
         }
 
         /* Project Card Hover and Zoom */
@@ -703,15 +733,11 @@ export function FrameLabPhoto() {
           background: var(--fl-accent-gradient);
           color: #ffffff !important;
         }
-        html.light [data-theme-preset="original"] .framelab-btn-primary,
-        html.light:not([data-theme-preset]) .framelab-btn-primary,
-        [data-theme-mood="light"] [data-theme-preset="original"] .framelab-btn-primary {
+        :is(html.light[data-theme-preset="original"], html.light:not([data-theme-preset]), :root[data-theme-mood="light"][data-theme-preset="original"], :root[data-theme-mood="light"]:not([data-theme-preset])) .framelab-btn-primary {
           color: #ffffff !important;
           background: #181716 !important;
         }
-        html.dark [data-theme-preset="original"] .framelab-btn-primary,
-        html.dark:not([data-theme-preset]) .framelab-btn-primary,
-        :not([data-theme-mood="light"]) [data-theme-preset="original"] .framelab-btn-primary {
+        :is(html.dark[data-theme-preset="original"], html.dark:not([data-theme-preset]), :root[data-theme-mood="dark"][data-theme-preset="original"], :root[data-theme-mood="dark"]:not([data-theme-preset])) .framelab-btn-primary {
           color: #08090a !important;
           background: #e5dfd3 !important;
         }
@@ -752,36 +778,31 @@ export function FrameLabPhoto() {
           background: var(--fl-accent);
         }
 
-        /* Light Mode Global Cascades */
-        html.light .framelab-container .text-white,
-        [data-theme-mood="light"] .framelab-container .text-white {
+        /* Light Mode Global Cascades — preserve white text inside dark photo-overlay cards & pills */
+        :is(html.light, [data-theme-mood="light"], :root.light) .framelab-container .text-white:not(.framelab-photo-overlay):not(.framelab-photo-overlay *) {
           color: var(--fl-text) !important;
         }
 
-        html.light .framelab-container .text-slate-200,
-        html.light .framelab-container .text-slate-300,
-        html.light .framelab-container .text-slate-400,
-        [data-theme-mood="light"] .framelab-container .text-slate-200,
-        [data-theme-mood="light"] .framelab-container .text-slate-300,
-        [data-theme-mood="light"] .framelab-container .text-slate-400 {
+        :is(html.light, [data-theme-mood="light"], :root.light) .framelab-container :is(.text-slate-200, .text-slate-300, .text-slate-400):not(.framelab-photo-overlay):not(.framelab-photo-overlay *) {
           color: var(--fl-text-muted) !important;
         }
 
         /* Publisher logos dark/light auto-filter */
-        html.dark .framelab-publisher-logo,
-        :root:not([data-theme-mood="light"]) .framelab-publisher-logo {
+        :is(html.dark, :root:not([data-theme-mood="light"])) .framelab-publisher-logo {
           filter: brightness(0) invert(1) opacity(0.85);
         }
-        html.light .framelab-publisher-logo,
-        [data-theme-mood="light"] .framelab-publisher-logo {
-          filter: brightness(0) opacity(0.75);
+        :is(html.light, [data-theme-mood="light"], :root.light) .framelab-publisher-logo {
+          filter: brightness(0) opacity(0.78);
         }
       `}</style>
 
       {/* Lightbox Case Study Modal */}
       <LightboxModal
         project={activeProjectIndex !== null ? projects[activeProjectIndex] : null}
+        currentIndex={activeProjectIndex ?? 0}
+        totalCount={projects.length}
         onClose={() => setActiveProjectIndex(null)}
+        onInquire={handleInquireFromProject}
         onPrev={() =>
           setActiveProjectIndex((prev) =>
             prev !== null ? (prev - 1 + projects.length) % projects.length : 0
@@ -797,6 +818,9 @@ export function FrameLabPhoto() {
       {/* Quick Search Overlay Modal */}
       {searchOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search editorial archive"
           className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-24 px-4 bg-black/80 backdrop-blur-md"
           onClick={() => setSearchOpen(false)}
         >
@@ -840,33 +864,36 @@ export function FrameLabPhoto() {
                     p.publication.toLowerCase().includes(searchQuery.toLowerCase()) ||
                     p.category.toLowerCase().includes(searchQuery.toLowerCase())
                 )
-                .map((p, idx) => (
-                  <div
-                    key={p.id}
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setActiveProjectIndex(idx);
-                    }}
-                    className="p-3 rounded-xl bg-[var(--fl-surface)] hover:bg-[var(--fl-card-hover)] flex items-center justify-between cursor-pointer transition-colors border border-transparent hover:border-[var(--fl-border)]"
-                  >
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={p.image}
-                        alt={p.title}
-                        className="w-11 h-11 rounded-lg object-cover"
-                      />
-                      <div>
-                        <div className="text-xs font-bold text-[var(--fl-text)]">{p.title}</div>
-                        <div className="text-[10px] font-mono text-[var(--fl-text-muted)]">
-                          {p.publication} // {p.year}
+                .map((p) => {
+                  const fullIndex = projects.findIndex((item) => item.id === p.id);
+                  return (
+                    <div
+                      key={p.id}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setActiveProjectIndex(fullIndex >= 0 ? fullIndex : 0);
+                      }}
+                      className="p-3 rounded-xl bg-[var(--fl-surface)] hover:bg-[var(--fl-card-hover)] flex items-center justify-between cursor-pointer transition-colors border border-transparent hover:border-[var(--fl-border)]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={p.image}
+                          alt={p.title}
+                          className="w-11 h-11 rounded-lg object-cover"
+                        />
+                        <div>
+                          <div className="text-xs font-bold text-[var(--fl-text)]">{p.title}</div>
+                          <div className="text-[10px] font-mono text-[var(--fl-text-muted)]">
+                            {p.publication} // {p.year}
+                          </div>
                         </div>
                       </div>
+                      <span className="text-[10px] font-mono uppercase text-[var(--fl-accent)] font-semibold flex items-center gap-1">
+                        View Tearsheet &rarr;
+                      </span>
                     </div>
-                    <span className="text-[10px] font-mono uppercase text-[var(--fl-accent)] font-semibold flex items-center gap-1">
-                      View Tearsheet &rarr;
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               {projects.filter(
                 (p) =>
                   p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -932,14 +959,14 @@ export function FrameLabPhoto() {
               );
             })}
 
-            {/* Quick Search Icon with Ctrl+K shortcut indicator */}
+            {/* Quick Search Icon with / shortcut indicator */}
             <button
               onClick={() => setSearchOpen(true)}
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--fl-card)] border border-[var(--fl-border)] text-[var(--fl-text-muted)] hover:text-[var(--fl-text)] transition-colors cursor-pointer text-[10px]"
-              aria-label="Search editorial catalog"
+              aria-label="Search editorial catalog (press /)"
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline text-[9px] opacity-70">⌘K</span>
+              <span className="hidden lg:inline text-[9px] opacity-70">/</span>
             </button>
 
             {/* Quick Inquire Button */}
@@ -993,9 +1020,6 @@ export function FrameLabPhoto() {
           </div>
         )}
       </header>
-
-      {/* Spacer for sticky header */}
-      <div className="h-16 sm:h-20" />
 
       {/* ======================================================================= */}
       {/* HERO SECTION                                                            */}
@@ -1063,7 +1087,7 @@ export function FrameLabPhoto() {
                   className="w-full h-full object-cover framelab-img-zoom brightness-95 group-hover:brightness-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-300">
+                <div className="framelab-photo-overlay absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-200">
                   <span className="bg-black/60 backdrop-blur px-2.5 py-1 rounded-full border border-white/10">
                     STUDIO 01 // PARIS FASHION WEEK
                   </span>
@@ -1144,7 +1168,7 @@ export function FrameLabPhoto() {
             </div>
 
             {/* Right Card: VISUAL IDENTITY with Photo Backdrop */}
-            <div className="md:col-span-7 relative rounded-3xl overflow-hidden border border-[var(--fl-border)] p-8 sm:p-10 text-left flex flex-col justify-between shadow-xl min-h-[340px] group">
+            <div className="framelab-photo-overlay md:col-span-7 relative rounded-3xl overflow-hidden border border-[var(--fl-border)] p-8 sm:p-10 text-left flex flex-col justify-between shadow-xl min-h-[340px] group">
               {/* Background Image with overlay */}
               <img
                 src="/images/framelab/positioning-visual-identity.jpg"
@@ -1226,17 +1250,17 @@ export function FrameLabPhoto() {
               {
                 id: "covers",
                 label: "MAGAZINE COVERS",
-                count: projects.filter((p) => p.category === "covers").length,
+                count: projects.filter((p) => p.category.toLowerCase() === "covers").length,
               },
               {
                 id: "editorial",
                 label: "EDITORIAL",
-                count: projects.filter((p) => p.category === "editorial").length,
+                count: projects.filter((p) => p.category.toLowerCase() === "editorial").length,
               },
               {
                 id: "motion",
                 label: "MOTION & STAGE",
-                count: projects.filter((p) => p.category === "motion").length,
+                count: projects.filter((p) => p.category.toLowerCase() === "motion").length,
               },
             ].map((cat) => (
               <button
@@ -1284,7 +1308,7 @@ export function FrameLabPhoto() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
                   {/* Expand badge */}
-                  <div className="absolute top-3 right-3 p-2 rounded-full bg-black/60 backdrop-blur text-white opacity-0 group-hover:opacity-100 transition-opacity border border-white/20">
+                  <div className="framelab-photo-overlay absolute top-3 right-3 p-2 rounded-full bg-black/60 backdrop-blur text-white opacity-80 group-hover:opacity-100 transition-opacity border border-white/20">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 </div>
@@ -1301,7 +1325,7 @@ export function FrameLabPhoto() {
                   </h3>
 
                   <div className="pt-2 flex items-center justify-between border-t border-[var(--fl-border)] text-[10px] font-mono">
-                    <span className="text-[var(--fl-text-muted)]">Editorial projects</span>
+                    <span className="text-[var(--fl-text-muted)] uppercase tracking-wider">{project.category}</span>
                     <span className="text-[var(--fl-text)] group-hover:text-[var(--fl-accent)] flex items-center gap-1 font-bold">
                       View Project &rarr;
                     </span>
@@ -1358,7 +1382,7 @@ export function FrameLabPhoto() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                       
                       {/* Step Number Badge */}
-                      <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur border border-white/10 text-[9px] font-mono text-[var(--fl-accent)] font-bold">
+                      <div className="framelab-photo-overlay absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur border border-white/15 text-[9px] font-mono text-white font-bold">
                         STEP {step.stepNum}
                       </div>
 
@@ -1401,7 +1425,7 @@ export function FrameLabPhoto() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-slate-200">
+                <div className="framelab-photo-overlay absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-slate-200">
                   <span className="bg-black/70 backdrop-blur px-2.5 py-1 rounded-full border border-white/10">
                     STAGE // 0{activeProcessStep + 1}
                   </span>
@@ -1592,7 +1616,7 @@ export function FrameLabPhoto() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                   
                   {/* Floating Spread Title Bar */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-slate-200">
+                  <div className="framelab-photo-overlay absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-slate-200">
                     <span className="bg-black/70 backdrop-blur px-2.5 py-1 rounded-full border border-white/10 font-bold">
                       {testimonials[activeTestimonialIndex].spreadTitle}
                     </span>
@@ -1670,11 +1694,18 @@ export function FrameLabPhoto() {
               onSubmit={handleFormSubmit}
               className="space-y-4 text-left max-w-xl mx-auto"
             >
-              <div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="framelab-name"
+                  className="text-[10px] font-mono uppercase tracking-wider text-[var(--fl-text-muted)] block"
+                >
+                  Your Name
+                </label>
                 <input
+                  id="framelab-name"
                   type="text"
                   required
-                  placeholder="Name"
+                  placeholder="Elena Rostova"
                   value={formData.name}
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
@@ -1683,11 +1714,18 @@ export function FrameLabPhoto() {
                 />
               </div>
 
-              <div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="framelab-email"
+                  className="text-[10px] font-mono uppercase tracking-wider text-[var(--fl-text-muted)] block"
+                >
+                  Work Email
+                </label>
                 <input
+                  id="framelab-email"
                   type="email"
                   required
-                  placeholder="Email"
+                  placeholder="elena@publication.com"
                   value={formData.email}
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
@@ -1733,8 +1771,15 @@ export function FrameLabPhoto() {
                 />
               </div>
 
-              <div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="framelab-brief"
+                  className="text-[10px] font-mono uppercase tracking-wider text-[var(--fl-text-muted)] block"
+                >
+                  Creative Brief &amp; Timeline
+                </label>
                 <textarea
+                  id="framelab-brief"
                   rows={4}
                   required
                   placeholder="Creative Brief, Target Timeline, Location (Paris/NYC/Milan/On-Location)..."
@@ -1767,10 +1812,10 @@ export function FrameLabPhoto() {
       {/* ======================================================================= */}
       {/* FOOTER                                                                  */}
       {/* ======================================================================= */}
-      <footer className="py-8 bg-[var(--fl-surface)] text-[var(--fl-text-muted)] text-xs font-mono border-t border-[var(--fl-border)]">
+      <footer className="pt-8 pb-24 bg-[var(--fl-surface)] text-[var(--fl-text-muted)] text-xs font-mono border-t border-[var(--fl-border)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-[var(--fl-text-muted)]">
-            &copy; 2024 FrameLab Photo Atelier. Paris // Milan // New York.
+            &copy; 2026 FrameLab Photo Atelier. Paris // Milan // New York.
           </div>
 
           <div className="flex items-center gap-5 text-[var(--fl-text-muted)]">

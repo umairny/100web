@@ -68,11 +68,13 @@ export function RecruitFlowHome() {
 
               {/* Right Hero Artwork */}
               <div className="lg:col-span-6">
-                <img
-                  src="/images/saas/recruitflow/recruitflow-hero.svg"
-                  alt="RecruitFlow candidate network tree and collaborative interview scene"
-                  className="w-full h-auto rounded-2xl shadow-xl shadow-blue-500/5 border border-slate-100"
-                />
+                <div className="rf-illustration-frame">
+                  <img
+                    src="/images/saas/recruitflow/recruitflow-hero.svg"
+                    alt="RecruitFlow candidate network tree and collaborative interview scene"
+                    className="w-full h-auto rounded-2xl shadow-xl shadow-blue-500/5 border border-slate-100"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -227,7 +229,7 @@ export function RecruitFlowHome() {
               INTEGRATES WITH YOUR FAVORITE TOOLS
             </h2>
 
-            {/* Grid of integration tool cards */}
+            {/* Grid of unique integration tool cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mt-12">
               <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
                 <GSuiteLogo />
@@ -242,9 +244,6 @@ export function RecruitFlowHome() {
                 <LinkedInBrandLogo />
               </div>
               <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
-                <LinkedInBrandLogo />
-              </div>
-              <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
                 <ZipRecruiterLogo />
               </div>
               <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
@@ -254,16 +253,21 @@ export function RecruitFlowHome() {
                 <ZoomBrandLogo />
               </div>
               <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
-                <GlassdoorLogo />
+                <span className="font-extrabold text-xs tracking-tight text-slate-800">Workday HRIS</span>
               </div>
-              <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center hover:shadow-md transition-all">
-                <ZoomBrandLogo />
-              </div>
-              {/* Blue Banner Button */}
-              <div className="col-span-2 bg-[#2563EB] p-4 rounded-xl text-white flex flex-col items-center justify-center text-center shadow-md">
-                <span className="font-bold text-xs">Connects with the tools you already love.</span>
-                <span className="text-[10px] text-blue-100">Seamlessly connect your existing stack.</span>
-              </div>
+              {/* Accent Banner Link */}
+              <Link
+                to="/saas/recruitflow/integrations"
+                className="col-span-2 sm:col-span-4 bg-[#2563EB] hover:bg-[#1D4ED8] p-4 rounded-xl text-white flex flex-col sm:flex-row items-center justify-between gap-2 px-6 shadow-md transition-all"
+              >
+                <div className="text-center sm:text-left">
+                  <span className="font-bold text-xs block">Connects with 25+ tools you already love.</span>
+                  <span className="text-[11px] opacity-85">Seamlessly sync job boards, calendars, and HRIS platforms.</span>
+                </div>
+                <span className="text-xs font-black uppercase tracking-wider shrink-0">
+                  Browse Integrations &rarr;
+                </span>
+              </Link>
             </div>
           </div>
         </section>
@@ -281,20 +285,16 @@ export function RecruitFlowHome() {
                 &ldquo;RecruitFlow has transformed our hiring process, making it faster and more collaborative than ever before.&rdquo;
               </p>
               <div className="mt-4 text-xs font-semibold text-slate-500">
-                — Sarah J., Head of HR, Acme Corp.
+                — Sarah Jenkins, Head of People, Acme Corp.
               </div>
             </div>
 
             {/* Logo Bar */}
-            <div className="mt-12 flex flex-wrap items-center justify-around gap-6 opacity-75">
-              <div className="flex items-center gap-1 font-extrabold text-slate-800 text-sm">
-                <RecruitFlowLogo className="w-5 h-5" />
-                <span>RecruitFlow</span>
-              </div>
+            <div className="mt-12 flex flex-wrap items-center justify-around gap-6 opacity-80">
               <MicrosoftBrandLogo />
               <SlackBrandLogo />
               <LinkedInBrandLogo />
-              <span className="font-bold text-slate-700 text-xs">Company</span>
+              <span className="font-black text-slate-700 text-xs tracking-widest uppercase">VERTEX LABS</span>
               <ZipRecruiterLogo />
               <GlassdoorLogo />
               <ZoomBrandLogo />
@@ -315,23 +315,31 @@ export function RecruitFlowHome() {
               {/* Form on left (7 cols) */}
               <form onSubmit={handleTrialSubmit} className="md:col-span-7 space-y-4">
                 <div>
+                  <label htmlFor="rf-home-email" className="block text-xs font-bold text-slate-700 mb-1">
+                    Work Email
+                  </label>
                   <input
+                    id="rf-home-email"
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email Address"
+                    placeholder="sarah@acmecorp.com"
                     className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm bg-white outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
 
                 <div>
+                  <label htmlFor="rf-home-company" className="block text-xs font-bold text-slate-700 mb-1">
+                    Company Name
+                  </label>
                   <input
+                    id="rf-home-company"
                     type="text"
                     required
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Company Name"
+                    placeholder="Acme Corp."
                     className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm bg-white outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
@@ -339,7 +347,7 @@ export function RecruitFlowHome() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 px-6 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-black text-xs uppercase tracking-wider shadow-md shadow-blue-500/20 transition-all hover:shadow-lg disabled:opacity-75"
+                  className="w-full py-3.5 px-6 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-black text-xs uppercase tracking-wider shadow-md shadow-blue-500/20 transition-all hover:shadow-lg disabled:opacity-75 cursor-pointer"
                 >
                   {submitting ? "Provisioning..." : "START YOUR FREE TRIAL"}
                 </button>
